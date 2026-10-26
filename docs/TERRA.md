@@ -2953,3 +2953,12 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 
 - 表单存储切至私有Directus create-only身份，完整字段及pending一次写入；health、CI/本地隔离/生产模板按同契约同步，无xiansuo运行调用。通知独立worker以专用只读/状态更新身份读取私有配置，严格限定企业微信Webhook，失败/未知/恢复/人工补发及UTF8消息边界完成。
 - 主代理补flock包装、独立systemd/env候选、package命令、联系记录类型及配置/回退说明。Nova缺字段P2由通知实施者补字段契约与16项回归，Luna独立完整R4和Nova最终审阅通过，最终1218单测。仅本地，真实CMS/schema/权限/群消息与部署未执行；详细证据与边界见SOL及本任务目录。
+
+### XYY-20261026-04 — 原生发布、流式传输与权限恢复交接
+
+- 按 Sol 发布合同准备增量 CMS stage、独立 source/release stage 与 activation 执行器，绑定任务、Git SHA/tree、完整制品、CMS receipt 及源代码证明；生产依赖安装使用容量测量包装，通知进程采用独立 `xyy-notify` 身份和五文件运行目录。原执行器及后续恢复脚本都保留冻结，不以恢复覆盖原失败证据；业务应用提交始终为 `4e4bfa5f7b9c39456995ac87caea2b1870c1bbe1`。
+- Sol 首次上传被本地 `E2BIG` 拒绝，未启动 SSH。新增 `stream-upload.py` 复用固定凭据包装器的认证管道，只将已验收 caller 通过 stdin 上传；固定短命令避免大参数。`run-uploaded-stage.sh` 将上传文件复制到 root 私有目录，核对完整哈希后才执行。原制品及 caller 字节不变，凭据不进入参数、文件传输或日志；Terra 未连接服务器。
+- 首次 activation 的 canary 在 CHDIR 阶段失败。实际只读诊断确认旧 current、web.env 和三项原服务保持；新目录及 worker 文件受继承的 umask 077 影响，权限分别为 0700/0600。新增恢复程序只针对实际确认的六个目录和五个文件：先验证所有对象的所有权、原模式与字节，再通过已打开的文件描述符执行精确 fchmod，校验服务身份可遍历或读取；将首次两份回执按原字节移入私有 `activation-attempt-1`，不自动启动服务、不写 CMS。
+- 实施自检为 Python AST/compile、接收端与内嵌程序编译、`bash -n` 及固定文件属性检查。独立 Luna 流式传输 28 项、权限恢复 16 项通过，证据分别为 `output/release/xyy-20261026-04/luna-ops/stream-r1/result.json` 和 `permissions-r1/result.json`；这些独立结果不算作 Terra 自测。旧 E2BIG、canary CHDIR 和回退停止项失败记录均保留。
+- 实际上传、stage、11 项权限修复及设置 umask 022 后的原 activation 重试由 Sol 执行。`sol/activation-r2.stdout` 记录 2026-10-26 18:04 CST 已部署 `20261026T091612Z-4e4bfa5`，worker 以独立身份运行，通知仍关闭，CMS/Nginx 保持，未创建生产测试留言或发送真实群消息。此刻独立公网验收尚在进行，不提前记为最终任务验收通过。
+- 本次仅原子追加本日志以避免修改既有硬链接副本，保留历史内容；检查追加内容格式和 scoped diff，不重跑应用测试或执行任何远程操作。

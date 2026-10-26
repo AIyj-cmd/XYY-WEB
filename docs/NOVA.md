@@ -4826,3 +4826,11 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - CMS执行后Luna真实GET验收PASS：receipt `a8338424…cac1`、schema计划0、旧35权限/3策略保持、四新集合权限、6次私有403与worker200、通知disabled/空Webhook。实际旧留言0条，生产仅验证空表摘要/数量保持，非空保护来自mock。据此接受schema gate=verified及对应断言，未提前切换网站。
 - Git前源码审阅：当前70候选仅已验收Task02/03功能，加最小4包锁文件安全更新、真实gate/断言与已批准集合权限说明及事实日志；无无法归属漂移。Luna本轮fresh最终源码完整verify子命令exit0（789类型零错/警告、162文件1228单测及build），格式/diff及生产audit0；802客户端文件无泄漏。通用扫描唯一长测试常量已按内存fetch fixture分类，原Task02源码hash保持，候选对真实本地私有值比对零命中。源码可进入Git暂存，精确index/tree绑定后另批普通commit/push；完整release浏览器门禁仍运行，不等同部署通过。
 - Webops r3与builder已完成代码审阅，Luna77项独立模拟/真实硬链接及容量检查PASS；Nova独立验证esbuild限定内部双链接拆分、字节/执行位保持、原依赖不变，P2关闭。仅ops代码准备，实际最终artifact/版本/receipt/caller与上线结果仍须逐阶段绑定审阅。此处日志暂时冻结以供Git与正式制品一致性比较，后续阶段证据继续写本任务nova目录。
+
+
+### XYY-20261026-04 — 生产部署最终验收
+
+- APPROVED_PRODUCTION_ACCEPTANCE，零未解决发现。真实线上 release `20261026T091612Z-4e4bfa5`／应用提交 `4e4bfa5f7b9c39456995ac87caea2b1870c1bbe1`，GitHub同SHA CI成功；完整release门禁1,228单测、431 E2E通过／17配置跳过、6 formal、789类型零错/警告，生产依赖audit0。最终报告 `output/release/xyy-20261026-04/nova/final-review.{json,md}`。
+- 真实CMS、制品、source staging与activation逐阶段hash绑定。已保留本地源码硬链接预检失败、argv过长未发出SSH及首次canary CHDIR失败证据；旧站未在首次canary失败时切换。精确11新对象权限修复及两receipt归档后，原caller仅加umask022重试exit0，activation receipt `8856525a…773f4ac`。无客户记录修改或真实群消息。
+- Luna实际独立验收PASS：1,058 inventory一致、源码checkout干净、11公网GET全200、4中英桌面/手机截图与64只读请求正常；6次私有403/worker200。真实web应用PID350938、worker Node351018（flock主进程351013、uid987）身份/cwd/全局锁/环境隔离通过，错误/重启0；Directus259673、Nginx60141及旧release保留，本地试用仍可访问。初期QA的wrapper cwd/title和空轮询日志假设失败保留并按事实修正，未改生产迎合断言。
+- 通知仍disabled／Webhook空、留言0／投递尝试0；未进行生产表单POST或真实群投递。6.5秒进程IO进展仅间接支持空轮询活性，不等于网络投递证据。生产为空表，非空历史保护仅mock；私有身份采用用户明确批准的集合级fields=*，不称字段级隔离。Nova无远程执行，最终仅原子追加本日志，后续5份状态文档正常Git收尾由Sol负责，不重新部署应用。
