@@ -23,8 +23,8 @@ describe('contact country or region API validation', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
-    vi.stubEnv('XIANSUO_API_URL', 'https://xs.test')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', 't'.repeat(32))
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', 't'.repeat(32))
     __resetContactRateLimitForTests()
   })
 

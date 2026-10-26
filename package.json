@@ -58,7 +58,9 @@
     "cms:init-content": "node scripts/init-cms-content.mjs",
     "cms:check-content": "node scripts/init-cms-content.mjs --check",
     "predev:local": "npm run prepare:gallery-thumbnails",
-    "dev:local": "node scripts/local-dev.mjs --mode development"
+    "dev:local": "node scripts/local-dev.mjs --mode development",
+    "cms:migrate-contact-notifications": "node scripts/migrate-contact-notifications.mjs",
+    "contact:notifications": "bash scripts/run-contact-notifications.sh"
   },
   "engines": {
     "node": ">=22.12.0",

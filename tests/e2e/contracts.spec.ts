@@ -150,8 +150,7 @@ test('case detail returns HTTP 404 when the available CMS has no published slug'
       DEPLOY_ENVIRONMENT: 'ci',
       DIRECTUS_URL: `http://127.0.0.1:${directusPort}`,
       DIRECTUS_CONTENT_TOKEN: 'cms-empty-contract-token',
-      XIANSUO_API_URL: 'https://127.0.0.1:1',
-      XIANSUO_INGEST_TOKEN: randomBytes(32).toString('base64url'),
+      DIRECTUS_CONTACT_TOKEN: randomBytes(32).toString('base64url'),
       PUBLIC_DIRECTUS_URL: `http://127.0.0.1:${directusPort}`,
       // This temporary process changes only its listening port; its public origin must match
       // the already-built server manifest that the Playwright consumer is exercising.

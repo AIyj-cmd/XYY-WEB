@@ -25,16 +25,16 @@ describe('contact storage failure logging', () => {
 
   it.each([
     ['missing configuration', undefined, undefined],
-    ['HTTP rejection', 'https://xs.test', async () => new Response('{}', { status: 502 })],
-    ['invalid response', 'https://xs.test', async () => Response.json({ code: 0, data: {} })],
+    ['HTTP rejection', 'https://directus.test', async () => new Response('{}', { status: 502 })],
+    ['invalid response', 'https://directus.test', async () => Response.json({ code: 0, data: {} })],
     [
       'fetch failure',
-      'https://xs.test',
+      'https://directus.test',
       async () => Promise.reject(new Error('downstream detail')),
     ],
   ])('logs only fixed failure metadata for %s', async (_label, url, fetchResult) => {
-    vi.stubEnv('XIANSUO_API_URL', url || '')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', token)
+    vi.stubEnv('DIRECTUS_URL', url || '')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', token)
     if (fetchResult) vi.stubGlobal('fetch', vi.fn(fetchResult))
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
 
@@ -50,8 +50,8 @@ describe('contact storage failure logging', () => {
   })
 
   it('retains the downstream HTTP status without logging the lead', async () => {
-    vi.stubEnv('XIANSUO_API_URL', 'https://xs.test')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', token)
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', token)
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response('{}', { status: 503 }))
@@ -60,6 +60,6 @@ describe('contact storage failure logging', () => {
 
     await storeContactLead(lead)
 
-    expect(error).toHaveBeenCalledWith('[contact] Xiansuo rejected lead', { status: 503 })
+    expect(error).toHaveBeenCalledWith('[contact] CMS rejected lead', { status: 503 })
   })
 })

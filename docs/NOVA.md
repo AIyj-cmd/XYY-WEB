@@ -4784,3 +4784,45 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - APPROVED_LOCAL_CANDIDATE。按前端revision3及传输freeze审阅20文件完整diff与当前实际代码，检查动态动画/无JS/减少动画、语言提示测量与清理、仅CSS内联/CSP保持、内容哈希缓存、两图组压缩及原生Nginx最小派生。20候选哈希与Terra/Sol/Luna一致，原图/49旧URL/历史Nginx模板和安装器保持。
 - 回读独立verify156文件1140单测与build、95浏览器PASS/5既有skip/0fail、69缓存及13隔离Nginx检查、双端样式/对比度/冻结证据；未发现需要修复的明确问题。报告 `output/pagespeed/xyy-20261023-03/nova/review.{md,json}`。
 - 审阅只批准本地候选，无提交/推送/部署授权；七天HSTS为阶段起点，无includeSubDomains/preload。未来部署仍须重新比对最新生产Nginx、目标版本语法测试与证书/续期观察。只读审阅未修改实现；本条由Sol根据Nova实际结论补录。
+
+### XYY-20261023-05 — 最终生产发布 Review
+
+- 初审发现 HIGH：应用/Nginx rollback 失败只写远端证据、未传播到四阶段 CLI；R2 被拒绝。R3 以组合异常显式传播原错误、`rollback status=FAILED` 与全部回滚错误，Luna 21/21 定向复测后，精确批准 artifact `c6be1073…827ad` 及 upload/source/deploy/nginx 一次性顺序调用。
+- 首次 deploy 在 activate 前因 npm 生成两个内部 esbuild hardlink 被安全拒绝，current/服务保持。独立 recovery `26c353f3…1204` 精确验证唯一两别名、安装/容量/inventory/env/source 状态，原子拆为单链接后复用原 permissions/activate；Terra 9/9、Luna 12/12 与 caller 6/6 后批准一次，实际成功且未重跑 npm。
+- 首次 Nginx phase 单次 probe 失败并 VERIFIED rollback。独立 recovery `db7b85dc…06cc` 固定旧 rollback/before/candidate，配置只写一次，有限 GET readiness 全量留证并复用原 rollback；Terra 8/8、Luna 11/11 后批准一次。实际 trace 为第一轮三路 HTTP/1.1/HSTS86400、第二轮三路 HTTP/2/HSTS604800，不把缺失原响应的首次失败武断归因为 race。
+- 最终 **APPROVED_FINAL_PRODUCTION_ACCEPTANCE**：current/source/version 为 `20261023T091332Z-356a89b` / `356a89ba…3c1`；新1050+旧1053 inventory 全 hash，11 个旧 release 保留，env/unit/cert/其他配置保持，canary 空；Web PID230145，Directus221231、Nginx60141 保持。Nginx config `60f360bf…8e7` APPLIED，仅三 listener HTTP/2 与 apex/www HSTS 7天，无 includeSubDomains/preload。
+- Luna 公网 HTTP R2 PASS，desktop/mobile 24 路由最终 PASS，metadata/CSS/对比度/motion/no-JS/reduced-motion/零错误/零越界/零写满足。历史 probe 的 zh-Hans、font cache 与 networkidle 夹具错误均保留并仅修正 QA。未执行 CMS/DB/DNS/证书/真实询盘/其他服务变更。结构化结论：`output/release/xyy-20261023-05/nova/review.{md,json}`。
+
+
+### XYY-20261026-02 — 独立询盘通知 R1 Review
+
+- R1 为 REJECTED_PENDING_CMS_RECORD_VALIDATION：`client.mjs:121` 仅验 id，纯 mock 返回缺少业务字段的 pending 记录会发送全“未填写”消息并标 sent。P2 证据 `output/contact-notifications/xyy-20261026-02/nova/missing-fields-proof.json`，由 Sol 派原实施者修复，未修改业务代码。
+- 其余私有集合隔离、令牌、原子写入、Webhook allowlist/重定向/限长、未知结果停发、flock、历史 NULL 安全迁移及去 Xiansuo 运行配置未发现已证实阻断。Luna R2 verify/format exit0 已回读；完整报告 `review-r1.{md,json}`。
+- 未访问真实 CMS/数据库/机器人或部署。真实 schema/权限、当前 Directus 许可证对最小字段权限的支持与群消息仍待获授权后验证，不能把本地代码/测试说成线上启用。
+
+
+### XYY-20261026-02 — 最终复审
+
+- APPROVED_LOCAL_CANDIDATE，R1 P2已关闭。新增业务字段契约校验使原缺字段样本记录failed/NOTIFICATION_LEAD_DATA_INVALID且零群发送，同批合法下一条正常发送；Nova纯mock证据 `missing-fields-fixed-proof.json`。迁移CLI权限文字已澄清。
+- Luna R4完整verify实际exit0：789类型文件零错误/警告、162文件1218单测及构建通过，格式/维护预算/资源/cache通过。端口测试仅await listening就绪，原occupied/command断言保持。Nova逐项复核R4源码冻结无漂移；报告 `output/contact-notifications/xyy-20261026-02/nova/review-final.{md,json}`。
+- 无其他已证实阻断。仅本地候选，无真实CMS/schema/权限/数据库、部署、推送或机器人消息；Directus版本/许可证最小权限能力、真实配置与群消息仍为release gate。单主机单worker及unknown人工核对边界保留。
+
+
+### XYY-20261026-03 — 隔离本地完整启动 Review
+
+- APPROVED_LOCAL_RUNNING_TEST_PREVIEW，零未解决发现。Task02 的 63 文件冻结中仅约定的 4 路径变化：Directus 单例 PATCH 初始化、development loopback CMS 详情链接及对应测试；默认关闭/读回/幂等与官方 HTTPS Webhook 约束保持。其余 59 文件无漂移，Astro 实际/lock 均 7.3.3。
+- 回读 Luna PASS_LOCAL_STACK：4 文件 60 测试、789 类型文件零错误/警告、真实本地单条虚构询盘保存并 suppressed/attempts0、权限403、二次迁移零操作和桌面/手机UI通过。Nova 独立只读回读完整字段、disabled/空Webhook、loopback服务、新DB无发布端口、凭据600与output/@fs/raw403，未输出凭据；git diff --check通过。报告 `output/local-fullstack/xyy-20261026-03/nova/review-final.{md,json}`。
+- 仅新隔离本地试用，集合级权限不代表生产字段级权限通过；未启用通知、未发送真实群消息、未触旧DB/生产或提交部署。相关测试与类型通过，不宣称本轮完整verify/release。服务未保证开机自动恢复。Nova只写审阅证据和本日志。
+
+
+### XYY-20261026-04 — CMS prepare 独立审阅
+
+- APPROVED_EXACT_PREPARE_ONLY，精确 prepare caller `6efc2ec4…a64a8`、9 模块 inventory `10fc847f…cdede`；只新建受保护目录、上传受审字节并执行真实 CMS 只读计划，apply/网站切换/启动另审。
+- 初版 169 文件包含三份隐藏 graphify 产物，被自身 runtime guard 拒绝的 P2 已修复并保留旧包；Nova 独立逐字/hash/路径及真实 import/CLI --help 复核通过。Luna 30 项 stage 模拟、6 项 Node CAS 与最终9模块runtime均PASS。完整计划CAS、旧行hash/count/七新字段NULL、既有权限保护和失败显式中止已审。报告 `output/release/xyy-20261026-04/nova/cms-prepare-approval.{md,json}`。
+- 生产12.5 Core字段许可限制及用户明确接受的两身份四项集合级权限已核验方案hash，不能误称字段级隔离。依赖最小lock更新待本轮新完整门禁；原qs范围疑问经既有override及隔离dry-run验证撤回，不列finding。本阶段审阅未远程执行。
+
+- 同任务 CMS prepare 真实执行exit0、stderr0，远端9模块及16操作/初始化完整计划与受审内容一致。已独立回读原始stdout后批准精确 apply caller `4dde77cb…7c08` 单次执行：增量schema、获用户接受的两个新私有身份/四集合权限及候选配置；不切网站、不启worker、不发送真实消息。旧记录仅服务器内读取并hash，不输出内容；执行结果另审。报告 `nova/cms-apply-approval.{md,json}`。
+
+- CMS执行后Luna真实GET验收PASS：receipt `a8338424…cac1`、schema计划0、旧35权限/3策略保持、四新集合权限、6次私有403与worker200、通知disabled/空Webhook。实际旧留言0条，生产仅验证空表摘要/数量保持，非空保护来自mock。据此接受schema gate=verified及对应断言，未提前切换网站。
+- Git前源码审阅：当前70候选仅已验收Task02/03功能，加最小4包锁文件安全更新、真实gate/断言与已批准集合权限说明及事实日志；无无法归属漂移。Luna本轮fresh最终源码完整verify子命令exit0（789类型零错/警告、162文件1228单测及build），格式/diff及生产audit0；802客户端文件无泄漏。通用扫描唯一长测试常量已按内存fetch fixture分类，原Task02源码hash保持，候选对真实本地私有值比对零命中。源码可进入Git暂存，精确index/tree绑定后另批普通commit/push；完整release浏览器门禁仍运行，不等同部署通过。
+- Webops r3与builder已完成代码审阅，Luna77项独立模拟/真实硬链接及容量检查PASS；Nova独立验证esbuild限定内部双链接拆分、字节/执行位保持、原依赖不变，P2关闭。仅ops代码准备，实际最终artifact/版本/receipt/caller与上线结果仍须逐阶段绑定审阅。此处日志暂时冻结以供Git与正式制品一致性比较，后续阶段证据继续写本任务nova目录。

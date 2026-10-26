@@ -158,8 +158,9 @@ Directus 成功返回空数据时页面保持为空；只有网络失败、超�
 | `DIRECTUS_CONTENT_TOKEN`    | 仅可读取官网内容集合及文件元数据的运行令牌                                     |
 | `DIRECTUS_NEWS_WRITE_TOKEN` | 仅可写入 `news` 的独立 Directus 服务端令牌，不得复用内容读取令牌               |
 | `NEWS_PUBLISH_API_TOKEN`    | 仅允许受信任服务端调用批量 News 发布接口的 Bearer Token（至少 32 UTF-8 bytes） |
-| `XIANSUO_API_URL`           | XYY-xiansuo 服务端 HTTPS 根地址                                                |
-| `XIANSUO_INGEST_TOKEN`      | 仅用于官网服务端提交联系线索的 Integration Bearer Token                        |
+| `DIRECTUS_CONTACT_TOKEN`   | 仅可新建私有 `contact_leads` 的独立服务端令牌，至少 32 UTF-8 bytes |
+| `DIRECTUS_CONTACT_WORKER_TOKEN` | 仅供独立通知 worker 读取询盘/通知配置并更新发送状态，不与 Web 令牌复用 |
+| `CONTACT_CMS_PUBLIC_URL` | 通知中完整询盘详情的 CMS 基础地址；生产为 `https://56xyy.com/cms` |
 | `DIRECTUS_TOKEN`            | 仅供建模、迁移和权限维护脚本临时使用，不得作为 Web 运行凭据                    |
 | `PUBLIC_SITE_URL`           | 当前构建与 canonical 使用的站点地址                                            |
 | `PUBLIC_DIRECTUS_URL`       | 浏览器可访问的 CMS 地址                                                        |
@@ -171,13 +172,17 @@ Directus 成功返回空数据时页面保持为空；只有网络失败、超�
 
 `.env`、`.env.production` 仅保存在本地和服务器，不提交 GitHub，也不由部署脚本上传。
 建模脚本使用的短期管理令牌不能写入 Web 运行环境。官网内容读取不会回退使用
-`DIRECTUS_TOKEN`；联系表单仅由 `POST /api/contact` 在服务端通过 HTTPS 调用
-XYY-xiansuo，缺少 Xiansuo 配置、网络/鉴权失败或下游响应不符合契约时均失败关闭。
-浏览器不会接触 Integration Token，也不会直接请求 XYY-xiansuo。
-Directus 12 Community 不提供自定义项目过滤和字段级权限时，内容令牌对13个运行内容集合和 `directus_files` 使用集合级只读。
-历史 `contact_leads` 集合继续保留，但 Web 运行时不再向其写入新留言；官网查询仍统一附加
-`status=published`，联系接口仍在服务端只接收表单白名单字段，文件代理仍只放行已发布内容的引用。具备相应 Directus 授权时，可设置
+`DIRECTUS_TOKEN`；联系表单由 `POST /api/contact` 使用独立 create-only 令牌写入私有
+`contact_leads`。询盘与待发送状态同次保存；成功后独立 worker 按 CMS 私有
+`contact_notification_settings` 向企业微信群机器人推送，通知失败不会丢失已保存的询盘。
+网站不再依赖 Xiansuo。缺少 CMS 配置、网络/鉴权失败或响应不符合契约时提交失败关闭。
+浏览器不会接触运行令牌或机器人 Webhook，也不会直接调用 CMS 写入接口。
+
+Directus 12 Community 不提供自定义项目过滤和字段级权限时，内容令牌继续使用集合级只读；
+私有询盘、通知配置绝不加入公开内容策略。官网查询仍统一附加 `status=published`，
+联系接口在服务端只接收白名单字段。具备相应 Directus 授权时，可设置
 `DIRECTUS_CUSTOM_PERMISSION_RULES=true`，由权限同步脚本进一步下沉已发布内容过滤。
+接入配置、worker 单实例要求和上线步骤见 [询盘通知说明](deploy/production/web/CONTACT-NOTIFICATIONS.md)。
 
 ### 批量发布 News（服务端集成）
 
@@ -230,7 +235,7 @@ npm run cms:generate-content-seeds
 # 部署后核对 19 个业务集合与文件库
 npm run cms:verify
 
-# 历史 Directus 留言双令牌模式的权限诊断（不适用于当前 Xiansuo 联系表单）
+# Directus 内容只读/联系新建双令牌权限诊断（另需核验独立通知 worker 权限）
 npm run cms:verify-runtime-permissions
 
 # 预检审核内容同步

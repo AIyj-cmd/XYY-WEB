@@ -64,8 +64,7 @@ export function configureLocalDevelopment({ port }) {
     PORT: String(port),
     PUBLIC_DIRECTUS_URL: 'http://127.0.0.1:1',
     PUBLIC_SITE_URL: origin,
-    XIANSUO_API_URL: 'https://127.0.0.1:1',
-    XIANSUO_INGEST_TOKEN: 'local-fake-ingest',
+    DIRECTUS_CONTACT_TOKEN: 'local-contact-fixture-token-32-bytes',
   })
   process.argv = [
     process.argv[0] ?? process.execPath,

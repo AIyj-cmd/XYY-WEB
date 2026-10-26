@@ -1,4 +1,5 @@
 import { realpath } from 'node:fs/promises'
+import { once } from 'node:events'
 import { createServer } from 'node:net'
 import { resolve } from 'node:path'
 
@@ -33,6 +34,7 @@ describe('local development port ownership', () => {
 
     const server = createServer().listen(45138, '127.0.0.1')
     try {
+      await once(server, 'listening')
       await expect(
         inspectLocalDevPort({
           projectRoot: await realpath(root),

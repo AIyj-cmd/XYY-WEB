@@ -36,6 +36,14 @@ if (!token) {
 }
 
 const directus = createDirectusAdminClient({ baseUrl, token })
+const existingCollections = await directus.request('GET', '/collections')
+if (existingCollections.some(({ collection }) => collection === 'contact_leads')) {
+  const leadFields = await directus.request('GET', '/fields/contact_leads')
+  if (!leadFields.some(({ field }) => field === 'notification_status'))
+    throw new Error(
+      'migration_required:contact_notifications; run migrate-contact-notifications.mjs first'
+    )
+}
 const { createNavigationGroup, createCollection } = createCmsSetupRuntime(directus)
 for (const group of CMS_NAVIGATION_GROUP_DEFINITIONS) await createNavigationGroup(group)
 for (const definition of CMS_COLLECTION_CONTRACTS) await createCollection(definition)

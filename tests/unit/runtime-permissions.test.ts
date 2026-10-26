@@ -40,7 +40,8 @@ describe('Directus runtime permission contracts', () => {
     expect(CONTENT_COLLECTIONS).toEqual(CMS_CONTENT_COLLECTIONS)
     expect(ASSET_COLLECTIONS).toEqual(CMS_ASSET_COLLECTIONS)
     expect(ASSET_COLLECTIONS).toEqual(['directus_files'])
-    expect(CMS_PRIVATE_COLLECTIONS).toEqual(['contact_leads'])
+    expect(CMS_PRIVATE_COLLECTIONS).toEqual(['contact_leads', 'contact_notification_settings'])
+    expect(CONTENT_COLLECTIONS).not.toContain('contact_notification_settings')
     expect(CMS_LEGACY_COLLECTIONS).not.toEqual([])
     expect(CONTENT_COLLECTIONS).not.toEqual(expect.arrayContaining(CMS_LEGACY_COLLECTIONS))
   })
@@ -136,7 +137,18 @@ describe('Directus runtime permission contracts', () => {
           contact_leads: {
             create: {
               access: 'full',
-              fields: ['name', 'phone', 'company', 'email', 'service', 'message'],
+              fields: [
+                'name',
+                'phone',
+                'company',
+                'email',
+                'service',
+                'message',
+                'country_or_region',
+                'source',
+                'notification_status',
+                'notification_attempts',
+              ],
             },
           },
         },

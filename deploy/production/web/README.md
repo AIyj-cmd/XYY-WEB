@@ -23,11 +23,12 @@ sudo editor /etc/xyy/web.env
 sudo bash deploy/production/web/prepare-web-server.sh /etc/xyy/web.env
 ```
 
-Web运行环境只使用只读 `DIRECTUS_CONTENT_TOKEN` 访问 CMS 内容，并使用
-`XIANSUO_API_URL` 与 `XIANSUO_INGEST_TOKEN` 将官网联系留言以服务端 HTTPS 请求写入
-XYY-xiansuo。两端 Integration Token 必须相同；`WEBSITE_LEAD_OWNER_ID` 只配置在
-XYY-xiansuo 服务端。不得把 Directus 管理员 Token 或历史 `DIRECTUS_CONTACT_TOKEN` 用作
-当前 Web 运行配置；历史 Directus contact 权限审计不是当前联系写入的部署前置条件。
+Web运行环境以只读 `DIRECTUS_CONTENT_TOKEN` 访问公开内容，并以独立
+`DIRECTUS_CONTACT_TOKEN` 新建私有 `contact_leads`。后者仅有新建权限，至少32字节，
+不与内容、通知 worker 或 News 写入令牌复用。询盘通知由独立 worker 使用
+`DIRECTUS_CONTACT_WORKER_TOKEN` 读取私有 CMS 配置并发送企业微信群机器人消息。
+CMS 管理员 Token 不得作为 Web 或 worker 运行凭据；Webhook 只在 CMS 私有配置维护。
+此处仅同步配置契约，历史部署步骤不可作为活动环境操作指令。
 
 ## 2. 历史构建机流程
 

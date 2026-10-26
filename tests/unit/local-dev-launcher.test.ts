@@ -44,7 +44,7 @@ describe('local development launcher arguments', () => {
     expect(process.env.DEPLOY_ENVIRONMENT).toBe('ci')
     expect(process.env.PUBLIC_SITE_URL).toBe('http://127.0.0.1:45089')
     expect(process.env.DIRECTUS_URL).toBe('http://127.0.0.1:1')
-    expect(process.env.XIANSUO_API_URL).toBe('https://127.0.0.1:1')
+    expect(process.env.DIRECTUS_CONTACT_TOKEN).toBe('local-contact-fixture-token-32-bytes')
     expect(process.argv).toContain('--mode=development')
   })
 

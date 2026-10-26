@@ -123,7 +123,7 @@ describe('release compatibility consumers', () => {
     expect(normal).toContain('DEPLOY_ENVIRONMENT=ci')
     expect(formal).toContain('DEPLOY_ENVIRONMENT=ci')
     for (const config of [normal, formal]) {
-      expect(config).toContain('XIANSUO_API_URL=https://127.0.0.1:1')
+      expect(config).toContain('DIRECTUS_CONTACT_TOKEN=')
       expect(config).toContain('DIRECTUS_URL=http://127.0.0.1:1')
     }
     expect(formal).toContain('scripts/formal-test-server.mjs')

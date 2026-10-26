@@ -11,7 +11,7 @@ const environment =
   `DEPLOY_ENVIRONMENT=ci ` +
   `DIRECTUS_URL=http://127.0.0.1:1 ` +
   `DIRECTUS_CONTENT_TOKEN=formal-content-check-only ` +
-  `XIANSUO_API_URL=https://127.0.0.1:1 XIANSUO_INGEST_TOKEN=${integrationToken} ` +
+  `DIRECTUS_CONTACT_TOKEN=${integrationToken} ` +
   `PUBLIC_DIRECTUS_URL=http://127.0.0.1:1 ` +
   `PUBLIC_SITE_URL=https://56xyy.com ENABLE_DOMAIN_REDIRECTS=true ` +
   `PORT=${appPort} FORMAL_TEST_PROXY_PORT=${port} FORMAL_TEST_APP_PORT=${appPort}`

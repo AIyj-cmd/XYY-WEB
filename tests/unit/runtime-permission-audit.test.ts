@@ -177,4 +177,22 @@ describe('runtime permission audit', () => {
       )
     }
   })
+
+  it.each(['content', 'contact'] as const)(
+    'rejects %s token access to private notification settings',
+    async (label) => {
+      const fetchMock = auditFetch(403, (payloads) => {
+        payloads[label].data.contact_notification_settings = { read: { access: 'full' } }
+      })
+      const result = await verifyRuntimePermissions(auditOptions(fetchMock))
+      expect(result.ok).toBe(false)
+      expect(result.failures).toContain(
+        `${label} token unexpectedly has read access to contact_notification_settings`
+      )
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringContaining('/items/contact_notification_settings?fields=id'),
+        expect.objectContaining({ redirect: 'error' })
+      )
+    }
+  )
 })

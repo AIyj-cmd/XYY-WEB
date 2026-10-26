@@ -1,3 +1,5 @@
+import type { ContactLeadRecord } from './contact/record'
+export type { ContactLeadRecord } from './contact/record'
 import type { BrandClaimKey } from './claims'
 import type { CmsHomepageStatReference } from './claims/cms'
 import type { EnglishNewsRecord } from './news-english-types'
@@ -75,20 +77,6 @@ export interface NewsArticle {
   cover_image?: string
   category: string
   published_at: string
-  date_created?: string
-  date_updated?: string | null
-}
-
-export interface ContactLeadRecord {
-  id: number
-  status: 'new' | 'contacted' | 'closed' | 'invalid'
-  name: string
-  phone: string
-  company?: string | null
-  email?: string | null
-  service?: string | null
-  message: string
-  source: 'website'
   date_created?: string
   date_updated?: string | null
 }

@@ -2931,3 +2931,25 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 按 Sol 所有权分工完成 6 个前端路径与 14 个传输路径：咨询标签/流程编号对比度、首页动画按需加载、语言提示测量缓存；两图组 q72→q60 及六个新哈希变体、CSS≤8KiB 内联、核验内容哈希后的 immutable 缓存、原生 Nginx HTTP/2/七天 HSTS 候选与阶段说明。没有更改历史 Nginx 模板/安装器、依赖、业务文案或其他图片，保留原图及49旧URL。
 - 实施自测 ESLint、格式、维护预算、差异检查、相关52单测、图片生成器一致性与内容保护通过。Luna 首轮发现 TS2451 后，仅为 home-page 添加 export {} 恢复模块作用域；前端 revision3 与传输14路径最终冻结，之后未改实现。
 - 最终独立验收由 Luna/Nova 完成；实现自测未替代完整门禁。冻结及交接位于 `output/pagespeed/xyy-20261023-03/terra/{frontend,delivery}/`。本轮仅本地文件，无提交/推送/部署或远程操作。此条由 Sol 根据两份 Terra 实际交接整合。
+
+### XYY-20261023-05 — 原生发布制品与独立恢复交接
+
+- 按已通过的同 SHA CI 门禁，在干净隔离副本构建 GitHub main `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`；release 为 `20261023T091332Z-356a89b`，最终 artifact R3 SHA-256 为 `c6be1073ac093c90d97e7c4d56f4979061c8095050e9ee5ec55b2c7d9ea827ad`。制品核验 1050 个 inventory 文件、84 个新增或变更文件、79 个删除项，保留旧 release 与 Baidu 验证页；精确身份及字节冻结见 `output/release/xyy-20261023-05/terra/freeze.json`。
+- 实现独立 source 获取、app 原子发布和 Nginx 更新入口：固定 GitHub SHA/tree、新目录、保护 staging 与执行程序哈希，npm ci 纳入真实 capacity-baseline 测量，配置/服务漂移检查后仅重启 Web。Nginx 候选仅三处 HTTP/2 listen 和两处七天 HSTS，不含 includeSubDomains/preload。ops R3 在回滚失败时同时抛出原错误与明确的 FAILED/errors，原失败证据保留，应用 archive/inventory 字节未变。
+- 首次 app 发布因 npm 安装产生的两个 esbuild 内部硬链接在 release 权限检查中停止，尚未切换 current；独立 `recovery.py` 锁定两路径/hash/size、全扫确认没有额外或外部硬链接，分别转成独立普通文件后复用原权限/activate/回滚框架，未重复 npm ci 或重打包。首次 Nginx 验证失败后已验证回退；独立 `nginx-recovery.py` 保持原候选与 apply 框架，只改本次证据路径并增加有限 GET 就绪重试，逐次记录 curl 结果，三路同时通过才成功，最终失败仍走原回滚。首次失败未保存原始响应，未断言具体根因。
+- 实施自测按阶段记录：ops/source/nginx/caller 共 31 项（10+13+8）通过；R3 回滚错误可见性定向复测 23 项通过，为前述 ops/source/nginx 的复测，不重复累加；app 恢复 9 项、Nginx 恢复 8 项分别通过，Python 语法检查通过。证据见本任务 Terra 的 `tests/`、`ops-freeze-r3.json`、`recovery-freeze.json` 与 `nginx-recovery-freeze.json`；实现自测不替代 Luna/Nova 独立门禁。
+- 生产上传、source 获取、发布及两次独立恢复均由 Sol 执行。Sol 的 `sol/server-final.json` 已回读新 release、1050 项文件及 HTTP/2/七天 HSTS 应用结果，旧 release 保留；Terra 未连接或操作生产环境。独立公网双端验收与最终任务结论以本任务 `final-result.json` 为准。本次仅追加本日志，检查新增 diff 与格式，不重跑代码测试。
+
+### XYY-20261026-02 — CMS 联系留言与企业微信通知 schema 本地候选
+
+- 按 Sol 所有权合同新增私有 `contact_notification_settings` singleton（通知默认关闭、密码遮罩 Webhook、1–5 次发送上限），在运营设置展示中文字段。`contact_leads` 保留原业务字段与历史服务值，电话改为选填，并在同一行增加国家或地区及持久通知状态、次数、时间、错误字段；新行默认 pending，旧行不自动入队。
+- 专用迁移默认只读预览，显式 `--apply --target=... --confirm-environment=...` 与 `CONFIRM_CONTACT_NOTIFICATIONS=<target>:<environment>` 精确匹配后才可写；目标沿用现有安全策略。已有线索表先新增无默认的可空通知字段，再设置新行默认，避免历史行回填 pending。空 singleton 才初始化 disabled，写前重读并固定新记录 id，读回配置与零差异 schema；不读客户内容、不覆盖已有设置、不变更权限。CLI 仅输出 schema 路径及权限需求，错误不打印上游响应或密钥。
+- 通用 setup 的入口和单集合运行时均在写前拒绝旧线索表缺通知字段的情况，要求先运行专用迁移；全新集合仍允许正常建立。CMS schema 标记 `2026-10-contact-notifications` / `pending_release_gate`，新增配置不进入官网公共内容读取集合。按 Sol 追加授权，仅同步旧 schema/集合枚举断言。
+- 自测最终 10 个目标测试文件共 76 项通过，覆盖 dry-run、确认参数、旧数据不排队、幂等读回、并发保存配置保护、类型冲突、读回失败与 setup 全局写前阻断。全部为纯 mock；目标 ESLint、Prettier 和 `git diff --check` 通过。首次旧集合枚举断言失败已保留在会话证据并同步修正；没有执行真实 CMS/数据库/权限写入、通知、部署或提交。完整 typecheck/verify 与独立 Luna/Nova 验收由 Sol 后续统一执行，本交接不代表生产生效。
+- 交接前按 Sol 指出的类型/预算问题，将新 schema 测试的联合类型字段访问改为结构断言，删去既有 setup 测试一个空行；受影响 3 文件 18 项复测通过。随后实际完整 typecheck 检查 788 文件，仍有 4 个错误，均在并行实现的 notification worker/control 测试注入签名，已报 Sol；本分工路径无类型错误，不能宣称全项目类型通过。
+
+
+### XYY-20261026-02 — 存储、通知与集成交接补录
+
+- 表单存储切至私有Directus create-only身份，完整字段及pending一次写入；health、CI/本地隔离/生产模板按同契约同步，无xiansuo运行调用。通知独立worker以专用只读/状态更新身份读取私有配置，严格限定企业微信Webhook，失败/未知/恢复/人工补发及UTF8消息边界完成。
+- 主代理补flock包装、独立systemd/env候选、package命令、联系记录类型及配置/回退说明。Nova缺字段P2由通知实施者补字段契约与16项回归，Luna独立完整R4和Nova最终审阅通过，最终1218单测。仅本地，真实CMS/schema/权限/群消息与部署未执行；详细证据与边界见SOL及本任务目录。

@@ -1,4 +1,10 @@
-import { CONTENT_COLLECTIONS, hasContentReadPermission } from './runtime-permissions.mjs'
+import {
+  CONTENT_COLLECTIONS,
+  hasContentReadPermission,
+  hasContactCreatePermission,
+  hasAllowedContactCreateFields,
+  resolveContactStorageConfig,
+} from './runtime-permissions.mjs'
 
 export async function cmsContentStatus(env = process.env) {
   const contentToken = env.DIRECTUS_CONTENT_TOKEN || ''
@@ -31,32 +37,20 @@ export async function cmsContentStatus(env = process.env) {
   }
 }
 
-function xiansuoHealthUrl(env) {
-  const token = env.XIANSUO_INGEST_TOKEN?.trim()
-  if (!env.XIANSUO_API_URL || !token || new globalThis.TextEncoder().encode(token).byteLength < 32)
-    return null
-  try {
-    const url = new globalThis.URL(env.XIANSUO_API_URL)
-    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
-      return null
-    return `${url.toString().replace(/\/+$/, '')}/api/integrations/website-leads/health`
-  } catch {
-    return null
-  }
-}
-
 export async function contactStorageStatus(env = process.env) {
-  const url = xiansuoHealthUrl(env)
-  if (!url) return 'missing'
-  const token = env.XIANSUO_INGEST_TOKEN.trim()
+  const config = resolveContactStorageConfig(env)
+  if (!config) return 'missing'
   try {
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
+    const response = await fetch(`${config.baseUrl}/permissions/me`, {
+      headers: { Authorization: `Bearer ${config.token}` },
+      redirect: 'error',
       signal: globalThis.AbortSignal.timeout(1500),
     })
     if (!response.ok) return 'unreachable'
     const payload = await response.json()
-    return payload?.code === 0 && payload?.data?.status === 'ok' ? 'ok' : 'incomplete'
+    return hasContactCreatePermission(payload) && hasAllowedContactCreateFields(payload)
+      ? 'ok'
+      : 'incomplete'
   } catch {
     return 'unreachable'
   }

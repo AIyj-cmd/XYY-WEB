@@ -1,17 +1,46 @@
 # DEV_STATE
 
-更新时间：2026-10-23
+更新时间：2026-10-26
+
+## 询盘功能 GitHub 同步与正式发布（2026-10-26）
+
+- `XYY-20261026-04`：用户明确要求同步 GitHub、本地 Git 并部署当前功能；目标 `AIyj-cmd/XYY-WEB/main`、`8.138.148.179` / `https://56xyy.com`。正式 CMS 准备已完成，应用发布检查进行中；网站仍运行 `20261023T091332Z-356a89b`，尚未切换新版本或启动通知服务。
+- 生产 Directus 实际为 12.5.0 Core，字段级自定义权限不可用。用户明确接受两个新增私有身份的集合级权限：表单身份仅创建留言，通知身份读取/更新留言及只读通知设置，均为全部字段权限；程序限定写入字段，但令牌并非字段级隔离。原 35 项权限及 3 个策略保持，新增 4 项权限已独立回读；匿名/内容/表单身份读取私有集合均403，通知身份读取成功。
+- 已按受审16项增量计划迁移并初始化关闭的通知设置，真实二次计划零操作。生产原有留言数为0，前后摘要/计数一致；非空历史记录保护已有本地模拟证据，不冒充生产非空迁移实测。通知关闭、Webhook为空，没有真实消息或生产测试留言。配置候选及回退材料保存在服务器私有目录，旧web.env、current和三服务保持。CMS gate 已按实际证据更新为 `verified`。
+- 本次安全审计发现 body-parser/undici 两项 high，最小更新锁文件至 body-parser 2.4.0（开发工具分支1.20.9）、必需 content-type 2.1.0、undici 8.12.3，Astro7.3.3及其他直接依赖保持。隔离 fresh npm ci、生产 audit 零漏洞；最终源码已通过完整 verify 子命令（789类型文件零错/警告、1228单测及构建）与格式检查，release 浏览器门禁继续执行。Git同步按已通过的提交门禁单独审阅，网站切换仍须完整release门禁通过。证据 `output/release/xyy-20261026-04/`。
+
+## 本地前后台运行预览（2026-10-26）
+
+- `XYY-20261026-03`：前台 `http://127.0.0.1:4321/`、联系表单 `/contact`、CMS `http://127.0.0.1:8055/admin/` 已启动供用户试用。Astro 7.3.3、独立 Directus 12.1.1 / PostgreSQL 16.15 与通知 worker 实际运行；网页和 CMS 仅绑定 loopback，数据库不发布宿主端口。专用新数据库保留一条明确标记的虚构留言 id=1，原有数据库和线上环境保持。
+- CMS“运营与设置”下可管理“联系留言”和“企业微信通知”。已验证公开表单 API 保存完整字段，worker 将关闭通知的留言记为 `suppressed`、尝试次数 0。当前通知关闭、Webhook 为空，未发送真实群消息；本地内容、提交和通知身份分别采用集合级最小权限，不宣称生产字段级权限已验收。登录信息仅保存在忽略目录内 `backend/private/LOGIN.txt`（0600），前台拒绝访问私有 output 文件。
+- 真实 Directus 联调发现并修复 singleton 初始化需使用 PATCH，以及开发模式下显式 loopback HTTP CMS 详情链接需允许这两处问题，涉及两个实现文件与两个测试文件；生产 Webhook HTTPS 限制保持。独立 Luna `PASS_LOCAL_STACK`：60/60 相关单测、789 文件类型检查零错误/警告，桌面/手机联系页与 CMS 实际界面通过，重复迁移只读计划零操作。安装依赖已通过 npm ci 对齐既有锁文件，package/lock 未因此修改。
+- 当前进程信息在 `output/local-fullstack/xyy-20261026-03/processes.json`（Web 80927、worker 包装器 77606），登录、日志和独立验证证据在同任务目录；进程保持运行，不承诺主机重启后自动启动。该本地真实迁移与 UI 验证补足 Task02 的本地限制，生产 schema gate 仍为 `pending_release_gate`；未提交/推送/部署，未执行生产迁移或真实消息发送。本轮无发布或提交，不重复全量 verify / verify:release。
+- Nova `APPROVED_LOCAL_RUNNING_TEST_PREVIEW`，零发现；Sol 已验收本机试用范围，最终结果 `output/local-fullstack/xyy-20261026-03/sol/final-result.json`。
+
+## 本地独立询盘与企业微信群通知（2026-10-26）
+
+- `XYY-20261026-02`：LOCAL_READY，用户明确网站独立接收、不再依赖 xiansuo，并确认实际为企业微信群机器人。表单改为直接在私有 Directus `contact_leads` 单次保存完整业务字段及通知状态；新私有“企业微信通知”配置管理启停、群 Webhook 与尝试上限，独立单实例 worker 发送并记录结果。关闭、明确失败重试、未知结果停发及人工补发有明确状态；历史留言迁移保持 NULL，不自动补发。
+- CMS schema 候选 `2026-10-contact-notifications` / `pending_release_gate`，迁移默认只读，真实 schema/权限配置未应用。健康、环境模板、CI 与本地隔离配置已去除 Xiansuo 运行依赖。通知 worker 独立配置和部署，不由网站请求或原发布脚本自动启动。完整资料在 CMS，超长群消息带摘要及登录后全文链接。
+- Luna R4 独立完整 `npm run verify` exit 0：789 类型文件 0 errors/0 warnings/6 既有 hints，162 文件/1218 单测、Lint、954 维护预算、资源/cache 检查与构建通过；全量格式/diff通过，跨层5场景、flock并发0/75/0、812客户端文件测试敏感标记零命中、63冻结路径零漂移。Nova `APPROVED_LOCAL_CANDIDATE`，Sol验收本地范围完成。R1旧服务断言、Review缺字段P2与R3既有端口测试就绪竞态均保留原始证据并修复，未放宽原断言或隐瞒失败。
+- 仅本地修改，未提交/推送/部署，未操作真实 CMS/数据库/权限或发送群消息；线上版本与环境保持。真实 Directus 权限及许可证支持、schema迁移、管理界面、专用令牌与Webhook需获授权后验证。worker限定单主机单实例，unknown需人工核对再补发。合同 `docs/plans/xyy-20261026-02-contact-wecom.md`，配置说明 `deploy/production/web/CONTACT-NOTIFICATIONS.md`，证据 `output/contact-notifications/xyy-20261026-02/`。
 
 ## 当前环境边界
 
 - 用户于 2026-10-16 明确要求后续远程环境只保留新 ECS `8.138.148.179`。旧测试/验收站 `wz.tomatopia.top`、`47.82.105.103` 已退出当前操作范围，不得再用于测试、健康检查、构建取数、部署或回退；本机与 CI 的 loopback 验证仍可使用。
 - 用户于 2026-10-22 明确现有 `xs.tomatopia.top` 是线索接收服务，保留其功能和地址；不因与旧测试站同 IP 而禁用。该例外仅适用于获授权的接收功能核验，不恢复旧网站为构建、部署或回退目标。
 - 下方历史任务、角色日志和归档手册中的旧站操作仅记录当时事实，不构成当前操作指引或授权。2026-10-20 已实际核实 `56xyy.com` 与 `www.56xyy.com` 均解析至新 ECS，并按用户授权启用主域名 HTTPS；后续操作仍需核对实际解析。
-- 新 ECS 当前发布为 `20261022T113304Z-e42b0aa`，2026-10-22 20:14 CST 完成切换；源码提交 `e42b0aadacd9b197d4004f4ced332050ec6d7dc5`，由 GitHub 最新 main `d498d984ae4ece0e270db6b3951acf41a69ca43f` 与既有原生 CMS 兼容合并，并包含本次已授权的依赖和英文 CMS 迁移兼容修复。正式入口 `https://56xyy.com`；联系表单国家或地区必填、国际电话及选填字段直接展示已随版本更新。仅重启 Web（PID217503），Directus206113、Nginx60141及配置 hash/mode/owner保持，旧 release `20261020T102057Z-7d7cdab` 与全部更早版本保留。Task08完整本地发布门禁及上线后独立桌面/手机验收通过，Nova最终APPROVED_FINAL_PRODUCTION_ACCEPTANCE，Sol已验收；证据 `output/release/xyy-20261022-08/sol/final-result.json`。
+- 新 ECS 当前发布为 `20261023T091332Z-356a89b`，2026-10-23 17:44 CST 完成应用切换；源码与 GitHub main 精确一致，为 `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`。正式入口 `https://56xyy.com`，Astro 7.3.3 与本次 PageSpeed 图片、动画、CSS、缓存和对比度修复已上线；HTTP/2 与主域/www 七天 HSTS 于 17:56 CST 生效。仅重启 Web（PID230145），CMS221231、Nginx master60141 保持；除已审 Nginx 五处功能行外，环境、服务单元、证书及其他配置保持。1050 新文件和1053上一版文件逐字节通过，全部11个旧release保留；源码checkout已实际从GitHub fetch并保持干净。`XYY-20261023-05` 独立公网验收已完成，Luna PASS、Nova APPROVED_FINAL_PRODUCTION_ACCEPTANCE，Sol 已验收。收尾时再次连接新 ECS 回读 current、源码 HEAD、运行版本、三服务及配置哈希，与已验收版本一致；公网主域/www 指向新 IP，中英文联系页和首页均 200。最终证据 `output/release/xyy-20261023-05/sol/final-result.json`。
+
+## 当前部署核验（2026-10-26）
+
+- `XYY-20261026-01`：用户要求部署后，实时确认最新 GitHub main、本地 HEAD、服务器干净源码 checkout、loopback 与公网 `/version` 均为 `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`，运行 release 仍为 `20261023T091332Z-356a89b`。当前没有待上线的应用改动，最新代码已在 10 月 23 日上线；本轮保留现有部署，未新建 release、重启服务或修改生产配置。
+- 14:19 CST 新 ECS 只读回读：current 制品 1050 文件的 bytes/SHA-256 全部匹配既有发布清单，三服务均 active/running。Web PID230145、Nginx PID60141；Directus 当前 PID259673、启动于 10 月 26 日 03:30，不宣称它自上次发布持续未重启。主域/www DNS 均为 `8.138.148.179`。
+- Luna 本次主要路由 GET 与首页/联系页 1440/390 四组 Chromium 冒烟 PASS，唯一白皮书路径规范化重定向后 200；无横溢、首屏图片解码或脚本错误。Nova `APPROVED_NO_REDEPLOY_REQUIRED`，Sol 已查看两张截图并验收。GitHub 同 SHA 的 CI39924822833 回读为 completed/success，但它是 10 月 23 日历史门禁；本轮没有新的发布动作，未重跑或宣称本轮 `verify:release` 通过。
+- 本轮仅补录 DEV_STATE/SOL 及采纳 Luna 的真实核验日志；五份原有未提交状态文件仍在本地，应用源码未变，未提交或推送。未测试真实表单 POST、receiver、私有 CMS、数据库或 `/healthz`。证据 `output/release/xyy-20261026-01/`。
 
 ## 本地 PageSpeed 优化（2026-10-23）
 
-- `XYY-20261023-03`：已由 Task04 同步 GitHub，应用提交 `a95c9ce6495afd0efd182188b20b471595f49e40`。此前按用户本地修复授权完成 20 个实现文件及相关记录，Luna 独立 PASS、Nova APPROVED_LOCAL_CANDIDATE、Sol 已验收；原本地验收基线为 `33acf4b644b7d4d76d5627c29c73802203710601`。本次 Git 同步没有部署，生产 release 保持上方记录。合同 `docs/plans/xyy-20261023-03-pagespeed-local.md`，证据 `output/pagespeed/xyy-20261023-03/`。
+- `XYY-20261023-03`：已由 Task04 同步 GitHub，应用提交 `a95c9ce6495afd0efd182188b20b471595f49e40`。此前按用户本地修复授权完成 20 个实现文件及相关记录，Luna 独立 PASS、Nova APPROVED_LOCAL_CANDIDATE、Sol 已验收；原本地验收基线为 `33acf4b644b7d4d76d5627c29c73802203710601`。Task04 Git 同步当时未部署；现已由 Task05 上线，部署状态以上方最新记录为准。合同 `docs/plans/xyy-20261023-03-pagespeed-local.md`，证据 `output/pagespeed/xyy-20261023-03/`。
 - 修正咨询标签与流程编号对比度；首页动画按需加载，语言提示缓存尺寸；小 CSS 允许内联但可执行 JS 继续外链，CSP 保持。双端实测首屏 CSS 请求从 7 个降到 4 个，8 处对比度最低 4.9169，无 JS 首屏与滚动/键盘交互正常。仅首屏及鞋服图片新增 6 个压缩变体，体积减少 11.90%–14.30%；16 原图、49 旧生成 URL 和其他 14 图组保持。
 - 内容哈希核验通过的生成图片使用一年 immutable 缓存，普通图片/字体/PDF/HTML/API 原策略保持。新增当前原生服务器 Nginx 本地候选，仅调整三处 HTTP/2 监听和主域/www HSTS 一天至七天；历史 Nginx 模板与安装器未改，不添加 includeSubDomains/preload。七天是分阶段起点，不代表强 HSTS 提示全部消失；后续上线须比对最新配置并验证目标版本。
 - 独立 fresh npm ci（Astro 7.3.3 / Node 24）完整 verify 通过：775 类型文件零错误/警告、156 文件/1140 单测及构建；目标浏览器 95 通过、5 既有条件跳过、零失败，69 项 HTTP 缓存及 13 项隔离 Nginx 1.30.6 检查通过，格式/差异/冻结哈希通过。已修复首轮模块作用域冲突，保留测试缓存路径与 HTTP 探针假设修正的原始失败证据。仅 loopback/dummy 与 Chromium 验证，不宣称生产生效、新 PageSpeed 分数、真实证书或其他浏览器已验收。
@@ -19,7 +48,7 @@
 ## Git 同步状态（2026-10-23）
 
 - `XYY-20261023-04`：已按用户“提交到github上，然后同步一下git信息”的授权，将 Task03 精确 26 路径普通提交并推送至 `AIyj-cmd/XYY-WEB/main`。应用提交 `a95c9ce6495afd0efd182188b20b471595f49e40`，单父 `33acf4b644b7d4d76d5627c29c73802203710601`，tree `5e3bbc8c4426b9d88b19cd2f3fe080da2a7c1806`。Luna 核对 26 路径及 20 实现冻结无漂移，复用刚完成的 Task03 verify/E2E；Nova 批准普通快进同步。原生 Git 使用本机代理成功，未强推、改 origin/凭据或使用 API 写入。
-- 应用推送后已回读本地 HEAD、origin/main 和 GitHub main 三引用一致、ahead/behind 0/0、工作区干净；[应用 CI](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/39924350771) 当时为 in_progress，不宣称成功。随后仅补录本状态、SOL 日志与 Task03 交付状态；最终文档提交身份和对应 CI 以 Git 引用及 `output/git-sync/xyy-20261023-04/sol/final-result.json` 实际回读为准。本轮未部署或操作服务器、CMS、数据库、接收端，HSTS/HTTP2 仍为未部署候选。
+- 应用推送后已回读本地 HEAD、origin/main 和 GitHub main 三引用一致、ahead/behind 0/0、工作区干净；[应用 CI](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/39924350771) 当时为 in_progress，不宣称成功。随后仅补录本状态、SOL 日志与 Task03 交付状态；最终文档提交身份和对应 CI 以 Git 引用及 `output/git-sync/xyy-20261023-04/sol/final-result.json` 实际回读为准。Task04 仅同步 Git，未操作服务器、CMS、数据库、接收端；其中 HSTS/HTTP2 候选现已由 Task05 部署，最新生产状态以上方记录为准。
 
 - `XYY-20261023-02`：当前 Astro 安全审计修复已在本地完成并独立验证。`package.json` 精确固定 Astro `7.3.3`，lock 同步其必要传递依赖；adapter `11.1.4`、Vite `8.1.6`、sanitize-html `2.18.1` 保持，CI 审计与测试门禁未改。Luna 新隔离环境 fresh npm ci、生产 audit（0 漏洞）、完整 verify（155 文件/1116 单测及构建）、格式/diff 和 142 项目标浏览器检查全部通过；本地 Node24，Node22 由 GitHub hosted CI 验证。依赖冻结见 `output/ci-fix/xyy-20261023-02/terra/freeze.json`，本次验证见 `luna/run-rerun-envfix/final-summary.json`；Git 三引用、最终 CI 运行和本任务验收状态以 `output/ci-fix/xyy-20261023-02/sol/final-result.json` 实际回读为准。生产 release 仍 `20261022T113304Z-e42b0aa`，本任务未部署或操作服务器、CMS、数据库、接收服务与基础设施。
 

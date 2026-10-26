@@ -1,107 +1,92 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { randomBytes } from 'node:crypto'
-
 import { cmsContentStatus, contactStorageStatus } from '../../server/health.mjs'
-import { CONTENT_COLLECTIONS } from '../../server/runtime-permissions.mjs'
-
-const runtimeCollections: string[] = CONTENT_COLLECTIONS
-const integrationToken = randomBytes(32).toString('base64url')
+import { CONTACT_CREATE_FIELDS, CONTENT_COLLECTIONS } from '../../server/runtime-permissions.mjs'
 
 const env = {
   DIRECTUS_URL: 'https://directus.test',
   DIRECTUS_CONTENT_TOKEN: 'content-token',
-  XIANSUO_API_URL: 'https://xs.test',
-  XIANSUO_INGEST_TOKEN: integrationToken,
+  DIRECTUS_CONTACT_TOKEN: 'contact-create-token-32-bytes-long',
 }
-
 function contentPermissions(excludedCollection?: string) {
   return {
     data: Object.fromEntries(
-      runtimeCollections.map((collection) => [
+      CONTENT_COLLECTIONS.map((collection: string) => [
         collection,
         { read: { access: collection === excludedCollection ? 'none' : 'partial' } },
       ])
     ),
   }
 }
+const contactPermissions = (fields = CONTACT_CREATE_FIELDS) => ({
+  data: {
+    contact_leads: { create: { access: 'partial', fields } },
+  },
+})
 
 describe('split web health status', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('checks Directus CMS content separately from Xiansuo contact storage', async () => {
+  it('checks content and contact create permissions with distinct CMS tokens and no data writes', async () => {
     const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
-      if (input === 'https://directus.test/server/ping') return new Response('pong')
-      if (input === 'https://directus.test/permissions/me') {
-        expect(init?.headers).toEqual({ Authorization: 'Bearer content-token' })
-        return Response.json(contentPermissions())
-      }
-      if (input === 'https://xs.test/api/integrations/website-leads/health') {
-        expect(init?.headers).toEqual({ Authorization: `Bearer ${integrationToken}` })
-        return Response.json({ code: 0, data: { status: 'ok' } })
-      }
-      throw new Error(`unexpected URL ${input}`)
+      if (input.endsWith('/server/ping')) return new Response('pong')
+      expect(input).toBe('https://directus.test/permissions/me')
+      expect(init?.method).toBeUndefined()
+      const contact = (init?.headers as Record<string, string>).Authorization.endsWith(
+        env.DIRECTUS_CONTACT_TOKEN
+      )
+      return Response.json(contact ? contactPermissions() : contentPermissions())
     })
     vi.stubGlobal('fetch', fetchMock)
-
     await expect(cmsContentStatus(env)).resolves.toBe('ok')
     await expect(contactStorageStatus(env)).resolves.toBe('ok')
     expect(fetchMock).toHaveBeenCalledTimes(3)
-    expect(fetchMock).not.toHaveBeenCalledWith(
-      expect.stringContaining('contact_leads'),
-      expect.anything()
-    )
   })
 
-  it('does not require a Directus contact token for CMS content health', async () => {
+  it('does not require a contact token for content health', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input: string) => {
-        if (input.endsWith('/server/ping')) return new Response('pong')
-        return Response.json(contentPermissions())
-      })
+      vi.fn(async (input: string) =>
+        input.endsWith('/server/ping') ? new Response('pong') : Response.json(contentPermissions())
+      )
     )
-
     await expect(
-      cmsContentStatus({
-        DIRECTUS_URL: 'https://directus.test',
-        DIRECTUS_CONTENT_TOKEN: 'content-token',
-      })
+      cmsContentStatus({ DIRECTUS_URL: env.DIRECTUS_URL, DIRECTUS_CONTENT_TOKEN: 'content-token' })
     ).resolves.toBe('ok')
   })
 
-  it('fails CMS content health when a required collection is forbidden', async () => {
+  it('fails content health when a required collection is forbidden', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input: string) => {
-        if (input.endsWith('/server/ping')) return new Response('pong')
-        return Response.json(contentPermissions('news'))
-      })
+      vi.fn(async (input: string) =>
+        input.endsWith('/server/ping')
+          ? new Response('pong')
+          : Response.json(contentPermissions('news'))
+      )
     )
-
     await expect(cmsContentStatus(env)).resolves.toBe('incomplete')
   })
 
   it.each([
     [{}, 'missing'],
-    [{ XIANSUO_API_URL: 'https://xs.test', XIANSUO_INGEST_TOKEN: 'short' }, 'missing'],
-    [{ XIANSUO_API_URL: 'http://xs.test', XIANSUO_INGEST_TOKEN: integrationToken }, 'missing'],
-    [{ ...env, XIANSUO_API_URL: 'https://xs.test' }, 'unreachable'],
-  ] as const)(
-    'fails closed when Xiansuo contact health is unavailable',
-    async (value, expected) => {
-      vi.stubGlobal(
-        'fetch',
-        vi.fn(async () => new Response('{}', { status: 503 }))
-      )
-      await expect(contactStorageStatus(value)).resolves.toBe(expected)
-    }
-  )
-
-  it('rejects a successful but malformed Xiansuo health payload', async () => {
+    [{ ...env, DIRECTUS_CONTACT_TOKEN: 'short' }, 'missing'],
+    [{ ...env, DIRECTUS_URL: 'http://directus.test' }, 'missing'],
+    [env, 'unreachable'],
+  ])('fails closed when contact storage is unavailable', async (value, expected) => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => Response.json({ code: 0, data: {} }))
+      vi.fn(async () => new Response('{}', { status: 503 }))
     )
-    await expect(contactStorageStatus(env)).resolves.toBe('incomplete')
+    await expect(contactStorageStatus(value)).resolves.toBe(expected)
   })
+
+  it.each([{}, { data: { contact_leads: {} } }, contactPermissions(['name'])])(
+    'rejects missing or incomplete create permissions',
+    async (payload) => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => Response.json(payload))
+      )
+      await expect(contactStorageStatus(env)).resolves.toBe('incomplete')
+    }
+  )
 })

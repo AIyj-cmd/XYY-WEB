@@ -6,8 +6,19 @@ import {
   statusChoices,
   statusField,
 } from './cms-field-builders.mjs'
+import { CONTACT_NOTIFICATION_LEAD_FIELDS } from './contact-notification-collection-definitions.mjs'
 
 const contactServiceChoices = [
+  ...[
+    '鞋服云仓',
+    '退货质检',
+    '后整修复',
+    '跨境云仓',
+    '华南鞋服云仓',
+    '华东鞋服云仓',
+    '直播电商仓配',
+    'B2B门店仓配',
+  ].map((value) => ({ text: value, value })),
   { text: '鞋服云仓', value: 'cloud-warehouse' },
   { text: '后整质检修复', value: 'quality-inspection' },
   { text: '物流云', value: 'logistics-cloud' },
@@ -87,7 +98,12 @@ export const CORE_CONTENT_COLLECTION_DEFINITIONS = [
     fields: [
       leadStatusField(),
       { field: 'name', type: 'string', meta: { required: true, width: 'half' } },
-      { field: 'phone', type: 'string', meta: { required: true, width: 'half' } },
+      {
+        field: 'phone',
+        type: 'string',
+        schema: { is_nullable: true },
+        meta: { required: false, width: 'half' },
+      },
       { field: 'company', type: 'string', meta: { width: 'half' } },
       { field: 'email', type: 'string', meta: { width: 'half' } },
       {
@@ -97,7 +113,7 @@ export const CORE_CONTENT_COLLECTION_DEFINITIONS = [
           interface: 'select-dropdown',
           display: 'labels',
           width: 'half',
-          options: { choices: contactServiceChoices },
+          options: { choices: contactServiceChoices, allowOther: true },
           display_options: { choices: contactServiceChoices },
         },
       },
@@ -108,6 +124,7 @@ export const CORE_CONTENT_COLLECTION_DEFINITIONS = [
         schema: { default_value: 'website' },
       },
       { field: 'message', type: 'text', meta: { interface: 'input-multiline', required: true } },
+      ...CONTACT_NOTIFICATION_LEAD_FIELDS,
       dateCreatedField(),
       dateUpdatedField(),
     ],

@@ -1,81 +1,70 @@
+import { resolveContactStorageConfig } from '../../../server/runtime-permissions.mjs'
 import type { ContactLead } from './validation'
 
 const failureMessage = '提交失败，请稍后重试或直接拨打客服热线'
-const XIANSUO_TIMEOUT_MS = 5_000
-
-function configuredIntegrationToken(rawToken: string | undefined) {
-  const token = rawToken?.trim()
-  return token && new TextEncoder().encode(token).byteLength >= 32 ? token : null
-}
+const CONTACT_STORAGE_TIMEOUT_MS = 5_000
 
 function logStorageFailure(reason: string, status?: number) {
   console.error(`[contact] ${reason}`, status ? { status } : {})
 }
 
-function resolveIntegrationUrl(rawUrl: string | undefined) {
-  if (!rawUrl) return null
-  try {
-    const url = new URL(rawUrl)
-    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
-      return null
-    }
-    return `${url.toString().replace(/\/+$/, '')}/api/integrations/website-leads`
-  } catch {
-    return null
-  }
-}
-
-function integrationLead(lead: ContactLead) {
+function storedLead(lead: ContactLead) {
   return {
     name: lead.name,
     phone: lead.phone,
     company: lead.company,
     email: lead.email,
     service: lead.service,
-    message: `国家或地区：${lead.countryOrRegion}\n需求描述：${lead.message}`,
+    message: lead.message,
+    country_or_region: lead.countryOrRegion,
+    source: 'website',
+    notification_status: 'pending',
+    notification_attempts: 0,
   }
 }
 
 export async function storeContactLead(lead: ContactLead) {
-  const integrationUrl = resolveIntegrationUrl(process.env.XIANSUO_API_URL)
-  const integrationToken = configuredIntegrationToken(process.env.XIANSUO_INGEST_TOKEN)
-
-  if (!integrationUrl || !integrationToken) {
-    logStorageFailure('Xiansuo storage is not configured; lead rejected')
+  const config = resolveContactStorageConfig()
+  if (!config) {
+    logStorageFailure('CMS contact storage is not configured; lead rejected')
     return { error: failureMessage }
   }
 
   try {
-    const response = await fetch(integrationUrl, {
+    // Directus saves the enquiry and pending notification in the same item write.
+    // A create-only token receives 204 because it cannot read the newly saved item.
+    const response = await fetch(`${config.baseUrl}/items/contact_leads`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${integrationToken}`,
+        Authorization: `Bearer ${config.token}`,
       },
-      body: JSON.stringify(integrationLead(lead)),
-      signal: AbortSignal.timeout(XIANSUO_TIMEOUT_MS),
+      body: JSON.stringify(storedLead(lead)),
+      redirect: 'error',
+      signal: AbortSignal.timeout(CONTACT_STORAGE_TIMEOUT_MS),
     })
 
-    if (!response.ok) {
-      logStorageFailure('Xiansuo rejected lead', response.status)
+    if (response.status === 204) return { success: true as const }
+    if (![200, 201].includes(response.status)) {
+      logStorageFailure('CMS rejected lead', response.status)
       return { error: failureMessage }
     }
     const payload: unknown = await response.json()
+    const record = payload as { data?: { id?: unknown }; errors?: unknown } | null
+    const id = record?.data?.id
     if (
-      !payload ||
-      typeof payload !== 'object' ||
-      (payload as { code?: unknown }).code !== 0 ||
-      !(payload as { data?: unknown }).data ||
-      typeof (payload as { data?: unknown }).data !== 'object' ||
-      ![true, false].includes(
-        (payload as { data: { duplicate?: unknown } }).data.duplicate as boolean
+      !record ||
+      record.errors !== undefined ||
+      !(
+        (typeof id === 'string' && id.trim()) ||
+        (typeof id === 'number' && Number.isSafeInteger(id) && id > 0)
       )
     ) {
-      logStorageFailure('Xiansuo returned an invalid lead response')
+      logStorageFailure('CMS returned an invalid lead response')
       return { error: failureMessage }
     }
   } catch {
-    logStorageFailure('Xiansuo unavailable, lead not saved')
+    logStorageFailure('CMS contact storage unavailable; save not confirmed')
     return { error: failureMessage }
   }
 

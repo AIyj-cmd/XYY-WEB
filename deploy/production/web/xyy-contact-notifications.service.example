@@ -1,0 +1,31 @@
+[Unit]
+Description=XYY website contact notifications
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adapt user, release path and Node path to the authorized target before install.
+User=xyy-web
+Group=xyy-web
+WorkingDirectory=/var/www/xyy-web/current
+EnvironmentFile=/etc/xyy-contact-notifications.env
+Environment=NODE_ENV=production
+Environment=CONTACT_NOTIFICATION_NODE=/opt/node-v22/bin/node
+Environment=CONTACT_NOTIFICATION_LOCK_FILE=/var/lib/xyy-contact-notifications/worker.lock
+StateDirectory=xyy-contact-notifications
+StateDirectoryMode=0700
+ExecStart=/bin/bash /var/www/xyy-web/current/scripts/run-contact-notifications.sh
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=75
+KillMode=control-group
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

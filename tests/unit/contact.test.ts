@@ -40,8 +40,8 @@ describe('contact API', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
-    vi.stubEnv('XIANSUO_API_URL', '')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', '')
+    vi.stubEnv('DIRECTUS_URL', '')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', '')
     __resetContactRateLimitForTests()
   })
 
@@ -119,9 +119,9 @@ describe('contact API', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('fails closed without Xiansuo configuration and never falls back to Directus', async () => {
+  it('fails closed with an insufficient CMS contact token', async () => {
     vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
-    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', 'legacy-contact-token')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', 'short-contact-token')
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
@@ -133,7 +133,7 @@ describe('contact API', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('rejects valid leads when Xiansuo storage is not configured', async () => {
+  it('rejects valid leads when CMS storage is not configured', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
@@ -150,13 +150,13 @@ describe('contact API', () => {
   })
 
   it('rate limits repeated submissions from the same IP', async () => {
-    vi.stubEnv('XIANSUO_API_URL', 'https://xs.test')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', integrationToken)
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', integrationToken)
     vi.stubGlobal(
       'fetch',
       vi.fn(
         async () =>
-          new Response(JSON.stringify({ code: 0, data: { id: 1, duplicate: false } }), {
+          new Response(JSON.stringify({ data: { id: 1 } }), {
             status: 200,
           })
       )
@@ -186,13 +186,13 @@ describe('contact API', () => {
   })
 
   it('does not let spoofed X-Forwarded-For prefixes evade rate limiting', async () => {
-    vi.stubEnv('XIANSUO_API_URL', 'https://xs.test')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', integrationToken)
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', integrationToken)
     vi.stubGlobal(
       'fetch',
       vi.fn(
         async () =>
-          new Response(JSON.stringify({ code: 0, data: { id: 1, duplicate: false } }), {
+          new Response(JSON.stringify({ data: { id: 1 } }), {
             status: 200,
           })
       )

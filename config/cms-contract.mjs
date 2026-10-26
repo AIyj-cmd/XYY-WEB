@@ -1,5 +1,5 @@
-// The authorized schema and private Renderer read-policy verification passed for this contract.
-export const CMS_SCHEMA_VERSION = '2026-10-english-news-separation'
+// Production contact schema and approved private collection permissions verified in XYY-20261026-04.
+export const CMS_SCHEMA_VERSION = '2026-10-contact-notifications'
 export const CMS_SCHEMA_VERSION_STATUS = 'verified'
 
 const policies = {
@@ -27,6 +27,7 @@ const policies = {
   about_honors: { lifecycle: 'active', identity: ['content_key'], seedPolicy: 'normal' },
   site_settings: { lifecycle: 'active', identity: ['key'], seedPolicy: 'normal' },
   contact_leads: { lifecycle: 'private', identity: ['id'], seedPolicy: 'never' },
+  contact_notification_settings: { lifecycle: 'private', identity: ['id'], seedPolicy: 'never' },
 }
 
 export const CMS_COLLECTION_CONTRACTS = Object.entries(policies).map(([name, policy]) => ({

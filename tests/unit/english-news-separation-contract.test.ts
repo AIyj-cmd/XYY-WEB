@@ -81,8 +81,8 @@ const snapshot = (overrides = {}) => ({
 })
 
 describe('English news separation contract', () => {
-  it('records the verified contract at the approved English-news schema version', () => {
-    expect(CMS_SCHEMA_VERSION).toBe('2026-10-english-news-separation')
+  it('tracks the production-verified contact notification schema', () => {
+    expect(CMS_SCHEMA_VERSION).toBe('2026-10-contact-notifications')
     expect(CMS_SCHEMA_VERSION_STATUS).toBe('verified')
   })
 

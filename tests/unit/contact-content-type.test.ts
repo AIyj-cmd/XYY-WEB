@@ -34,8 +34,8 @@ describe('contact content type gate', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
-    vi.stubEnv('XIANSUO_API_URL', 'https://xs.test')
-    vi.stubEnv('XIANSUO_INGEST_TOKEN', integrationToken)
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    vi.stubEnv('DIRECTUS_CONTACT_TOKEN', integrationToken)
     __resetContactRateLimitForTests()
   })
 
@@ -58,9 +58,7 @@ describe('contact content type gate', () => {
   })
 
   it('accepts application/json case-insensitively with whitespace and parameters', async () => {
-    const fetchMock = vi.fn(async () =>
-      Response.json({ code: 0, data: { id: 1, duplicate: false } })
-    )
+    const fetchMock = vi.fn(async () => Response.json({ data: { id: 1 } }))
     vi.stubGlobal('fetch', fetchMock)
 
     const response = await POST({ request: request(' Application/JSON ; charset=utf-8 ') } as any)

@@ -10,7 +10,7 @@ const routes = [
 ]
 
 const offlineEnvironment =
-  'CI=1 DEPLOY_ENVIRONMENT=ci ENABLE_DOMAIN_REDIRECTS=false DIRECTUS_URL=http://127.0.0.1:9 DIRECTUS_CONTENT_TOKEN=local-fake-content PUBLIC_DIRECTUS_URL=http://127.0.0.1:9 XIANSUO_API_URL=http://127.0.0.1:9 XIANSUO_INGEST_TOKEN=local-fake-ingest'
+  'CI=1 DEPLOY_ENVIRONMENT=ci ENABLE_DOMAIN_REDIRECTS=false DIRECTUS_URL=http://127.0.0.1:9 DIRECTUS_CONTENT_TOKEN=local-fake-content PUBLIC_DIRECTUS_URL=http://127.0.0.1:9 DIRECTUS_CONTACT_TOKEN=local-contact-fixture-token-32-bytes'
 
 function createConfig({
   device,

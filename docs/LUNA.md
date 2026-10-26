@@ -8212,3 +8212,58 @@ Post-review cleanup：Nova 发现两轮已结束 private build 仍保留隐藏�
 - 完整 verify exit0：775类型文件零错/零警告/6既有hints，156文件1140单测及build、939维护预算、资源/cache检查通过。format/diff通过；9个目标E2E文件95通过、5既有mobile条件跳过、0失败，新增motion双端10项全通过。无JS首屏标题和CTA保持，CSS请求7→4，0内联执行脚本，CSP不变，8处对比度最低4.9169，双端滚动viewport无横溢。
 - 69项HTTP缓存检查与13项隔离Nginx1.30.6检查通过；16原图、49旧hashURL、14其他图组保持，六新变体减小11.90%–14.30%。测试仅dummy/loopback，网络guard无外连拦截事件，测试Web进程已停止。Nginx使用本地自签证书与mock上游，不能替代实际服务器TLS/版本验证。
 - 失败保留：R1真实模块变量冲突由Terra修复；R2为隔离根临时缓存被ESLint扫描，仅修harness路径；HTTP最初healthz/contact响应假设经HEAD基线对照纠正，条件304用原生HTTP避免Node fetch注入no-cache。没有改lint规则、应用断言或业务实现。完整证据 `output/pagespeed/xyy-20261023-03/luna/final-summary.json`；本条由Sol按独立交接补录。
+
+### XYY-20261023-05 — GitHub main 发布独立验证与公网验收
+
+- **PASS**。候选 `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`，release `20261023T091332Z-356a89b`，最终 R3 artifact SHA `c6be1073ac093c90d97e7c4d56f4979061c8095050e9ee5ec55b2c7d9ea827ad`。独立读取 hosted CI run `39924822833` 完整 success：Node22.23.3、audit零漏洞、156文件1140单测、431 E2E通过/17既有跳过、6 formal通过；仅完成后生成不可覆盖 CI gate，未触发重跑。
+- 隔离 root/no-network/Python-I actual-main 21场景、调用链12场景通过；真实文件owner/mode/link/hash与原子切换执行，Git/npm/systemctl/HTTP边界模拟。1050制品文件、84 delta、79删除逐字节核验；49旧生成图、原图、Baidu保留；本任务loopback真实制品核心zh/en HTML、版本、资源/CSP通过。R1环境文件前缀边界与R2回退错误传播发现均经最小修正和独立复测，历史证据保留。
+- 生产安装的esbuild内部双硬链接在切换前被保护规则拒绝；独立恢复12场景+caller6场景验证只处理精确两文件、不重复npm、外部链接与漂移修改前拒绝、失败可见。Nginx首次reload后立即探针遇旧worker而回退；独立恢复11场景验证最多5轮/15次只读GET、逐次记录、配置只替换一次及失败恢复；caller仅3字面量差分复用已测逻辑。实际执行由Sol完成，最终server读回新1050/旧1053 inventory一致，CMS与Nginx master保持，canary已停。
+- 公网桌面1440×900、手机390×844各12核心路由通过；前后/version全字段精确匹配本次SHA/release/buildTime。首页CSS请求7→4，首载motion0、滚动只加载一次、无JS首屏CTA、reduced-motion、弹窗、固定header viewport、8处对比度最低4.9169均通过；无JS错误、横溢、可执行内联脚本、越界或写请求。已视读中英文双端首页、手机CTA与英文contact截图正常。
+- 公网GET/HEAD：新6图精确bytes/SHA、旧49图200和一年immutable、原图7天、字体既有一年策略、HTML no-store及CSP保持；实际HTTP/2、TLS验证、HSTS604800（无includeSubDomains/preload）、308路径查询保留及403/404/CMS404/ACME404通过。
+- 探针修正完整保留：容器默认tmpfs不足4GiB、HTML重复font link不等于请求数、npm --version不等于安装、html语言契约zh-Hans、字体无immutable；about流式视频使networkidle持续pending，定向证实200/load/H1/video ready4后改用load+可见H1，业务断言保持。未改实现或弱化内容契约。
+- 证据：`output/release/xyy-20261023-05/luna/final-summary.json`、`ci-release-gate.json`、`pre-deploy-acceptance.json`、`recovery-acceptance.json`、`nginx-recovery-acceptance.json`、`post-deploy/2026-10-23T10-01-35-453Z/browser-result.json`、`post-http-r2/http-result.json`。Luna未读真实凭据/环境值、未执行生产写/CMS私有或DB访问/真实POST；测试服务、浏览器及专用容器已退出。未宣称新的Google PageSpeed分数；Nginx旧http2语法有deprecated提示但syntax exit0与真实协议通过。
+
+### XYY-20261026-01 — 已部署版本公网只读独立验收
+
+- **PASS**。未发现新候选，未执行发布、重启或任何外部写入。独立 GET `/version` 返回 `200`，精确回读 gitSha `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`、release `20261023T091332Z-356a89b`、production 与 CMS schema `2026-10-english-news-separation`。
+- HTTP GET：`/`、`/about`、`/cases`、`/news`、`/contact`、`/en/contact` 均 `200`；`/supply-chain-whitepapers` 按站点 canonical 规则 `301` 至 `/supply-chain-whitepapers/`，后者 `200`。未请求 `/healthz`、receiver、CMS 后台、数据库或退役站点。
+- Tests performed：Playwright CLI Chromium 仅同源 GET，首页与联系页各执行 `1440x900`、`390x844` 四组冒烟；四组标题/可见 heading、首屏图片 `complete=true` 且 natural dimensions 有效、横向溢出 `0px`、pageerror/console error 均为 0。浏览器观察到 `blockedWrites=[]`、`blockedExternalRequests=[]`；未提交表单。视觉复核首页桌面和联系页手机截图通过。
+- Regression coverage：覆盖首页与联系页桌面/移动首屏、版本身份、主要公开路由 GET、同源请求边界。证据：[`final-summary.json`](../output/release/xyy-20261026-01/luna/final-summary.json)、[`http-get.json`](../output/release/xyy-20261026-01/luna/http-get.json)、[`browser-smoke.json`](../output/release/xyy-20261026-01/luna/browser-smoke.json)、[`home-1440.png`](../output/release/xyy-20261026-01/luna/home-1440.png)、[`contact-390.png`](../output/release/xyy-20261026-01/luna/contact-390.png)。
+- Remaining risks：本轮是有界公网只读 smoke，不替代完整 `verify:release`；真实 POST/receiver、CMS 私有内容、数据库、SSH、healthz 与生产变更均未测。服务器 current/服务状态、DNS 与源码精确一致性采用 Sol 的独立证据，本日志不重复宣称。
+
+
+### XYY-20261026-02 — 官网独立询盘与企业微信群通知独立验证
+
+- **PASS_LOCAL**。基线 HEAD `356a89ba7a37ee8c123c76960bc4c99aae6bd3c1`；保留既有状态/角色日志及并行实施变更，Luna 未修改业务源码。新增 `tests/unit/contact-notification-pipeline.test.ts`，实际串联公开 POST 校验、模拟 Directus create-only 204 持久化与通知 worker：完整字段/白名单、关闭和历史 NULL 不补发、落库失败无任务、未知送达需人工重试共 4 项通过。所有网络边界使用 mock 或显式 loopback/dummy。
+- R2 `npm run verify` exit 0：789 类型文件 0 errors / 0 warnings / 6 既有 hints，Lint、954 文件维护预算、资源/cache 检查、162 测试文件 / 1201 单测、Astro server build 全部通过。全量 `npm run format:check` 与后续唯一修复测试目标格式、最终 `git diff --check` 通过。Node v24.18.0，沿用已安装依赖；依赖未改，未执行 fresh npm ci/audit。
+- 独立锁探针以临时 fake Node 运行真实 wrapper：首个实例 exit 0、持锁并发实例 exit 75、释放后再次 exit 0；锁内标记有效，未启动真实通知进程。最终 61 份冻结候选无漂移；812 个客户端构建文件未命中本次 dummy 令牌、测试 webhook key 或私有设置字段标记。
+- R1 原始失败保留：全量 1200 单测通过 / 1 项失败，`contact-service-cms.test.ts` 仍要求仅 5 个历史服务选项，与已批准的 8 个当前值 + 5 个历史标签不符；原实施者精确补齐测试契约后，Luna 完整 R2 复测通过，业务源未改。原件 `verify.log`、`verify.exit`、`r1-summary.json` 未覆盖。
+- 证据 `output/contact-notifications/xyy-20261026-02/luna/final-summary.json`、`verify-r2.log`、`pipeline.log`、`flock-result.json`、`freeze-check-final.json`、`client-scan.json`。未执行真实 CMS schema/权限/数据库写入、群消息、部署或 Git 操作；未测真实 CMS 管理 UI、生产网络或其他 Node 版本。前台页面未改，未运行完整浏览器/verify:release；上线仍须准确目标迁移、最小权限及单主机 worker 验证，unknown 由人工核对后补发。
+
+#### XYY-20261026-02 — Nova P2 修复后的 R3/R4 独立复测
+
+- 上述 R2 PASS 对应审阅前候选，原汇总保留为 `luna/final-summary-r2.json`。Nova 发现 CMS 读取缺失业务字段仍发空消息的 P2 后，原实施者新增完整字段校验；Luna 扩充跨层模拟 CMS 缺字段测试，确认保留完整已保存询盘、标记 `failed/NOTIFICATION_LEAD_DATA_INVALID`、零群发送，随后正常询盘仍可发送，pipeline 共 5/5 通过。
+- 最终 **R4 PASS_LOCAL**：完整 `npm run verify` exit 0，789 类型文件 0 errors/0 warnings/6 既有 hints，162 测试文件/1218 单测、Lint、954 维护预算、资源/cache 与构建通过。R3 全量格式及后续唯一两行测试修复目标格式、最终 diff 通过；63 份最终候选冻结无漂移，812 客户端文件敏感 fixture 标记零命中。未重复不受修改影响的 flock 验证。
+- R3 原件保留：新功能测试均通过，唯一失败是既有 `local-dev-port.test.ts` 未等待监听就绪，期望 occupied/command 却得到 free；单 worker 隔离同样失败，不能归因为并发负载。独立 loopback 探针明确 await listening 后 0/10/100ms 三次均得到原期望结果。经 Sol 扩权，Luna 只在该测试增加 `node:events` 的 once 导入与 await listening 两行，所有原断言和业务源保持；修后定向 3/3 与 R4 全量通过。失败日志、探针、修后结果均保留，未盲目重跑或放宽断言。
+- 最终证据 `luna/final-summary.json`、`verify-r4.log`、`source-freeze-r4.json`、`pipeline-r3.log`、`r3-summary.json`、`port-r3-probe.json`、`local-dev-port-ready.log`；路径根为 `output/contact-notifications/xyy-20261026-02/`。仅模拟/loopback，本地验证限制与前述相同；无真实 CMS/数据库/群消息/部署，仍需 Nova 复审及主代理验收。
+
+
+### XYY-20261026-03 — 新隔离本地全栈独立验收
+
+- **PASS_LOCAL_STACK**。仅验收本次隔离 Directus12.1.1/PostgreSQL16.15 与 Astro7.3.3 本机服务；网站 `/`、`/contact`、`/en/contact` 与 CMS `/admin/` 均200，开发服务 `/@fs/.../backend/private/runtime.json` 403。Web4321/CMS8055仅127.0.0.1监听，数据库未发布host端口；web80927、worker锁77606与Node77615跨多轮命令持续存活。
+- 经公开 `/api/contact` 仅提交一条虚构“本地联调测试 XYY-20261026-03”，id1且联系留言总数1，完整国家、电话、留言精确回读；worker实际处理后 `suppressed`、attempts0，CMS显示“通知已关闭”，此条保留给用户预览。实际settings为disabled、Webhook空、max_attempts3；未启用或发送真实企业微信群消息。修复后实际singleton存在，第二次只读schema plan为operations0/initializeSettings false，无Luna迁移写入。
+- 匿名/content/contact分别读取两私有集合共6次均403；实际权限contact仅contact_leads/create，worker仅contact_leads/read,update与settings/read；content仅内容集合/files的read。Core实际为获准集合内全部字段`*`，不宣称字段级最小权限。凭据与浏览器认证state均0600，未输出secret。
+- Playwright CLI实际确认“联系留言”“企业微信通知”导航、disabled/空Webhook设置及id1完整详情；中文联系页1440x1000、390x844视觉通过，横溢0，联系页console0errors/0warnings。CMS首次登录WebGPU fallback/performance警告、0错误；许可证/owner引导仅Skip/Remind Later，无接受协议或提交Owner。浏览器有loopback-only网络限制，未改用户原有会话；独立CLI会话保留供Sol复查。
+- 原安装依赖Astro7.2.8与锁7.3.3不一致由Sol执行npm ci对齐，首轮证据保留。最终独立重跑通知worker/control/message与schema四文件60/60单测通过，typecheck789文件0errors/0warnings/6既有hints；未提交或部署，按本次范围未运行全verify/release。Luna未改业务源码、权限或容器。
+- 证据：`output/local-fullstack/xyy-20261026-03/qa/final-summary.json`、`api-result.json`、`notification-schema-r2-tests.log`、`typecheck-r2.log`、`container-state.txt`、`process-state.txt`、`worker.log`；视觉截图在`output/playwright/xyy-20261026-03/`，包括`cms-notification-settings.png`、`cms-lead-detail.png`、`contact-1440.png`、`contact-390.png`、`contact-form-390.png`。本结果不代表生产迁移/发布或真实群投递通过，也未验证重启自动启动。
+
+
+### XYY-20261026-04 — 发布前独立检查与生产 CMS 只读验收（阶段记录）
+
+- 本轮风险HIGH，Luna只执行本地验证和获准生产只读回读，未执行Git写入、迁移、服务切换或真实群发送。初始69候选归属明确，1633应用文件冻结；R1完整verify通过：789类型文件零错/警告、162文件1228单测、954维护预算及Lint/资产/cache/build通过。独立prod audit发现body-parser/undici两项high，已返回Sol修复并保留失败证据，未弱化审计。
+- Sol最小锁文件修复后，隔离`luna/runtime`只复制1763个获准普通源码文件，排除真实.env、private/output/.git、未跟踪内容与依赖；fresh npm ci及`npm audit --omit=dev` exit0，生产依赖零漏洞。安装Astro7.3.3、body-parser2.4.0、undici8.12.3及body-parser子依赖content-type2.1.0；全依赖安装提示仍有23项开发依赖漏洞，不宣称全依赖审计零问题。根node_modules和用户本地服务保持。cn-font-split本机资产按CI固定6145760字节/SHA精确核验后仅补入隔离依赖，require成功。
+- 精确CMS r3a阶段SHA `7c2ab97cbcb793d652d2932d628bbca69287e093dd3c5284bd5b101ef9a3a4a7`：30个Python真实main本地边界模拟/静态场景及6个实际内嵌Node CAS场景通过。覆盖审批/目标/目录与inventory、已审完整plan、旧资料摘要/NULL、disabled、权限边界和失败停止。API/Node迁移边界模拟、主机身份及root所有权使用fixture，不将其当真实生产执行。
+- 首版169文件migration包含3个graphify隐藏条目，与stage拒绝隐藏路径规则冲突，独立发现FAIL并退回Sol；修成9个必要模块后，archive/inventory/root/staged源码逐字节一致，Node模块import与CLI help、两caller语法/精确参数检查通过，未执行生产shell。harness首轮umask002以及把CLI当纯模块import的错误均保留日志，只修测试夹具/调用方式。
+- Sol实际CMS执行后，独立生产GET/只读验收PASS，receipt SHA `a8338424b66440011d8a6167175700713baded6826c90838c82a007c83edcac1`。35原权限与3原策略完整保持；新增两身份仅四项获用户明确批准的集合级`*`权限，匿名/content/intake读两私有集合6次403，worker200；settings关闭、key空、最多3次，第二次schema plan零操作。原联系记录实际0条，前后摘要/计数一致且7新字段非NULL计数0，不能宣称非空历史数据迁移实测。旧release/env与Web230145/CMS259673/Nginx60141保持，worker未启。首次回读harness把无id元数据按id排序失败，改为完整对象规范化比较后通过；原失败保留。
+- 最终gate改verified后同步隔离candidate，1763文件/1629应用文件冻结。`checkpoint.json`确认新依赖下完整verify子命令通过、format/diff通过、prod audit0、root/runtime应用零漂移；802客户端文件敏感fixture/私有设置标记零命中，真实env复制0，Node网络护栏无阻止事件。通用secret扫描剩一个测试常量启发式类别交Nova独立确认，未输出值。当前完整verify:release仍在标准448项E2E阶段，尚未给出fullrelease PASS或部署结论。
+- 证据根`output/release/xyy-20261026-04/luna/`：`r1-summary.json`、`candidate-ready-r2.json`、`stage-r3a-result.json`、`stage-node-cas-result.json`、`migration-runtime-r1-finding.json`、`migration-runtime-check.json`、`cms-live-readback.stdout`、`source-freeze-final.json`、`checkpoint.json`、`verify-release.log`。正式生产切换及最终门禁结论待后续记录。

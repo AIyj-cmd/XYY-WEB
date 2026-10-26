@@ -101,6 +101,7 @@ export async function verifyRuntimePermissions({
   requireNoActions(failures, contentPermissions, 'content token', [
     ...CMS_LEGACY_COLLECTIONS,
     'contact_leads',
+    'contact_notification_settings',
     ...PRIVILEGED_COLLECTIONS,
   ])
 
@@ -113,6 +114,7 @@ export async function verifyRuntimePermissions({
   requireNoActions(failures, contactPermissions, 'contact token', [
     ...CONTENT_COLLECTIONS,
     ...ASSET_COLLECTIONS,
+    'contact_notification_settings',
     ...CMS_LEGACY_COLLECTIONS,
     ...PRIVILEGED_COLLECTIONS,
   ])
@@ -146,11 +148,13 @@ export async function verifyRuntimePermissions({
   const contentForbiddenPaths = [
     ...SYSTEM_ENDPOINTS,
     '/items/contact_leads?limit=1&fields=id',
+    '/items/contact_notification_settings?fields=id',
     ...CMS_LEGACY_COLLECTIONS.map((collection) => `/items/${collection}?limit=1&fields=id`),
   ]
   const contactForbiddenPaths = [
     ...SYSTEM_ENDPOINTS,
     '/items/contact_leads?limit=1&fields=id',
+    '/items/contact_notification_settings?fields=id',
     ...CONTENT_COLLECTIONS.map((collection) => `/items/${collection}?limit=1&fields=id`),
     '/files?limit=1&fields=id',
     ...CMS_LEGACY_COLLECTIONS.map((collection) => `/items/${collection}?limit=1&fields=id`),

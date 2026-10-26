@@ -8,7 +8,6 @@ import { createCmsSeedRuntime } from './cms-seed-runtime.mjs'
 export function createCmsSetupRuntime(directus) {
   const seedRuntime = createCmsSeedRuntime(directus)
   const createNavigationGroup = createCmsNavigationRuntime(directus)
-
   async function createMissingAliases(name, aliases, existingFields) {
     for (const definition of aliases) {
       if (existingFields.has(definition.field)) continue
@@ -51,6 +50,15 @@ export function createCmsSetupRuntime(directus) {
         existingCollection
       )
     }
+    const existingFieldRecords = exists ? await directus.request('GET', `/fields/${name}`) : []
+    if (
+      name === 'contact_leads' &&
+      exists &&
+      !existingFieldRecords.some(({ field }) => field === 'notification_status')
+    )
+      throw new Error(
+        'migration_required:contact_notifications; run migrate-contact-notifications.mjs first'
+      )
     if (!exists) {
       await directus.request('POST', '/collections', {
         collection: name,
@@ -68,7 +76,6 @@ export function createCmsSetupRuntime(directus) {
       }
     }
 
-    const existingFieldRecords = exists ? await directus.request('GET', `/fields/${name}`) : []
     const existingFields = new Map(existingFieldRecords.map((field) => [field.field, field]))
     const groupAliases = aliases.filter((definition) => definition.meta?.special?.includes('group'))
     await createMissingAliases(name, groupAliases, new Set(existingFields.keys()))

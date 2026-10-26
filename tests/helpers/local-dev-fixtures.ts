@@ -27,8 +27,8 @@ export function localDevelopmentEnv(port: number) {
     PORT: String(port),
     PUBLIC_SITE_URL: `http://127.0.0.1:${port}`,
     DIRECTUS_URL: 'http://127.0.0.1:1',
+    DIRECTUS_CONTACT_TOKEN: 'local-contact-fixture-token-32-bytes',
     PUBLIC_DIRECTUS_URL: 'http://127.0.0.1:1',
-    XIANSUO_API_URL: 'https://127.0.0.1:1',
     ASTRO_TELEMETRY_DISABLED: '1',
     ASTRO_DISABLE_UPDATE_CHECK: 'true',
   }

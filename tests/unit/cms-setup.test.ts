@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest'
-
 import { CMS_COLLECTION_DEFINITIONS } from '../../scripts/data/cms-collection-definitions.mjs'
 import { APPROVED_FAQ_SEEDS } from '../../scripts/data/approved-faq-seeds.mjs'
 import {
@@ -35,6 +34,7 @@ describe('CMS setup domains', () => {
       'about_honors',
       'site_settings',
       'contact_leads',
+      'contact_notification_settings',
     ])
     for (const definition of CMS_COLLECTION_DEFINITIONS) {
       expect(new Set(definition.fields.map(({ field }) => field)).size).toBe(

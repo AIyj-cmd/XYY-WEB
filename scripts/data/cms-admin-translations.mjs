@@ -24,6 +24,7 @@ export const CMS_COLLECTION_LABELS = {
   about_honors: '企业荣誉',
   site_settings: '全站设置',
   contact_leads: '联系留言',
+  contact_notification_settings: '企业微信通知',
 }
 
 const FIELD_LABELS = {
@@ -114,6 +115,16 @@ const FIELD_LABELS = {
   message: '留言内容',
   date_created: '创建时间',
   date_updated: '更新时间',
+  country_or_region: '国家或地区',
+  notification_status: '通知状态',
+  notification_attempts: '已发送次数',
+  notification_next_attempt_at: '下次重试时间',
+  notification_last_error: '最近通知错误',
+  notification_sent_at: '通知发送时间',
+  notification_started_at: '开始发送时间',
+  enabled: '开启企业微信通知',
+  wecom_webhook: '群机器人 Webhook',
+  max_attempts: '最多发送次数',
 }
 
 const FIELD_OVERRIDES = {
