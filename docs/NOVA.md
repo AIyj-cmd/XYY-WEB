@@ -4834,3 +4834,11 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 真实CMS、制品、source staging与activation逐阶段hash绑定。已保留本地源码硬链接预检失败、argv过长未发出SSH及首次canary CHDIR失败证据；旧站未在首次canary失败时切换。精确11新对象权限修复及两receipt归档后，原caller仅加umask022重试exit0，activation receipt `8856525a…773f4ac`。无客户记录修改或真实群消息。
 - Luna实际独立验收PASS：1,058 inventory一致、源码checkout干净、11公网GET全200、4中英桌面/手机截图与64只读请求正常；6次私有403/worker200。真实web应用PID350938、worker Node351018（flock主进程351013、uid987）身份/cwd/全局锁/环境隔离通过，错误/重启0；Directus259673、Nginx60141及旧release保留，本地试用仍可访问。初期QA的wrapper cwd/title和空轮询日志假设失败保留并按事实修正，未改生产迎合断言。
 - 通知仍disabled／Webhook空、留言0／投递尝试0；未进行生产表单POST或真实群投递。6.5秒进程IO进展仅间接支持空轮询活性，不等于网络投递证据。生产为空表，非空历史保护仅mock；私有身份采用用户明确批准的集合级fields=*，不称字段级隔离。Nova无远程执行，最终仅原子追加本日志，后续5份状态文档正常Git收尾由Sol负责，不重新部署应用。
+
+
+### XYY-20261026-05 — GEO tracker/recorder 最终应用候选 Review
+
+- APPROVED_APPLICATION_FOR_COMMIT_AND_BUILD，base4e4bfa5f；仅Layout、production CSP和对应单测三处应用变更，冻结hash与Luna初末/当前一致。正式host/准确websiteID/单次tracker与recorder/compiled同源loader/CSP精确路径已审，零未解决问题。工具原MEDIUM输入边界已修，builder ce78f248…b0cc2与deployer a49b64b4…9dae27默认delta路径批准。
+- Nova独立解包原HTML测试report并逐ID对planned/original/map/retest：448项完整，原12个Chrome socket路径过长SIGABRT失败恰为补测12项，最终431pass+17原条件skip/0缺项。原verify:release exit1保留，定向补测exit0，剩余formal6/6+末build exit0；verify162文件1229单测、789类型零错/警告。无源码/断言漂移，不称原命令exit0或448全部通过。
+- 本地真实脚本desktop/mobile中英/privacy单次加载、strict可见文本遮罩、private块空占位和输入排除通过；mock100%仅确定性本地验证。Nova独立公网GET确认生产真实15%/strict/300000/完整blockSelector。首次/en/测试mock redirect逃逸只读公网旧页、初始document未保留的限制准确保留；最终canonical+3xx拒绝通过，不把首轮称零公网。无真实collector POST或生产回放验收。
+- 可进入提交及正式制品构建，archive/部署仍另审。完整证据output/geoinflow/xyy-20261026-05/nova/application-review-final.{json,md}及application-coverage-audit.json；本轮仅写审阅证据和本日志，未改应用、部署、DB或凭据。

@@ -2962,3 +2962,27 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 实施自检为 Python AST/compile、接收端与内嵌程序编译、`bash -n` 及固定文件属性检查。独立 Luna 流式传输 28 项、权限恢复 16 项通过，证据分别为 `output/release/xyy-20261026-04/luna-ops/stream-r1/result.json` 和 `permissions-r1/result.json`；这些独立结果不算作 Terra 自测。旧 E2BIG、canary CHDIR 和回退停止项失败记录均保留。
 - 实际上传、stage、11 项权限修复及设置 umask 022 后的原 activation 重试由 Sol 执行。`sol/activation-r2.stdout` 记录 2026-10-26 18:04 CST 已部署 `20261026T091612Z-4e4bfa5`，worker 以独立身份运行，通知仍关闭，CMS/Nginx 保持，未创建生产测试留言或发送真实群消息。此刻独立公网验收尚在进行，不提前记为最终任务验收通过。
 - 本次仅原子追加本日志以避免修改既有硬链接副本，保留历史内容；检查追加内容格式和 scoped diff，不重跑应用测试或执行任何远程操作。
+
+### XYY-20261026-05 — GEOInflow 公共模板接入候选
+
+- 在隔离工作树 `/home/yj/data/xyy-geoinflow-20261026-05` 的公共 `Layout.astro` head 添加一次用户指定的延迟加载脚本；`is:inline` 保留外部 src 与网站 ID 原值，中文页面与包装该布局的英文页面共用。仅 production 模式且渲染 hostname 为 `56xyy.com` 或 `www.56xyy.com` 时输出。
+- 正式站点 CSP 仅在 `script-src` 新增精确 `https://8.138.148.179/script.js`，在 `connect-src` 新增精确 `https://8.138.148.179/api/send`；非正式配置仍保持两个指令为 self，其他安全头与指令不变。新增正式环境定向单测覆盖两个精确来源与既有安全限制。
+- 实现自测通过：目标 Vitest 文件 2 项、独立 Node 生产/非生产 CSP 断言、3 个源码/测试路径 ESLint 与 Prettier、`git diff --check`。没有执行完整门禁、远程请求、CMS 操作、提交、推送或部署；交 Luna/Nova 独立验证。
+- `privacy.astro` 和 `404.astro` 已有 prerender，正式构建产物中的这两页会含脚本；上述渲染条件不能阻止将正式静态制品放到本机后产生采集请求。因此后续浏览器验证须拦截 GEOInflow 地址的脚本与收集请求，避免测试污染实际数据。正式中英文 HTML 单次脚本与实际浏览器 CSP 行为仍待独立构建验证。
+
+### XYY-20261026-05 — 非目标域名采集限制补充
+
+- 根据 Sol 从 GEOInflow tracker 源码确认的原生域名过滤能力，为同一脚本补充 `data-domains="56xyy.com,www.56xyy.com"`，src、网站 ID 与 defer 保持用户指定值。正式静态制品在本机预览仍可能下载脚本，但 tracker 会对非名单 hostname 退出采集；无需新增页面脚本或泛化配置。此项收敛上一条静态预览风险，后续浏览器测试仍应拦截真实收集端点。
+- 返工后目标 Vitest 2 项、ESLint、Prettier、diff check 与单个 tracker 的 src/ID/defer/domain 属性源码断言通过；未部署或发送真实采集请求。
+
+### XYY-20261026-05 — 明确授权后恢复相同候选
+
+- 按 Sol 提供的用户重新授权在独立工作树恢复候选。恢复前 HEAD 为 `4e4bfa5` 且工作树干净，三个源码/测试文件与原 `356a89b` 基础字节一致；恢复后完整三文件 diff 与保留的 `sol/tracker-only.patch` 逐字节一致，没有带回其他功能改动。
+- 本次重新执行目标 Vitest 2/2、ESLint、Prettier、diff check、单个 tracker 精确属性及双环境 CSP 断言全部通过；只恢复三个指定文件及本日志，没有操作后台、Nginx、主仓库、提交、推送或部署。完整门禁与独立验收仍交 Sol 调度。
+
+### XYY-20261026-05 — 回放与热力图前端接入
+
+- 根据 Sol 传达的用户新增明确授权，仅扩展同一公共 Layout 的统计加载逻辑：Astro 处理的模块脚本先检查 production 模式、浏览器实际 `window.location.hostname` 为正式双域名、原 tracker 标签匹配且 recorder 未加载，再单次插入外部 `recorder.js` 并携带相同网站 ID。原 tracker 的 src、defer、ID、data-domains 全部保持；没有新增源文件或修改其他站点功能。
+- 正式 CSP 在原有精确来源上仅增加 `https://8.138.148.179/recorder.js`、`https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder`、`https://8.138.148.179/api/record`；不增加脚本 unsafe-inline/eval 或主机通配。非正式 CSP 保持 self。recorder 源码自带配置读取、document complete 和 session cache 等待（100ms 轮询、约5秒），本次未重复实现轮询。
+- 目标 Vitest 2/2、ESLint、Prettier、diff check 通过。Astro 编译器确认一个 processed loader；以编译器提取代码、esbuild 生产替换和 DOM stub 验证8种情形及重复执行：正式两域各只加载一次；localhost、127.0.0.1、相似非目标域、非production、缺tracker、已有recorder均不新增加载，src/ID/defer一致。此为无网络源码执行验证，未冒充真实浏览器或完整构建测试。
+- 实际构建外链产物、浏览器 CSP、模拟配置与回放/热力图请求仍由 Luna R4 独立验证。后台开关、Nginx及发布归 Sol，本轮未修改后台或生产、没有真实录制请求。

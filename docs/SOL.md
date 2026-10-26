@@ -3351,3 +3351,12 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 保留三次真实工具故障：构建前误拒工作区既有硬链接，修正仅对源码只读哈希允许硬链接，8 项定向检查通过；旧 SSH 包装器将大 caller 放入 argv，E2BIG 在本地阻止执行，改用固定认证通道流式上传，28 项检查及真实文件哈希通过；首次 canary 因新目录继承 umask 077 导致 CHDIR 失败，旧 current/env/三服务完全保持，回退记录中的 FAILED 仅为已自动回收 canary 的 stop 失败，不宣称回退成功。按实际 11 对象恢复目录/文件模式，16 项检查后真实服务用户读取通过，首次两回执原样归档；重试仅为原 caller 增加 umask 022。
 - Sol 按每阶段精确审阅执行，上传、stage、权限恢复及 activation-r2 均 exit 0；2026-10-26 18:04 CST 已部署。真实 activation receipt SHA `8856525a072ff6c94015e051064bdf2a6a15c605741173cf18cd42f00773f4ac`；通知 worker PID351013、独立 UID987 已运行，网站 UID 无法读取 worker 环境。CMS/Nginx 配置和进程保持，旧 release 保留。通知 disabled/空 Webhook，未生产 POST、配置机器人或发送群消息；用户已明确接受 Directus Core 的两个私有身份集合级权限边界。
 - Luna 实际最终只读验收通过：source/tree/1058 文件/生产依赖、Web 应用 PID350938 的新 release 运行目录、worker MainPID351013/Node351018 的 UID987、锁和环境隔离、零重启及 CMS259673/Nginx60141 保持；公开 11 GET 与中英文联系页 1440/390 四张截图通过，Sol 另视读中文手机和英文桌面截图。6.5 秒观察内 worker I/O 增量是间接活性证据，空队列正常不打印逐轮日志，不宣称真实投递；配置关闭、空 Webhook、留言/尝试数 0，六次私有读取 403 与 worker 200。初次验收对常驻启动器 MainPID cwd 与 Node process title 的错误假设已保留并更正为实际 cgroup/Node 子进程绑定，无服务变更。记录与初始失败、许可选择、真实回执、测试和审阅均在 `output/release/xyy-20261026-04/`；最终 Git 引用及工作区状态以该目录收尾结果为准。
+
+
+### XYY-20261026-05 — GEOInflow 接入与正式部署
+
+- `XYY-20261026-05`：按用户明确授权安装官网统计脚本，并开启会话回放和热力图。正式应用提交 `87a3d257594c5d52efa5e1b36c86bb62e4357a13`，当前 release `20261026T102448Z-87a3d25`；在 Task04 的新询盘版本上增量部署，旧 release 保留。代码已合并本地 main，本任务未推送 GitHub。
+- 中文、英文及隐私页共用生产域名限定的 tracker/recorder，CSP 只允许准确脚本及采集路径。网站 ID `807dbc95-9572-47e3-b149-7383e8237b32`，GEOInflow 入口 `https://8.138.148.179`；真实配置为严格遮罩、15% 采样、最长 5 分钟，排除表单、输入框及私密区域。回放数据依赖后续被采样的真实会话，不宣称每次访问都会录制。
+- GEOInflow 另已完成 64 个实际 Sitemap 页面导入、独立日志接收路径、签名采集器、日志轮换和每日备份。服务器数据位于 `/data`。后台实测已收到 1 次页面访问及 160 条日志；8 次 AI 蜘蛛匹配仅为识别匹配，不代表已核实爬虫身份。浏览器真实 `/api/send` 与 recorder 配置 GET 均返回 200。
+- 本轮 verify 子阶段 1229 单测通过。原完整 verify:release 因长 TMPDIR 导致 12 项 Chrome 启动失败，exit 1 原件保留；缩短路径后精确复测并补齐后续阶段，448 项逐 ID 映射最终 431 通过、17 原条件跳过、零未解决，formal 6/6、最终构建及隔离采集 7/7 通过。首次 focused 重定向读到现网页面的测试问题已记录并纠正；未向正式统计注入模拟事件。Nova 独立核对覆盖、代码、工具和精确制品后批准。
+- 400KB 增量包的 64 个替换文件、58 个旧 dist 删除、1059 目标文件全量哈希校验通过；真实 canary 与线上冒烟通过，Nginx/CMS/通知 worker PID 保持。证据位于 `/home/yj/data/xyy-geoinflow-20261026-05/output/geoinflow/xyy-20261026-05/`，GEO 配置证据位于 `/home/yj/data/geoinflow-config-20261026/`。当前服务器源码 checkout 仍是 Task04 基线；本次新增源码在本地已提交分支，线上版本以 release manifest 为准。
