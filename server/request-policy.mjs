@@ -105,12 +105,16 @@ export function createSecurityHeaders(config) {
         "form-action 'self'",
         "frame-ancestors 'self'",
         "object-src 'none'",
-        "script-src 'self'",
+        config.isProductionDomain
+          ? "script-src 'self' https://8.138.148.179/script.js https://8.138.148.179/recorder.js"
+          : "script-src 'self'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https:",
         "font-src 'self' data:",
         "media-src 'self'",
-        "connect-src 'self'",
+        config.isProductionDomain
+          ? "connect-src 'self' https://8.138.148.179/api/send https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder https://8.138.148.179/api/record"
+          : "connect-src 'self'",
       ].join('; ')
     )
     next()
