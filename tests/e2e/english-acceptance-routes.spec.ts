@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-
 const englishRoutes = [
   ['/', '/en'],
   ['/about', '/en/about'],
@@ -14,7 +13,6 @@ const englishRoutes = [
   ['/contact', '/en/contact'],
   ['/privacy', '/en/privacy'],
 ] as const
-
 const chinesePath = new Map(englishRoutes.map(([zh, en]) => [en, zh]))
 const h1WidthsByProject = new Map([
   ['chromium', [1440, 768]],
@@ -23,14 +21,12 @@ const h1WidthsByProject = new Map([
 const readVisibleH1Ranges = () => {
   const heading = document.querySelector('h1')
   if (!heading) return { error: 'missing h1', violations: ['missing h1'] }
-
   const textNodes: Text[] = []
   const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode as Text
     if (node.textContent?.trim()) textNodes.push(node)
   }
-
   const clips = []
   for (let element: Element | null = heading; element; element = element.parentElement) {
     const style = getComputedStyle(element)
@@ -115,7 +111,11 @@ test.describe('English acceptance route contract', () => {
 
       await expect(page.locator('html')).toHaveAttribute('lang', 'en')
       await expect(page.locator('h1')).toHaveCount(1)
-      await expect(page).toHaveTitle(/\S+\s+\|\s+XINYIYUAN Supply Chain/)
+      await expect(page).toHaveTitle(
+        path === '/en/about'
+          ? 'About XINYIYUAN Supply Chain | Apparel Fulfilment in China'
+          : /\S+\s+\|\s+XINYIYUAN Supply Chain/
+      )
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
       await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', canonical)

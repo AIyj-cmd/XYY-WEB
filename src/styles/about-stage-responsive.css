@@ -31,6 +31,10 @@
     font-size: clamp(2.25rem, 10vw, 3rem);
   }
 
+  .about-introduction__subtitle {
+    font-size: 1.0625rem;
+  }
+
   .about-introduction__overview {
     margin-top: 2.5rem;
     padding: 1.5rem 0 0;

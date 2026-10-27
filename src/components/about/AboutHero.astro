@@ -37,23 +37,33 @@ const copy = aboutUi(locale)
     <div class="about-introduction__header">
       <div class="about-introduction__content">
         <p class="about-introduction__eyebrow">{copy.hero.eyebrow}</p>
-        <h1 id="about-hero-heading" class="about-introduction__title">
-          <span class="about-introduction__brand">{copy.hero.brand}</span>
-          {
-            copy.hero.titleLines.map((line, index) => (
-              <>
-                <span
-                  class:list={{
-                    'about-introduction__accent': index === copy.hero.titleLines.length - 1,
-                  }}
-                >
-                  {line}
-                </span>
-                {index < copy.hero.titleLines.length - 1 && <br />}
-              </>
-            ))
-          }
-        </h1>
+        {
+          locale === 'en' ? (
+            <>
+              <span class="about-introduction__brand">{copy.hero.brand}</span>
+              <h1 id="about-hero-heading" class="about-introduction__title">
+                {copy.hero.heading}
+              </h1>
+              <p class="about-introduction__subtitle">{copy.hero.subtitle}</p>
+            </>
+          ) : (
+            <h1 id="about-hero-heading" class="about-introduction__title">
+              <span class="about-introduction__brand">{copy.hero.brand}</span>
+              {copy.hero.titleLines.map((line, index) => (
+                <>
+                  <span
+                    class:list={{
+                      'about-introduction__accent': index === copy.hero.titleLines.length - 1,
+                    }}
+                  >
+                    {line}
+                  </span>
+                  {index < copy.hero.titleLines.length - 1 && <br />}
+                </>
+              ))}
+            </h1>
+          )
+        }
       </div>
       <div
         class="about-introduction__overview about-overview"

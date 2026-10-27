@@ -18,7 +18,9 @@ describe('English About source adaptation', () => {
     const warehouses = translateAboutWarehouses(WAREHOUSES.map((item) => ({ ...item })))
     const faqs = translateAboutFaqs(ABOUT_FAQS.map((item) => ({ ...item })))
 
-    expect(translateAboutOverview(ABOUT_CONTENT_FALLBACK.overview)).toContain('Based in Guangzhou')
+    expect(translateAboutOverview(ABOUT_CONTENT_FALLBACK.overview)).toBe(
+      'XINYIYUAN Supply Chain is an apparel supply-chain company based in Guangzhou, China. It provides warehousing, quality inspection, order fulfilment and returns operations for apparel brands, with smart-shipping coordination for adjacent consumer categories.'
+    )
     expect(history).toHaveLength(ABOUT_HISTORY.length)
     expect(translateAboutHonors(honors)).toHaveLength(HONORS.length)
     expect(warehouses).toHaveLength(WAREHOUSES.length)

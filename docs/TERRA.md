@@ -48,6 +48,16 @@ Full-stack Implementation Engineer。
 
 ## Work Log
 
+### XYY-20261027-02 — 英文关于页品牌识别与站内链接
+
+Status: CODE DONE（待 Luna 独立验证与 Nova Review）。
+
+- 英文 About 的最终页面标题、OG 与 Twitter 标题均为 `About XINYIYUAN Supply Chain | Apparel Fulfilment in China`；`DocumentHead` 只在传入标题未含完整 `XINYIYUAN Supply Chain` 时追加品牌，原有英文页面标题组装保持。英文页面唯一 H1 改为 `About XINYIYUAN Supply Chain`，原宣传语作为副标题；中文保留原 H1 DOM、品牌文字和原统计介绍 `<p>` 分支。新增的英文独立品牌行有专用字号，避免从原 H1 的相对字号继承到过小尺寸。
+- 英文简介保持既有“仅精确匹配审核中文来源才翻译”的路径，重写为广州、中国的鞋服供应链公司身份与仓储、质检、履约、退货服务，不新增数字、资质、注册名、sameAs 或承诺。英文首页运营介绍和英文案例首屏分别增加准确 `/en/about` 的 `About XINYIYUAN Supply Chain` 链接；首页链接有橙色焦点框，案例链接默认下划线及白色焦点框。中文不新增链接。
+- 实现侧验证：Prettier 与 `git diff --check`、指定 ESLint、维护预算（954 文件）、`npm run typecheck`（789 文件、0 errors/0 warnings/6 既有 hints）均 exit 0；两份相关 Vitest 为 5/5；双项目 `brand-identity.spec.ts` 为 24/24 passed，覆盖中英文首页/关于页的 1440、390、360 品牌、title、canonical/hreflang、Organization 和无横溢断言。完整日志、命令、哈希与限制见 `output/seo/xyy-20261027-02/terra/selfcheck.md`。
+- 该浏览器命令使用 Playwright 现有 loopback 运行时与 `127.0.0.1:1` 假 CMS 回退；没有独立浏览器/OS 出网隔离证明。未读写真实 CMS/数据库、发送统计或询盘，也未提交、推送、部署或更改生产配置。
+- Luna 请独立验证最终 About HTML 的 title/OG/Twitter、唯一 H1、英文简介来源空/变更边界、首页与 Cases About 链接的键盘焦点/实际跳转，及 1440/390/360 的视觉与无横溢；Nova 请核对 DocumentHead 条件仅影响含完整品牌的英文标题、中文 DOM/标题与 Organization/canonical/hreflang 不漂移。
+
 首次真实参与任务时复制以下模板；同一问题返工继续更新原 Task ID。
 
 ### XYY-20260916-05 — B2B 门店仓配七区实施
@@ -2993,3 +3003,20 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 在干净基线 `c21876d` 上仅为 `src/pages/robots.txt.ts` 的 `User-agent: *` 与 `OAI-SearchBot` 两组各增加一条 `Allow: /api/cms-assets/`。既有 `/api/`、`/admin/`、`/cms/`、`/preview/`、`/search?` 屏蔽、根路径 Allow、Sitemap、Content-Type 与 86400 秒缓存保持；没有修改其他应用或测试文件。
 - 目标 Prettier、ESLint、`git diff --check` 通过；现有 `robots-policy.test.ts` 3 项通过（该文件验证根目录屏蔽判断，不冒充新增图片路径的独立验收）。差异审阅确认应用源码仅新增两条相同 Allow。此为简单配置改动，没有新增镜像单测；独立规则验收及完整发布门禁交 Luna/Sol。
 - 本轮只完成本地实现，未提交、推送、部署、访问远程或修改 CMS/权限。记录 `output/robots/xyy-20261027-01/terra/selfcheck.json`。
+
+### XYY-20261027-03 R2 — Directus 原生文章图片编辑候选
+
+- 在官方 Directus `v12.5.0` 隔离源码中，仅改原生富文本图片路径：抽屉启用原生 `VUpload` 多选（本地上传及图库共用），多图保持显示/插入次序并单事务撤销；保留单图属性编辑、规范化/原始模式及现有字段接口。新增光标锚定图片按钮，并在禁用、只读、对比、规范化锁定、原始模式、表格或选中图片时门控。
+- Luna 发现 R1 抽屉仍是 `multiple=false`，R2 精确改为 `true` 并新增 ImageDrawer 实际渲染回归。R2 定向 `ImageDrawer + useImage` 为 2 files/22 tests、exit 0；R1 的 24 项批量逻辑测试不作为 R2 验收。Terra 的 typecheck 进程受默认约 2GB heap 限制触发 JavaScript heap OOM，exit129；不是通过结果，后续持久会话复核以 Sol 的实际日志为准。
+- 交付包 `cms/directus-12.5.0/` 仅保留当前补丁、manifest、哈希拒绝 apply 脚本、说明和可移植批量测试夹具。干净官方归档实际 apply 后五个 postimage 哈希相符；Core `12.5.1` 错版实际拒绝 exit2，目标文件字节不变。R1 失败包移至本任务 Terra 输出证据目录。未启动 CMS、调用真实 API、改字段/数据库、部署、提交或推送；等待 Luna R2 独立复测与 Nova 审阅。
+
+### XYY-20261027-03 R3/R4 — 键盘焦点与同 HTML 记录切换返工
+
+- R3 将光标图片入口改为真实命名 `button`；额外 Tab stop 的根因是 Tiptap `BubbleMenuPlugin` 强制给其容器 `tabIndex=0`，不是 `VButton`。每次显示/更新时仅移除该展示容器的 Tab stop，保留按钮 Enter/Space 操作；R2 的批量抽屉行为未改。
+- R4 为图片抽屉绑定稳定的 collection、带类型主键和 version `id/key/type` 身份。相同 HTML 切至其他项目、集合或新 draft key 会同步关闭并清除待插入项，迟到 select/save 会被拒绝；相同身份的新版本对象不误关。每次打开还递增抽屉会话并按会话重挂载，监听器捕获会话号，避免关闭/切换/重开后旧上传事件进入新稿。
+- Terra 最终原生自测 PASS：Node 22 的 `pnpm test src/interfaces/input-rich-text-html/composables/use-image.test.ts src/interfaces/input-rich-text-html/document-identity.test.ts src/interfaces/input-rich-text-html/drawers/image-drawer.test.ts src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.test.ts` 为 4 files/26 tests，exit 0。未运行真实 CMS、权限、数据库、生产或部署；完整 typecheck 的上游 445 diagnostics 仍由 Sol 复核，Terra 自测不替代 Luna/Nova 闸门。
+
+### XYY-20261027-04 — CMS App 制品部署发现
+
+- 本地只读核对 Directus 12.5.0 API 服务路径：启用 `SERVE_APP` 时 API 以 `require.resolve('@directus/app')` 读取 `dist/index.html`，并以其父目录作为 `/admin` 静态根；HTML 为 no-cache，静态资源为一年 immutable。冻结 App `18.1.0` dist 为402文件、21,686,178 bytes，index SHA-256 `76ccef4afab04ad3228b6c80e30fb4d0f256c4b68d74db7692984651591c80a2`；Task03 R4 patch SHA-256 保持 `52a7bbb8ba1cefe069e8999044d1a6ac258ed36b1e5908d80b80c5f495e0af90`。
+- 因此仅在生产实际 Core/App 均精确匹配、安装包解析路径和完整现有 hash 清单已由 Sol 只读核实的前提下，完整同版本 `dist` 的并列暂存与原子引用切换可不升级 Core、不写 schema/权限/内容；旧 dist 必须保留以回退。未假定生产路径、symlink、容器、压缩侧车或代理缓存，也未执行远程或 CMS/数据库操作。细节及所需远程只读事实见本任务 Terra discovery 文件。

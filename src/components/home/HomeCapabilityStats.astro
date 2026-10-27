@@ -41,9 +41,18 @@ const statsFor = (
           {copy.stats.heading[0]}<br />{copy.stats.heading[1]}
         </h2>
       </div>
-      <p class="stats-intro">
-        {copy.stats.intro}
-      </p>
+      {
+        locale === 'en' ? (
+          <div class="stats-intro-block">
+            <p class="stats-intro">{copy.stats.intro}</p>
+            <a class="stats-about-link" href="/en/about">
+              About XINYIYUAN Supply Chain
+            </a>
+          </div>
+        ) : (
+          <p class="stats-intro">{copy.stats.intro}</p>
+        )
+      }
     </header>
 
     <div class="stats-bento">
@@ -70,3 +79,29 @@ const statsFor = (
     </details>
   </div>
 </section>
+
+<style>
+  .stats-about-link {
+    display: inline-flex;
+    margin-top: 1rem;
+    color: #e85d26;
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .stats-about-link::after {
+    margin-left: 0.45rem;
+    content: '→';
+  }
+
+  .stats-about-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .stats-about-link:focus-visible {
+    outline: 0.1875rem solid #e85d26;
+    outline-offset: 0.25rem;
+  }
+</style>

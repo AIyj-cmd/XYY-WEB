@@ -111,6 +111,19 @@
   letter-spacing: 0.03em;
 }
 
+.about-introduction[data-locale='en'] .about-introduction__brand {
+  font-size: clamp(1rem, 1.4vw, 1.35rem);
+}
+
+.about-introduction__subtitle {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  color: rgba(11, 28, 54, 0.72);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 .about-introduction__accent {
   color: #e85d26;
 }

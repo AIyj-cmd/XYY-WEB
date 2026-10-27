@@ -3368,3 +3368,27 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 完整 `npm run verify:release` 本轮一次 exit0：162 文件1229单测，448唯一E2E项为431通过/17原条件跳过、0失败/0flaky，formal6与最终构建通过。main/隔离runtime/正式构建树1637文件零漂移。真实 robots GET 验证64个公网sitemap网址与62个本地网址均允许；工具33项与输入检查3组通过，Nova各阶段独立批准。仅构建环境护栏修复和验证夹具更正，无追加应用改动。
 - 正式包372095字节，60个增量文件、58个旧dist限定删除、1059目标文件逐项校验；policy等非dist原样保留。真实canary与线上冒烟均通过，原release保留；Nginx60141、CMS760357、通知worker351013保持。本轮Node网络护栏修正已归一化参数绕过问题，150+17项安全stub复核通过；不将其描述为浏览器或OS级沙箱。最初公网检查误用Python标准库首条匹配解析器，改用已独立验证的最长前缀规则后18项通过，未因此修改生产应用。
 - 证据 `output/robots/xyy-20261027-01/`；正式制品位于 `/home/yj/data/xyy-robots-20261027-01/output/robots/xyy-20261027-01/sol/`。本轮不涉及CMS数据、鉴权权限、DNS/TLS或GEOInflow设置变更。
+
+### XYY-20261027-02 — 英文关于页品牌识别与站内链接
+
+- 风险 MEDIUM，沿用本会话只读诊断 ID；用户确认后按 Terra → Luna → Nova → Sol 完成本地优化。起始 HEAD `547747700396a555ebe68f20f09e2cad824c544b`，工作区干净，保存 1771 个 tracked 文件基线；范围与所有权见 `docs/plans/xyy-20261027-02-english-about-seo.md`。
+- 结果 LOCAL_READY：英文 About title/OG/Twitter 使用同一完整标题且品牌只出现一次；可见 H1 为公司介绍、宣传语降为副标题、已审核简介强调公司身份及服务。英文首页运营简介和案例首屏新增 `/en/about` 入口。共 9 实现文件、3 受影响测试文件；没有新事实、sameAs 或外部操作，中文分支和 CMS 精确匹配规则保持。
+- Terra 目标格式/Lint/预算、类型检查 789 文件零错误/警告、5 单测及双项目 24 品牌 E2E 通过。Luna 独立检查 7 路由完整企业元数据/语言链接、1440/390/360、两个链接的焦点与跳转、no-JS、empty/changed 来源、视频和弹层 PASS。首轮桌面截图只拍到视频，后补文字区；验收补齐手机链接与边界证据并纠正测试环境表述，未因此更改实现。
+- Nova `APPROVED_LOCAL_CANDIDATE`，无 P0/P1/P2。Sol 已审本任务 diff、About 三宽及 Home/Cases 桌面和窄屏截图，最终 12 源/测试文件与独立候选/冻结哈希一致，无越界改动。文档仅检查本任务增量、结构与 diff 空白，不重复应用测试。
+- 限制：只限本地假 CMS/Chromium，未运行完整 verify/verify:release，未提交/推送/部署或操作 Search Console/真实 CMS/数据库；不宣称已上线或排名变化。Terra 未建立无 .env 的隔离自测目录；Luna 独立副本无真实 .env，浏览器外网拦截仅覆盖末轮重载，非主机级隔离。两处临时预览在审阅后由 Sol 清理，原 4321/8055 保持。证据 `output/seo/xyy-20261027-02/sol/final-acceptance.json`、`luna/final-summary.json` 与 `nova/review.json`。
+
+### XYY-20261027-03 — CMS 多图与光标旁图片入口
+
+- 风险 MEDIUM，用户请求批量上传/插入及长文当前行图片工具栏；按 Terra → Luna → Nova → Sol 执行，仅授权本地实现及隔离验证。合同 `docs/plans/xyy-20261027-03-cms-image-editing.md`。起始 HEAD `547747700396a555ebe68f20f09e2cad824c544b`，保存 1771 tracked 文件基线；前轮 SEO 未提交源码/测试无漂移。
+- 采用官方 Directus 12.5.0 / App 18.1.0 的原生富文本源码补丁，不替换 interface 或 HTML 契约。新增多图上传/图库选择、原光标批量插入与单事务撤销、可键盘操作的光标旁图片按钮，保留单图属性。范围覆盖所有原生富文本字段。交付 `cms/directus-12.5.0/` 五个文件；生产、权限、CMS/数据库、主站业务源码均未修改。
+- R1 抽屉未打开 multiple、R2 键盘焦点落在 BubbleMenu 容器、R3 同 HTML 跨记录误判均保留失败证据并返工。最终 R4 使用实际 collection、带类型主键、version id/key/type 身份、同步清理和每次打开的新 drawer session。Luna 使用实际 Interface props 独立验证正常两图保存、草稿状态更新模拟、撤销/重做、同正文身份切换与旧 select/save/cancel；补测将无效的 remote 类型修为原生 global 后重跑通过，不改产品源码。
+- 本地 mock 夹具曾缺原生菜单挂载点、通知宿主及可解码图片，Sol 按交接修正环境后由 Luna 独立复验，未把夹具故障隐藏为产品通过。R3 1440/390 浏览器多图上传/图库、失败通知、光标位置、单图、取消及键盘可用；R4 drawer/bubble 哈希保持，新增原生 6 文件33项与独立 Interface 1文件2项通过。Terra 最终自测4文件26项通过。全目录 external embed 挂起未算通过，浏览器证据未冒充认证 Studio。
+- Sol 最终 full App build exit0；4GB 类型检查 exit2，与相同依赖/配置的官方 clean 基线同为445条诊断，增删0。默认2GB OOM历史保留。主站无 .env 隔离类型检查789文件零错误/警告，6个既有 hints。干净官方源码实际 apply0，精确8文件 posthash吻合；错 Core 12.5.1、错 preimage各exit2且目标树无新增变化。目标格式、bash语法及diff空白检查通过。
+- Nova R4 `APPROVED_LOCAL_CANDIDATE`，原 P1 CLOSED、无未解决 P0/P1/P2。Sol 回读独立日志/Review、批量插入截图、精确源码与补丁哈希并验收 LOCAL_PATCH_READY。补丁 SHA-256 `52a7bbb8ba1cefe069e8999044d1a6ac258ed36b1e5908d80b80c5f495e0af90`；Sol 仅修正 README 前置哈希文件数量 three→four，未改产品代码。状态/日志只审阅本任务增量和格式，不因收尾文档重复业务测试。
+- 未执行完整 verify/verify:release、提交、推送、部署、真实 CMS/数据库/权限操作；真实认证界面、上传权限和自动草稿 API 保存仍未验证。发布须准确授权并满足发布门禁。任务临时 loopback4531进程在最终验收后清理，原4321/8055保持。最终证据 `output/cms-editor/xyy-20261027-03/sol/final-acceptance.json`，独立复测 `luna/r4-coverage.json`，审阅 `nova/review-r4.json`。
+
+### XYY-20261027-04 — 已授权 GitHub 同步与正式发布
+
+- 用户在确认网站与 CMS 候选未上线后，明确要求推送 GitHub、同步本地 Git 再部署。风险 HIGH；仅覆盖 `AIyj-cmd/XYY-WEB/main` 和 `56xyy.com` / `8.138.148.179` 两项候选的发布，不覆盖真实 CMS 内容/数据库/权限、DNS/TLS/Nginx或通知配置。完整合同和文件所有权见 `docs/plans/xyy-20261027-04-github-release.md`。
+- 起始 HEAD5477477与Task02/03脏改动已保存1771 tracked及7个新候选文件哈希。实时fetch为本地领先5/落后0，GitHub默认分支main。远程只读核验主机l4，网站current仍20261027T011010Z-083b76f，1059文件与上次清单零漂移；Core12.5.0/App18.1.0，CMS监听127.0.0.1:8055，实际402文件dist普通目录，旧index/包/owner/mode已冻结，环境仅记录哈希。
+- Luna 独立完整门禁与 Terra 本地部署工具准备并行，生产尚未写入。初始只读wrapper误将--help作为shell命令，返回bash参数错误无写入；首次公网检查/admin已读成功，但额外历史/cms/server/ping路径404，未将其当作CMS故障，后续采用已核实的8055/server/ping。原始检查记录保留，不更改生产配置来迁就探针。

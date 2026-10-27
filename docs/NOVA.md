@@ -4851,3 +4851,26 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 首轮header大小写/CIorigin夹具失败保留且未改应用；最终实际robots-get.exit=0与PASS summary/log一致。Nova曾误把文件列表的2字节大小当作退出码，直接cat后已更正，属审阅读取错误而非证据冲突，无需复测。源码可提交与正式构建，完整gate/最终制品/线上图200及SearchConsole验证另验收。证据output/robots/xyy-20261027-01/nova/source-review-commit-build.{json,md}。
 
 - Task01最终部署闸门：APPROVED_EXACT_DEPLOYMENT。同一本轮verify:release09:02:47–09:32:52完整exit0；Nova独立解包HTML报告448unique=431pass+17原注释skip、0fail/flaky，formal6、unit1229、末build通过。独立1637文件在main/runtime/正式制品worktree三树hash均0漂移；既审083b76f/制品ba1f3656…82b6f不变，批准按已审工具对准确87a基线+envCAS执行。尚不宣称上线完成；线上robots/image200、服务保持及SearchConsole结果另验。证据nova/final-deployment-review.{json,md}和final-gate-independent-check.json。
+
+### XYY-20261027-02 — 英文关于页品牌识别与站内链接 Review
+
+- **APPROVED_LOCAL_CANDIDATE**，无 P0/P1/P2 发现。审阅9个实现与3个测试增量、合同、Sol 1771 tracked冻结、Terra自测及Luna独立证据；相对 `5477477` 无越界实现路径，代表性共享标题/About源码与隔离候选SHA一致，`git diff --check`通过。
+- 共享标题逻辑仅在英文输入已含完整 `XINYIYUAN Supply Chain` 时免追加；7路由实渲染对照仅 `/en/about` 发生批准标题变化。英文About使用唯一公司H1和普通副标题，中文H1原品牌span/分行分支保持。Home/Cases只增加英文静态内链，无新路由、数据源或CMS读取。
+- 英文简介仍由既有中文审核源精确匹配门控，changed/empty返回空；没有放宽CMS成功空、自定义内容或错误契约。Organization完整属性、canonical/hreflang与基线一致；未新增sameAs、标识符、资质、数字、注册英文名或保证，claims未改。
+- Terra目标格式/Lint/维护预算、789文件typecheck零错/警告、5单测及双项目24项品牌E2E通过；Luna独立覆盖标题/OG/Twitter、H1/简介、两内链焦点与跳转、1440/390/360、中文对照、noJS、弹层/视频、完整Organization与7路由metadata，PASS。Nova另读回4528实际HTML并视读About桌面/360及Home/Cases 360证据。
+- 仅本地假CMS/Chromium候选；浏览器出网guard仅覆盖最终reload，不称主机级隔离。未跑全量verify/release，未提交、推送、部署、操作CMS/DB/Search Console，也不宣称Google已抓取、排名提升或站点名采用。未来提交须`npm run verify`，部署须准确授权并跑`npm run verify:release`。证据 `output/seo/xyy-20261027-02/nova/review.{json,md}`。
+
+### XYY-20261027-03 — CMS 文章图片编辑最终独立 Review
+
+- **REJECTED**，发现 P1 文档身份边界缺陷。`use-image.ts` 打开窗口时只捕获 `editor.getHTML()`，保存时也只比较 HTML 与 editable；Directus 同一路由切换 primary key 会复用 VForm、字段及普通接口组件，且 `input-rich-text-html` 未接收 primaryKey/version。两条记录正文完全相同时，记录 A 的延迟图片选择可在切到记录 B 后错误插入 B。Nova 用真实 `useImage` 的最小反例得到 `inserted=true`、Vitest 1/1 fail、exit1；初次 Node24 日志保留，随后用要求的 Node22.23.4 精确重放仍相同失败，原生复用链另有独立静态证据。
+- 其余方向未发现新阻断：原生 VUpload/DrawerFiles/API 与 schema/HTML 契约保持，批量单事务及撤销边界、单图属性、accessible button、readonly/raw/comparison/normalization 门禁、版本/preimage/postimage 锁定及 R3 clean replay均合理；无新 API、权限、fetch、unsafe DOM 或 Secret。
+- Luna R3 的 8 原生文件184 tests、主站11 tests和浏览器批量上传/图库/单图/取消/失败/撤销键盘与1440/390证据可信；Nova目视确认图库两图位于长文末行后。缺口正是同 HTML 的跨主键/版本切换。完整目录suite因外部embed挂起不计通过；全Directus typecheck候选/官方原版均同445诊断，不称全绿。
+- 交回Sol沿用同Task ID：Terra最小传递并校验稳定记录/版本身份，身份变化时失效待处理状态，新增同HTML主键与版本切换回归；再由Luna独立复测、Nova复审。本结论不批准提交、推送、部署或真实CMS/DB/权限操作。完整报告 `output/cms-editor/xyy-20261027-03/nova/review.{md,json}`。
+
+#### XYY-20261027-03 — R4 文档身份返工复审
+
+- **APPROVED_LOCAL_CANDIDATE**，无未解决 P0/P1/P2。R3 P1 已关闭：Interface 接收原生 form-field 已传的 collection、带类型 primaryKey 与 version `id/key/type`；身份变化以同步 watcher 关闭并清空，select/save 再校验。每次打开递增 drawer session 并重挂载，旧实例迟到 select/save/cancel 不能进入新会话；相同身份的新 version 对象不误关。
+- R4 增量只涉及 `input-rich-text-html.vue`、`use-image.ts` 与两份身份测试；R3 drawer/bubble 四个源码/测试 posthash不变。原生 API、权限、字段 interface、schema、HTML、单图属性和批量单事务/撤销契约保持；未新增网络或外部写入。
+- Terra Node22 4文件26tests、Luna 6文件33tests及追加实际Interface 2tests均exit0；同HTML主键/集合/draft key、迟到事件、正常两图保存、父层draft回传和undo/redo已覆盖。R3桌面/390、图库/上传/失败/键盘证据按不变哈希沿用。Interface首次type变化fixture的非法`remote`证据保留，Luna随后将helper限定为`local|global`并以合法`global`值重跑2tests exit0，产品/bundle未改；最终结论采用更正结果。
+- Nova独立核对4 preimage、8 postimage及patch SHA `52a7bbb8…e0af90`无漂移；clean基线patch dry-run、apply脚本语法、README/manifest/合同格式和diff check通过。Sol fresh apply0，错preimage/version均exit2且树不变；App build0。全Directus typecheck仍非绿，但候选/官方clean均同445诊断、added/removed0。
+- 仅批准当前本地候选进入Sol最终验收，不等同提交、推送、部署或生产批准。完整目录suite、认证Studio/CMS/API/权限、真实自动草稿、DB与生产仍未验证；发布仍需准确授权及适用verify/release门禁。报告 `output/cms-editor/xyy-20261027-03/nova/review-r4.{md,json}`。

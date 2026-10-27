@@ -1,0 +1,959 @@
+diff --git a/tmp/tmp.5SDEmya6Gz/directus-12.5.0/app/src/interfaces/input-rich-text-html/input-rich-text-html.vue b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/input-rich-text-html.vue
+index d035223..04608b0 100644
+--- a/app/src/interfaces/input-rich-text-html/input-rich-text-html.vue
++++ b/app/src/interfaces/input-rich-text-html/input-rich-text-html.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import type { SettingsStorageAssetPreset } from '@directus/types';
++import type { File, SettingsStorageAssetPreset } from '@directus/types';
+ import { type Editor, EditorContent, useEditor } from '@tiptap/vue-3';
+ import { onKeyStroke } from '@vueuse/core';
+ import { computed, nextTick, ref, type Ref, toRefs, watch } from 'vue';
+@@ -22,6 +22,7 @@ import { ComparisonDiff } from './extensions/comparison-diff';
+ import { buildCustomFormats } from './extensions/custom-formats';
+ import { LinkShortcut } from './extensions/link-shortcut';
+ import { decodePageBreaks, encodePageBreaks } from './extensions/page-break';
++import ImageBubbleMenu from './toolbar/menus/image-bubble-menu.vue';
+ import TableBubbleMenu from './toolbar/menus/table-bubble-menu.vue';
+ import Toolbar from './toolbar/toolbar.vue';
+ import toolbarDefault from './toolbar-default';
+@@ -31,6 +32,7 @@ import { parseGlobalMimeTypeAllowList, useMimeTypeFilter } from '@/composables/u
+ import InterfaceInputCode from '@/interfaces/input-code/input-code.vue';
+ import { useServerStore } from '@/stores/server';
+ import { useSettingsStore } from '@/stores/settings';
++import type { ContentVersionMaybeNew } from '@/types/versions';
+ import { getDirectusUrlWithUtm } from '@/utils/directus-url';
+ import { percentage } from '@/utils/percentage';
+ 
+@@ -51,6 +53,9 @@ const props = withDefaults(
+ 		direction?: string;
+ 		/** Comparison view (versioning/revision diffs); the value arrives pre-marked with comparison-diff spans. */
+ 		comparisonMode?: boolean;
++		collection?: string;
++		primaryKey?: string | number | null;
++		version?: ContentVersionMaybeNew | null;
+ 		field?: string;
+ 		autoSwitchToDraft?: boolean;
+ 	}>(),
+@@ -70,6 +75,26 @@ const { t } = useI18n();
+ 
+ const { imageToken, folder, value } = toRefs(props);
+ 
++// The field interface is reused while navigating content items. Keep the image drawer bound to the
++// actual item/version, even when two records happen to contain identical serialized HTML.
++function identityPart(value: string | number | null | undefined) {
++	return [value === null ? 'null' : typeof value, value ?? null];
++}
++
++const imageDocumentIdentity = computed(() =>
++	JSON.stringify({
++		collection: identityPart(props.collection),
++		primaryKey: identityPart(props.primaryKey),
++		version: props.version
++			? {
++					id: identityPart(props.version.id),
++					key: identityPart(props.version.key),
++					type: identityPart(props.version.type),
++				}
++			: null,
++	}),
++);
++
+ if (
+ 	props.tinymceOverrides != null &&
+ 	(typeof props.tinymceOverrides !== 'object' || Object.keys(props.tinymceOverrides).length > 0)
+@@ -278,11 +303,48 @@ if (settingsStore.settings?.storage_asset_transform) {
+ 	storageAssetPresets.value = settingsStore.settings.storage_asset_presets ?? [];
+ }
+ 
+-const { imageDrawerOpen, imageSelection, openImageDrawer, closeImageDrawer, onImageSelect, saveImage } = useImage(
+-	editor as Ref<Editor>,
+-	imageToken,
+-	{ storageAssetTransform, storageAssetPresets },
+-);
++const {
++	imageDrawerOpen,
++	imageDrawerSession,
++	imageSelection,
++	imageSelections,
++	openImageDrawer,
++	closeImageDrawer,
++	onImageSelect,
++	saveImage,
++} = useImage(editor as Ref<Editor>, imageToken, {
++	storageAssetTransform,
++	storageAssetPresets,
++	documentIdentity: imageDocumentIdentity,
++});
++
++// VUpload can complete asynchronously. Every open remounts the drawer, and these guards also reject
++// an event retained by a drawer that closed while its upload callback was already queued.
++function onImageDrawerSelect(session: number, images: File | File[]) {
++	if (session !== imageDrawerSession.value) return;
++	onImageSelect(images);
++}
++
++function saveImageDrawer(session: number) {
++	if (session !== imageDrawerSession.value) return;
++	saveImage();
++}
++
++function closeImageDrawerForSession(session: number) {
++	if (session !== imageDrawerSession.value) return;
++	closeImageDrawer();
++}
++
++// Capture the numeric session in each VNode's listener. An unmounted drawer can therefore never
++// have its queued upload event reinterpreted as belonging to the newer drawer's session.
++const imageDrawerHandlers = computed(() => {
++	const session = imageDrawerSession.value;
++	return {
++		select: (images: File | File[]) => onImageDrawerSelect(session, images),
++		save: () => saveImageDrawer(session),
++		cancel: () => closeImageDrawerForSession(session),
++	};
++});
+ 
+ const {
+ 	linkDrawerOpen,
+@@ -426,17 +488,25 @@ onKeyStroke('Escape', () => {
+ 		</span>
+ 
+ 		<TableBubbleMenu v-if="!nonEditable && !comparisonMode && !normalizationLocked" :editor="editor" />
++		<ImageBubbleMenu
++			v-if="!nonEditable && !comparisonMode && !normalizationLocked && !rawMode"
++			:editor="editor"
++			:disabled="disabled || normalizationLocked"
++			@open="openImageDrawer"
++		/>
+ 
+ 		<ImageDrawer
++			:key="imageDrawerSession"
+ 			v-model="imageDrawerOpen"
+ 			v-model:image-selection="imageSelection"
++			v-model:image-selections="imageSelections"
+ 			:storage-asset-transform="storageAssetTransform"
+ 			:storage-asset-presets="storageAssetPresets"
+ 			:folder="folder"
+ 			:allowed-mime-types="allowedMimeTypes"
+-			@select="onImageSelect"
+-			@save="saveImage"
+-			@cancel="closeImageDrawer"
++			@select="imageDrawerHandlers.select"
++			@save="imageDrawerHandlers.save"
++			@cancel="imageDrawerHandlers.cancel"
+ 		/>
+ 
+ 		<LinkDrawer
+diff --git a/tmp/tmp.5SDEmya6Gz/directus-12.5.0/app/src/interfaces/input-rich-text-html/composables/use-image.ts b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/composables/use-image.ts
+index aa88f2b..f11918b 100644
+--- a/app/src/interfaces/input-rich-text-html/composables/use-image.ts
++++ b/app/src/interfaces/input-rich-text-html/composables/use-image.ts
+@@ -1,4 +1,5 @@
+ import type { File, SettingsStorageAssetPreset } from '@directus/types';
++import { closeHistory } from '@tiptap/pm/history';
+ import type { EditorState } from '@tiptap/pm/state';
+ import type { Editor } from '@tiptap/vue-3';
+ import mime from 'mime/lite';
+@@ -23,10 +24,12 @@ export type ImageSelection = {
+ 
+ type UsableImage = {
+ 	imageDrawerOpen: Ref<boolean>;
++	imageDrawerSession: Ref<number>;
+ 	imageSelection: Ref<ImageSelection | null>;
++	imageSelections: Ref<ImageSelection[]>;
+ 	openImageDrawer: () => void;
+ 	closeImageDrawer: () => void;
+-	onImageSelect: (image: File) => void;
++	onImageSelect: (images: File | File[]) => void;
+ 	saveImage: () => void;
+ };
+ 
+@@ -36,13 +39,25 @@ export function useImage(
+ 	options: {
+ 		storageAssetTransform: Ref<string>;
+ 		storageAssetPresets: Ref<SettingsStorageAssetPreset[]>;
++		/** Stable item/version identity supplied by the form interface when the component is reused. */
++		documentIdentity?: Ref<string>;
+ 	},
+ ): UsableImage {
+ 	const imageDrawerOpen = ref(false);
++	/** Changes for every open so an older upload drawer cannot emit into a new session. */
++	const imageDrawerSession = ref(0);
+ 	const imageSelection = ref<ImageSelection | null>(null);
++	/** Multiple selections are inserted together, so one undo removes the complete batch. */
++	const imageSelections = ref<ImageSelection[]>([]);
+ 	const selectedPreset = ref<SettingsStorageAssetPreset | undefined>();
+ 	/** Whether the drawer was prefilled from an existing image, so saving edits it instead of inserting. */
+ 	const editingImage = ref(false);
++	/** The cursor/range to restore after the drawer takes focus. Existing image edits use node selection instead. */
++	let insertionRange: { from: number; to: number } | null = null;
++	/** Do not let an async upload insert into a record that was replaced while the drawer was open. */
++	let documentAtOpen: string | null = null;
++	/** Distinguishes equal HTML belonging to different items or draft versions. */
++	let identityAtOpen: string | undefined;
+ 
+ 	watch(
+ 		() => imageSelection.value?.transformationKey,
+@@ -58,12 +73,37 @@ export function useImage(
+ 		},
+ 	);
+ 
+-	return { imageDrawerOpen, imageSelection, openImageDrawer, closeImageDrawer, onImageSelect, saveImage };
++	watch(imageDrawerOpen, (open) => {
++		if (!open) clearImageState();
++	});
++
++	watch(
++		() => options.documentIdentity?.value,
++		(identity, previousIdentity) => {
++			if (identity !== previousIdentity && imageDrawerOpen.value) closeImageDrawer();
++		},
++		{ flush: 'sync' },
++	);
++
++	return {
++		imageDrawerOpen,
++		imageDrawerSession,
++		imageSelection,
++		imageSelections,
++		openImageDrawer,
++		closeImageDrawer,
++		onImageSelect,
++		saveImage,
++	};
+ 
+ 	function openImageDrawer() {
++		if (!editor.value.isEditable) return;
++		clearImageState();
++		imageDrawerSession.value += 1;
++		documentAtOpen = editor.value.getHTML();
++		identityAtOpen = options.documentIdentity?.value;
++		insertionRange = { from: editor.value.state.selection.from, to: editor.value.state.selection.to };
+ 		imageDrawerOpen.value = true;
+-		imageSelection.value = null;
+-		editingImage.value = false;
+ 
+ 		if (!editor.value.isActive('image')) return;
+ 
+@@ -96,17 +136,27 @@ export function useImage(
+ 			transformationKey,
+ 			previewUrl: replaceUrlAccessToken(imageUrl, imageToken.value),
+ 		};
++		imageSelections.value = [imageSelection.value];
+ 
+ 		editingImage.value = true;
++		insertionRange = null;
+ 	}
+ 
+ 	function closeImageDrawer() {
++		clearImageState();
++		imageDrawerOpen.value = false;
++	}
++
++	function clearImageState() {
+ 		imageSelection.value = null;
++		imageSelections.value = [];
+ 		editingImage.value = false;
+-		imageDrawerOpen.value = false;
++		insertionRange = null;
++		documentAtOpen = null;
++		identityAtOpen = undefined;
+ 	}
+ 
+-	function onImageSelect(image: File) {
++	function imageSelectionFromFile(image: File): ImageSelection {
+ 		const filenameDiskExtension = image.filename_disk.includes('.') ? image.filename_disk.split('.').pop() : undefined;
+ 
+ 		const fileTypeExtension = image.type
+@@ -117,7 +167,7 @@ export function useImage(
+ 
+ 		const assetUrl = getPublicURL() + 'assets/' + image.id + '.' + fileExtension;
+ 
+-		imageSelection.value = {
++		return {
+ 			imageUrl: replaceUrlAccessToken(assetUrl, imageToken.value),
+ 			alt: image.title!,
+ 			caption: '',
+@@ -128,10 +178,20 @@ export function useImage(
+ 		};
+ 	}
+ 
+-	function saveImage() {
+-		const img = imageSelection.value;
+-		if (img === null) return;
++	function onImageSelect(images: File | File[]) {
++		if (options.documentIdentity && (!imageDrawerOpen.value || options.documentIdentity.value !== identityAtOpen))
++			return;
+ 
++		const selections = (Array.isArray(images) ? images : [images]).map(imageSelectionFromFile);
++		if (selections.length === 0) return;
++
++		imageSelections.value = selections;
++		// One image keeps the original edit form (alt, caption, dimensions, presets). A batch uses
++		// the file metadata as the existing one-click insertion did and is shown for confirmation.
++		imageSelection.value = selections.length === 1 ? selections[0]! : null;
++	}
++
++	function imageAttrs(img: ImageSelection) {
+ 		const queries: Record<string, any> = {};
+ 		const newURL = new URL(img.imageUrl, 'file://');
+ 
+@@ -146,22 +206,59 @@ export function useImage(
+ 				queries['width'] = img.width;
+ 				queries['height'] = img.height;
+ 			}
+-		} else if (options.storageAssetTransform.value === 'presets') {
+-			if (img.transformationKey) {
+-				queries['key'] = img.transformationKey;
+-			}
++		} else if (options.storageAssetTransform.value === 'presets' && img.transformationKey) {
++			queries['key'] = img.transformationKey;
+ 		}
+ 
+-		const resizedImageUrl = addQueryToPath(newURL.toString().replace('file://', ''), queries);
++		const src = addQueryToPath(newURL.toString().replace('file://', ''), queries);
++		return { src, alt: img.alt, loading: img.lazy ? 'lazy' : null };
++	}
+ 
+-		// `loading` is added by the extended Image node (extensions/image.ts), beyond SetImageOptions' base type
+-		const attrs = { src: resizedImageUrl, alt: img.alt, loading: img.lazy ? 'lazy' : null };
++	function restoreInsertionRange(chain: ReturnType<Editor['chain']>) {
++		if (!insertionRange) return chain;
++		const max = editor.value.state.doc.content.size;
++		return chain.setTextSelection({
++			from: Math.min(insertionRange.from, max),
++			to: Math.min(insertionRange.to, max),
++		});
++	}
++
++	function saveImage() {
++		const img = imageSelection.value;
++		const selections = imageSelections.value;
++		if (img === null && selections.length === 0) return;
++		// Drawer uploads are asynchronous; a revision switch, normalization lock, or disabled field must
++		// never receive a delayed insertion aimed at the document that was open before it changed.
++		if (
++			!editor.value.isEditable ||
++			(options.documentIdentity && options.documentIdentity.value !== identityAtOpen) ||
++			(documentAtOpen !== null && documentAtOpen !== editor.value.getHTML())
++		)
++			return;
++
++		// Batch insertion deliberately uses one Tiptap chain/run, yielding one history item for undo/redo.
++		if (!editingImage.value && selections.length > 1) {
++			restoreInsertionRange(editor.value.chain().focus())
++				// Separate this batch from immediately preceding typing, while keeping all images in the
++				// same transaction so one undo removes precisely the batch.
++				.command(({ tr }) => {
++					closeHistory(tr);
++					return true;
++				})
++				.insertContent(selections.map((selection) => ({ type: 'image', attrs: imageAttrs(selection) })))
++				.run();
++			closeImageDrawer();
++			return;
++		}
++
++		if (img === null) return;
++		const attrs = imageAttrs(img);
+ 
+ 		const caption = img.caption?.trim() ?? '';
+ 		// insert-vs-edit is decided when the drawer opens, so saving does what the form showed the user;
+ 		// re-resolving the position here keeps it valid if the doc was re-synced while the drawer was open
+ 		const imagePos = editingImage.value ? findImagePos(editor.value.state) : undefined;
+-		const chain = editor.value.chain().focus();
++		const chain = restoreInsertionRange(editor.value.chain().focus());
+ 
+ 		if (imagePos === undefined) {
+ 			// fresh insert: with a caption the whole figure goes in at once, so there is no intermediate
+diff --git a/tmp/tmp.5SDEmya6Gz/directus-12.5.0/app/src/interfaces/input-rich-text-html/drawers/image-drawer.vue b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/drawers/image-drawer.vue
+index 208de35..52eed99 100644
+--- a/app/src/interfaces/input-rich-text-html/drawers/image-drawer.vue
++++ b/app/src/interfaces/input-rich-text-html/drawers/image-drawer.vue
+@@ -15,10 +15,15 @@ defineProps<{
+ 	allowedMimeTypes?: string;
+ }>();
+ 
+-const emit = defineEmits<{ select: [image: File]; save: []; cancel: [] }>();
++const emit = defineEmits<{ select: [images: File | File[]]; save: []; cancel: [] }>();
+ 
+ const open = defineModel<boolean>({ required: true });
+ const selection = defineModel<ImageSelection | null>('imageSelection', { required: true });
++const selections = defineModel<ImageSelection[]>('imageSelections', { required: true });
++
++function selectImages(files: File | File[] | null): void {
++	if (files) emit('select', files);
++}
+ </script>
+ 
+ <template>
+@@ -30,7 +35,16 @@ const selection = defineModel<ImageSelection | null>('imageSelection', { require
+ 		@apply="emit('save')"
+ 	>
+ 		<div class="content">
+-			<template v-if="selection">
++			<template v-if="selections.length > 1">
++				<!-- The list order is the insert order. Files remain uploaded if this drawer is cancelled. -->
++				<div class="selected-images" aria-live="polite">
++					<div v-for="(image, index) in selections" :key="image.imageUrl" class="selected-image">
++						<img :src="image.previewUrl" :alt="image.alt" />
++						<span>{{ index + 1 }}. {{ image.alt || image.imageUrl }}</span>
++					</div>
++				</div>
++			</template>
++			<template v-else-if="selection">
+ 				<img class="image-preview" :src="selection.previewUrl" />
+ 				<div class="grid">
+ 					<div class="field half">
+@@ -71,12 +85,12 @@ const selection = defineModel<ImageSelection | null>('imageSelection', { require
+ 			</template>
+ 			<VUpload
+ 				v-else
+-				:multiple="false"
++				:multiple="true"
+ 				from-library
+ 				from-url
+ 				:folder="folder"
+ 				:accept="allowedMimeTypes"
+-				@input="emit('select', $event as File)"
++				@input="selectImages($event as File | File[] | null)"
+ 			/>
+ 		</div>
+ 
+@@ -105,4 +119,32 @@ const selection = defineModel<ImageSelection | null>('imageSelection', { require
+ 	object-fit: cover;
+ 	border-radius: var(--theme--border-radius);
+ }
++
++.selected-images {
++	display: grid;
++	gap: 0.75rem;
++	max-block-size: min(55vh, 32rem);
++	overflow: auto;
++}
++
++.selected-image {
++	display: grid;
++	grid-template-columns: 4rem minmax(0, 1fr);
++	align-items: center;
++	gap: 0.75rem;
++	padding: 0.5rem;
++	border: var(--theme--border-width) solid var(--theme--form--field--input--border-color);
++	border-radius: var(--theme--border-radius);
++
++	img {
++		inline-size: 4rem;
++		block-size: 3rem;
++		object-fit: cover;
++		border-radius: var(--theme--border-radius);
++	}
++
++	span {
++		overflow-wrap: anywhere;
++	}
++}
+ </style>
+diff --git a/tmp/tmp.5SDEmya6Gz/directus-12.5.0/app/src/interfaces/input-rich-text-html/composables/use-image.test.ts b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/composables/use-image.test.ts
+index 9506d6b..c7ca8d8 100644
+--- a/app/src/interfaces/input-rich-text-html/composables/use-image.test.ts
++++ b/app/src/interfaces/input-rich-text-html/composables/use-image.test.ts
+@@ -1,7 +1,7 @@
+ import type { File, SettingsStorageAssetPreset } from '@directus/types';
+ import { Editor } from '@tiptap/vue-3';
+ import { afterEach, expect, test } from 'vitest';
+-import { ref, shallowRef } from 'vue';
++import { nextTick, ref, shallowRef } from 'vue';
+ import { editorExtensions } from '../extensions';
+ import { type ImageSelection, useImage } from './use-image';
+ 
+@@ -43,17 +43,28 @@ afterEach(() => {
+ });
+ 
+ function setup(
+-	overrides: { content?: string; transform?: string; presets?: SettingsStorageAssetPreset[]; token?: string } = {},
++	overrides: {
++		content?: string;
++		transform?: string;
++		presets?: SettingsStorageAssetPreset[];
++		token?: string;
++		documentIdentity?: string;
++	} = {},
+ ) {
+ 	const editor = shallowRef(new Editor({ extensions: editorExtensions, content: overrides.content ?? '<p></p>' }));
+ 	editors.push(editor.value);
+ 	const imageToken = ref(overrides.token ?? '');
+ 	const storageAssetTransform = ref(overrides.transform ?? 'all');
+ 	const storageAssetPresets = ref<SettingsStorageAssetPreset[]>(overrides.presets ?? []);
++	const documentIdentity = ref(overrides.documentIdentity ?? '');
+ 
+-	const usable = useImage(editor, imageToken, { storageAssetTransform, storageAssetPresets });
++	const usable = useImage(editor, imageToken, {
++		storageAssetTransform,
++		storageAssetPresets,
++		...(overrides.documentIdentity === undefined ? {} : { documentIdentity }),
++	});
+ 
+-	return { editor, ...usable };
++	return { editor, documentIdentity, ...usable };
+ }
+ 
+ test('Returns the file id and file extension from the file type as the imageUrl', () => {
+@@ -377,3 +388,25 @@ test('openImageDrawer leaves the selection empty when no image is active', () =>
+ 	expect(imageDrawerOpen.value).toBe(true);
+ 	expect(imageSelection.value).toBeNull();
+ });
++
++test('rejects a delayed select or save when equal HTML moves to another document identity', async () => {
++	const { editor, documentIdentity, imageDrawerOpen, imageSelections, onImageSelect, openImageDrawer, saveImage } =
++		setup({
++			content: '<p>Same body</p>',
++			documentIdentity: 'news|number:1|main',
++		});
++
++	openImageDrawer();
++	onImageSelect(imageFile);
++	expect(imageSelections.value).toHaveLength(1);
++
++	// The matching serialized HTML intentionally stays the same while Directus moves to another item.
++	documentIdentity.value = 'news|number:2|main';
++	onImageSelect({ ...imageFile, id: 'late-file' });
++	saveImage();
++
++	expect(editor.value.getHTML()).toBe('<p>Same body</p>');
++	await nextTick();
++	expect(imageDrawerOpen.value).toBe(false);
++	expect(imageSelections.value).toEqual([]);
++});
+diff --git a/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/drawers/image-drawer.test.ts b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/drawers/image-drawer.test.ts
+new file mode 100644
+index 0000000..13ece29
+--- /dev/null
++++ b/app/src/interfaces/input-rich-text-html/drawers/image-drawer.test.ts
+@@ -0,0 +1,29 @@
++import { mount } from '@vue/test-utils';
++import { expect, test } from 'vitest';
++import { createI18n } from 'vue-i18n';
++import ImageDrawer from './image-drawer.vue';
++
++test('enables multiple local and library selections in the native upload control', () => {
++	const wrapper = mount(ImageDrawer, {
++		props: {
++			modelValue: true,
++			imageSelection: null,
++			imageSelections: [],
++			storageAssetTransform: 'all',
++			storageAssetPresets: [],
++		},
++		global: {
++			plugins: [createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': {} } })],
++			stubs: {
++				VDrawer: { template: '<div><slot /><slot name="actions:primary" /></div>' },
++				VUpload: {
++					props: ['multiple'],
++					template: '<div data-test="upload" :data-multiple="String(multiple)" />',
++				},
++				PrivateViewHeaderBarActionButton: true,
++			},
++		},
++	});
++
++	expect(wrapper.get('[data-test="upload"]').attributes('data-multiple')).toBe('true');
++});
+diff --git a/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.vue b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.vue
+new file mode 100644
+index 0000000..b69e996
+--- /dev/null
++++ b/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.vue
+@@ -0,0 +1,177 @@
++<script setup lang="ts">
++import type { Editor } from '@tiptap/vue-3';
++import { BubbleMenu } from '@tiptap/vue-3/menus';
++import { computed, ref } from 'vue';
++import { useI18n } from 'vue-i18n';
++import VIcon from '@/components/v-icon/v-icon.vue';
++
++const props = defineProps<{
++	editor: Editor | undefined;
++	disabled?: boolean;
++}>();
++
++const emit = defineEmits<{ open: [] }>();
++
++const { t } = useI18n();
++const menuEl = ref<HTMLElement | null>(null);
++const placement = ref<'top' | 'bottom'>('top');
++
++/**
++ * Keep the shortcut attached to a text cursor, rather than to the entire editor. This lets a
++ * writer near the end of a long article open the image picker without scrolling back to the
++ * fixed toolbar. Tables and selected images retain their existing contextual controls.
++ */
++function shouldShow(): boolean {
++	const editor = props.editor;
++	const focusIsInMenu = menuEl.value?.contains(document.activeElement) ?? false;
++	return Boolean(
++		editor &&
++			editor.isEditable &&
++			!props.disabled &&
++			(editor.isFocused || focusIsInMenu) &&
++			editor.state.selection.empty &&
++			!editor.isActive('image') &&
++			!editor.isActive('table'),
++	);
++}
++
++function getReferencedVirtualElement(): { getBoundingClientRect: () => DOMRect } | null {
++	const editor = props.editor;
++	if (!editor) return null;
++
++	const { left, right, top, bottom } = editor.view.coordsAtPos(editor.state.selection.from);
++	return {
++		getBoundingClientRect: () => ({
++			left,
++			right,
++			top,
++			bottom,
++			width: right - left,
++			height: bottom - top,
++			x: left,
++			y: top,
++			toJSON: () => ({}),
++		}),
++	};
++}
++
++function syncPlacement(): void {
++	const menu = menuEl.value;
++	// Tiptap's BubbleMenuPlugin assigns tabindex=0 to its generated container. The container is
++	// presentation-only here; leave it out of the tab order so the native image button is the sole
++	// keyboard stop. Re-apply on every show/update because the plugin owns that element.
++	if (menu?.parentElement) menu.parentElement.tabIndex = -1;
++	const reference = getReferencedVirtualElement();
++	if (!menu || !reference) return;
++	placement.value = menu.getBoundingClientRect().top < reference.getBoundingClientRect().top ? 'top' : 'bottom';
++}
++
++const options = computed(() => ({
++	placement: 'top' as const,
++	offset: 8,
++	flip: props.editor ? { boundary: props.editor.view.dom, padding: 8 } : true,
++	onShow: syncPlacement,
++	onUpdate: syncPlacement,
++}));
++
++function open(): void {
++	if (!shouldShow()) return;
++	emit('open');
++}
++
++defineExpose({ shouldShow, getReferencedVirtualElement });
++</script>
++
++<template>
++	<div class="image-bubble-menu-anchor">
++		<!-- BubbleMenu detaches its own root on mount, so this wrapper must remain the Vue root. -->
++		<BubbleMenu
++			v-if="editor"
++			:editor="editor"
++			plugin-key="imageBubbleMenu"
++			:should-show="shouldShow"
++			:get-referenced-virtual-element="getReferencedVirtualElement"
++			:options="options"
++		>
++			<div ref="menuEl" class="image-bubble-menu" :class="`placement-${placement}`">
++				<button
++					type="button"
++					v-tooltip="t('wysiwyg_options.image')"
++					class="image-bubble-menu-button"
++					:aria-label="t('wysiwyg_options.image')"
++					:disabled="disabled"
++					@mousedown.prevent
++					@keydown.enter.prevent="open"
++					@keydown.space.prevent="open"
++					@click="open"
++				>
++					<VIcon name="image" aria-hidden="true" />
++				</button>
++			</div>
++		</BubbleMenu>
++	</div>
++</template>
++
++<style lang="scss" scoped>
++.image-bubble-menu-anchor {
++	display: contents;
++}
++
++.image-bubble-menu {
++	position: relative;
++	display: flex;
++	align-items: center;
++	padding: 0.25rem;
++	color: var(--theme--popover--menu--foreground);
++	background-color: var(--theme--popover--menu--background);
++	border-radius: var(--theme--popover--menu--border-radius);
++	box-shadow: var(--theme--popover--menu--box-shadow);
++
++	&::after {
++		content: '';
++		position: absolute;
++		inset-inline-start: 50%;
++		inline-size: 0.625rem;
++		block-size: 0.625rem;
++		background-color: var(--theme--popover--menu--background);
++		transform: translateX(-50%) rotate(45deg);
++		pointer-events: none;
++	}
++
++	&.placement-top::after {
++		inset-block-end: -0.25rem;
++	}
++
++	&.placement-bottom::after {
++		inset-block-start: -0.25rem;
++	}
++}
++
++.image-bubble-menu-button {
++	display: inline-flex;
++	align-items: center;
++	justify-content: center;
++	inline-size: 2rem;
++	block-size: 2rem;
++	padding: 0;
++	color: inherit;
++	background: transparent;
++	border: 0;
++	border-radius: var(--theme--border-radius);
++	cursor: pointer;
++
++	&:not(:disabled):hover {
++		background-color: var(--theme--form--field--input--border-color);
++	}
++
++	&:focus-visible {
++		outline: var(--focus-ring-width) solid var(--theme--form--field--input--focus-ring-color);
++		outline-offset: var(--focus-ring-offset-invert);
++	}
++
++	&:disabled {
++		cursor: default;
++		opacity: 0.5;
++	}
++}
++</style>
+diff --git a/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.test.ts b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.test.ts
+new file mode 100644
+index 0000000..57e92d0
+--- /dev/null
++++ b/app/src/interfaces/input-rich-text-html/toolbar/menus/image-bubble-menu.test.ts
+@@ -0,0 +1,62 @@
++import { Editor } from '@tiptap/vue-3';
++import { mount } from '@vue/test-utils';
++import { afterEach, expect, test } from 'vitest';
++import { nextTick } from 'vue';
++import { createI18n } from 'vue-i18n';
++import ImageBubbleMenu from './image-bubble-menu.vue';
++import { editorExtensions } from '../../extensions';
++
++let editor: Editor | undefined;
++
++afterEach(() => editor?.destroy());
++
++test('uses one named native button that opens from keyboard activation', async () => {
++	editor = new Editor({ extensions: editorExtensions, content: '<p>Long article</p>' });
++	editor.mount(document.body);
++	editor.commands.focus('end');
++	Object.defineProperty(editor, 'isFocused', { get: () => true });
++
++	const wrapper = mount(ImageBubbleMenu, {
++		props: { editor },
++		global: {
++			plugins: [
++				createI18n({ legacy: false, locale: 'en', messages: { en: { wysiwyg_options: { image: 'Image' } } } }),
++			],
++			stubs: { BubbleMenu: { template: '<div><slot /></div>' }, VIcon: true },
++			directives: { tooltip: {} },
++		},
++	});
++	const button = wrapper.get('button');
++	expect(button.attributes('aria-label')).toBeTruthy();
++	expect(button.attributes('tabindex')).toBeUndefined();
++
++	await button.trigger('keydown.enter');
++	expect(wrapper.emitted('open')).toHaveLength(1);
++
++	await button.trigger('keydown.space');
++	expect(wrapper.emitted('open')).toHaveLength(2);
++});
++
++test('removes Tiptap BubbleMenu container from the tab order', async () => {
++	editor = new Editor({ extensions: editorExtensions, content: '<p>Long article</p>' });
++	editor.mount(document.body);
++	editor.commands.focus('end');
++	Object.defineProperty(editor, 'isFocused', { get: () => true });
++
++	const wrapper = mount(ImageBubbleMenu, {
++		attachTo: document.body,
++		props: { editor },
++		global: {
++			plugins: [createI18n({ legacy: false, locale: 'en', messages: { en: { wysiwyg_options: { image: 'Image' } } } })],
++			stubs: { VIcon: true },
++			directives: { tooltip: {} },
++		},
++	});
++	await nextTick();
++	await nextTick();
++
++	const button = document.querySelector('.image-bubble-menu-button') as HTMLButtonElement;
++	expect(button).toBeTruthy();
++	expect(button.parentElement?.tabIndex).toBe(-1);
++	wrapper.unmount();
++});
+diff --git a/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/document-identity.test.ts b/output/cms-editor/xyy-20261027-03/sol/directus-12.5.0/app/src/interfaces/input-rich-text-html/document-identity.test.ts
+new file mode 100644
+index 0000000..5c0b57c
+--- /dev/null
++++ b/app/src/interfaces/input-rich-text-html/document-identity.test.ts
+@@ -0,0 +1,140 @@
++import type { File } from '@directus/types';
++import { EditorContent } from '@tiptap/vue-3';
++import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
++import { createPinia } from 'pinia';
++import { expect, test } from 'vitest';
++import { nextTick } from 'vue';
++import { createI18n } from 'vue-i18n';
++import Interface from './input-rich-text-html.vue';
++
++const SAME_HTML = '<p>Same body</p>';
++
++const ImageDrawerStub = {
++	name: 'ImageDrawer',
++	props: ['modelValue', 'imageSelection', 'imageSelections'],
++	emits: ['update:modelValue', 'select', 'save', 'cancel'],
++	template: '<div data-test="image-drawer" :data-open="modelValue" />',
++};
++
++async function mountInterface() {
++	const wrapper = mount(Interface, {
++		props: {
++			value: SAME_HTML,
++			collection: 'news',
++			primaryKey: 1,
++			version: { id: '+', key: 'draft-one', type: 'local', name: null },
++		},
++		attachTo: document.body,
++		global: {
++			plugins: [createPinia(), createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': {} } })],
++			stubs: {
++				Toolbar: { template: '<button data-test="open-image" @click="$emit(\'open-image\')" />' },
++				TableBubbleMenu: true,
++				ImageBubbleMenu: true,
++				ImageDrawer: ImageDrawerStub,
++				LinkDrawer: true,
++				MediaDrawer: true,
++				SourceCodeDrawer: true,
++				NormalizationWarningDialog: true,
++				PasteWarningDialog: true,
++				InterfaceInputCode: true,
++			},
++		},
++	});
++
++	await flushPromises();
++	await nextTick();
++	return wrapper;
++}
++
++function drawer(wrapper: VueWrapper) {
++	return wrapper.findComponent(ImageDrawerStub);
++}
++
++async function openAndSelect(wrapper: VueWrapper, file: File) {
++	await wrapper.get('[data-test="open-image"]').trigger('click');
++	await nextTick();
++	const currentDrawer = drawer(wrapper);
++	currentDrawer.vm.$emit('select', [file]);
++	await nextTick();
++	return currentDrawer;
++}
++
++test('the interface clears and rejects stale drawer events when same HTML switches item, collection, or new draft', async () => {
++	const wrapper = await mountInterface();
++	expect(wrapper.findComponent(EditorContent).exists()).toBe(true);
++
++	let staleDrawer = await openAndSelect(wrapper, file('first'));
++	expect(drawer(wrapper).props('imageSelections')).toHaveLength(1);
++
++	// A reactive refresh may replace the version object without changing the document it identifies.
++	await wrapper.setProps({ version: { id: '+', key: 'draft-one', type: 'local', name: null } });
++	await nextTick();
++	expect(drawer(wrapper).props('modelValue')).toBe(true);
++	expect(drawer(wrapper).props('imageSelections')).toHaveLength(1);
++
++	await wrapper.setProps({ primaryKey: 2 });
++	await nextTick();
++	expect(drawer(wrapper).props('modelValue')).toBe(false);
++	expect(drawer(wrapper).props('imageSelections')).toEqual([]);
++
++	await openAndSelect(wrapper, file('second'));
++	staleDrawer.vm.$emit('select', [file('late-primary-key')]);
++	await nextTick();
++	expect(drawer(wrapper).props('imageSelections')[0].imageUrl).toContain('/second.');
++
++	staleDrawer = drawer(wrapper);
++	await wrapper.setProps({ collection: 'english_news' });
++	await nextTick();
++	expect(drawer(wrapper).props('modelValue')).toBe(false);
++	expect(drawer(wrapper).props('imageSelections')).toEqual([]);
++
++	await openAndSelect(wrapper, file('third'));
++	staleDrawer.vm.$emit('select', [file('late-collection')]);
++	await nextTick();
++	expect(drawer(wrapper).props('imageSelections')[0].imageUrl).toContain('/third.');
++
++	staleDrawer = drawer(wrapper);
++	await wrapper.setProps({ version: { id: '+', key: 'draft-two', type: 'local', name: null } });
++	await nextTick();
++	expect(drawer(wrapper).props('modelValue')).toBe(false);
++	expect(drawer(wrapper).props('imageSelections')).toEqual([]);
++
++	await openAndSelect(wrapper, file('fourth'));
++	staleDrawer.vm.$emit('save');
++	await nextTick();
++	expect(wrapper.emitted('input')).toBeUndefined();
++
++	wrapper.unmount();
++});
++
++function file(id: string): File {
++	return {
++		id,
++		storage: 'local',
++		filename_disk: `${id}.jpg`,
++		filename_download: `${id}.jpg`,
++		title: id,
++		type: 'image/jpeg',
++		folder: null,
++		uploaded_by: 'test',
++		uploaded_on: '2026-10-27T00:00:00.000Z',
++		modified_by: null,
++		modified_on: '2026-10-27T00:00:00.000Z',
++		charset: null,
++		filesize: 1,
++		width: 1,
++		height: 1,
++		duration: null,
++		embed: null,
++		description: null,
++		location: null,
++		tags: null,
++		metadata: null,
++		focal_point_x: null,
++		focal_point_y: null,
++		created_on: '2026-10-27T00:00:00.000Z',
++		tus_id: null,
++		tus_data: null,
++	};
++}

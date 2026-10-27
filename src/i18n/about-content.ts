@@ -11,7 +11,7 @@ const reportAboutOmission = (scope: string, key: string) =>
 export const ABOUT_OVERVIEW_SOURCE =
   '新亦源供应链总部位于广州，是专注鞋服垂直领域的云仓服务商。公司以鞋服为核心，延伸服务潮玩、美妆、箱包、IT电子、快消、医药、安防、智能家居等行业，围绕鞋服质检中心、鞋服仓配中心和商圈寄件平台“运到”构建一体化服务能力。'
 export const ABOUT_OVERVIEW_EN =
-  'Based in Guangzhou, XINYIYUAN Supply Chain focuses on warehousing, inspection, fulfilment and returns operations for apparel. Its operating scope also supports adjacent consumer categories through apparel quality control, fulfilment and smart-shipping coordination.'
+  'XINYIYUAN Supply Chain is an apparel supply-chain company based in Guangzhou, China. It provides warehousing, quality inspection, order fulfilment and returns operations for apparel brands, with smart-shipping coordination for adjacent consumer categories.'
 
 export const ABOUT_CONTENT_FALLBACK = {
   overview: `${ABOUT_OVERVIEW_SOURCE}目前合作品牌${CLAIM_TEXT.partnerBrands}、服务门店${CLAIM_TEXT.servedStores}、覆盖${CLAIM_TEXT.coveredCities}城市、管理SKU ${CLAIM_TEXT.managedSkus}。`,

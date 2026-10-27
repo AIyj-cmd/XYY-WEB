@@ -8295,3 +8295,52 @@ Post-review cleanup：Nova 发现两轮已结束 private build 仍保留隐藏�
 - 发布工具隔离模拟 **33/33** 与输入守卫 **3 组**通过（11 tracked、14 untracked 拒绝，docs/output/ignored 允许）。覆盖 delta 保留/删除、旧 release 不变、base/inventory/hash/path/symlink 拒绝、request-policy payload 拒绝且保留 base、错误 robots 内容/headers 拒绝、canary/live 回退、unit ownership 和仅重启 Web；无真实 systemctl/SSH。精确工具 SHA 及日志见 `tool-test-summary.json`，Nova 已独立审阅。
 - 启动前发现旧 Node 护栏对已归一化数组二次 normalize 导致 socket 检查绕过；原前检曾尝试 4321/8055/公网 TCP 连接，未发 HTTP payload，诊断进程已停止，原件保留。只修本任务护栏后 **150 个 stub socket 组合**与短 `/tmp/xyyr01-luna` 的真实 Chrome 空白页启动通过，再启动 full gate。护栏 SHA `5ac65f1c676bcafcfbdea2db0c690961fc25a090b449f0e6d986b0b9d7819b25`；完整 gate 记录 344 次安装、0 blocked 事件，这一计数不等于原生浏览器出网隔离证明。无真实 CMS/数据库写入、统计提交或生产变更。
 - 证据根 `output/robots/xyy-20261027-01/luna/`：`final-summary.json`、`coverage-map.json`、`final-freeze.json`、`verify-release.log/.exit`、`robots-get-summary.json`、`tool-test-summary.json`、`guard-preflight.json`、`browser-preflight.json`。仅本地验收通过；最终制品审阅和授权发布由 Nova/Sol 处理。
+
+### XYY-20261027-02 — 英文 About SEO 独立验证
+
+- **PASS**。Luna 在隔离候选 `/tmp/xyy-seo02-qa.YNOOhv`、`127.0.0.1:4528`（PID 40088）独立验证；干净基线 `/tmp/xyy-seo02-base.It8Txo`、`127.0.0.1:4527`（PID 35551）保留。候选无真实 `.env`，两服务按 Sol 要求暂留给 Nova/Sol 只读复核；未操作 4321/8055。
+- 英文 About title/OG/Twitter、唯一 H1、副标题、审核简介、首页/Cases About 内链可见性与导航、键盘 focus、视频暂停/播放、历史弹层开关均通过。1440/390/360 About 文字区及两处内链截图无明显裁切/横溢；Home/Cases 内链在 390/360 均可见、指向 `/en/about` 且无横溢；证据见 `output/seo/xyy-20261027-02/luna/screens/`。
+- 七路由 `/`、`/about`、`/cases`、`/en`、`/en/about`、`/en/cases`、`/en/contact` 对照 Sol 基线：status、canonical、hreflang、Organization 完整属性 7/7 通过；仅 `/en/about` title 按 AC 变更，其余 title 保持。中文 `/about` H1/简介主文对照相等。完整 JSON 见 `metadata-regression.json`。
+- no-JS `/en/about` 的 H1/简介可读且无横溢；`translateAboutOverview` 精确 fallback 输入返回审核英文，changed/empty 输入均返回空。定向 Vitest 2 文件 5 tests exit 0；`git diff --check` exit 0。
+- 浏览器 route guard 仅在最终 reload 阶段拦截非 loopback 请求，页面 0 console errors；Node guard 的 3 条启动 DNS bind 阻断记录保留在 `luna/guard.jsonl`。这不是主机级网络隔离证明；未运行完整 `verify`/`verify:release`，Terra 证据仅为其记录的 typecheck、lint、目标单测与 24 项 E2E。
+- 机器可读交付 `output/seo/xyy-20261027-02/luna/final-summary.json`，说明文档 `final-summary.md`。HEAD `547747700396a555ebe68f20f09e2cad824c544b`；候选与 workspace 的 12 个实现/测试路径逐字节匹配，Luna 未改实现或既有断言。
+### XYY-20261027-03 — CMS 图片编辑独立验证
+
+- **FAIL（P1）**：`app/src/interfaces/input-rich-text-html/drawers/image-drawer.vue:88` 仍传入 `VUpload :multiple="false"`。Directus `VUpload` 只有 `multiple === true` 才调用多文件 `uploadFiles(File[])`；当前 false 分支只上传首个文件，因此本地一次批量上传未实现。
+- 官方 v12.5.0 原生定向测试独立复跑：`pnpm --filter @directus/app exec vitest run .../use-image.test.ts .../luna-image-batch.test.ts`，2 files / 24 tests，exit 0。测试覆盖注入 `File[]` 的顺序、批量插入、undo/redo、取消清空和文档切换保护，但未覆盖 Drawer 的 VUpload 属性，不能抵消上述 P1。
+- 以官方 app build 产物启动 loopback `127.0.0.1:4530` 静态预览：Directus shell 可加载，但因未连接 API 在 `/admin/setup` 返回 404/Unexpected Error；未宣称真实 Studio UI、上传流程或桌面/手机交互通过。未访问真实 CMS、数据库或生产环境。
+- 证据：`output/cms-editor/xyy-20261027-03/luna/fail-batch-upload.md`、`sol/luna-app-tests.log`、`sol/luna-app-tests.exit`。待 Terra 将 Drawer 改为 `multiple=true` 并重新冻结后，需重跑批量上传与浏览器验证。
+
+#### XYY-20261027-03 — R2 浏览器与补丁独立复测
+
+- R2 fixture 已实际在 `http://127.0.0.1:4531/admin/` 打开，挂载真实 `EditorContent`、Tiptap `editorExtensions`、`useImage`、`ImageDrawer`、`ImageBubbleMenu` 与 `VUpload`；Axios 仅替换为确定性内存 mock，文件为虚构 SVG，无 CMS/DB/外网请求。R2 live DOM 确认 `<input type=file multiple accept="image/*">`。
+- 桌面长文末行真实点击后，contextual image button 通过实际 pointer click 打开真实 Drawer；实际 file chooser 一次选入 `first.svg`、`second.svg`，确认列表顺序精确为 `1. first.svg`、`2. second.svg`。保存后的 ProseMirror HTML 保留末行文字并按插入顺序含两张图；一次 Ctrl+Z 变为 0 图，Ctrl+Y 恢复 2 图。证据 `luna/page-r2-bubble-upload3.yml`、`luna/page-r2-final-line.yml`。
+- 390x844 实测 `document.documentElement.scrollWidth - innerWidth = 0`、body 横溢 0；点击底部末行后 contextual button 仍在视口内，截图 `luna/mobile-r2.png`。但键盘可用性失败：Tab 聚焦到 bubble 外层 `div[tabindex=0]`，Enter/Space 均未打开 Drawer；嵌套按钮虽有 `aria-label="wysiwyg_options.image"`，不能把该场景宣称 PASS。
+- 结果 **FAIL（键盘交互）**，不是 R1 多选失败：R2 `multiple=true` 的实际上传与批量插入已通过；R1 pointer-hit 失败原件仍保留，R2 pointer 已成功。机器结果 `luna/browser-r2-fixture-result.json`。
+- 独立补丁探针：从干净归档 apply exit 0；对目标源注入错误 preimage 后 apply 拒绝并报告 `preimage mismatch`，前后源码未被错误补丁改写。证据 `luna/apply-results.txt`、`luna/apply-clean.log`、`luna/apply-wrong-hash.log`。未执行生产 CMS/数据库/部署/Git 操作。
+
+#### XYY-20261027-03 — R3 最终浏览器复测与独立回归
+
+- R3 SHA `ad2598ef5d4294f7e22f68055776cf2d2c44f9d1f7da8e923c249f6e85ee18c3` 的真实 fixture 复测：标准具名 `button[aria-label="wysiwyg_options.image"]` 中心 click、Tab→Enter、Tab→Space 均打开 Drawer；wrapper `tabIndex=-1`，焦点落在真实 button。证据 `luna/r3-standard-button-click.yml`、`r3-tab-enter.yml`、`r3-tab-space.yml`。
+- 实际多选 PNG/JPEG（`fixture-batch-list.png` 与系统 JPEG 测试字节）上传并保存，HTML 按顺序含 `.png`、`.jpeg` 同源 asset URL；Ctrl+Z 一次移除两图，Ctrl+Y 恢复两图。单图编辑 alt/caption/320×180 后序列化为 `figure/figcaption`，取消未保存 alt 后旧值保留。证据 `luna/r3-raster-confirmation.yml`、`r3-single-edit-saved.yml`、`r3-single-edit-open.yml`。
+- 1440×1000 与 390×844 均横溢 0，底部末行附近 contextual button 可见；截图 `luna/r3-desktop-1440.png`、`r3-mobile-390.png`。`editor.setEditable(false)` 时打开入口被门控，Drawer 不出现。
+- 失败上传 mock 两文件均抛错，0 图插入；错误在 Playwright console 可见，但最小 fixture 未挂载通知 host，未将其宣称为“可见 UI 提示”。图库实际加载真实 `DrawerFiles`，两条长文件名记录多选 UUID 已进入 `TabularWrapper selection=[1111...,2222...]`；点击图库 Save 后嵌套 Drawer 卸载触发 Vue runtime `emitsOptions`、`unmountComponent type`、`remove parentNode` 异常，最终图库插入因此 **PARTIAL/FAIL**，需 Sol 修复 fixture 后复验。精确复现、PID、stack 见 `luna/r3-coverage.json` 与 `.playwright-cli/console-2026-10-27T08-16-52-908Z.log`。
+- 主站 `npx vitest run tests/unit/news-rich-text.test.ts`：1 file / 11 tests exit 0。Directus 原生定向回归：8 files / 184 tests exit 0，日志 `luna/native-r3-focused.log`。全目录 native 尝试因 happy-dom 的 `https://example.com/embed` 外部 fetch 挂起而中止，保留 `native-input-rich-text-html-r3.log`，没有把该命令称通过。
+- 当前结果 **PARTIAL_FAIL**：业务实现的 R3 键盘、批量 raster、单图属性、光标/撤销、门控与桌面/移动布局均有通过证据；剩余门禁是 Sol 修复 fixture 的真实 `/assets/<fixture-id>.png/jpeg` 字节响应并断言 `naturalWidth>0`、通知 host 可见失败、图库 nested Drawer runtime 错误后再独立复测。Luna 未修改实现源码。
+
+#### XYY-20261027-03 — Sol fixture 修复后的最终独立复测
+
+- 关闭旧 Playwright default session 后重新导航 `http://127.0.0.1:4531/admin/`；使用新浏览器 PID 90785。Sol fixture 已加入官方 `#menu-outlet`、NotificationsGroup/Dialogs、原生 directives/theme 及真实 PNG/JPEG middleware。图库流程重新通过：Open → `folder_open` → 表头 select-all（两条长文件名记录）→ 图库 Save → 外层 Save；无 runtime error，两个图片均 `complete=true`、`naturalWidth=32`、`naturalHeight=24`，且插入在末行光标之后，顺序为 Gallery first PNG → Gallery second JPEG。证据 `luna/r3-final-gallery-open.yml`、`r3-final-gallery-selected.yml`、`r3-final-gallery-inserted.yml`、`r3-final-gallery-cursor-order.yml`。
+- 1440×1000 与 390×844 更新截图均横溢 0，两个真实解码图片保持 32×24，contextual button 在底部行附近可见：`luna/r3-final-desktop-gallery.png`、`luna/r3-final-mobile-gallery.png`。
+- 截图语义修正：`r3-final-desktop-gallery.png` 与 `r3-final-mobile-gallery.png` 只证明 toolbar 位置/横溢，不证明插入图已在视口内。重新执行真实图库多选→图库 Save→外层 Save 后，另存 `luna/r3-gallery-inserted-1440.png`；画面同时包含 `Final insertion line.` 与两张已解码图片。DOM 断言为两图 `complete=true`、`naturalWidth=32`、`naturalHeight=24`，证据 `r3-evidence-gallery-inserted.yml`。
+- 失败上传重新实测：两个 mock 上传均失败，NotificationsGroup 显示两条 `[UNKNOWN] fixture upload failure: ...`，Drawer 保持打开且编辑器 0 图插入。证据 `luna/r3-final-upload-failure-visible.yml`。
+- 综合结果 **PASS_LOCAL**。覆盖表 `luna/r3-coverage.json` 已更新：标准 button click、Tab/Enter/Space、真实本地/图库批量、PNG/JPEG 解码、光标顺序、undo/redo、单图属性/figure、取消、只读门控、失败提示、1440/390 均有证据。Luna 未修改产品实现。
+- Remaining risks：完整目标目录 Vitest 仍因 happy-dom 外部 `https://example.com/embed` 测试等待而未完成；8 个直接相关文件 184 tests exit 0，主站 `news-rich-text` 11 tests exit 0。浏览器 raw/comparison/normalization 页面模式未单独打开，原生回归已覆盖相应测试。
+
+#### XYY-20261027-03 — R4 文档身份/迟到会话独立复测
+
+- **PASS_LOCAL**。R4 四个冻结源/测试哈希均与 Sol 提供值精确一致：`input-rich-text-html.vue` `5c60fe2f724b39b21a1e24440faf2b0e8749d13600ed531b050f6bbd177005e9`、`use-image.ts` `5a8b665f3919d2df0d9244d795b1ffdfe8320b8305d68fddecee82182a2046cd`、`use-image.test.ts` `efcaa8692a74b38667a4f7d15d20e5b4a29fe265917b479d2785495c98c473a1`、`document-identity.test.ts` `f578ea42ab309e5e16ad1c26cf920e7bf7d6db50702035827038ad0fc64378db`。未修改实现或 Terra 测试文件。
+- 官方 app cwd 实际命令：`pnpm --filter @directus/app exec vitest run app/src/interfaces/input-rich-text-html/document-identity.test.ts app/src/interfaces/input-rich-text-html/composables/use-image.test.ts app/src/interfaces/input-rich-text-html/editable-toggle.test.ts app/src/interfaces/input-rich-text-html/value-sync.test.ts app/src/interfaces/input-rich-text-html/dirty-on-click.test.ts app/src/interfaces/input-rich-text-html/undo-history.test.ts`，exit **0**，6 files / **33 tests passed**，耗时149.17s。日志/退出码：`output/cms-editor/xyy-20261027-03/luna/native-r4-focused.log`、`native-r4-focused.exit`。
+- 实际身份覆盖：挂载 Interface 的 `collection=news`、数字 `primaryKey=1`、`version={id:'+', key:'draft-one', type:'local'}`；同身份新 version 对象不关闭抽屉。相同 HTML 切换 primary key、collection 或 draft key 时清空旧选择并关闭；旧 drawer 的迟到 select/save 被拒绝。composable 反例保持相同 HTML、将 `news|number:1|main` 切到 `news|number:2|main` 后，迟到事件未插入。相邻回归覆盖图像属性/figure/caption/link、编辑状态、外部 value/null 同步、dirty-on-click 与 undo history。
+- 追加独立实际 Interface 测试：`luna-r4-interface-normal-path.test.ts`，修正无效的 version type `remote` 为 Directus 合法值 `global` 后最终单文件 exit **0**，1 file / **2 tests passed**（首次日志保留）。验证 `primaryKey` number→string、version id/type 变化均关闭并清空；旧 session 的迟到 cancel 不关闭新 drawer；带真实身份 props 选两张 File 后经 Interface save 真实 emit 含两图 HTML。随后模拟 parent 将 emitted HTML 与 `{id:'+', key:'draft-two', type:'local'}` 新 draft props 回传，正文/两图保持，editor undo 一次移除两图、redo 恢复两图。
+- 机器结果：`output/cms-editor/xyy-20261027-03/luna/r4-coverage.json`。本轮未重复 R3 桌面/手机/图库视觉流程；未访问真实 CMS、数据库、API 或生产环境。完整目标目录仍不宣称通过，因历史 happy-dom `https://example.com/embed` 外部等待；本轮 focused 命令自身无外部请求并已通过。自动草稿仅以真实 Interface version props（`id='+'`、key/type 身份）覆盖，未做认证 Studio/API 草稿保存。

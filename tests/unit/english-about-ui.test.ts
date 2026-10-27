@@ -9,6 +9,8 @@ describe('English About UI copy', () => {
     const copy = aboutUi('en')
 
     expect(copy.hero).toMatchObject({
+      heading: 'About XINYIYUAN Supply Chain',
+      subtitle: 'Every brand deserves professional fulfilment.',
       pauseVideo: 'Pause video',
       playVideo: 'Play video',
       unmuteVideo: 'Turn sound on',

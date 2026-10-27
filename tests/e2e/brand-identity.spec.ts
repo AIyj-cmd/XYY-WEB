@@ -41,7 +41,7 @@ const pages = [
     lang: 'en',
     brandSelector: '.about-introduction__brand',
     brand: 'XINYIYUAN SUPPLY CHAIN',
-    title: /XINYIYUAN/,
+    title: 'About XINYIYUAN Supply Chain | Apparel Fulfilment in China',
     chinese: false,
   },
 ]
@@ -68,6 +68,13 @@ test.describe('brand identity pages', () => {
         const brand = page.locator(target.brandSelector)
         await expect(brand).toHaveText(target.brand)
         await expect(brand).toBeVisible()
+        if (target.name === 'about-en') {
+          await expect(page.locator('h1')).toHaveCount(1)
+          await expect(page.locator('h1')).toHaveText('About XINYIYUAN Supply Chain')
+          await expect(page.locator('.about-introduction__subtitle')).toHaveText(
+            'Every brand deserves professional fulfilment.'
+          )
+        }
 
         const metadata = await schemas(page)
         const organizations = metadata.filter((item) => item['@type'] === 'Organization')

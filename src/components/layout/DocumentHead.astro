@@ -28,7 +28,9 @@ const {
 } = Astro.props
 const fullTitle =
   locale === 'en'
-    ? `${title} | XINYIYUAN Supply Chain`
+    ? title.includes('XINYIYUAN Supply Chain')
+      ? title
+      : `${title} | XINYIYUAN Supply Chain`
     : title.includes('新亦源')
       ? title
       : `${title} - ${BRAND.name}`

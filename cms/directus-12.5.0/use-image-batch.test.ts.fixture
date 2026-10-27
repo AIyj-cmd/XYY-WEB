@@ -1,0 +1,101 @@
+import type { File, SettingsStorageAssetPreset } from '@directus/types';
+import { Editor } from '@tiptap/vue-3';
+import { afterEach, expect, test } from 'vitest';
+import { ref, shallowRef } from 'vue';
+import { useImage } from '@/interfaces/input-rich-text-html/composables/use-image';
+import { editorExtensions } from '@/interfaces/input-rich-text-html/extensions';
+
+const editors: Editor[] = [];
+
+afterEach(() => {
+	while (editors.length) editors.pop()!.destroy();
+});
+
+function file(id: string, title: string): File {
+	return {
+		id,
+		storage: 'local',
+		filename_disk: `${id}.jpg`,
+		filename_download: `${id}.jpg`,
+		title,
+		type: 'image/jpeg',
+		folder: null,
+		uploaded_by: 'user',
+		uploaded_on: '2026-10-27T00:00:00.000Z',
+		modified_by: null,
+		modified_on: '2026-10-27T00:00:00.000Z',
+		charset: null,
+		filesize: 1,
+		width: 100,
+		height: 80,
+		duration: null,
+		embed: null,
+		description: null,
+		location: null,
+		tags: null,
+		metadata: null,
+		focal_point_x: null,
+		focal_point_y: null,
+		created_on: '2026-10-27T00:00:00.000Z',
+		tus_id: null,
+		tus_data: null,
+	};
+}
+
+function setup(content = '<p>Before</p>') {
+	const editor = shallowRef(new Editor({ extensions: editorExtensions, content }));
+	editor.value.mount(document.body);
+	editors.push(editor.value);
+	const usable = useImage(editor, ref(''), {
+		storageAssetTransform: ref('all'),
+		storageAssetPresets: ref<SettingsStorageAssetPreset[]>([]),
+	});
+	return { editor, ...usable };
+}
+
+test('inserts a batch in selected order as one independent undo step', () => {
+	const { editor, openImageDrawer, onImageSelect, saveImage } = setup();
+	editor.value.chain().focus('end').insertContent(' typed').run();
+
+	openImageDrawer();
+	onImageSelect([file('first', 'First'), file('second', 'Second')]);
+	saveImage();
+
+	const inserted = editor.value.getHTML();
+	expect(inserted).toContain('Before typed');
+	expect(inserted.indexOf('first.jpg')).toBeLessThan(inserted.indexOf('second.jpg'));
+
+	editor.value.commands.undo();
+	expect(editor.value.getHTML()).toContain('Before typed');
+	expect(editor.value.getHTML()).not.toContain('first.jpg');
+	expect(editor.value.getHTML()).not.toContain('second.jpg');
+
+	editor.value.commands.redo();
+	expect(editor.value.getHTML().indexOf('first.jpg')).toBeLessThan(editor.value.getHTML().indexOf('second.jpg'));
+});
+
+test('cancelling clears the pending batch before the drawer is reopened', () => {
+	const { imageSelections, openImageDrawer, onImageSelect, closeImageDrawer } = setup();
+	openImageDrawer();
+	onImageSelect([file('first', 'First'), file('second', 'Second')]);
+	expect(imageSelections.value).toHaveLength(2);
+
+	closeImageDrawer();
+	openImageDrawer();
+	expect(imageSelections.value).toEqual([]);
+});
+
+test('refuses a delayed batch after the document changes or editing is disabled', () => {
+	const { editor, openImageDrawer, onImageSelect, saveImage } = setup();
+	openImageDrawer();
+	onImageSelect([file('first', 'First'), file('second', 'Second')]);
+	editor.value.commands.setContent('<p>Replacement</p>');
+	saveImage();
+	expect(editor.value.getHTML()).toBe('<p>Replacement</p>');
+
+	openImageDrawer();
+	onImageSelect([file('first', 'First'), file('second', 'Second')]);
+	editor.value.setEditable(false);
+	saveImage();
+	expect(editor.value.getHTML()).toBe('<p>Replacement</p>');
+});

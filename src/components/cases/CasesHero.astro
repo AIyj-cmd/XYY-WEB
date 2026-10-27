@@ -35,6 +35,25 @@ const en = locale === 'en'
       <a class="cases-hero__secondary" href={en ? '/en/contact' : '/contact'}
         >{en ? 'Discuss a relevant case' : '预约案例分享'} <span aria-hidden="true">→</span></a
       >
+      {
+        en && (
+          <a class="cases-hero__about" href="/en/about">
+            About XINYIYUAN Supply Chain
+          </a>
+        )
+      }
     </div>
   </div>
 </section>
+
+<style>
+  .cases-hero__about {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .cases-hero__about:focus-visible {
+    outline: 0.1875rem solid #fff;
+    outline-offset: 0.25rem;
+  }
+</style>

@@ -4,6 +4,8 @@ const en = {
   hero: {
     eyebrow: 'ABOUT US',
     brand: 'XINYIYUAN SUPPLY CHAIN',
+    heading: 'About XINYIYUAN Supply Chain',
+    subtitle: 'Every brand deserves professional fulfilment.',
     titleLines: ['Every brand', 'deserves', 'professional', 'fulfilment.'],
     overviewHeading: 'ABOUT XINYIYUAN',
     homeAria: 'XINYIYUAN Supply Chain home',
@@ -109,6 +111,8 @@ const zhCN = {
   hero: {
     eyebrow: '关于我们',
     brand: '新亦源供应链 · XINYIYUAN',
+    heading: '',
+    subtitle: '',
     titleLines: ['让每个品牌', '都有专业的', '出货能力'],
     overviewHeading: '关于新亦源',
     homeAria: '新亦源供应链首页',
