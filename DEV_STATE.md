@@ -9,7 +9,7 @@
 - 本轮隔离完整 `verify:release` 通过：789 类型文件零错误/警告、162 文件1229单测、431 E2E通过/17既有条件跳过、formal6及最终构建。PTY 未独立保留完整 stdout/数值退出字段；本次 capacity artifact 仅在子命令 exit0 后生成，Nova 结合报告独立确认成功。另对精确提交树执行 `npm run verify` 明确 exit0，正式 origin 构建 exit0。
 - 生产发布工具经 Terra → Luna → Nova 迭代验证。首次真实 CMS check 因工具遗漏原生 `img/directus-white.png` 拒绝，未切换服务；R7 仅允许该精确路径并强制新旧静态文件一致，真实402文件与回退独测通过，Nova 批准有界恢复后 install/check/Web apply/CMS apply 均 exit0。主站1059文件、CMS完整集合、包版本/权限与 web.env 哈希回读通过；公网15项 GET、准确版本、About标题/H1/内链、robots、CMS入口/资源及健康检查通过。
 - Nginx PID60141保持。通知 worker 在发布同期发生1次失败后自动重启，当前 active；没有由本次工具显式重启该 unit，也未修改通知代码/配置或设置，不能宣称其 PID 保持不变。首次发布后复用 inventory 预检脚本仍断言旧 release，属于检查夹具错误；保留失败证据并改为新 release 后只读重验通过。
-- Luna 独立生产只读验收 PASS：1440/390 两端 About 无横溢，Home/Cases 链接可达，Admin 新入口脚本加载且哈希匹配、无 pageerror；未认证 translations GET403 已记录，登录页初始化正常。GitHub CI40491661349 已完成完整发布测试，性能报告步骤仍在运行，尚不宣称整个 CI 成功。未执行真实 CMS 图片上传/文章保存、数据库/Schema、权限、DNS/TLS/Nginx或环境配置写入，不保证 Google 抓取时点或排名。合同与证据：`docs/plans/xyy-20261027-04-github-release.md`、`output/release/xyy-20261027-04/`。
+- Luna 独立生产只读验收 PASS：1440/390 两端 About 无横溢，Home/Cases 链接可达，Admin 新入口脚本加载且哈希匹配、无 pageerror；未认证 translations GET403 已记录，登录页初始化正常。GitHub 应用 CI40491661349 最终为 completed/success，完整发布测试及性能报告均已通过；该运行对应已部署应用 cd63d08，后续仅文档记录提交使用 [skip ci]。未执行真实 CMS 图片上传/文章保存、数据库/Schema、权限、DNS/TLS/Nginx或环境配置写入，不保证 Google 抓取时点或排名。合同与证据：`docs/plans/xyy-20261027-04-github-release.md`、`output/release/xyy-20261027-04/`。
 
 ## CMS 文章图片编辑（2026-10-27，本地验收记录；已由 Task04 部署）
 

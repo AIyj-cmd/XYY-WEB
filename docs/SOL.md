@@ -3401,3 +3401,5 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Luna 独立生产只读验收 PASS（1440/390 无横溢，元数据/内链正确，Admin新entry实际load200且hash一致，pageerrors为空）；analytics、非GET及auth-refresh均被主动阻止，未认证translations403如实保留且登录初始化正常；GitHubCI40491661349完整发布检查已成功、Lighthouse步骤仍运行，实际状态以本轮最终回读为准。真实CMS编辑/保存、DB/Schema/权限及基础设施配置均未操作。Sol已审阅线上About桌面/手机与Admin登录截图；完整发布过程、失败和恢复批准、hash、回执在output/release/xyy-20261027-04/，不把本地mock上传当生产写入验证。
 
 - Sol 最终验收：Luna production-readonly PASS，Nova `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`，无未解决上线阻断，应用 cd63d08 与 CMS 补丁已部署。通知 worker 自动恢复观察、未认证 translations403、真实CMS写入/通知投递未验证及CI性能步骤尚运行均如实保留。本轮收尾仅统一五份状态/角色记录格式并按要求重新执行 verify 后提交/推送；应用不再变更，文档提交使用 `[skip ci]` 避免重复整套应用检查。
+
+- 最终 GitHub CI 回读：应用 cd63d08 对应 run40491661349 已 completed/success，完整发布检查和 Lighthouse 性能报告完成。证据 sol/github-ci-final.json；原先“性能步骤运行中”为当时快照，现由此最终结果覆盖。收尾只更新 DEV_STATE 与本日志的 CI 事实，应用与生产不再变更。
