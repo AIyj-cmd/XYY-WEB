@@ -3020,3 +3020,47 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 
 - 本地只读核对 Directus 12.5.0 API 服务路径：启用 `SERVE_APP` 时 API 以 `require.resolve('@directus/app')` 读取 `dist/index.html`，并以其父目录作为 `/admin` 静态根；HTML 为 no-cache，静态资源为一年 immutable。冻结 App `18.1.0` dist 为402文件、21,686,178 bytes，index SHA-256 `76ccef4afab04ad3228b6c80e30fb4d0f256c4b68d74db7692984651591c80a2`；Task03 R4 patch SHA-256 保持 `52a7bbb8ba1cefe069e8999044d1a6ac258ed36b1e5908d80b80c5f495e0af90`。
 - 因此仅在生产实际 Core/App 均精确匹配、安装包解析路径和完整现有 hash 清单已由 Sol 只读核实的前提下，完整同版本 `dist` 的并列暂存与原子引用切换可不升级 Core、不写 schema/权限/内容；旧 dist 必须保留以回退。未假定生产路径、symlink、容器、压缩侧车或代理缓存，也未执行远程或 CMS/数据库操作。细节及所需远程只读事实见本任务 Terra discovery 文件。
+
+### XYY-20261027-04 — 本地 CMS 与网站发布工具
+
+- 完成并冻结本任务 `terra/cms-app-switch.py`（SHA-256 `a2bf8a6141947fb2c8a3a9afc50326da5c9f65fcf99d03763d550c3497232c90`）：严格绑定 Task03 manifest 八项 postimage、补丁、候选 402 文件清单、live 完整基线与安装包 Core/App 精确哈希；仅新增候选 assets，拒绝同路径差异，原子切换 index 后只重启 `xyy-directus`，要求 loopback ping、admin no-cache 和 HTML 引用资源完整。失败会恢复旧 index 并重启同一 unit；已添加的候选 assets 仅在完整精确哈希匹配时允许续跑。
+- 完成网站 pinned-base 工具 `terra/web-pinned-release.py`（SHA-256 `b4ce9b664b71708f3eacf2f272049ba598cfc7e9db1b047c781eb9562c4b3f16`）及精确 Task02 源/test、CMS/文档 allowlist。工具要求输入 base/git SHA、环境文件 SHA、完整基线、完整 target inventory 和明确 dist 删除清单；克隆旧 release、仅替换 dist/manifest，在 127.0.0.1:50034 canary 验证后原子切换 current、只重启 `xyy-web`，失败恢复旧指针。smoke 检查精确 version、英文 About title/H1/链接、robots 两组 cms-assets Allow 与原 GEO 属性。
+- 本地 stub PASS：`python3 terra/test_cms_app_switch.py` 为 5 tests，覆盖成功、基线漂移拒绝、候选篡改拒绝、smoke 回滚和受限续跑；`python3 terra/test_web_pinned_release.py` 为 2 tests，覆盖计划/check/apply 的完整 target 及 active smoke 回滚。两工具均已 `py_compile` 通过。未执行远程、凭据、CMS/数据库/生产写入或部署；独立 Luna/Nova 验证仍适用。
+
+#### XYY-20261027-04 R2 — Luna 工具反例返工
+
+- Luna R1 独测的 rollback precheck、CMS 部分新增资产续跑、Web dirty-source/allowlist 和真实 release 布局反例均已按最小范围修复。CMS rollback 现在先按 APPLIED receipt、候选 index、完整受管 asset 集与备份哈希验证；恢复后重启并带有限等待读取旧 admin HTML/引用 asset。成功 smoke 也要求 `/admin` 返回候选 index 精确字节，逐项 HTTP GET 其引用 asset 并核对哈希。基线检查允许候选新增 assets 的任意已完成精确子集，拒绝未知文件或哈希漂移。
+- Web 的 `plan` 已与远端状态分离：本地干净 Git source-root、冻结 base inventory、candidate dist/manifest 即可生成 target/deletions，不需 current 或 .env；远端 check/apply/rollback 才检查 current/env。受管清单验证仅覆盖 manifest 路径和完整 dist 文件集，不递归拒绝 `.env` symlink、node_modules 或历史 receipt；新 release 以 `cp -a --reflink=auto` 克隆后仅替换 dist/manifest，保留非受管布局，候选新文件按旧 release 的 owner/group 与可读目录/文件模式写入。远端无 source checkout 时需审核 source proof；工具不自行拉取 Git。
+- source gate 增加 HEAD 精确匹配、受管 build input 的 tracked/untracked clean 检查；allowlist 已加入冻结的 `english-acceptance-routes.spec.ts`。Web rollback 在 normal base gate 前按 receipt/current target/base inventory 验证后恢复；canary/live smoke 均有限 ready 等待、激活前重核 current/env CAS，失败恢复不吞错误。真实远端 source-proof 走 `systemd-run --uid/--gid xyy-web` canary；本地 stub 保留 argv 测试路径。
+- 自测：CMS stub 6 tests PASS（含实际 apply→rollback 和两项候选新增资产中任意子集）；Web stub 2 tests PASS（含 apply→rollback），两工具 `py_compile` 与 `git diff --check` PASS。复跑 Luna 原始独测脚本当前为 4 PASS/2 FAIL：两项旧 R1 fixture 缺少现已强制的 backup hash/可达旧 smoke，且 Web fixture 以当前脏源码根执行 plan；不是通过结论，待 Luna 用清洁 worktree 和完整 receipt 复测。未执行远程、生产、CMS/数据库写入或部署。
+
+#### XYY-20261027-04 R3 — 权限继承与 Directus 原生 admin HTML 契约
+
+- Luna R2 的唯一 Web 权限失败已修复：新 release 不再把整棵 dist 强制为 0750/0640。候选中与旧 dist 同路径的目录/文件精确继承原 mode、uid、gid；真正新增目录继承最近旧父目录，新增文件继承该父内旧 sibling 文件，若不存在 sibling 则只取父目录 read/write 位及 owner/group。旧 release 从未被改动；本地 R3 以旧 dist 0700/文件0600 验证新 dist 和新文件仍为0700/0600。
+- Sol 指出的 Directus `api/src/app.ts` 原生渲染转换也已纳入 CMS smoke：候选 index 的 `<base />` 精确渲染为 `<base href="/admin/" />`，空 directus head/body embed marker 被移除；HTTP admin body 与这一精确 native 输出比较，不能退化为 title 检查。相对 `./assets` URL 用 `/admin/` 作为解析基准，并实际 GET/哈希校验资源。新增原生转换 stub 覆盖。
+- 自测：CMS writer 7 tests PASS；Web writer 3 tests PASS；`py_compile`、`git diff --check` PASS；复跑 Luna R2 独测 `independent_r2_test.py` 为9/9 PASS。未执行远程、生产、CMS/数据库写入或部署；仍待 Luna 正式复测与 Nova 审阅。
+
+#### XYY-20261027-04 R4 — 收据保护与本地 archive stager
+
+- CMS/Web 的 APPLIED receipt 写入均移动到激活/切换保护区；receipt 写失败将走既有旧版本恢复逻辑并使恢复失败显式可见。CMS 自动恢复新增 native old HTML smoke；Web 显式和自动回退采用 old version+healthz probe，不再要求旧 About 满足新 SEO title/links。远端 systemd canary Node 加载已核对 hash 的 web.env（`--env-file`），同时保留 PORT/HOST 覆盖。
+- 新增本地 `stage-release.py` 和 5 项 fixture tests：绑定 archive SHA/大小，拒绝坏哈希、traversal、symlink、脏 base、既有 stage；安全解包到新0700目录，读取 archive 内 base inventory、仅核验 managed files 和 exact dist 集合，保留 base 之外 `.env`/依赖/旧回执；复制旧 dist 后只应用审阅 deletions/delta，完整核验 web target、CMS 402 candidate 和 source postimage。无指针切换、重启或远端调用。
+- R4 工具变更后原 archive binding 已失效，stream upload wrapper 依赖 Sol 刷新的 archive binding 后再冻结；未上传或执行 archive。CMS/Web writer tests、stager tests、`py_compile` 与 `git diff --check` 当前通过；未执行远程、生产、CMS/数据库写入或部署。
+- Nova 复核发现 Web APPLIED receipt 曾仍位于 inner rollback protection 之外；已在同一 Task R4 立刻移入 current 已切换后的 restart/ready try。新增实际 receipt 目标目录导致 atomic replace 失败的回归，确认非零、旧 current 恢复及 old version/healthz probe；Web writer 现为4项通过。此修复再次使待传 archive binding 失效，未创建/执行 transport。
+
+#### XYY-20261027-04 R5 — archive stream 与 stage 解包清理
+
+- Sol 冻结 R5 `archive-binding.json` 后，新增 `terra/stream-upload.py`。它精确绑定 Task、R5、Git SHA、archive 路径、`46cf6b6180245de33b5204b901b70bfded864c0db34af207c7877147bd0b7517`、8,233,777 bytes、固定上传与 staging 路径；archive 以 `O_NOFOLLOW` 打开并在已打开 FD 上核对普通文件/链接数/大小/哈希。复用审核过的凭据 wrapper，精确钉住 wrapper 属性与 SHA、固定 SSH host/user/options、FIFO auth FD；接收端仅 O_EXCL/O_NOFOLLOW 写入 archive 并复核主机、用户、大小、哈希，绝不执行上传内容。`--dry-run` 做全部本地 pin 验证并输出 `executed:false`，不建立网络连接；非默认 binding 仅允许 dry-run 以支持拒绝测试。
+- 新增 fixture 强制 `extract()` 失败，确认不存在残留 stage；原 5 个 staging 成功/坏 SHA/traversal/symlink/dirty base-existing stage 边界均保持。其后的 R6 修正了 create/extract 清理边界的竞态问题。
+- Terra 自测：`python3 -m py_compile terra/stage-release.py terra/stream-upload.py`、`python3 terra/test_stage_release.py` 为 6 tests PASS、`python3 terra/stream-upload.py --dry-run` 为 PASS 且 `executed:false`，`--dry-run --binding AGENTS.md` 非零拒绝；未执行非 dry-run、SSH、上传、远程/生产/CMS/数据库写入或部署。最终独立 Luna/Nova gate 仍由 Sol 调度。
+
+#### XYY-20261027-04 R6 — stage 创建竞态与 stream 半成品清理
+
+- Stager 的 unsafe archive member 验证与 `stage.mkdir()` 均在 cleanup `try` 外：验证失败不会尝试删除尚未创建的 stage，mkdir 竞态失败也不会删除后来者目录；仅本次成功创建目录后，extract 或后续步骤异常才递归清理。新增 mkdir race fixture，确认对方已建立的 stage 保留；extract failure fixture 仍确认本次目录被移除。
+- Stream receiver 在 `O_EXCL|O_NOFOLLOW` 成功创建且记录 inode 后，短流、超过大小或最终 SHA/大小不匹配会只 unlink 仍为该 inode 的新文件后报错。若目标上传文件原已存在，`O_EXCL` 在 cleanup 区域前失败，原文件绝不被删除。新增 3 项本地 receiver fixture 覆盖短流清理、坏哈希清理、既有 target 保留；fixture 仅替换 host/ancestor guard 以便临时目录执行，保留原 O_EXCL 与接收逻辑。
+- Terra 自测：`python3 -m py_compile`（stager/stream/两组 tests）PASS；`test_stage_release.py` 7 tests PASS；`test_stream_upload.py` 3 tests PASS；stream `--dry-run` 仍 PASS 并输出 `executed:false`，错误 binding dry-run 非零拒绝。没有执行非 dry-run、SSH、上传、远程/生产/CMS/数据库写入或部署；仍待 Luna/Nova 独立 gate。
+
+#### XYY-20261027-04 R7 — Directus 原生图片候选路径
+
+- Sol 的正式 CMS `check` 在未切换前拒绝 `candidate_paths`；本地复核冻结 402-file candidate 确有原生 `img/directus-white.png`（14,915 bytes，SHA-256 `d966a8e05a1c4057254d862093267a8a53d1bc83a64e5d4c9189e1171bd4c501`），且其与冻结 base 相同。仅在 CMS tool 放行该精确路径；路径规则仍只允许 `index.html`、`favicon.ico`、该单一 image 及 `assets/*`，不放行任何其他 `img/` 项或非 index 静态文件。
+- `check`/`apply` 在 live baseline 校验后，额外要求 candidate、base 与 live 的 favicon 和该原生 image 记录（path/bytes/SHA-256）完全相等。existing asset-add 的逻辑因此继续只处理 `assets/*`，而原生 image 只会做同 hash collision 验证并跳过复制。新增 writer 真实 402 candidate manifest 直接验证与 candidate image 改字节拒绝；未改变 Web/stager/stream/archive/source 包，也未运行远程 check/apply。
+- Terra 自测：CMS tool/test `py_compile` PASS；`python3 terra/test_cms_app_switch.py` 9 tests PASS（既有 apply/rollback/smoke/baseline 回归与新增完整 402、changed native image）。独立 Luna/Nova 复测仍由 Sol 调度。

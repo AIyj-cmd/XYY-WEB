@@ -2,13 +2,16 @@
 
 更新时间：2026-10-27
 
-## GitHub 同步与正式发布（2026-10-27，进行中）
+## GitHub 同步与正式发布（2026-10-27，已部署）
 
-- `XYY-20261027-04`：用户已明确授权将 Task02 英文关于页优化和 Task03 CMS 图片编辑改造推送 GitHub、同步本地 Git 后部署到 `56xyy.com` / `8.138.148.179`。当前为发布检查阶段，不能将下方本地候选状态当作已上线；数据库、真实内容、权限与基础设施配置不在此次范围。
-- 实时 fetch 确认本地 `main` / HEAD `547747700396a555ebe68f20f09e2cad824c544b` 比 `origin/main` 超前5个提交、落后0个，无分叉。正式网站仍为 `20261027T011010Z-083b76f`，1059个发布文件与记录清单一致；CMS为 Core12.5.0 / App18.1.0，402个静态文件已取得只读基线。
-- Luna 正在无真实 .env 的隔离副本执行完整发布门禁；Terra 准备限定网站/CMS制品切换与回退工具，远程尚未写入。合同 `docs/plans/xyy-20261027-04-github-release.md`，证据 `output/release/xyy-20261027-04/`。此前 Task02/03 的产品代码与补丁保持。
+- `XYY-20261027-04`：DEPLOYED_ACCEPTED。Luna 生产只读 PASS、Nova `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`、Sol 已验收。按用户明确授权，将 Task02 英文关于页优化和 Task03 CMS 图片编辑改造提交并推送到 `AIyj-cmd/XYY-WEB/main`。应用提交 `cd63d08be456040b8c4a67d6ab25fd0b6da26a37`，tree `932bdb0d040eca681cfc3efc40da732e94eab58f`；推送后 fetch 确认本地与 origin/main 一致、ahead/behind 0/0。后续仅补录本次发布记录，应用身份保持 cd63d08。
+- 正式网站已切换到 `20261027T105026Z-cd63d08`；Directus Core12.5.0 / App18.1.0 版本保持，原生 App 已部署 Task03 的批量上传、图库多选插入、光标旁图片入口。新 index SHA `76ccef4afab04ad3228b6c80e30fb4d0f256c4b68d74db7692984651591c80a2`；402 个候选文件及 213 个保留旧资源组成 615 文件集合，旧缓存资源仍可读取。旧网站 release 与 CMS index 备份保留。
+- 本轮隔离完整 `verify:release` 通过：789 类型文件零错误/警告、162 文件1229单测、431 E2E通过/17既有条件跳过、formal6及最终构建。PTY 未独立保留完整 stdout/数值退出字段；本次 capacity artifact 仅在子命令 exit0 后生成，Nova 结合报告独立确认成功。另对精确提交树执行 `npm run verify` 明确 exit0，正式 origin 构建 exit0。
+- 生产发布工具经 Terra → Luna → Nova 迭代验证。首次真实 CMS check 因工具遗漏原生 `img/directus-white.png` 拒绝，未切换服务；R7 仅允许该精确路径并强制新旧静态文件一致，真实402文件与回退独测通过，Nova 批准有界恢复后 install/check/Web apply/CMS apply 均 exit0。主站1059文件、CMS完整集合、包版本/权限与 web.env 哈希回读通过；公网15项 GET、准确版本、About标题/H1/内链、robots、CMS入口/资源及健康检查通过。
+- Nginx PID60141保持。通知 worker 在发布同期发生1次失败后自动重启，当前 active；没有由本次工具显式重启该 unit，也未修改通知代码/配置或设置，不能宣称其 PID 保持不变。首次发布后复用 inventory 预检脚本仍断言旧 release，属于检查夹具错误；保留失败证据并改为新 release 后只读重验通过。
+- Luna 独立生产只读验收 PASS：1440/390 两端 About 无横溢，Home/Cases 链接可达，Admin 新入口脚本加载且哈希匹配、无 pageerror；未认证 translations GET403 已记录，登录页初始化正常。GitHub CI40491661349 已完成完整发布测试，性能报告步骤仍在运行，尚不宣称整个 CI 成功。未执行真实 CMS 图片上传/文章保存、数据库/Schema、权限、DNS/TLS/Nginx或环境配置写入，不保证 Google 抓取时点或排名。合同与证据：`docs/plans/xyy-20261027-04-github-release.md`、`output/release/xyy-20261027-04/`。
 
-## CMS 文章图片编辑（2026-10-27，本地补丁）
+## CMS 文章图片编辑（2026-10-27，本地验收记录；已由 Task04 部署）
 
 - `XYY-20261027-03`：LOCAL_PATCH_READY。锁定正式版本 Directus Core 12.5.0 / App 18.1.0 的原生富文本界面，支持多图上传、图库多选、按原光标位置批量插入与一次撤销，以及长文当前行附近的图片按钮；保留单图属性编辑。补丁影响所有使用 `input-rich-text-html` 的字段，不仅新闻字段。
 - 本地交付位于 `cms/directus-12.5.0/`：源码补丁、manifest、版本/哈希校验脚本、测试夹具与说明。R4 补丁 SHA-256 为 `52a7bbb8ba1cefe069e8999044d1a6ac258ed36b1e5908d80b80c5f495e0af90`；4 个原文件及 4 个新增文件纳入校验。没有改网站业务源码、字段接口、HTML 格式、CMS API、权限或数据库。
@@ -16,7 +19,7 @@
 - Sol 最终 App 构建通过；干净官方源码实际补丁重放成功、8 个 postimage 全部匹配，错版本/错文件各拒绝且目标树不变。完整 Directus 类型检查 exit2，与同依赖的官方干净源码同为 445 条诊断且无增删；完整富文本目录测试曾因外部 embed 请求挂起，未宣称全量通过。主站隔离类型检查零错误/警告；前轮 SEO 的源码及测试字节保持。
 - 仅本地源码/loopback mock 验证，未验证认证 Studio、真实上传权限或真实自动草稿保存；未提交、推送、部署、写真实 CMS/数据库或改权限。未运行完整 `verify` / `verify:release`，提交/发布仍需相应门禁及准确授权。证据 `output/cms-editor/xyy-20261027-03/sol/final-acceptance.json`；临时 4531 预览在验收后关闭，原有本地服务保持。
 
-## 英文关于页品牌识别与内链（2026-10-27，本地）
+## 英文关于页品牌识别与内链（2026-10-27，本地验收记录；已由 Task04 部署）
 
 - `XYY-20261027-02`：LOCAL_READY。按用户确认，英文关于页标题调整为 `About XINYIYUAN Supply Chain | Apparel Fulfilment in China`，分享标题同步且不重复追加品牌；唯一 H1 明确介绍公司，原宣传语保留为副标题。已审核英文简介突出广州、中国及鞋服仓储、质检、履约和退货业务；英文首页运营区与案例首屏各增加一条公司介绍链接。
 - 共修改 9 个实现文件与 3 个相关测试文件；中文分支、CMS 精确匹配/空内容规则、企业数据、canonical/hreflang 与其他已检查页面标题保持。未新增 sameAs、资质、公开数字或服务保证。合同及文件清单：`docs/plans/xyy-20261027-02-english-about-seo.md`。
@@ -67,7 +70,7 @@
 - 用户于 2026-10-16 明确要求后续远程环境只保留新 ECS `8.138.148.179`。旧测试/验收站 `wz.tomatopia.top`、`47.82.105.103` 已退出当前操作范围，不得再用于测试、健康检查、构建取数、部署或回退；本机与 CI 的 loopback 验证仍可使用。
 - 用户于 2026-10-22 明确现有 `xs.tomatopia.top` 是线索接收服务，保留其功能和地址；不因与旧测试站同 IP 而禁用。该例外仅适用于获授权的接收功能核验，不恢复旧网站为构建、部署或回退目标。
 - 下方历史任务、角色日志和归档手册中的旧站操作仅记录当时事实，不构成当前操作指引或授权。2026-10-20 已实际核实 `56xyy.com` 与 `www.56xyy.com` 均解析至新 ECS，并按用户授权启用主域名 HTTPS；后续操作仍需核对实际解析。
-- 新 ECS 当前发布为 `20261027T011010Z-083b76f`，部署应用提交 `083b76f1c05192a8ab12668c30d12503bfa4b6a3`；正式入口 `https://56xyy.com`，后台 `https://56xyy.com/admin/`。2026-10-26 18:04 CST 完成 Task04 应用切换及独立通知服务启动，随后 Task05 叠加统计接入；CMS/Nginx/通知进程保持，通知设置仍关闭。旧版本 `20261023T091332Z-356a89b` 及此前 release 保留；源码 checkout `/data/xyy/source-checkouts/xyy-20261026-04-4e4bfa5` 固定于部署提交。10 月 23 日历史上线证据仍保留在 `output/release/xyy-20261023-05/`，当前进展以上方 2026-10-27 Task01 为准。
+- 新 ECS 当前发布为 `20261027T105026Z-cd63d08`，部署应用提交 `cd63d08be456040b8c4a67d6ab25fd0b6da26a37`；正式入口 `https://56xyy.com`，后台 `https://56xyy.com/admin/`。原生 CMS Core12.5.0/App18.1.0 运行本次已审核图片编辑补丁；Web/CMS 已完成必要重启，Nginx 保持，通知 worker 同期发生一次自动恢复，细节以上方 Task04 为准。旧网站 release 与 CMS index 备份保留。既有源码 checkout `/data/xyy/source-checkouts/xyy-20261026-04-4e4bfa5` 未移动，本次制品身份以当前 release manifest 和 GitHub 应用提交为准；10 月 23 日等历史上线证据仅作历史记录。
 
 ## 部署前只读核验记录（2026-10-26，Task01）
 

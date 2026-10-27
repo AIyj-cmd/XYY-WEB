@@ -4874,3 +4874,43 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Terra Node22 4文件26tests、Luna 6文件33tests及追加实际Interface 2tests均exit0；同HTML主键/集合/draft key、迟到事件、正常两图保存、父层draft回传和undo/redo已覆盖。R3桌面/390、图库/上传/失败/键盘证据按不变哈希沿用。Interface首次type变化fixture的非法`remote`证据保留，Luna随后将helper限定为`local|global`并以合法`global`值重跑2tests exit0，产品/bundle未改；最终结论采用更正结果。
 - Nova独立核对4 preimage、8 postimage及patch SHA `52a7bbb8…e0af90`无漂移；clean基线patch dry-run、apply脚本语法、README/manifest/合同格式和diff check通过。Sol fresh apply0，错preimage/version均exit2且树不变；App build0。全Directus typecheck仍非绿，但候选/官方clean均同445诊断、added/removed0。
 - 仅批准当前本地候选进入Sol最终验收，不等同提交、推送、部署或生产批准。完整目录suite、认证Studio/CMS/API/权限、真实自动草稿、DB与生产仍未验证；发布仍需准确授权及适用verify/release门禁。报告 `output/cms-editor/xyy-20261027-03/nova/review-r4.{md,json}`。
+
+### XYY-20261027-04 — Git 提交与 GitHub 同步阶段 Review
+
+- **APPROVED_FOR_COMMIT_AND_GITHUB_SYNC**，仅绑定 staged tree `f9f21e608fc2393be6de3429c257160df20f7cc0`、基线 `5477477` 与 25 条路径。Task02 的 12 个实现/测试及 Task03 的 5 个补丁包文件与既有最终验收哈希零漂移；补丁 SHA 仍为 `52a7bbb8…e0af90`。暂存集无 `.env`、Secret、output、归档、备份或构建产物；非 patch diff-check 通过，patch 内 133 个空白告警全部是冻结 unified diff 语法/源码字节，fresh apply 8 postimage 匹配。
+- Luna 有效隔离 `npm run verify` 已实际完成：789 类型文件零 error/warning、162 文件 1229 tests、Lint/预算/资源/cache/build 通过。随后完整 E2E 出现旧通用标题正则拒绝已批准 `/en/about` 精确标题的测试契约失败；不判为产品标题偏离，但当前 `verify:release` 不能称通过，部署保持阻断。用户已明确授权推送；本阶段依据已通过的 verify 子命令及源码无漂移，仅批准 exact tree 的单父快进 Git 阶段，分阶段推进是 Sol 按项目规则作出的执行选择；若 CI 失败须如实记录并最小修正测试、Luna 完整复测。
+- 未审阅或批准 CMS/网站制品、部署/回退工具及远程执行。本 Nova 日志留待后续文档同步，不得改变当前 frozen tree；任何后续并行修改也必须完整保留。完整报告 `output/release/xyy-20261027-04/nova/pre-git-review.{md,json}`。
+
+#### XYY-20261027-04 — R2 最小测试修复增量 Review
+
+- **APPROVED_FOR_COMMIT_AND_GITHUB_SYNC**，旧批准 tree `f9f21e6…` 已由 Sol 放弃且不得使用；本结论只绑定新 tree `932bdb0d040eca681cfc3efc40da732e94eab58f`、26 条 staged blob及 parent `5477477`。增量仅为合同记录与 `english-acceptance-routes.spec.ts`：`/en/about` 使用 Task02 已批准精确标题，其他路由原品牌后缀正则和全部相邻断言保持；4 个空行差异不改变 AST。其余17个产品/测试/CMS包文件零漂移。
+- Sol 在无真实 `.env` 的精确 staged worktree 执行 capacity 包装的 `npm run verify`，最终父命令 exit0：789 type files零错/警告、162 files/1229 tests及完整 build通过。两次早期 `.env.example` 分类和 capacity 输出目录错误均保留且不计通过。Luna 定向路由矩阵 exit0（Chromium 1 pass、mobile按既有条件1 skip），最终 staged 测试与当前 R3 runtime AST等值。
+- Luna 完整 R3 尚在运行，不称 `verify:release` 已通过；本批准仅用于普通单父快进提交/GitHub同步，不批准部署、制品或工具执行。报告 `output/release/xyy-20261027-04/nova/pre-git-review-r2.{md,json}`；Nova/Terra未暂存日志继续排除当前 frozen tree。
+
+#### XYY-20261027-04 — 完整本地门禁与部署工具 R2 Review
+
+- **FULLGATE_ACCEPTED / DEPLOYMENT_NOT_APPROVED**。容量包装脚本 canonical/runtime SHA 均为 `b8a7c25…e8daf`，只在 child exit0、monitor结束和final sample成功后写 artifact；`measuredAt=2026-10-27T10:42:04.056Z` 晚于 E2E/formal。Nova独立解包Playwright报告确认448项=431pass+17skip、0fail/flaky、ok=true；789类型零错/警告、162文件1229单测、formal6、末build与focused English route exit0，runtime/source hash无漂移。PTY未直接保存数值字段与完整stdout是审计限制，但现有artifact控制流及报告链足以接受本次本地 `verify:release` PASS。
+- 产品已提交为 `cd63d08b…a37` / tree `932bdb0…58f`，隔离production build exit0；此前精确tree的普通GitHub同步批准不变，不代表已push/CI/部署。
+- CMS R2 `8eaf54b6…e37e1` **REJECTED**：其HTTP正文/资产URL fixture未模拟Directus 12.5原生base与embed改写，真实`/admin`会误判；激活后receipt写失败会留下新App无APPLIED回退凭据；失败回退写`ROLLED_BACK_AFTER_FAILURE`前未smoke恢复旧App。审阅期间Terra临时R3为`72a90702…3884b74`，未冻结且不批准。
+- Web临时`bd995ac2…ed761f`仅预审：systemd canary未加载hash校验的production env、remote sourceChanges未按allowlist重验/外部hash绑定、激活后receipt仍在恢复边界外；后写9/9结果仍声明旧工具SHA，不能作为新bytes最终PASS。等待CMS/Web冻结、Luna精确SHA复测及Nova最终制品/caller审阅。完整报告 `output/release/xyy-20261027-04/nova/fullgate-and-tools-r2-review.{md,json}`。
+
+#### XYY-20261027-04 — 最终生产部署前 Review
+
+- **APPROVED_FOR_EXACT_PRODUCTION_DEPLOYMENT**。应用 `cd63d08…a37` / tree `932bdb0…58f` 已与 `origin/main` 0/0 同步；本地完整release gate接受，提交后同tree production build exit0。GitHub CI当前仍`in_progress`，仅如实记录，不称通过。
+- 最终archive `46cf6b61…b7517` / 8,233,777 bytes 独立重算482/482 regular闭包无漂移；Web 61 delta→1059 target，CMS 402 App→8 postimages及patch `52a7bbb8…e0af90`精确。最终CMS `7eb54dde…c4b5f2`、Web `58908602…e791`已关闭native admin/base/asset、receipt原子性、旧版rollback smoke、old title与env-file问题。
+- R6 stager `5f3ae7db…b1c36`只管理dist清单，unsafe member在建目录前拒绝，extract失败仅清本次stage且mkdir race不删他人；transport `ef26f6cc…4497`固定archive/wrapper/host/FD，一次O_EXCL上传，短流/坏hash仅按同inode清本次目标。stage caller `46940686…7c5a`内嵌stager同SHA并先复制到root保护archive。Luna精确hash独立CMS/Web13/13、stager8/8、transport4/4全PASS；七caller bash语法通过。
+- 仅批准一次 upload→stage→Web/CMS check→Web apply→CMS App apply→独立只读验收。任何非零即按报告的有序补偿/rollback停止，不自动重试；同一pinned wrapper已对目标主机只读核对`optimize=0`、`PYTHONOPTIMIZE`未设置、exit0，满足普通非优化Python条件。范围不含CMS内容/DB/Schema/权限、真实编辑保存、DNS/TLS/Nginx/env修改、cleanup或无关服务。实际远程与公网结果未知，完成后仍须Luna/Nova最终生产验收。报告 `output/release/xyy-20261027-04/nova/final-predeployment-review.{md,json}`。
+
+#### XYY-20261027-04 — CMS R7 有界恢复 Review
+
+- 首次真实执行upload/stage/Web check均exit0，CMS check在任何apply前以`refuse:candidate_paths`停止；无Web/CMS正式切换。根因是原工具漏允许候选/基线同hash的Directus原生`img/directus-white.png`，不是产品或制品漂移。
+- **APPROVED_FOR_EXACT_R7_RECOVERY_SEQUENCE**。R7 `50cc807a…44f4a`仅精确允许并三方绑定`favicon.ico`和`img/directus-white.png`，任意其他`img/`仍拒绝；R5 native smoke/receipt/rollback逻辑不变。Luna真实402 candidate 3/3及受影响CMS回归6/6 PASS，覆盖exact image、改hash、新img、native HTML、receipt/补偿、HTTP asset与partial resume。
+- 只批准一次install `03daa7e…7da6`→R7 check `9bbd4b0…a0dc`→原Web R5 apply→R7 CMS apply `5e3405f…60c8`→独立只读验收。安装器O_EXCL/0600、同inode失败清理并保留旧工具；R7 check复用既有非symlink空state。不得重新upload/stage、执行旧CMS工具、替换参数、重试或cleanup；失败按原有序补偿/rollback。报告 `output/release/xyy-20261027-04/nova/cms-r7-recovery-review.{md,json}`。
+
+#### XYY-20261027-04 — 最终生产验收 Review
+
+- **APPROVED_FINAL_PRODUCTION_ACCEPTANCE**，零未解决上线阻断。真实生产为应用提交 `cd63d08…a37`、release `20261027T105026Z-cd63d08`、archive `46cf6b61…b7517` 与 CMS R7 工具 `50cc807a…44f4a`；upload/stage、R7 install/check、Web apply、CMS apply均有成功回执。首次CMS R5 pre-apply拒绝及首次复用旧current断言的只读inventory harness失败均原样保留，不冒称首轮成功。
+- 公网15项GET通过：version/health准确，英文About标题/H1及Home/Cases内链正确，robots规则正常，Directus原生HTML、7项新资产及旧entry均可读。服务器回读Web 1059/1059全匹配；CMS 615=402 candidate+213保留旧资产，环境、文件属性与Core/App包哈希未变。
+- Luna生产浏览器QA PASS：1440×1000与390×844的About均无横向溢出，Home/Cases内链正常；Admin跳转登录并初始化，7,034,199字节entry与候选 `beb9a9…f043`精确，pageerrors为空。未认证translations 403按真实权限结果保留；未登录、上传、保存、POST或真实投递。Nova目视桌面、手机About及Admin登录三图无可见布局故障。
+- 通知worker不能称PID不变：其在部署窗口内status1退出一次，systemd按`Restart=on-failure`自动恢复，`NRestarts=1`，后验为active且仍运行旧notification release/cwd；工具未直接restart该unit，但现有日志不能证明根因或排除短暂处理延迟。未改其代码/配置，也未验证真实通知投递。这是明确剩余运行观察，不构成当前应用/CMS验收阻断。
+- 完整报告 `output/release/xyy-20261027-04/nova/final-production-acceptance-review.{md,json}`。Sol可据此完成项目状态收尾；本结论不预先批准未来文档专用Git tree，Nova此后不再追加本Task日志。

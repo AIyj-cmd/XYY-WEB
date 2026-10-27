@@ -8344,3 +8344,19 @@ Post-review cleanup：Nova 发现两轮已结束 private build 仍保留隐藏�
 - 实际身份覆盖：挂载 Interface 的 `collection=news`、数字 `primaryKey=1`、`version={id:'+', key:'draft-one', type:'local'}`；同身份新 version 对象不关闭抽屉。相同 HTML 切换 primary key、collection 或 draft key 时清空旧选择并关闭；旧 drawer 的迟到 select/save 被拒绝。composable 反例保持相同 HTML、将 `news|number:1|main` 切到 `news|number:2|main` 后，迟到事件未插入。相邻回归覆盖图像属性/figure/caption/link、编辑状态、外部 value/null 同步、dirty-on-click 与 undo history。
 - 追加独立实际 Interface 测试：`luna-r4-interface-normal-path.test.ts`，修正无效的 version type `remote` 为 Directus 合法值 `global` 后最终单文件 exit **0**，1 file / **2 tests passed**（首次日志保留）。验证 `primaryKey` number→string、version id/type 变化均关闭并清空；旧 session 的迟到 cancel 不关闭新 drawer；带真实身份 props 选两张 File 后经 Interface save 真实 emit 含两图 HTML。随后模拟 parent 将 emitted HTML 与 `{id:'+', key:'draft-two', type:'local'}` 新 draft props 回传，正文/两图保持，editor undo 一次移除两图、redo 恢复两图。
 - 机器结果：`output/cms-editor/xyy-20261027-03/luna/r4-coverage.json`。本轮未重复 R3 桌面/手机/图库视觉流程；未访问真实 CMS、数据库、API 或生产环境。完整目标目录仍不宣称通过，因历史 happy-dom `https://example.com/embed` 外部等待；本轮 focused 命令自身无外部请求并已通过。自动草稿仅以真实 Interface version props（`id='+'`、key/type 身份）覆盖，未做认证 Studio/API 草稿保存。
+
+#### XYY-20261027-04 — 独立发布门禁复测
+
+- **PASS_LOCAL**。在无真实 `.env`、仅 loopback fallback/mock 的隔离 runtime 实际完成 `verify:release`：typecheck 789 files/0 errors/0 warnings/6 hints；Vitest 162 files/1229 tests；lint、维护性、资产、cache patch、verify build 均通过；标准 Playwright **448 total / 431 passed / 17 skipped / 0 failed**（24.5m）；formal contract **6 passed**（47.1s）；末尾 Astro build `Complete!`。原始 R2 标题断言失败、停止日志和错误上下文保留；Terra 只修 `/en/about` 精确标题断言，修正版定向复测 1 passed/1 existing mobile skip exit0。
+- R3 runner 使用 PTY session `88699`、PID `158797`；完整 stdout 绑定 `/dev/pts/4`，因此 `capacity-baseline-r3.log` 不是完整日志，未冒充完整证据。实际 stdout 摘录、命令、阶段和 capture 限制记录于 `output/release/xyy-20261027-04/luna/r3-session-capture.md`；网络守卫 R3 344 行及最终定向 17 行均无 blocked/生产主机命中。最终定向测试 stdout/exit、Prettier exit0、source hash diff 均保留。
+- runtime 与当前工作树 `src/tests/scripts/cms` 逐文件 SHA 同步；CMS Task03 patch SHA `52a7bbb8ba1cefe069e8999044d1a6ac258ed36b1e5908d80b80c5f495e0af90`。本轮未 Git push、未访问 GitHub、未部署、未写真实 CMS/数据库或生产环境。
+- 真实限制：CMS/API 仅是确定性 loopback fallback/mock；PTY wrapper 未返回独立 numeric runner exit 字段，结果依据所有阶段正常完成、最终 build Complete 与定向 exit0 汇总，已明确记录。工具测试/正式发布仍由 Sol/Nova 按授权流程处理。
+
+#### XYY-20261027-04 — R7 发布后正式站独立只读验收
+
+- **PASS（生产只读）**。收到 `GO_DEPLOYED` 后仅访问目标 `https://56xyy.com`，未登录、未提交表单、未上传/保存、未写 CMS/API/数据库或 analytics。`/version` HTTP 200，精确返回 git SHA `cd63d08be456040b8c4a67d6ab25fd0b6da26a37`、release `20261027T105026Z-cd63d08`、environment `production`。
+- Playwright CLI 先打开 `about:blank`，再安装 route guard：非 GET/HEAD、外域及 `analytics`/`script.js`/`recorder.js` 全部阻止后才导航。正式 `/en/about`、`/en`、`/en/cases` 均 HTTP 200；Home/Cases 均可见并含 `/en/about` 链接，页面标题与 About H1 正确。
+- 1440×1000 `/en/about`：title `About XINYIYUAN Supply Chain | Apparel Fulfilment in China`，单一 H1 `About XINYIYUAN Supply Chain`，description 存在，`scrollWidth=bodyScrollWidth=1440`、横溢 `0`。390×844 同页 title/H1 正确，`scrollWidth=bodyScrollWidth=390`、横溢 `0`。截图已人工 inspect：`output/playwright/xyy-20261027-04-luna/post/about-desktop.png`、`about-mobile.png`。
+- `/admin/` 只读初始化最终到 `/admin/login`，Directus 登录表单/未认证状态可见。`GET /admin/assets/index.CMa2qZ-k.entry.js` HTTP 200，浏览器实际加载并计算 SHA-256 `beb9a9ba62d3df5cc174275f1a2edf852f223833d951e2fb630679238fcdf043`，与本地候选一致；截图 `admin-login.png`。
+- Console/pageerror 分类：公开页 `pageerrors=[]`；仅有 guard 预期拦截 `https://8.138.148.179/script.js`、`recorder.js` 的 `GET net::ERR_FAILED`。后台 `POST /auth/refresh` 同样是 guard 预期阻断；未认证后台另观察到真实 `GET /translations?...` HTTP 403，但仍正常渲染 Directus 登录页，未将其伪称为零错误。其余 admin 静态资源及 `GET /server/info`、`GET /auth?sessionOnly` 成功。
+- 机器证据：`output/playwright/xyy-20261027-04-luna/post/` 下的 snapshots、metrics、version、admin requests/asset hash、console/pageerror 与截图。浏览器使用 Playwright skill wrapper（通过 `bash` 调用，wrapper 文件本身无执行权限）；无真实提交/登录/上传行为。
