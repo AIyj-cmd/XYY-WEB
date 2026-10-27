@@ -4,6 +4,7 @@ import { BRAND } from '@/lib/brand'
 export const GET: APIRoute = () => {
   const content = `User-agent: *
 Allow: /
+Allow: /api/cms-assets/
 Disallow: /admin/
 Disallow: /api/
 Disallow: /cms/
@@ -12,6 +13,7 @@ Disallow: /search?
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/cms-assets/
 Disallow: /admin/
 Disallow: /api/
 Disallow: /cms/
