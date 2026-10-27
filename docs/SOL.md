@@ -3360,3 +3360,11 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - GEOInflow 另已完成 64 个实际 Sitemap 页面导入、独立日志接收路径、签名采集器、日志轮换和每日备份。服务器数据位于 `/data`。后台实测已收到 1 次页面访问及 160 条日志；8 次 AI 蜘蛛匹配仅为识别匹配，不代表已核实爬虫身份。浏览器真实 `/api/send` 与 recorder 配置 GET 均返回 200。
 - 本轮 verify 子阶段 1229 单测通过。原完整 verify:release 因长 TMPDIR 导致 12 项 Chrome 启动失败，exit 1 原件保留；缩短路径后精确复测并补齐后续阶段，448 项逐 ID 映射最终 431 通过、17 原条件跳过、零未解决，formal 6/6、最终构建及隔离采集 7/7 通过。首次 focused 重定向读到现网页面的测试问题已记录并纠正；未向正式统计注入模拟事件。Nova 独立核对覆盖、代码、工具和精确制品后批准。
 - 400KB 增量包的 64 个替换文件、58 个旧 dist 删除、1059 目标文件全量哈希校验通过；真实 canary 与线上冒烟通过，Nginx/CMS/通知 worker PID 保持。证据位于 `/home/yj/data/xyy-geoinflow-20261026-05/output/geoinflow/xyy-20261026-05/`，GEO 配置证据位于 `/home/yj/data/geoinflow-config-20261026/`。当前服务器源码 checkout 仍是 Task04 基线；本次新增源码在本地已提交分支，线上版本以 release manifest 为准。
+
+### XYY-20261027-01 — 公开图片 robots 例外上线
+
+- `XYY-20261027-01`：按用户确认，在 `src/pages/robots.txt.ts` 的通配组与 OAI-SearchBot 组各增加 `Allow: /api/cms-assets/`，保留 `/api/`、后台、CMS、预览和搜索参数屏蔽及原响应头。应用提交 `083b76f1c05192a8ab12668c30d12503bfa4b6a3` 已部署到 `20261027T011010Z-083b76f`，本任务未推送 GitHub。
+- 问题来自 Search Console 列出的唯一公开 JPEG：`/api/cms-assets/3d30ed11-aaa2-442e-9900-3240b91ef7c9`，用于《启明星第二期》新闻。公网已读回两条例外、准确新版本、图片 HTTP200/image/jpeg；按最长路径规则验证 Googlebot/OAI 图片允许、其余接口与后台仍禁止。Search Console 已于 2026/10/27 显示“验证已开始”；等待 Google 后续抓取，不宣称已收录或告警已清除。
+- 完整 `npm run verify:release` 本轮一次 exit0：162 文件1229单测，448唯一E2E项为431通过/17原条件跳过、0失败/0flaky，formal6与最终构建通过。main/隔离runtime/正式构建树1637文件零漂移。真实 robots GET 验证64个公网sitemap网址与62个本地网址均允许；工具33项与输入检查3组通过，Nova各阶段独立批准。仅构建环境护栏修复和验证夹具更正，无追加应用改动。
+- 正式包372095字节，60个增量文件、58个旧dist限定删除、1059目标文件逐项校验；policy等非dist原样保留。真实canary与线上冒烟均通过，原release保留；Nginx60141、CMS760357、通知worker351013保持。本轮Node网络护栏修正已归一化参数绕过问题，150+17项安全stub复核通过；不将其描述为浏览器或OS级沙箱。最初公网检查误用Python标准库首条匹配解析器，改用已独立验证的最长前缀规则后18项通过，未因此修改生产应用。
+- 证据 `output/robots/xyy-20261027-01/`；正式制品位于 `/home/yj/data/xyy-robots-20261027-01/output/robots/xyy-20261027-01/sol/`。本轮不涉及CMS数据、鉴权权限、DNS/TLS或GEOInflow设置变更。

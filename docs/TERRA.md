@@ -2986,3 +2986,10 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 正式 CSP 在原有精确来源上仅增加 `https://8.138.148.179/recorder.js`、`https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder`、`https://8.138.148.179/api/record`；不增加脚本 unsafe-inline/eval 或主机通配。非正式 CSP 保持 self。recorder 源码自带配置读取、document complete 和 session cache 等待（100ms 轮询、约5秒），本次未重复实现轮询。
 - 目标 Vitest 2/2、ESLint、Prettier、diff check 通过。Astro 编译器确认一个 processed loader；以编译器提取代码、esbuild 生产替换和 DOM stub 验证8种情形及重复执行：正式两域各只加载一次；localhost、127.0.0.1、相似非目标域、非production、缺tracker、已有recorder均不新增加载，src/ID/defer一致。此为无网络源码执行验证，未冒充真实浏览器或完整构建测试。
 - 实际构建外链产物、浏览器 CSP、模拟配置与回放/热力图请求仍由 Luna R4 独立验证。后台开关、Nginx及发布归 Sol，本轮未修改后台或生产、没有真实录制请求。
+
+
+### XYY-20261027-01 — 公开 CMS 图片 robots 放行
+
+- 在干净基线 `c21876d` 上仅为 `src/pages/robots.txt.ts` 的 `User-agent: *` 与 `OAI-SearchBot` 两组各增加一条 `Allow: /api/cms-assets/`。既有 `/api/`、`/admin/`、`/cms/`、`/preview/`、`/search?` 屏蔽、根路径 Allow、Sitemap、Content-Type 与 86400 秒缓存保持；没有修改其他应用或测试文件。
+- 目标 Prettier、ESLint、`git diff --check` 通过；现有 `robots-policy.test.ts` 3 项通过（该文件验证根目录屏蔽判断，不冒充新增图片路径的独立验收）。差异审阅确认应用源码仅新增两条相同 Allow。此为简单配置改动，没有新增镜像单测；独立规则验收及完整发布门禁交 Luna/Sol。
+- 本轮只完成本地实现，未提交、推送、部署、访问远程或修改 CMS/权限。记录 `output/robots/xyy-20261027-01/terra/selfcheck.json`。

@@ -4842,3 +4842,12 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Nova独立解包原HTML测试report并逐ID对planned/original/map/retest：448项完整，原12个Chrome socket路径过长SIGABRT失败恰为补测12项，最终431pass+17原条件skip/0缺项。原verify:release exit1保留，定向补测exit0，剩余formal6/6+末build exit0；verify162文件1229单测、789类型零错/警告。无源码/断言漂移，不称原命令exit0或448全部通过。
 - 本地真实脚本desktop/mobile中英/privacy单次加载、strict可见文本遮罩、private块空占位和输入排除通过；mock100%仅确定性本地验证。Nova独立公网GET确认生产真实15%/strict/300000/完整blockSelector。首次/en/测试mock redirect逃逸只读公网旧页、初始document未保留的限制准确保留；最终canonical+3xx拒绝通过，不把首轮称零公网。无真实collector POST或生产回放验收。
 - 可进入提交及正式制品构建，archive/部署仍另审。完整证据output/geoinflow/xyy-20261026-05/nova/application-review-final.{json,md}及application-coverage-audit.json；本轮仅写审阅证据和本日志，未改应用、部署、DB或凭据。
+
+
+### XYY-20261027-01 — robots 源码提交/构建阶段 Review
+
+- APPROVED_FOR_COMMIT_BUILD_ONLY，源码SHA75f472e8…033a0。相对c21876dc仅两组各新增Allow:/api/cms-assets/，独立删除两行后逐字等于base；其他限制、sitemap、headers原样，符合明确授权。当前源=Luna freeze=隔离runtime。
+- 实际本地GET保存正文与CIorigin下源模板逐字一致；两agent24条规则、62本地与64已记录公网sitemap离线匹配通过，plain UTF-8/max-age86400保持。verify162文件1229单测及首次build完成；完整release尚在进行，不提前称部署或全门禁通过。
+- 首轮header大小写/CIorigin夹具失败保留且未改应用；最终实际robots-get.exit=0与PASS summary/log一致。Nova曾误把文件列表的2字节大小当作退出码，直接cat后已更正，属审阅读取错误而非证据冲突，无需复测。源码可提交与正式构建，完整gate/最终制品/线上图200及SearchConsole验证另验收。证据output/robots/xyy-20261027-01/nova/source-review-commit-build.{json,md}。
+
+- Task01最终部署闸门：APPROVED_EXACT_DEPLOYMENT。同一本轮verify:release09:02:47–09:32:52完整exit0；Nova独立解包HTML报告448unique=431pass+17原注释skip、0fail/flaky，formal6、unit1229、末build通过。独立1637文件在main/runtime/正式制品worktree三树hash均0漂移；既审083b76f/制品ba1f3656…82b6f不变，批准按已审工具对准确87a基线+envCAS执行。尚不宣称上线完成；线上robots/image200、服务保持及SearchConsole结果另验。证据nova/final-deployment-review.{json,md}和final-gate-independent-check.json。
