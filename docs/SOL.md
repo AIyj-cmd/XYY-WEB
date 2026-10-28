@@ -3403,3 +3403,17 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Sol 最终验收：Luna production-readonly PASS，Nova `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`，无未解决上线阻断，应用 cd63d08 与 CMS 补丁已部署。通知 worker 自动恢复观察、未认证 translations403、真实CMS写入/通知投递未验证及CI性能步骤尚运行均如实保留。本轮收尾仅统一五份状态/角色记录格式并按要求重新执行 verify 后提交/推送；应用不再变更，文档提交使用 `[skip ci]` 避免重复整套应用检查。
 
 - 最终 GitHub CI 回读：应用 cd63d08 对应 run40491661349 已 completed/success，完整发布检查和 Lighthouse 性能报告完成。证据 sol/github-ci-final.json；原先“性能步骤运行中”为当时快照，现由此最终结果覆盖。收尾只更新 DEV_STATE 与本日志的 CI 事实，应用与生产不再变更。
+
+### XYY-20261028-01 — 搜索图标修复与发布
+
+- 用户先要求只读排查，后明确授权修复、推送 GitHub、同步本地 Git 并部署到 56xyy.com / 8.138.148.179。本次风险 HIGH，仅网站图标与必要发布；CMS、数据库、权限、DNS/TLS/Nginx、环境配置、通知与 Search Console 不在写入范围。起始 main/origin 均 c15d492，工作区干净，合同为 docs/plans/xyy-20261028-01-favicon-release.md。
+- 只读确认首页仅声明 19px SVG；文件正常200、robots允许、无ICO备用。当前 Google 官方支持格式列表不含SVG。修复以原SVG内嵌49×49 PNG无损提取为新PNG，生成16/32/49三帧ICO；共享head声明ICO后PNG，原SVG字节保留。首轮渲染转换导致像素不同由Luna发现后返工消除，原失败保留，不把19px描述为低于Google最低8px，也不承诺搜索结果显示。
+- Luna本轮隔离R1缺capacity baseline、R2共享依赖路径导致本地patch解析失败，均保留失败；修正隔离环境后R3的 npm run verify 已完成，789类型文件零错误/警告、162文件1229单测和构建通过，随后进入E2E。Nova精确tree beadcea95fdc1ae9af9843f6100e94303347d48c批准提交/推送；应用0613d2de1d58639c71cddf99dbc5d8a02c8f0306普通提交到main并推送，fetch后ahead/behind为0/0。
+- 已提交worktree独立production build退出0，绑定上述SHA/tree且仅loopback CMS fixture与网络护栏。Web-only打包工具经Review修复新manifest target遗漏、无证据buildExit字段、已存在archive覆盖与失败清理；Sol实际dist发现旧smoke强求自闭合link不兼容Astro输出，返工为HTMLParser后生成R2包。R1包保留但不部署；产品源码与构建字节未因工具返工变化。本阶段证据位于 output/seo/xyy-20261028-01/。
+
+- 本轮完整R3发布门禁最终父exit0，431 E2E通过/17既有skip、formal6与最后build均完成；Luna本地1440/390图标页面PASS。应用0613d2d的GitHub CI40650928292却在npm audit发现既有qs6.16.0中危GHSA-6pq8-jhm2-2vcw而failure；Sol/Nova核定依赖/服务器逻辑与生产base未变、所检代码未见comma stringify调用，仅对本次静态增量有界接受，不修改审计、不宣称全面不可利用或CI绿。
+- 真实R2上传/stage/check各0，apply在canary因六位微秒buildTime不符原生JS ISO毫秒契约而/version503，工具在切换前拒绝；旧current、四服务PID和公网均正常。保留R2所有失败包/路径/回执，不盲目重试或删除。Terra R3封包增加原生validator与新stage名，Luna实际prod dist/version200/fullsmoke及R3工具/transport/绑定独测通过，Nova批准准确有界恢复。
+- R3包117953d8…9e22/401477bytes实际upload/stage/check/apply各0，网站切换20261028T080538Z-0613d2d。公网9GET全部通过，远端1061文件精确匹配target；CMS615文件/属性/包和web.env hash保持，CMS/通知/Nginx PID未变，网站PID2356577 active。原网站与失败候选保留，无CMS/DB/权限/配置写入。
+- Luna生产1440/390只读PASS，version与三icon hash/MIME精确、无overflow/pageerror，guard阻断4次统计/回放请求，未执行登录/表单/内容写入，临时浏览器关闭；Sol已审阅两端截图并核对完整远端清单、APPLIED回执和版本。Nova最终 `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`，Sol验收部署完成；收尾只同步五份状态/角色记录，CI既有依赖风险持续保留。
+
+- 文档收尾首次完整verify因单测固定端口45138临时占用（EADDRINUSE）退出1，其余161文件1228测试通过；失败日志原件保留。检查时该端口已无listener，未停止共享服务或修改实现/断言。此失败与发布前完整门禁及已完成的生产验收分别记录，最终复测退出值绑定于收尾审阅证据。

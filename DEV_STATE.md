@@ -1,6 +1,16 @@
 # DEV_STATE
 
-更新时间：2026-10-27
+更新时间：2026-10-28
+
+## 搜索图标修复与正式发布（2026-10-28，已部署）
+
+- `XYY-20261028-01`：DEPLOYED_ACCEPTED。Luna生产只读PASS、Nova `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`，Sol已验收。用户明确授权修复、GitHub 推送/本地同步及部署。应用提交 `0613d2de1d58639c71cddf99dbc5d8a02c8f0306` 已推送 `AIyj-cmd/XYY-WEB/main`；新正式网站 release 为 `20261028T080538Z-0613d2d`。
+- 共享页面 head 声明 ICO 回退及 PNG 49×49；PNG 从旧 SVG 内嵌原图无损提取，ICO 含16/32/49三帧，品牌图案保持，旧 SVG URL/字节保留。修改仅为 `public/favicon.png`、`public/favicon.ico`、`src/components/layout/DocumentHead.astro`，未改变 CMS、业务页面正文或抓取规则；不承诺 Google 已更新搜索图标。
+- 本轮独立完整 `npm run verify:release` 最终父进程 exit0：789类型文件零错误/警告、162文件1229单测、431 E2E通过/17既有条件跳过、formal6及最终构建。初始像素转换偏差、隔离环境capacity/依赖路径失败均保留并修正；完整日志与明确退出码在本任务 Luna 证据中。提交后精确 worktree 正式 origin 构建 exit0。
+- R2首次真实发布在canary `/version` 因manifest六位微秒时间戳返回503而停止，current和服务未切换。R3封包改为三位毫秒并强制原生 `validateReleaseIdentity`，Luna实际生产构建loopback/version200与完整冒烟通过，Nova批准全新路径恢复后upload/stage/check/apply各exit0。旧线上release及失败R2候选均保留。
+- 线上9项GET与1061文件target全量校验通过；PNG/ICO/旧SVG MIME与字节正确，版本与APPLIED回执一致。CMS615文件/权限属性/包hash及web.env hash保持，CMS、通知、Nginx PID与本次预检相同；仅网站重启。Luna1440/390生产只读PASS，无横向溢出或pageerror，统计/回放请求被前置阻断，浏览器已关闭。
+- **真实遗留：GitHub CI40650928292为failure**，在生产依赖审计发现既有 `qs@6.16.0` 中危 `GHSA-6pq8-jhm2-2vcw`，尚未修复。应用与部署包均未变更依赖/服务器逻辑，已检查代码未见告警所需的comma格式stringify调用；这不是全面不可利用证明。Nova对本次有界图标增量接受该既有风险，未修改审计规则，不能宣称CI通过或依赖无漏洞。后续依赖升级需单独限定范围并验证。
+- 本轮未写真实CMS/数据库、权限、DNS/TLS/Nginx、环境配置或通知设置，也未操作Search Console。合同 `docs/plans/xyy-20261028-01-favicon-release.md`，证据 `output/seo/xyy-20261028-01/`。
 
 ## GitHub 同步与正式发布（2026-10-27，已部署）
 
@@ -70,7 +80,7 @@
 - 用户于 2026-10-16 明确要求后续远程环境只保留新 ECS `8.138.148.179`。旧测试/验收站 `wz.tomatopia.top`、`47.82.105.103` 已退出当前操作范围，不得再用于测试、健康检查、构建取数、部署或回退；本机与 CI 的 loopback 验证仍可使用。
 - 用户于 2026-10-22 明确现有 `xs.tomatopia.top` 是线索接收服务，保留其功能和地址；不因与旧测试站同 IP 而禁用。该例外仅适用于获授权的接收功能核验，不恢复旧网站为构建、部署或回退目标。
 - 下方历史任务、角色日志和归档手册中的旧站操作仅记录当时事实，不构成当前操作指引或授权。2026-10-20 已实际核实 `56xyy.com` 与 `www.56xyy.com` 均解析至新 ECS，并按用户授权启用主域名 HTTPS；后续操作仍需核对实际解析。
-- 新 ECS 当前发布为 `20261027T105026Z-cd63d08`，部署应用提交 `cd63d08be456040b8c4a67d6ab25fd0b6da26a37`；正式入口 `https://56xyy.com`，后台 `https://56xyy.com/admin/`。原生 CMS Core12.5.0/App18.1.0 运行本次已审核图片编辑补丁；Web/CMS 已完成必要重启，Nginx 保持，通知 worker 同期发生一次自动恢复，细节以上方 Task04 为准。旧网站 release 与 CMS index 备份保留。既有源码 checkout `/data/xyy/source-checkouts/xyy-20261026-04-4e4bfa5` 未移动，本次制品身份以当前 release manifest 和 GitHub 应用提交为准；10 月 23 日等历史上线证据仅作历史记录。
+- 新 ECS 当前网站为 `20261028T080538Z-0613d2d`，应用提交 `0613d2de1d58639c71cddf99dbc5d8a02c8f0306`；正式入口 `https://56xyy.com`，后台 `https://56xyy.com/admin/`。本次只上线 favicon 修复；CMS Core12.5.0/App18.1.0 与此前图片编辑补丁保持。网站旧 release `20261027T105026Z-cd63d08` 保留，当前详情及未解决 CI 依赖告警以上方 Task01 为准；更早上线记录仅作历史事实。
 
 ## 部署前只读核验记录（2026-10-26，Task01）
 

@@ -4914,3 +4914,32 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Luna生产浏览器QA PASS：1440×1000与390×844的About均无横向溢出，Home/Cases内链正常；Admin跳转登录并初始化，7,034,199字节entry与候选 `beb9a9…f043`精确，pageerrors为空。未认证translations 403按真实权限结果保留；未登录、上传、保存、POST或真实投递。Nova目视桌面、手机About及Admin登录三图无可见布局故障。
 - 通知worker不能称PID不变：其在部署窗口内status1退出一次，systemd按`Restart=on-failure`自动恢复，`NRestarts=1`，后验为active且仍运行旧notification release/cwd；工具未直接restart该unit，但现有日志不能证明根因或排除短暂处理延迟。未改其代码/配置，也未验证真实通知投递。这是明确剩余运行观察，不构成当前应用/CMS验收阻断。
 - 完整报告 `output/release/xyy-20261027-04/nova/final-production-acceptance-review.{md,json}`。Sol可据此完成项目状态收尾；本结论不预先批准未来文档专用Git tree，Nova此后不再追加本Task日志。
+
+### XYY-20261028-01 — 搜索图标精确 Git 候选 Review
+
+- **APPROVED_EXACT_GIT_TREE_FOR_COMMIT_AND_GITHUB_SYNC**：只绑定 parent `c15d4924077a1d2391b4262454e696c5c9f4da18`、staged tree `beadcea95fdc1ae9af9843f6100e94303347d48c` 与 4 条路径。暂存集仅为任务合同、PNG/ICO 及共享 head 声明，无 Secret、环境文件、构建产物或越界实现。
+- 最终 PNG `c18a0344…e1f` 与旧 SVG 内嵌 PNG 逐字节相等；ICO `dba088b4…956` 包含16/32/49三层且49层像素差0，旧 SVG `925a19c…3d9` 字节保持。首轮重渲染导致品牌像素漂移的 P1 与中间态 `sizes=any`／Apple 图标 P2 均已关闭。
+- Luna R3 完整命令已完成其中的 `npm run verify`：类型零 error/warning、162文件1229测试、资源/cache/build通过，随后 `&&` 进入 E2E；因此满足提交前 verify 闸门。完整 release 仍在运行，本结论不批准生产部署、制品或工具执行。报告 `output/seo/xyy-20261028-01/nova/git-tree-review.{md,json}`。
+
+#### XYY-20261028-01 — 最终生产部署前 Review
+
+- **APPROVED_FOR_EXACT_PRODUCTION_DEPLOYMENT**。应用 `0613d2d…306` / tree `beadcea…48c` 已推送并与主分支同步；最终 R2 archive `d527098f…894c` / 401482 bytes / 70 payload / 62 Web delta，release `20261028T073530Z-0613d2d`。独立重算确认成员安全、base/target/delta/delete、source/tree/dist/manifest 与三个图标精确闭包；旧 R1 因错误匹配 Astro link 输出已废弃且不在批准范围。
+- Luna 完整 R3 `verify:release` exit0：0 type error/warning、162文件1229单测、431 E2E pass/17既有条件skip、formal6、末 build 完成。1440/390 favicon QA exit0，无overflow/pageerror，head顺序及 PNG/ICO/SVG 200/MIME/字节正确。R2 Web/stage/package、transport 3 tests/dry-run及四caller绑定均PASS。
+- 只批准准确一次 `upload 756a525…` → `stage eeda96f…` → `check c4e7a02…` → `apply 1a4dd34…`；任一步非零即停。apply后固定验收失败且current为准确新release时，才可用 `rollback 9c84c1c…` 恢复旧release并复验。范围仍排除CMS/DB/DNS/TLS/Nginx/env/权限/通知与依赖修改。
+- GitHub CI `40650928292` 真实为failure：既有 `qs@6.16.0` 命中中危 `GHSA-6pq8-jhm2-2vcw`。本增量未改package/lock/server/node_modules，且未发现应用直接调用受影响stringify路径，但不构成不可利用证明；本次有界接受静态favicon增量，不称CI绿或依赖无漏洞，后续另任务评估升级。
+- 尚未真实upload/stage/apply，不称已部署。上线后须固定公网9路径、精确三图标/head/version/health/robots、receipt/inventory/服务状态独立验收；Google采用与缓存时间不作保证。报告 `output/seo/xyy-20261028-01/nova/final-predeployment-review.{md,json}`。
+
+#### XYY-20261028-01 — R3 有界恢复 Review
+
+- R2 真实upload/stage/check均exit0，apply在切换current前因canary `/version` 503停止；旧current、四服务PID和公网版本保持。根因是Python封包生成六位微秒`buildTime`，违反项目原生JS release validator的毫秒ISO契约。旧R2 archive/apply不得重试，失败candidate/stage/upload保留。
+- **APPROVED_FOR_EXACT_R3_RECOVERY_DEPLOYMENT**。R3 package tool `caa45f7…8424`改为毫秒UTC并在封包时调用原生validator；R3 archive `117953d8…9e22` / 401477 bytes / release `20261028T080538Z-0613d2d`。R2/R3逐成员仅manifest及其proof/target inventory三项派生文件变化，其余67成员含dist/icons/tools全同。
+- Luna R3原生validator0、production dist loopback `/version`200且identity exact/full smoke PASS；真实基线stage1061，wronghash/existing拒绝，stream fixture3tests/dryrun与四caller绑定PASS。Nova独立复现R2 validator1、R3 validator0。source/dist未改，原完整release gate仍有效，无需重复全量门禁。
+- 只批准全新R3 `upload f012280…`→`stage 5afda3c…`→`check aaf4399…`→`apply 8c0f466…`一次；任一步非零即停。后验失败且current精确为R3时才可用`rollback c1206c7…`恢复旧版。不删除/复用R2状态，不扩展CMS/DB/Nginx/env/权限/通知或依赖范围。
+- CI既有qs中危仍保留；真实R3执行和最终公网/receipt/inventory验收待完成。报告 `output/seo/xyy-20261028-01/nova/r3-recovery-review.{md,json}`。
+
+#### XYY-20261028-01 — 最终生产验收 Review
+
+- **APPROVED_FINAL_PRODUCTION_ACCEPTANCE**。R3真实upload/stage/check/apply均exit0，current为`20261028T080538Z-0613d2d`／应用`0613d2d…306`；APPLIED receipt与target inventory hash闭合，1061/1061 Web文件精确。R2 canary失败、根因和未切旧current证据完整保留，未重试或删除失败状态。
+- 公网后验9/9：中英首页与英文About精确两条icon head；PNG `c18a0344…e1f` 49×49、ICO `dba088b4…956`、SVG `925a19c…3d9`均200/MIME/字节正确；robots/version/health通过，version精确R3，CMS content/contact storage均ok。
+- 服务器回读CMS615文件/属性/包、web.env hash均保持，Directus/通知/Nginx PID未变，全部服务active。Luna生产只读QA PASS：1440×1000与390×844无overflow/pageerror，三图标exact hash，guard阻断4次统计/回放外域GET，browser close且零写入；Nova目视两端完整截图无可见布局故障。首轮脚本引用错误路径exit1原样保留，后两轮实际QA exit0。
+- 本地HEAD/main/origin-main均`0613d2d…306`且0/0同步。CI `40650928292`仍因既有qs6.16.0中危失败，不称CI绿或漏洞已解；Google抓取/缓存/采用时间亦不保证。失败R2资产仅保留证据，清理另需授权。报告 `output/seo/xyy-20261028-01/nova/final-production-acceptance.{md,json}`；Nova至此冻结本Task日志，后续状态文档由Sol统一收尾。
