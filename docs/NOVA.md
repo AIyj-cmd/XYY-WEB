@@ -4943,3 +4943,11 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 公网后验9/9：中英首页与英文About精确两条icon head；PNG `c18a0344…e1f` 49×49、ICO `dba088b4…956`、SVG `925a19c…3d9`均200/MIME/字节正确；robots/version/health通过，version精确R3，CMS content/contact storage均ok。
 - 服务器回读CMS615文件/属性/包、web.env hash均保持，Directus/通知/Nginx PID未变，全部服务active。Luna生产只读QA PASS：1440×1000与390×844无overflow/pageerror，三图标exact hash，guard阻断4次统计/回放外域GET，browser close且零写入；Nova目视两端完整截图无可见布局故障。首轮脚本引用错误路径exit1原样保留，后两轮实际QA exit0。
 - 本地HEAD/main/origin-main均`0613d2d…306`且0/0同步。CI `40650928292`仍因既有qs6.16.0中危失败，不称CI绿或漏洞已解；Google抓取/缓存/采用时间亦不保证。失败R2资产仅保留证据，清理另需授权。报告 `output/seo/xyy-20261028-01/nova/final-production-acceptance.{md,json}`；Nova至此冻结本Task日志，后续状态文档由Sol统一收尾。
+
+### XYY-20261028-02 — qs 安全修复 Review
+
+- **APPROVED_LOCAL_SECURITY_CANDIDATE_FOR_STAGING**，无P0/P1/P2。产品只改`package.json`与lock：override 6.16.0→6.16.1，`verify`首项复用现有production audit；lock仅qs的version/resolved/integrity三项变化，无其他包或依赖边漂移。GitHub workflow原独立audit保持，不含放宽或忽略。
+- Luna无真实.env干净`npm ci`后只有一份物理qs6.16.1，production audit0；合成audit23使verify同值退出且typecheck未运行。Express/body-parser/query三路解析3/3，完整verify父exit0：789类型零error/warning、162文件1229测试、末build完成；首轮/tmp容量floor失败原样保留。
+- Nova独立production audit0，并在Luna干净runtime复测三种non-callable own toString的comma stringify输入均不抛错；共享根node_modules仍是旧6.16.0安装，不能代表候选，后续本地运行需先按lock干净安装。完整npm ci仍报告23项dev/tooling告警，本结论只接受合同规定的production-only修复，不称全依赖无漏洞。
+- 本轮不部署，生产仍是旧依赖；未来advisory亦可能变化。当前产品hash：package `1c097f6…32e`、lock `91a70bac…39b1`。待Sol形成精确staged tree后另给commit/push批准。报告`output/security/xyy-20261028-02/nova/review.{md,json}`。
+- GitHub CI成功后的纯状态收尾若严格仅改`DEV_STATE.md`与`docs/SOL.md`，可复用本次实现验证和准确CI结果，仅需两文件事实/diff/格式/`git diff --check`，不重复无关应用测试；混入代码、lock或行为则重新按实际风险验证。

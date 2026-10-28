@@ -1,5 +1,12 @@
 # Sol
 
+### XYY-20261028-02 — qs 安全修复与 GitHub 同步
+
+- 用户授权修复、推送 AIyj-cmd/XYY-WEB/main 并同步本地 Git。风险 HIGH，基线 main/origin 均32cc73a且干净；本轮无服务器部署、CMS/数据库、权限或远程设置变更。
+- Terra 将 qs 精确升级6.16.1，锁文件仅该包 version/resolved/integrity 改变；verify前置现有生产审计并保留非零退出传播，CI审计未削弱。当前告警可关闭，但不能保证未来不会披露新漏洞。
+- Luna 独立无.env安装与真实生产审计exit0、qs树全为6.16.1、失败短路、3项解析回归PASS。完整verify父exit0，789类型文件零错误/警告、162文件1229测试及构建成功；原容量floor失败保留，清理Luna自身旧临时产物后重跑通过。未将其宣称为release/E2E通过。
+- 当前LOCAL_VERIFIED，待Nova Review及GitHub实际CI结果；证据output/security/xyy-20261028-02/，合同docs/plans/xyy-20261028-02-qs-security.md。
+
 XYY-WEB 产品管理、Agent 调度与 Obsidian 项目入口。
 
 导航： [Terra 实现记录](TERRA.md) · [Luna 测试记录](LUNA.md) · [Nova Review 记录](NOVA.md) · [项目当前状态](../DEV_STATE.md) · [协作规则](../AGENTS.md)

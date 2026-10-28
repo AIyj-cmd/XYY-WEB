@@ -54,7 +54,7 @@
     "test:lhci:all": "node scripts/lighthouse-runner.mjs all",
     "crux": "node scripts/crux.mjs",
     "audit": "npm audit --omit=dev",
-    "verify": "npm run typecheck && npm run lint && npm run check:maintainability && npm run check:assets && npm run check:cache-patch && npm run test && npm run build",
+    "verify": "npm run audit && npm run typecheck && npm run lint && npm run check:maintainability && npm run check:assets && npm run check:cache-patch && npm run test && npm run build",
     "cms:init-content": "node scripts/init-cms-content.mjs",
     "cms:check-content": "node scripts/init-cms-content.mjs --check",
     "predev:local": "npm run prepare:gallery-thumbnails",
@@ -81,7 +81,7 @@
   },
   "overrides": {
     "http-cache-semantics": "$http-cache-semantics",
-    "qs": "6.16.0",
+    "qs": "6.16.1",
     "vite": "8.1.6"
   },
   "devDependencies": {
