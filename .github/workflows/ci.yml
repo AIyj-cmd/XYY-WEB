@@ -105,6 +105,9 @@ jobs:
             --build-time "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
             --environment ci
 
+      - name: Audit all dependencies
+        run: npm audit
+
       - name: Audit production dependencies
         run: npm audit --omit=dev
 

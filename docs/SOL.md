@@ -1,5 +1,14 @@
 # Sol
 
+### XYY-20261028-04 — 开发工具依赖安全修复与发布准备
+
+- 用户明确授权修复开发工具依赖告警、推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，最后部署正式服务器 `8.138.148.179`。风险 HIGH；Git 基线 `efcc5bb`，使用隔离 worktree，主工作区 10 个既有联系表单/测试/角色日志差异的 SHA 均保持。本轮未扩大到 CMS、数据库、权限、环境配置或基础设施变更。
+- 产品变更集中于 `package.json`、`package-lock.json` 与 CI：更新受影响开发工具及必要传递依赖，保留 LHCI 0.15.1，Lighthouse 13.6.0、Vitest 4.1.12；LHCI 与 Puppeteer 分别解析兼容的 proxy-agent 6.5.0 / 8.0.1。本地 verify 与 CI 审计覆盖全部依赖，保留生产独立审计，Node 下限 22.19，CI 继续使用 Node 22 最新补丁。锁文件的生产依赖闭包 273 项版本不变，未削弱原测试或性能阈值。
+- Luna 以 Node 22.23.3 / npm 10.9.9 完成干净安装、全量及生产审计零告警、实际依赖树与物理路径校验、审计失败短路。首轮并行 E2E 两项超时未通过，未更改实现或断言；相关六项按 CI=1 通过后，完整 R4 verify:release 父 exit0：789 类型文件零错误/警告、162 文件 1229 单测、431 E2E 通过/17 既有跳过、6 formal 及最终构建。格式检查与桌面/手机 Lighthouse 各 8 路由 × 3 次 exit0；本次 warning 指标保留，不宣称全部分数达标。
+- 生产预检仍为 `20261028T080538Z-0613d2d`，Node 22.23.2 / npm 10.9.8 满足候选要求，registry 连接与 canary 端口正常；网站、CMS、通知和 Nginx active。只读取环境文件哈希和必要文件清单，未读取环境值或写真实 CMS/数据库。
+- 发布采用新候选完整应用及独立 production node_modules，避免旧 Web-only 发布方式保留旧依赖。工具在独测/Review 中修正暂存漂移、排除路径、服务范围、调用器字节绑定、真实依赖解析与回退；Nova `APPROVED_RELEASE_TOOL_FREEZE_R4`。产品已获 `APPROVED_PRODUCT_CANDIDATE_LOCAL`，Sol 验收本地修复；上述批准不代表实际生产 caller 或部署已验收，精确 Git tree、推送、GitHub CI 和发布仍待完成。
+- 合同 `docs/plans/xyy-20261028-04-dev-dependency-security.md`；角色记录 `docs/task-logs/xyy-20261028-04-*.md`；本次命令、原失败与最终证据位于 `output/security/xyy-20261028-04/`。开发工具历史告警已在候选清零，未来新披露的漏洞仍可能触发审计。
+
 ### XYY-20261028-02 — qs 安全修复与 GitHub 同步
 
 - 用户授权修复、推送 AIyj-cmd/XYY-WEB/main 并同步本地 Git。风险 HIGH，基线 main/origin 均32cc73a且干净；本轮无服务器部署、CMS/数据库、权限或远程设置变更。
