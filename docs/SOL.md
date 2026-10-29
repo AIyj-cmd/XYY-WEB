@@ -1,13 +1,16 @@
 # Sol
 
-### XYY-20261028-04 — 开发工具依赖安全修复与发布准备
+### XYY-20261028-04 — 开发工具依赖安全修复与正式发布
 
-- 用户明确授权修复开发工具依赖告警、推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，最后部署正式服务器 `8.138.148.179`。风险 HIGH；Git 基线 `efcc5bb`，使用隔离 worktree，主工作区 10 个既有联系表单/测试/角色日志差异的 SHA 均保持。本轮未扩大到 CMS、数据库、权限、环境配置或基础设施变更。
-- 产品变更集中于 `package.json`、`package-lock.json` 与 CI：更新受影响开发工具及必要传递依赖，保留 LHCI 0.15.1，Lighthouse 13.6.0、Vitest 4.1.12；LHCI 与 Puppeteer 分别解析兼容的 proxy-agent 6.5.0 / 8.0.1。本地 verify 与 CI 审计覆盖全部依赖，保留生产独立审计，Node 下限 22.19，CI 继续使用 Node 22 最新补丁。锁文件的生产依赖闭包 273 项版本不变，未削弱原测试或性能阈值。
-- Luna 以 Node 22.23.3 / npm 10.9.9 完成干净安装、全量及生产审计零告警、实际依赖树与物理路径校验、审计失败短路。首轮并行 E2E 两项超时未通过，未更改实现或断言；相关六项按 CI=1 通过后，完整 R4 verify:release 父 exit0：789 类型文件零错误/警告、162 文件 1229 单测、431 E2E 通过/17 既有跳过、6 formal 及最终构建。格式检查与桌面/手机 Lighthouse 各 8 路由 × 3 次 exit0；本次 warning 指标保留，不宣称全部分数达标。
-- 生产预检仍为 `20261028T080538Z-0613d2d`，Node 22.23.2 / npm 10.9.8 满足候选要求，registry 连接与 canary 端口正常；网站、CMS、通知和 Nginx active。只读取环境文件哈希和必要文件清单，未读取环境值或写真实 CMS/数据库。
-- 发布采用新候选完整应用及独立 production node_modules，避免旧 Web-only 发布方式保留旧依赖。工具在独测/Review 中修正暂存漂移、排除路径、服务范围、调用器字节绑定、真实依赖解析与回退；Nova `APPROVED_RELEASE_TOOL_FREEZE_R4`。产品已获 `APPROVED_PRODUCT_CANDIDATE_LOCAL`，Sol 验收本地修复；上述批准不代表实际生产 caller 或部署已验收，精确 Git tree、推送、GitHub CI 和发布仍待完成。
-- 合同 `docs/plans/xyy-20261028-04-dev-dependency-security.md`；角色记录 `docs/task-logs/xyy-20261028-04-*.md`；本次命令、原失败与最终证据位于 `output/security/xyy-20261028-04/`。开发工具历史告警已在候选清零，未来新披露的漏洞仍可能触发审计。
+- 用户明确授权修复开发工具依赖告警、推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，最后部署正式服务器 `8.138.148.179`。风险 HIGH；Git 基线 `efcc5bb`，使用隔离 worktree，主工作区 10 个既有联系表单/测试/角色日志差异的 SHA 均保持。执行 Terra → Luna → Nova → Sol，未扩大到真实 CMS/数据库写入、权限或基础设施配置变更。
+- 产品仅变更 `package.json`、`package-lock.json` 与 CI：受影响开发工具及传递依赖升级，全量和生产审计为 0；保留 LHCI 0.15.1，Lighthouse 13.6.0、Vitest 4.1.12，LHCI/Puppeteer 分别解析 proxy-agent 6.5.0/8.0.1。verify 与 CI 增加全量依赖审计，Node 下限 22.19，CI 使用 Node 22 最新补丁；生产闭包 273 项版本相对本任务基线不变。
+- Luna 在 Node 22.23.3/npm 10.9.9 的干净安装、实际解析和审计失败短路验证通过。首轮并行 E2E 两项超时保留，未更改实现或断言；相关六项按 CI=1 通过后，完整 R4 verify:release 父 exit0：789 类型文件零错误/警告、162 文件 1229 单测、431 E2E 通过/17 既有跳过、6 formal 和最终构建。格式及桌面/手机 Lighthouse 各 8 路由 × 3 次 exit0，保留原 warning 及阈值，不宣称所有分数达标。
+- 应用提交 `df11bf073fc71e5125dcbf5421119392305ca14f`、tree `8ce7c74786be15555d32602c9a433f23be8c8982` 已推送并同步 main/origin 0/0；GitHub CI40825378315 全部成功。主工作区默认 Node 24/npm 11 曾漏装 lock 内 Puppeteer 的 proxy-agent 8，后用 Node 22/npm 10 重装并经独立实际路径、全量 npm ls、双审计和原生字体库验证；未修改产品迁就 npm 11。六个 optional lock 包显示 extraneous，不据此宣称旧包残留或清理无关文件。
+- 生产采用完整新候选和独立 production node_modules。R5 修复 npm 子进程 umask 后安装成功；旧 canary 环境注入方式导致端口/启动语义不一致。R6 canary 通过后 live 出现 308，自动恢复精确旧 release 且健康；只读定位正式 PM2 worker 由候选 cwd 的 dotenv 读取 `.env`，新目录缺该链接。R7 只在候选内创建指向既有 web.env 的精确链接，保持目标内容/属性；同时修正实际 inventory 容器/目录与 apply/rollback 共同 binding。原失败、日志和工具均保留，未盲目重试。
+- R7 经 Terra 自测、Luna 真实 1061-entry main apply→rollback、dotenv 308→200、生成 caller guard 与链接异常验证通过，Nova 批准精确单次执行；工具 SHA `1bf16c22b3cd814ba81e8f9eb026aa38965656582da244171c8acf408a99c43c`。新路径、原 current、Node/npm、env 和 R6/stage/runtime 身份的相邻预检通过后，Sol 执行准确 caller，父 exit0/APPLIED。
+- 正式 current 为 `20261029T055017Z-df11bf0`。独立回读 1061 源文件精确匹配，实际 qs6.16.1、生产审计及依赖树正常，开发工具未安装；CMS615文件/属性/包、web.env哈希/root:988/0640/591字节保持。只有网站 PID 更新，CMS/通知/Nginx PID 均保持且 active。10 个公网 GET、精确 version/health依赖、PNG/ICO/SVG 字节通过；旧 release 和完整回退证据保留。
+- Luna 生产只读 Chromium 1440/390 下 `/`、`/en`、`/en/about`、`/contact` 全部200，无横溢、pageerror或主要资源失败；未认证 admin、版本、健康、图标通过。初始测试复用页面导致 lazy 媒体被后续导航取消，保留失败，仅修测试为每路由独立页面后通过。16 个外域统计/回放请求被预先阻断，未登录、提交表单或写 CMS/数据库。Sol 已查看两端截图，Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol 验收 DEPLOYED_ACCEPTED，无需回退。
+- 收尾提交前本轮完整 `npm run verify` 再次 exit0，审计0、789类型文件、162/1229单测及构建通过，产品 hash 保持；后续只补录五份状态/角色日志，按文档范围检查 diff/格式并使用 `[skip ci]` 同步，部署应用身份仍为 df11bf0。合同及原始证据见 `docs/plans/xyy-20261028-04-dev-dependency-security.md`、`output/security/xyy-20261028-04/`；浏览器证据 `output/playwright/xyy-20261028-04/luna-rerun3/`。未来新漏洞仍可能触发门禁。
 
 ### XYY-20261028-02 — qs 安全修复与 GitHub 同步
 

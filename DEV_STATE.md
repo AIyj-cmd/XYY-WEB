@@ -2,13 +2,14 @@
 
 更新时间：2026-10-29
 
-## 开发工具依赖安全修复（2026-10-29，本地验收）
+## 开发工具依赖安全修复与正式发布（2026-10-29）
 
-- `XYY-20261028-04`：LOCAL_ACCEPTED_PENDING_PUBLICATION。Luna 独立 PASS、Nova `APPROVED_PRODUCT_CANDIDATE_LOCAL`。用户已授权修复开发工具依赖、推送 GitHub/main、同步本地 Git，最后部署正式服务器；尚未提交、推送或部署。
-- 隔离 worktree 的修订候选已完成干净安装，全量与生产依赖审计均为零，`npm ls --all` 通过。LHCI 与 Puppeteer 分别使用兼容的 proxy-agent 6.5.0 / 8.0.1；本地 verify 与 CI 均增加全量依赖审计覆盖。候选锁文件的生产依赖版本与本任务 Git 基线一致。
-- Luna 首轮完整验证中浏览器测试 429 通过、17 既有跳过、2 失败，父命令 exit1；首次未设置 CI=1，与 CI 单 worker 模式不同。同源码按 CI=1 的相关 6 项定向测试通过后，R4 完整 `npm run verify:release` 父进程 exit0：789 类型文件零错误/警告、162 文件 1229 单测、431 E2E 通过/17 既有条件跳过、6 项发布契约及最终构建通过。格式检查及桌面/手机 Lighthouse 均 exit0，各覆盖 8 路由 × 3 次；保留原有 warning 级别与阈值，本次存在 SEO/性能指标警告，不能解释为全部分数达标。
-- 完整生产发布工具经 Terra → Luna → Nova 返工后获 `APPROVED_RELEASE_TOOL_FREEZE_R4`；包含暂存文件完整性、来源干净性、精确依赖解析、installer 字节绑定及旧版本回退。工具批准不等于准确生产调用或部署已获验收。旧 Web-only 发布器不能更新依赖；当前服务器仍为 `20261028T080538Z-0613d2d`，本轮只读核对未改变网站、CMS、通知服务或 Nginx。
-- 主工作区原有 10 个联系表单/测试/角色日志脏文件保持，未混入本任务。合同 `docs/plans/xyy-20261028-04-dev-dependency-security.md`，证据 `output/security/xyy-20261028-04/`。
+- `XYY-20261028-04`：DEPLOYED_ACCEPTED。应用提交 `df11bf073fc71e5125dcbf5421119392305ca14f` 已推送 `AIyj-cmd/XYY-WEB/main`，应用发布阶段本地与 origin/main 同步 0/0；GitHub CI `40825378315` 为 completed/success。用户已授权本次修复、推送、本地同步和正式部署。Luna 生产只读 PASS，Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol 已验收；本轮收尾仅同步状态与角色记录，部署应用身份保持。
+- 既有 23 项开发工具依赖告警已清零，全量及生产依赖审计均为 0；本地 verify 和 CI 均覆盖全量审计。Vitest 4.1.12、Lighthouse 13.6.0；LHCI 和 Puppeteer 分别解析兼容的 proxy-agent 6.5.0 / 8.0.1，保留生产独立审计和原测试/性能门槛。
+- 独立完整 `CI=1 npm run verify:release` 父 exit0：789 类型文件零错误/警告、162 文件 1229 单测、431 E2E 通过/17 既有跳过、6 项发布契约及最终构建。桌面/手机 Lighthouse 各 8 路由 × 3 次 exit0，但仍有原阈值下的 warning，不能解释为所有分数达标。收尾提交前另一次完整 `npm run verify` exit0。
+- 正式服务器 `8.138.148.179` 已部署 `20261029T055017Z-df11bf0`，R7 apply exit0/APPLIED；候选使用自身 production node_modules，实际 qs 为 6.16.1，未安装 Vitest/Lighthouse/LHCI。1061 个发布文件与冻结清单完全匹配，10 项公网 GET、精确版本、健康依赖及图标字节通过；Luna Chromium 1440/390 下四个页面均正常，无横溢、pageerror 或主要资源失败。
+- 首次恢复因新候选缺少 `.env` 链接产生 308，已自动恢复旧版本；R7 经独立测试及审阅后仅补齐候选目录到既有 `web.env` 的链接并成功发布。配置文件内容/属性、CMS 615 文件及包/权限保持，CMS、通知、Nginx PID 不变；仅重启网站。旧 release `20261028T080538Z-0613d2d` 和失败证据保留；未写真实 CMS/数据库、DNS/TLS/Nginx 或服务配置。
+- 主工作区已用 Node 22.23.3/npm 10.9.9 重装并验证依赖。默认 Node 24/npm 11 安装曾未落实 Puppeteer 嵌套 proxy-agent，不能作为通过证据；后续本地安装沿用已验证的 Node 22/npm 10。10 个原有联系表单/测试/角色日志脏文件保持，未混入提交。未来新披露漏洞仍可能触发审计，不能保证永久零告警。合同 `docs/plans/xyy-20261028-04-dev-dependency-security.md`，证据 `output/security/xyy-20261028-04/`。
 
 ## qs 安全修复与 GitHub 同步（2026-10-28）
 
