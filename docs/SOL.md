@@ -3450,3 +3450,7 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Nova 首轮 REJECTED 的英文列表漏图、固定宽描述符失真、Hero重复尺寸已由Terra R7修复：有宽变体输出精确固定宽度，无宽original不伪造描述符，英文列表和manifest单一尺寸补齐。Luna最终PASS_LOCAL，R7b完整verify父exit0（797类型文件0errors/6hints、164文件1237测试、审计/安全补丁/预算/资产及构建通过），format exit0；真实Sharp像素/正文小图/Hero E2E2/2、中英列表1/1、既有英文fixture7/7通过。新测试超预算曾使首轮R7 verify退出1，已移至独立spec，未放宽规则。最终36个非文档路径冻结于sol/r7-final-product-sha256.json，待Nova复审。
 
 - Nova R7最终APPROVED，首轮三项缺陷关闭。Sol核对36冻结非文档文件零漂移、主目录10个既有脏文件SHA全保持并验收。提交前完整verify与format结果绑定该冻结候选；此后仅新增事实状态记录，diff检查通过。仅批准按用户既有授权提交、推送main和本地快进同步，不部署。
+
+- 应用提交ec9131b1858b9cf5da6c55dd58e67902c2aec56b（42路径）经现有本机代理普通push至AIyj-cmd/XYY-WEB/main，无force或持久Git配置变更。主目录fetch后fast-forward，HEAD/origin main一致、ahead/behind0/0，原10个脏文件SHA保持；未把其联系表单修改混入提交。应用CI40859354864已启动，回读in_progress，未宣称远端成功。当前收尾仅更新DEV_STATE、SOL及合同事实，应用冻结保持，未部署。
+
+- 纯状态收尾提交前按AGENTS要求再次运行完整npm run verify，父exit0：797类型文件0errors/6hints、164文件1237测试及最终build通过；36个非文档冻结路径仍零漂移。仅本任务新增文档区段做Markdown格式化，未重排历史记录；三个状态文件diff与git diff --check通过，未新增无关测试。证据sol/verify-closeout.log/.exit。

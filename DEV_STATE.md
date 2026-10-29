@@ -4,11 +4,12 @@
 
 ## 图片性能优化与 GitHub 同步（2026-10-29）
 
-- `XYY-20261029-02`：LOCAL_ACCEPTED，Luna PASS_LOCAL、Nova APPROVED、Sol 已验收；Git 同步待执行。用户授权落实图片优化、推送 `AIyj-cmd/XYY-WEB/main` 并同步本地 Git；没有部署授权。实现基线为 `265708ac1a248304fdc7df32610ec5a0f4be137f`，使用独立 worktree，主目录 10 个既有联系表单/测试/角色日志脏文件保持。
+- `XYY-20261029-02`：GITHUB_SYNCED，Luna PASS_LOCAL、Nova APPROVED、Sol 已验收本地实现与 Git 同步。用户授权落实图片优化、推送 `AIyj-cmd/XYY-WEB/main` 并同步本地 Git；没有部署授权。实现基线为 `265708ac1a248304fdc7df32610ec5a0f4be137f`，使用独立 worktree，主目录 10 个既有联系表单/测试/角色日志脏文件保持。
 - 新闻列表与正文增加固定 WebP 规格和响应式候选；代理继续检查公开引用，拒绝未知/重复/任意转换参数，原图 URL 与短缓存保持。正文保留作者声明宽高，小图不被 CSS 强制放大；未知尺寸采用占位，不把 URL 转换参数当作源尺寸，不新增文件元数据权限。
 - 首页和新闻横幅新增移动端构图，桌面新闻横幅增加压缩衍生图，原 16 个资源族及旧 URL 保留。390px 本地浏览器实际移动首图分别为 82,604 和 44,874 字节，相比诊断时选中的 163,044 和 285,916 字节减少约 49% 和 84%；这是图片编码体积对比，不是生产 LCP 或真实网络提速保证。关于页保持 157 张图及预览，接近视口才按批加载，无 JS fallback 实际可见。
 - Luna R7 `PASS_LOCAL`：完整 `npm run verify` 父 exit0，797 类型文件 0 errors/6 hints，164 测试文件/1237 单测、全量依赖审计零告警、资产/补丁安全检查和构建通过；`format:check` exit0。News E2E 2/2、中英列表 1/1、既有英文 fixture 7/7、图库与无 JS/键盘/移动交互 6/6、中英新闻 1440/390 四种页面检查通过，另有 DPR1/2/3 与本地 Fast3G/Slow4G 证据。先前类型、行数预算、no-JS 遮挡、小图放大及隔离依赖路径失败均保留，未降低检查门槛。
 - Nova 首轮发现英文列表漏变体、未知小图的宽度描述符与实际像素不符及 Hero 重复尺寸；R7 已补齐英文列表，并让固定宽变体实际输出该宽度，original 不再依据作者布局宽度虚报源像素。Hero 仅使用清单尺寸。测试真实执行 Sharp 变换并解码校验；未知小图可能发生有界插值放大，不意味着新增细节。
+- 应用提交 `ec9131b1858b9cf5da6c55dd58e67902c2aec56b` 已普通推送 `AIyj-cmd/XYY-WEB/main`；主目录随后 fetch/fast-forward，HEAD 与 origin/main 一致、ahead/behind 0/0，10 个既有脏文件内容保持。应用 [CI40859354864](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/40859354864) 回读为 in_progress，尚未宣称远端 CI 通过。此后仅补录状态文档，最终文档提交身份以 Git 引用和本任务 sol/final-git-sync.json 为准。
 - 本轮未部署、未写真实 CMS/数据库或调整权限、CDN、DNS/Nginx。生产仍为前次已验收的 `20261029T055017Z-df11bf0`；新 CMS 转换尚未在真实 Directus/网络中验收。合同 `docs/plans/xyy-20261029-02-image-performance.md`，证据 `output/image-performance/xyy-20261029-02/`。
 
 ## 开发工具依赖安全修复与正式发布（2026-10-29）

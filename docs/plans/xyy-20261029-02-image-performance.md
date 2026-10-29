@@ -39,3 +39,8 @@
 
 - R7 Luna PASS_LOCAL：完整 `npm run verify` exit0（164文件/1237测试）、format exit0，正文真实像素/布局与Hero E2E 2/2、双语列表1/1、既有英文fixture7/7。图库等未变更路径复用此前独立通过证据。Nova R7 APPROVED，Sol已核验36个非文档冻结路径与10个受保护脏文件，均零漂移。
 - 本地范围完成，下一步仅按现有授权推送GitHub并同步主目录Git；尚未部署。
+
+## Git 同步结果
+
+- 应用 `ec9131b1858b9cf5da6c55dd58e67902c2aec56b` 已普通推送至 `AIyj-cmd/XYY-WEB/main`，主目录 fetch/fast-forward 后 0/0，10 个既有脏文件保持。
+- 已查询精确应用提交的 [CI40859354864](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/40859354864)，当前运行中，不宣称远端检查已通过；本轮本地验收及 Git 同步完成。生产仍为先前版本，任何上线仍需另行明确授权及发布门禁。
