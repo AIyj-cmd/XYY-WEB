@@ -1,4 +1,5 @@
 import { queryToParams } from '@directus/sdk'
+import { cmsImageUrl, type CmsImageVariant } from './cms-image'
 import { SITE_URL } from './site-config'
 import type { DirectusCollection } from './directus-types'
 import {
@@ -40,10 +41,10 @@ export function getDirectusPublicUrl() {
   return trimTrailingSlash(import.meta.env.PUBLIC_DIRECTUS_URL || `${SITE_URL}/cms`)
 }
 
-export function getDirectusAssetUrl(fileId?: string | null) {
+export function getDirectusAssetUrl(fileId?: string | null, variant?: CmsImageVariant) {
   return fileId &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(fileId)
-    ? `${SITE_URL}/api/cms-assets/${fileId}`
+    ? `${SITE_URL}${cmsImageUrl(fileId, variant)}`
     : ''
 }
 

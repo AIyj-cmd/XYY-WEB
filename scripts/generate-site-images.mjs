@@ -29,6 +29,23 @@ const assets = [
   { source: '/images/social/wechat-official-account.jpg', widths: [258], lossless: true },
 ]
 
+const artDirectedAssets = [
+  { key: '/index-mobile.webp', source: '/index.webp', widths: [768], height: 1365, quality: 62 },
+  {
+    key: '/news-fashion-hero-mobile.webp',
+    source: '/news-fashion-hero.webp',
+    widths: [768],
+    height: 1365,
+    quality: 64,
+  },
+  {
+    key: '/news-fashion-hero.webp',
+    source: '/news-fashion-hero.webp',
+    widths: [1280, 1920],
+    quality: 64,
+  },
+]
+
 async function save(path, data) {
   if (checkOnly) {
     const actual = await readFile(path)
@@ -70,6 +87,32 @@ async function main() {
       variants,
     }
   }
+  for (const asset of artDirectedAssets) {
+    const original = await readFile(join(root, 'public', asset.source))
+    const variants = []
+    for (const size of asset.widths) {
+      const encoded = await sharp(original)
+        .resize({
+          width: size,
+          ...(asset.height && { height: Math.round((asset.height / asset.widths[0]) * size) }),
+          fit: asset.height ? 'cover' : 'inside',
+          position: asset.height ? 'attention' : undefined,
+          withoutEnlargement: true,
+        })
+        .webp({ quality: asset.quality, effort: 6 })
+        .toBuffer()
+      variants.push(
+        await saveImage(`${basename(asset.key, extname(asset.key))}-w${size}`, encoded, 'webp')
+      )
+    }
+    images[asset.key] = {
+      width: variants.at(-1).width,
+      height: variants.at(-1).height,
+      originalBytes: original.length,
+      originalSha256: hash(original),
+      variants,
+    }
+  }
   const shareCards = {}
   for (const locale of ['zh-CN', 'en']) {
     shareCards[locale] = await saveImage(
@@ -82,7 +125,7 @@ async function main() {
   const serialized = `${JSON.stringify(manifest, null, 2)}\n`
   await save(join(root, 'src/data/site-images.json'), Buffer.from(serialized))
   console.log(
-    `${checkOnly ? 'Verified' : 'Generated'} ${assets.length} image families and 2 share cards`
+    `${checkOnly ? 'Verified' : 'Generated'} ${assets.length + artDirectedAssets.length} image families and 2 share cards`
   )
 }
 

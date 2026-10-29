@@ -1,5 +1,6 @@
 ---
 import { NEWS_CATEGORIES } from '@/lib/directus'
+import NewsHeroImage from './NewsHeroImage.astro'
 
 interface Props {
   category: string
@@ -9,15 +10,7 @@ const { category } = Astro.props
 ---
 
 <section class="news-hero relative overflow-hidden py-16" aria-labelledby="news-hero-heading">
-  <img
-    src="/news-fashion-hero.webp"
-    alt=""
-    aria-hidden="true"
-    width="2400"
-    height="1602"
-    class="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
-    fetchpriority="high"
-  />
+  <NewsHeroImage imageClass="absolute inset-0 w-full h-full object-cover object-[50%_35%]" />
   <div
     class="absolute inset-0"
     style="background: linear-gradient(105deg, rgba(8,20,42,0.96) 0%, rgba(8,20,42,0.82) 45%, rgba(8,20,42,0.50) 100%);"

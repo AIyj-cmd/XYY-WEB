@@ -53,3 +53,18 @@
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
   line-height: 1.65;
 }
+
+.news-article-body img.news-body-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.75rem;
+}
+
+.news-article-body img.news-body-image--unsized {
+  width: 100%;
+  min-height: 12rem;
+  background: #f1f5f9;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+}

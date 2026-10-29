@@ -8381,3 +8381,36 @@ Post-review cleanup：Nova 发现两轮已结束 private build 仍保留隐藏�
 - verify 审计短路回归通过：隔离 npm wrapper 让 audit exit 23，`npm run verify` 同样 exit 23，日志显示未进入 typecheck；Express `urlencoded`、body-parser `urlencoded`、Express extended query 三路解析回归 3/3 通过。
 - 首次 baseline 因 `/tmp` 仅约 1.6GB、低于原生 local 3GB floor exit 1，原始证据保留；清理仅由 Luna 创建且已取证的旧临时 runtime 后，环境调整重跑成功。npm ci 安装摘要仍报告 dev 依赖告警，但要求的 production-only audit 为零。
 - 未访问生产/CMS/数据库，未部署、未 Git push；本轮不执行完整 release/E2E。机器摘要：`output/security/xyy-20261028-02/luna/final-summary.json`。
+
+### XYY-20261029-02 — 独立图片性能回归（R3/R4）
+
+- 当前结果 **BLOCKED / verify 未通过**，不是将部分测试结果冒充完整 PASS。R3 独立 Chromium 回归在干净 `CI=1`、workers=1、无复用 webServer 下通过 **6/6**：About 157 图布局、无 JS fallback 首图实际可见/命中、JS grid 隐藏、shell/section 视口边界，以及鼠标、Escape、键盘 dialog/focus、移动触摸预览。证据：`output/image-performance/xyy-20261029-02/luna/r3-gallery.log/.exit`，R3 截图与报告在同目录 `r3-gallery/`。
+- 首页/新闻双端 loopback 截图已人工检查：桌面与 390px 移动端构图清晰、无明显裁切/横溢；`hero-screenshots.json` 记录实际 `currentSrc`、natural/rect 尺寸、MIME 与响应 Content-Length。移动首页/新闻分别为 82,604/44,874 body bytes，使用 mobile WebP 衍生图。证据：`hero-screenshots.json`、`home-{desktop,mobile}.png`、`news-{desktop,mobile}.png`。
+- R2 受控弱网证据保留：本地 loopback Fast3G（150ms、96,000 B/s）与 Slow4G（150ms、209,715.2 B/s）下首页/新闻 hero 的响应 bytes 与加载耗时已记录于 `weak-network.json`；这只是可重复的本地 CDP 测量，不是生产网络速度保证。DPR1/2/3 currentSrc 与 bytes 见 `mobile-hero-dpr.json`；图库初始/滚动请求、总缩略图 bytes、失败解码不中断见 `gallery-request-budget.json`、`gallery-failure.json`。
+- R1 dimensions FAIL 已由 Terra 修复并独立复测：作者 `width/height` 传递、query-only 变换参数不再伪装原图事实。当前相关 Vitest **4 files / 32 tests** 与 news Playwright **2/2** 通过；新增资源契约测试保留 16 个原始文件 hash/像素/大小校验，并显式校验 3 个 art-directed 入口到真实原图的映射，`site-images`/Directus 定向测试 **8/8** 通过。测试类型修正后 `astro check` **0 errors / 0 warnings / 6 hints**。
+- `npm run verify` R3 初次真实父进程 exit **1**（gallery timer TS2322 + 两处测试 mock tuple）；R4 定时器已由 Terra 最小修正，Luna 仅修改测试。R4b 重跑已通过 audit、typecheck、lint，随后 maintainability exit **1**，唯一当前业务违规为 `src/components/news/EnglishNewsLanding.astro: 192 lines exceeds 180`。测试安全文件已拆出 variants 测试并降至 219 行，相关安全/variants Vitest 通过；仍不能宣称完整 verify 或 format:check 已通过。完整日志/退出码：`verify-r3.log/.exit`、`verify-r4.log/.exit`、`verify-r4b.log/.exit`。
+- 已保留的失败/限制：R2 并行图库一次 timeout、旧 no-JS 空白截图、R3 之前复用 webServer 的 `ERR_CONNECTION_REFUSED`，均未覆盖；当前 R3 clean run 已替代其通过性结论。所有验证仅隔离 loopback，未访问生产/CMS/数据库、未部署、未提交或推送。下一 gate 条件是 Terra 处理上述 EnglishNewsLanding maintainability 违规后，Luna 重跑完整 `npm run verify`，再执行并记录 `npm run format:check`。
+
+#### R5 — 新闻提取组件与最终门禁复测
+
+- Terra 将新闻 hero 与英文研究库提取为 `NewsHeroImage.astro`、`EnglishNewsResearchLibrary.astro`，maintainability 检查 exit 0；loopback `npm run build` exit 0，静态产物生成完成。
+- 完整 `npm run verify` 已按 Node22、专用 TMPDIR、CI loopback 环境实际运行，父进程 exit **1**，通过 audit、typecheck（796 files、0 errors、6 hints）、lint、maintainability、public assets 与 gallery thumbnails；在 `check:cache-patch` 停止，错误为 `runtime_does_not_resolve_local_patch`。原因已核实为当前 worktree 的 `node_modules` 只读 symlink 指向主工作树，`require.resolve('http-cache-semantics')` 返回 `/home/yj/data/website/scripts/vendor/...`，而脚本要求当前候选的 `scripts/vendor/...`；未修改 node_modules 或依赖。证据：`output/image-performance/xyy-20261029-02/luna/verify-r5.log/.exit`。
+- `npm run format:check` 初次仅发现 Luna 新改的 `tests/unit/site-images.test.ts`，经 Prettier 最小格式化后最终 exit **0**，证据 `format-check-r5b.log/.exit`。News proxy E2E **2/2** 通过（桌面/移动正文 6 图、WebP variant、草稿/未来图片 404），证据 `r5-news.log/.exit`。
+- 中英 `/news` 与 `/en/news` loopback 页面 1440/390 四种视口均 HTTP 200、无 console/page error、横溢 0；hero 桌面实际选中 1920 WebP，移动选中 768 portrait WebP，英文 Research library 可见。截图与机器结果：`r5-news-page-qa.json`、`r5-news-{zh,en}-{desktop,mobile}.png`。
+- 额外独立复现发现尺寸实现回归：现有正文夹具的作者 `width=320,height=180` 图在 1440 桌面 `getBoundingClientRect()` 为 **832×468**，natural size 仍为 320×180，因 `.news-body-image { width:100% }` 覆盖作者宽度而放大。临时测试已删除，原始证据保留于 `r5-small-image-layout.log/.exit`；不得仅凭 HTML 属性仍存在就将小图尺寸 AC 判为通过。未修改 CSS，已返回 Sol/Terra。
+
+#### R6 — 最终独立复测
+
+- **PASS_LOCAL**。永久回归已加入 `tests/e2e/news-body-images.spec.ts`：桌面已知作者尺寸图必须为 `320×180` CSS rect；R6 重建 dist 后 News 图片 E2E **2/2** 通过，证明小图不再被放大。R5 使用旧 dist 得到 832×468 的失败日志仍保留在 `r6-news.log`（初次复测）及 `r5-small-image-layout.log`，R6 clean 证据为 `r6-news-clean.log/.exit`。
+- 完整 `npm run verify` 按 Node22、专用 TMPDIR、独立依赖副本及 loopback CI 环境运行，父进程 exit **0**：audit 0 漏洞；typecheck 796 files、0 errors、6 hints；maintainability、资产检查、cache patch（候选 worktree 路径与 hash/行为核验）、Vitest **164 files / 1237 tests**、Astro build 均通过。证据：`output/image-performance/xyy-20261029-02/luna/verify-r6.log/.exit`。保留的非阻塞 type hints 为 http-cache-semantics 缺 declaration、vendor CommonJS 转换提示、language suggestion async hint、两个 require hint 与 deprecated `toThrowError` hint。
+- `npm run format:check` 父进程 exit **0**，全部文件通过；证据 `format-check-r6.log/.exit`。R6 `npm run build` 亦 exit 0（`build-r6.log/.exit`）。
+- R5 提取组件渲染回归已复测：中文/英文 `/news` 在 1440/390 四种视口均 HTTP 200、hero currentSrc 正确（桌面 1920 WebP，移动 768 portrait WebP）、英文 Research library 可见、横溢 0、无 console/page errors；截图与机器结果 `r5-news-page-qa.json` 及 `r5-news-{zh,en}-{desktop,mobile}.png`。受影响 News proxy E2E 2/2 通过；R3 图库及弱网/DPR矩阵沿用已通过且运行源码未变的证据。
+- R5 cache-patch symlink 环境阻塞已由 Sol 提供独立依赖副本解除；未修改锁文件、版本、守卫或主目录依赖。所有 loopback 服务已停止；本轮无生产/CMS/数据库访问、部署、提交或推送。剩余风险是本地受控 fixture/loopback 不能替代真实生产网络性能测量，且完整 release/E2E 不在本次 gate 范围。
+
+#### R7 — 真实变体、中英列表与 Hero SSR 最终独立验收
+
+- **PASS_LOCAL**。`tests/helpers/news-image-fixture.ts` 现按 upstream 的 `width`、`quality`、`format`、`withoutEnlargement` 参数用 Sharp 实际编码；永久 `tests/e2e/news-body-images.spec.ts` 覆盖 640/960/1200 candidate 的真实 descriptor 像素、无 width original 320×180、作者 320×180 桌面 CSS rect、草稿/未来 404，以及 Hero SSR 的 width/height 单一属性与 `site-images.json` manifest 值。
+- 英文列表 fixture 的最小扩展位于 `tests/helpers/english-news-fixture.ts`；新增 `tests/e2e/news-list-images.spec.ts` 覆盖中文/英文列表 1440/390 四种组合的 currentSrc、受控 API URL、WebP MIME 与实际解码尺寸。R7 当前 dist 下 News body E2E **2/2**、中英列表 **1/1**、英文既有 fixture **7/7** 通过。
+- R7 prep 阶段旧 dist 的 variant 失败、JSON import 测试 harness 错误、以及 maintainability 227 行超限均保留于对应 `r7-prep-*` 日志；通过真实 Sharp fixture、manifest 文件读取和测试拆分解决，未删断言或提高预算。
+- 最终完整 `npm run verify` 父进程 exit **0**：audit 0 漏洞；typecheck 797 files、0 errors、6 hints；lint、maintainability、public/deployment assets、cache patch 候选路径/hash/行为、Vitest **164 files / 1237 tests**、Astro build 全部通过。证据：`output/image-performance/xyy-20261029-02/luna/verify-r7b.log/.exit`。非阻塞 hints 为既有 http-cache-semantics 声明/CommonJS、language suggestion async、两个 require 与 deprecated `toThrowError`。
+- 最终 `npm run format:check` 父进程 exit **0**，`git diff --check` exit **0**；R7 build exit **0**。证据：`format-check-r7.log/.exit`、`build-r7.log/.exit`。所有 loopback 服务已停止，未访问生产/CMS/数据库、未部署、未提交或推送；弱网结论仍仅限受控本地测量，未宣称真实生产速度收益。

@@ -15,6 +15,7 @@ export async function openWall(page: Page, path = '/about') {
         .evaluate((el) => Math.abs(el.getBoundingClientRect().top))
     )
     .toBeLessThan(2)
+  await expect(page.locator('[data-about-gallery]')).toHaveAttribute('data-gallery-loaded', 'true')
   await page.locator(`${thumbnails} img`).evaluateAll(async (images) => {
     for (const image of images) await (image as HTMLImageElement).decode()
   })

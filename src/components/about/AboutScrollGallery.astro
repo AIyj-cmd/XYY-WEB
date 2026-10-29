@@ -34,7 +34,7 @@ const copy = aboutGallery[locale]
           <figure class="about-gallery__figure" style={image.positionStyle}>
             <a class="about-gallery__thumbnail" href={image.src} data-gallery-thumbnail>
               <img
-                src={image.thumbnailSrc}
+                data-src={image.thumbnailSrc}
                 alt={copy.images[image.scene]}
                 width={image.width}
                 height={image.height}
@@ -47,6 +47,31 @@ const copy = aboutGallery[locale]
         ))
       }
     </div>
+    <noscript>
+      <style is:inline>
+        [data-gallery-grid] {
+          display: none;
+        }
+      </style>
+      <div class="about-gallery__layout" data-gallery-noscript-grid aria-label={copy.heading}>
+        {
+          aboutGalleryImages.map((image) => (
+            <figure class="about-gallery__figure" style={image.positionStyle}>
+              <a class="about-gallery__thumbnail" href={image.src}>
+                <img
+                  src={image.thumbnailSrc}
+                  alt={copy.images[image.scene]}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </figure>
+          ))
+        }
+      </div>
+    </noscript>
   </div>
 </section>
 

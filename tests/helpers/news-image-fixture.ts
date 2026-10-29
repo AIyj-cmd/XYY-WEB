@@ -1,5 +1,6 @@
 import { createServer, type Server, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
+import sharp from 'sharp'
 import { startEnglishNewsFixtureApp } from './english-news-fixture-app'
 
 const imageIds = [
@@ -12,10 +13,24 @@ const imageIds = [
 ] as const
 const draftId = '77777777-7777-4777-8777-777777777777'
 const futureId = '88888888-8888-4888-8888-888888888888'
-const png = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL2ZQAAAABJRU5ErkJggg==',
-  'base64'
-)
+export const fixtureImageWidth = 320
+const fixtureImage = {
+  create: { width: fixtureImageWidth, height: 180, channels: 3 as const, background: '#e85d26' },
+}
+const png = await sharp(fixtureImage).png().toBuffer()
+
+async function encodeUpstreamVariant(url: URL) {
+  const width = Number(url.searchParams.get('width') ?? '')
+  const quality = Number(url.searchParams.get('quality') ?? 80)
+  const withoutEnlargement = url.searchParams.get('withoutEnlargement') !== 'false'
+  let image = sharp(png)
+  if (Number.isFinite(width) && width > 0) {
+    image = image.resize({ width, withoutEnlargement })
+  }
+  return url.searchParams.get('format') === 'webp'
+    ? image.webp({ quality }).toBuffer()
+    : image.png().toBuffer()
+}
 
 type NewsRecord = {
   id: number
@@ -35,7 +50,7 @@ function articleImage(id: string, index = -1) {
   if (index === 1) {
     return `<img srcset="https://cdn.example.test/fallback.png 1x, http://127.0.0.1:4399/assets/${id}.png?token=discarded 2x" alt="正文图片">`
   }
-  return `<img src="http://127.0.0.1:4399/assets/${id}.png?width=1080&height=810" alt="正文图片">`
+  return `<img src="http://127.0.0.1:4399/assets/${id}.png" width="${fixtureImageWidth}" height="180" alt="正文图片">`
 }
 
 function responseJson(response: ServerResponse, data: unknown) {
@@ -75,7 +90,12 @@ export async function startNewsImageFixture() {
       slug: 'inline-image-fixture',
       title: '正文图片代理测试',
       summary: '用于验证公开正文图片通过受控代理交付。',
-      content: imageIds.map(articleImage).join(''),
+      content: imageIds
+        .map(
+          (id, index) =>
+            `${articleImage(id, index)}<p>${'用于懒加载距离验证的正文内容。'.repeat(600)}</p>`
+        )
+        .join(''),
       category: '行业资讯',
       published_at: new Date(now - 60_000).toISOString(),
     },
@@ -101,7 +121,7 @@ export async function startNewsImageFixture() {
     },
   ]
   const upstreamAssetRequests: string[] = []
-  const server = createServer((request, response) => {
+  const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://127.0.0.1')
     if (request.method === 'GET' && url.pathname.startsWith('/items/')) {
       const collection = url.pathname.split('/')[2]
@@ -124,9 +144,13 @@ export async function startNewsImageFixture() {
         response.end('not found')
         return
       }
+      const bytes = await encodeUpstreamVariant(url)
       response.statusCode = 200
-      response.setHeader('content-type', 'image/png')
-      response.end(png)
+      response.setHeader(
+        'content-type',
+        url.searchParams.get('format') === 'webp' ? 'image/webp' : 'image/png'
+      )
+      response.end(bytes)
       return
     }
     response.statusCode = 404

@@ -20,21 +20,58 @@ describe('news rich text Directus assets', () => {
     vi.resetModules()
   })
 
-  it('rewrites only strict same-origin Directus image sources and removes their srcset', () => {
+  it('rewrites only strict same-origin Directus image sources to fixed responsive variants', () => {
     const content = [
-      `<img src="https://56xyy.com/assets/${first}.jpeg?width=1080&amp;height=810" srcset="https://56xyy.com/assets/${first}.jpeg 1x" alt="正文图">`,
-      `<img src="https://assets.example.test/cms/assets/${second}.png?height=500&width=900" alt="第二张">`,
+      `<img src="https://56xyy.com/assets/${first}.jpeg" width="1080" height="810" srcset="https://56xyy.com/assets/${first}.jpeg 1x" alt="正文图">`,
+      `<img src="https://assets.example.test/cms/assets/${second}.png" width="900" height="500" alt="第二张">`,
       '<img src="https://cdn.example.test/image.png" srcset="https://cdn.example.test/image-2x.png 2x" alt="外链">',
     ].join('')
 
     const html = rewriteNewsRichTextAssets(content, origins)
-    expect(html).toContain(`<img src="/api/cms-assets/${first}" alt="正文图" loading="lazy" />`)
-    expect(html).toContain(`<img src="/api/cms-assets/${second}" alt="第二张" loading="lazy" />`)
+    expect(html).not.toContain(`/api/cms-assets/${first}?variant=news-article-original`)
+    expect(html).not.toContain(`/api/cms-assets/${second}?variant=news-article-original`)
+    expect(html).toContain(`/api/cms-assets/${first}?variant=news-article-640 640w`)
+    expect(html).toContain(`/api/cms-assets/${first}?variant=news-article-1200 1200w`)
+    expect(html).toContain(
+      'sizes="(max-width: 768px) calc(100vw - 2rem), min(896px, calc(100vw - 3rem))"'
+    )
+    expect(html).toContain('class="news-body-image"')
+    expect(html).toContain('width="1080" height="810"')
     expect(html).toContain(
       '<img src="https://cdn.example.test/image.png" srcset="https://cdn.example.test/image-2x.png 2x" alt="外链" loading="lazy" />'
     )
-    expect(html).not.toContain('width=1080')
-    expect(html).not.toContain('height=500')
+    expect(html).not.toContain('access_token')
+  })
+
+  it('uses the original-size WebP variant for known images smaller than the fixed responsive widths', () => {
+    const content = `<img src="https://56xyy.com/assets/${first}.png" width="320" height="180" alt="小图">`
+    const html = rewriteNewsRichTextAssets(content, origins)
+
+    expect(html).toContain(`/api/cms-assets/${first}?variant=news-article-original`)
+    expect(html).toContain('width="320"')
+    expect(html).toContain('height="180"')
+    expect(html).not.toContain('srcset=')
+    expect(html).not.toContain('sizes=')
+  })
+
+  it('uses the generic reserved-space class when a published source has no dimensions', () => {
+    const html = rewriteNewsRichTextAssets(
+      `<img src="https://56xyy.com/assets/${first}.png" alt="未知尺寸">`,
+      origins
+    )
+
+    expect(html).toContain('class="news-body-image news-body-image--unsized"')
+    expect(html).toContain('variant=news-article-640 640w')
+  })
+
+  it('does not treat a CMS transformation query as authored dimensions', () => {
+    const html = rewriteNewsRichTextAssets(
+      `<img src="https://56xyy.com/assets/${first}.png?width=320&height=180" alt="转换参数">`,
+      origins
+    )
+
+    expect(html).toContain('class="news-body-image news-body-image--unsized"')
+    expect(html).not.toContain('width="320" height="180"')
   })
 
   it('collects only actual sanitized img src values, never text, comments, or skipped tags', () => {
@@ -72,9 +109,9 @@ describe('news rich text Directus assets', () => {
     const html = rewriteNewsRichTextAssets(content, origins)
 
     expect([...collectNewsRichTextAssetIds(content, origins)]).toEqual([first, second])
-    expect(html).toContain(`<img src="/api/cms-assets/${first}" loading="lazy" />`)
+    expect(html).toContain(`/api/cms-assets/${first}?variant=news-article-1200`)
     expect(html).toContain(`/api/cms-assets/${second}`)
-    expect(html).not.toContain('srcset=')
+    expect(html).toContain('srcset=')
     expect(html).not.toContain('access_token')
     expect(html).not.toContain('token=discarded')
   })
@@ -127,7 +164,7 @@ describe('news rich text Directus assets', () => {
       `<img src="https://56xyy.com/assets/${first}.jpeg?access_token=discarded#fragment">`,
       origins
     )
-    expect(html).toContain(`<img src="/api/cms-assets/${first}" loading="lazy" />`)
+    expect(html).toContain(`/api/cms-assets/${first}?variant=news-article-1200`)
     expect(html).not.toContain('access_token')
   })
 

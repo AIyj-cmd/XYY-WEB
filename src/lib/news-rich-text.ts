@@ -2,6 +2,7 @@ import { getDirectusPublicUrl } from './directus-client'
 import parseSrcset from 'parse-srcset'
 import { sanitizeRichText } from './sanitize-core.mjs'
 import { SITE_URL } from './site-config'
+import { cmsImageSrcSet, cmsImageUrl } from './cms-image'
 import { DEFAULT_PUBLIC_SITE_ORIGIN } from '../../config/public-site.mjs'
 
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
@@ -12,7 +13,16 @@ export type NewsRichTextOrigins = {
   directusPublicUrl?: string
 }
 
-type ImageSources = { src?: string; srcset?: string }
+type ImageSources = { src?: string; srcset?: string; width?: string; height?: string }
+
+type RewrittenImage = {
+  src: string
+  srcset?: string
+  sizes?: string
+  class: string
+  width?: string
+  height?: string
+}
 
 function bases(origins: NewsRichTextOrigins = {}) {
   const unique = new Map<string, { origin: string; prefix: string }>()
@@ -85,9 +95,40 @@ export function rewriteNewsRichTextAssets(content: unknown, origins?: NewsRichTe
     throw new TypeError('news rich text content must be a string')
   }
   return sanitizeRichText(content, {
-    rewriteImage: (image: ImageSources) => {
+    rewriteImage: (image: ImageSources): RewrittenImage | undefined => {
       const id = selectedDirectusImageAssetId(image, origins)
-      return id ? `/api/cms-assets/${id}` : undefined
+      if (!id) return undefined
+      const { width, height } = authoredImageDimensions(image)
+      const knownWidth = width ? Number(width) : undefined
+      const responsiveVariants =
+        !knownWidth || knownWidth >= 640
+          ? (['news-article-640', 'news-article-960', 'news-article-1200'] as const)
+          : []
+      const srcset = cmsImageSrcSet(id, responsiveVariants)
+      return {
+        src: cmsImageUrl(
+          id,
+          knownWidth && !responsiveVariants.length ? 'news-article-original' : 'news-article-1200'
+        ),
+        ...(srcset && {
+          srcset,
+          sizes: '(max-width: 768px) calc(100vw - 2rem), min(896px, calc(100vw - 3rem))',
+        }),
+        class: width && height ? 'news-body-image' : 'news-body-image news-body-image--unsized',
+        ...(width && { width }),
+        ...(height && { height }),
+      }
     },
   })
+}
+
+function authoredImageDimensions(image: ImageSources) {
+  return {
+    width: safeDimension(image.width ?? null),
+    height: safeDimension(image.height ?? null),
+  }
+}
+
+function safeDimension(value: string | null) {
+  return value && /^[1-9]\d{0,4}$/.test(value) ? value : undefined
 }

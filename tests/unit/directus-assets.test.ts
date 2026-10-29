@@ -47,4 +47,61 @@ describe('published Directus asset delivery', () => {
     expect(response.status).toBe(404)
     expect(fetchMock).not.toHaveBeenCalled()
   })
+
+  it('uses only a named CMS image variant when requesting a transformed derivative', async () => {
+    vi.stubEnv('DIRECTUS_CONTENT_TOKEN', 'content-secret')
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    __setDirectusRequesterForTests(async (collection) =>
+      collection === 'news' ? [{ cover_image: fileId }] : []
+    )
+
+    await fetchPublishedDirectusAsset(
+      fileId,
+      new Headers(),
+      async () => new Response('webp', { headers: { 'content-type': 'image/webp' } }),
+      undefined,
+      'news-card-480'
+    )
+
+    const fetchMock = vi.fn(async (...args: Parameters<typeof fetch>) => {
+      void args
+      return new Response('webp')
+    })
+    await fetchPublishedDirectusAsset(fileId, new Headers(), fetchMock, undefined, 'news-card-480')
+    const upstream = new URL(String(fetchMock.mock.calls[0]?.[0]))
+    expect(upstream.pathname).toBe(`/assets/${fileId}`)
+    expect([...upstream.searchParams.entries()].sort()).toEqual([
+      ['format', 'webp'],
+      ['quality', '72'],
+      ['width', '480'],
+      ['withoutEnlargement', 'false'],
+    ])
+  })
+
+  it('uses the fixed original-size WebP variant without a fabricated width', async () => {
+    vi.stubEnv('DIRECTUS_CONTENT_TOKEN', 'content-secret')
+    vi.stubEnv('DIRECTUS_URL', 'https://directus.test')
+    __setDirectusRequesterForTests(async (collection) =>
+      collection === 'news' ? [{ cover_image: fileId }] : []
+    )
+    const fetchMock = vi.fn(async (...args: Parameters<typeof fetch>) => {
+      void args
+      return new Response('webp')
+    })
+
+    await fetchPublishedDirectusAsset(
+      fileId,
+      new Headers(),
+      fetchMock,
+      undefined,
+      'news-article-original'
+    )
+
+    const upstream = new URL(String(fetchMock.mock.calls[0]?.[0]))
+    expect([...upstream.searchParams.entries()].sort()).toEqual([
+      ['format', 'webp'],
+      ['quality', '80'],
+      ['withoutEnlargement', 'true'],
+    ])
+  })
 })

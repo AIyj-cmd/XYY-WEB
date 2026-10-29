@@ -3438,3 +3438,15 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Luna生产1440/390只读PASS，version与三icon hash/MIME精确、无overflow/pageerror，guard阻断4次统计/回放请求，未执行登录/表单/内容写入，临时浏览器关闭；Sol已审阅两端截图并核对完整远端清单、APPLIED回执和版本。Nova最终 `APPROVED_FINAL_PRODUCTION_ACCEPTANCE`，Sol验收部署完成；收尾只同步五份状态/角色记录，CI既有依赖风险持续保留。
 
 - 文档收尾首次完整verify因单测固定端口45138临时占用（EADDRINUSE）退出1，其余161文件1228测试通过；失败日志原件保留。检查时该端口已无listener，未停止共享服务或修改实现/断言。此失败与发布前完整门禁及已完成的生产验收分别记录，最终复测退出值绑定于收尾审阅证据。
+
+### XYY-20261029-02 — 图片性能优化与 Git 同步
+
+- 用户在图片只读诊断后明确要求按建议实现、推送 GitHub 并同步本地 Git。风险 HIGH；合同限定 CMS 受控衍生图片、正文尺寸、首页/新闻移动构图和 About 延迟图库，未授权部署或真实 CMS/数据库/权限/基础设施变更。基线 main/origin 为 265708ac1a248304fdc7df32610ec5a0f4be137f，在独立 worktree 实施；主目录 10 个既有脏文件 SHA 清单独立保护。
+- Terra R1–R6 实现与返工完成，Luna 独立发现并验证修复了作者尺寸丢失、no-JS 图库遮挡和 320px 小图被放大至 832px 的回归。类型、组件行数和测试契约问题已最小修正；未放宽断言、行数预算或安全门槛。CMS 原图与公开引用检查保持，转换只接受固定规格；缓存期限未扩大。
+- Luna 完整 R6 verify 父 exit0（796 类型文件 0 errors/6 hints、164 文件/1237 单测、审计零告警与最终 build），format:check exit0，News E2E 2/2；图库含 no-JS/键盘/移动共 6/6，中英新闻桌面/移动四种布局和 hero currentSrc 通过。弱网和 DPR 结果仅为 loopback 仿真，图片体积降低不能当作生产加载耗时改善。
+- 初始共享依赖被原补丁路径检查拒绝；Sol 改用专属依赖副本并将其中 vendor 链接绑定候选 worktree，未改 package/lock、主目录依赖或安全检查。TMPDIR 使用任务专属 data 磁盘目录通过原容量要求。R6 的 34 个非文档路径冻结于 sol/final-product-sha256.json；主目录 10 个既有文件内容仍完全一致。
+- 最终 Review 与 Git 同步待完成。GitHub 直连未响应，停止本次 fetch 后，使用现有本机代理的单命令 http.proxy 成功 fetch，远端仍为原基线；未修改 Git 持久配置。生产保持 df11bf0，本任务未部署。
+
+- Nova 首轮 REJECTED 的英文列表漏图、固定宽描述符失真、Hero重复尺寸已由Terra R7修复：有宽变体输出精确固定宽度，无宽original不伪造描述符，英文列表和manifest单一尺寸补齐。Luna最终PASS_LOCAL，R7b完整verify父exit0（797类型文件0errors/6hints、164文件1237测试、审计/安全补丁/预算/资产及构建通过），format exit0；真实Sharp像素/正文小图/Hero E2E2/2、中英列表1/1、既有英文fixture7/7通过。新测试超预算曾使首轮R7 verify退出1，已移至独立spec，未放宽规则。最终36个非文档路径冻结于sol/r7-final-product-sha256.json，待Nova复审。
+
+- Nova R7最终APPROVED，首轮三项缺陷关闭。Sol核对36冻结非文档文件零漂移、主目录10个既有脏文件SHA全保持并验收。提交前完整verify与format结果绑定该冻结候选；此后仅新增事实状态记录，diff检查通过。仅批准按用户既有授权提交、推送main和本地快进同步，不部署。

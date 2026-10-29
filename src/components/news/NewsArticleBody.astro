@@ -1,5 +1,6 @@
 ---
 import { BRAND } from '@/lib/brand'
+import { cmsImageSrcSet } from '@/lib/cms-image'
 import { formatDate, getDirectusAssetUrl, type NewsArticle } from '@/lib/directus'
 
 interface Props {
@@ -44,7 +45,13 @@ const { article, sanitizedContent } = Astro.props
       article.cover_image && (
         <figure class="mb-10 rounded-2xl overflow-hidden aspect-video">
           <img
-            src={getDirectusAssetUrl(article.cover_image)}
+            src={getDirectusAssetUrl(article.cover_image, 'news-article-1200')}
+            srcset={cmsImageSrcSet(article.cover_image, [
+              'news-article-640',
+              'news-article-960',
+              'news-article-1200',
+            ])}
+            sizes="(max-width: 768px) calc(100vw - 2rem), min(896px, calc(100vw - 3rem))"
             alt={article.title}
             width="800"
             height="450"
@@ -57,7 +64,7 @@ const { article, sanitizedContent } = Astro.props
     }
 
     <div
-      class="prose prose-lg max-w-none prose-headings:text-navy-800 prose-headings:font-bold prose-a:text-navy-700 prose-a:underline prose-strong:text-navy-800 prose-blockquote:border-brand-orange"
+      class="news-article-body prose prose-lg max-w-none prose-headings:text-navy-800 prose-headings:font-bold prose-a:text-navy-700 prose-a:underline prose-strong:text-navy-800 prose-blockquote:border-brand-orange"
       itemprop="articleBody"
       set:html={sanitizedContent}
     />
@@ -101,3 +108,7 @@ const { article, sanitizedContent } = Astro.props
     </footer>
   </div>
 </article>
+
+<script>
+  import '@/scripts/news-images'
+</script>

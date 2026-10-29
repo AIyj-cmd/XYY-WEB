@@ -12,6 +12,61 @@ function initGalleryPreview() {
   gallery.dataset.previewReady = 'true'
   const controller = new AbortController()
   const { signal } = controller
+  const pendingImages = [...gallery.querySelectorAll<HTMLImageElement>('img[data-src]')]
+  let disposed = false
+  let nextBatchTimer: number | undefined
+  let galleryObserver: IntersectionObserver | undefined
+  const loadImage = (image: HTMLImageElement) =>
+    new Promise<void>((resolve) => {
+      const source = image.dataset.src ?? ''
+      const settle = (failed = false) => {
+        image.removeEventListener('load', onLoad)
+        image.removeEventListener('error', onError)
+        if (failed) {
+          image.dataset.galleryImageFailed = 'true'
+          gallery.dataset.galleryFailures = String(Number(gallery.dataset.galleryFailures ?? 0) + 1)
+          console.error(`Unable to load gallery thumbnail: ${source}`)
+        }
+        resolve()
+      }
+      const onLoad = () => settle()
+      const onError = () => settle(true)
+      image.addEventListener('load', onLoad, { once: true })
+      image.addEventListener('error', onError, { once: true })
+      // The script itself is the bounded lazy loader. Native lazy loading would
+      // leave off-screen entries in this batch unresolved forever.
+      image.loading = 'eager'
+      image.src = source
+      delete image.dataset.src
+      if (image.complete) settle(!image.naturalWidth)
+    })
+  const loadBatch = async (count = 24): Promise<void> => {
+    await Promise.all(pendingImages.splice(0, count).map(loadImage))
+    if (disposed) return
+    if (!pendingImages.length) {
+      gallery.dataset.galleryLoaded = 'true'
+      return
+    }
+    nextBatchTimer = window.setTimeout(() => void loadBatch(), 120)
+  }
+  const beginImageLoading = () => {
+    if (gallery.dataset.galleryLoading) return
+    gallery.dataset.galleryLoading = 'true'
+    void loadBatch()
+  }
+  if ('IntersectionObserver' in window) {
+    galleryObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        galleryObserver?.disconnect()
+        beginImageLoading()
+      },
+      { rootMargin: '240px 0px' }
+    )
+    galleryObserver.observe(gallery)
+  } else {
+    beginImageLoading()
+  }
   let active: HTMLAnchorElement | null = null
   let opener: HTMLAnchorElement | null = null
   let closeTimer: ReturnType<typeof setTimeout> | undefined
@@ -154,6 +209,9 @@ function initGalleryPreview() {
       hidePreview()
       if (dialog.open) dialog.close()
       document.documentElement.classList.remove('about-gallery-dialog-open')
+      disposed = true
+      clearTimeout(nextBatchTimer)
+      galleryObserver?.disconnect()
       controller.abort()
       delete gallery.dataset.previewReady
     },

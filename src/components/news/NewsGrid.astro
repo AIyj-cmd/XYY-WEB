@@ -1,4 +1,5 @@
 ---
+import { cmsImageSrcSet } from '@/lib/cms-image'
 import { formatDate, getDirectusAssetUrl, type NewsArticle } from '@/lib/directus'
 
 interface Props {
@@ -33,7 +34,9 @@ const { articles, totalCount = articles.length, viewAllHref } = Astro.props
               <div class="relative aspect-[16/9] flex-shrink-0 overflow-hidden bg-navy-50 sm:aspect-auto sm:w-72 lg:w-80">
                 {article.cover_image ? (
                   <img
-                    src={getDirectusAssetUrl(article.cover_image)}
+                    src={getDirectusAssetUrl(article.cover_image, 'news-card-768')}
+                    srcset={cmsImageSrcSet(article.cover_image, ['news-card-480', 'news-card-768'])}
+                    sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 18rem, 20rem"
                     alt={article.title}
                     width="720"
                     height="480"

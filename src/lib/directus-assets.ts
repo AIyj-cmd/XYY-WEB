@@ -4,6 +4,7 @@ import { toPublishedEnglishNewsArticle } from './news-english'
 import type { EnglishNewsRecord } from './news-english-types'
 import { parseNewsPublicationTime } from './news-publication-time'
 import type { DirectusCollection } from './directus-types'
+import { cmsImageVariants, type CmsImageVariant } from './cms-image'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const REFERENCE_CACHE_MS = 5_000
@@ -113,6 +114,15 @@ export function isDirectusFileId(value: string) {
   return UUID_PATTERN.test(value)
 }
 
+export function parseCmsImageVariant(
+  searchParams: URLSearchParams
+): CmsImageVariant | null | undefined {
+  if (!searchParams.size) return undefined
+  if (searchParams.size !== 1) return null
+  const variant = searchParams.get('variant')
+  return variant && Object.hasOwn(cmsImageVariants, variant) ? (variant as CmsImageVariant) : null
+}
+
 export async function isPublishedDirectusAsset(fileId: string) {
   if (!isDirectusFileId(fileId)) return false
   if (cache && cache.expiresAt > Date.now()) return cache.ids.has(fileId)
@@ -153,7 +163,8 @@ export async function fetchPublishedDirectusAsset(
   fileId: string,
   requestHeaders: Headers,
   fetchImpl: typeof fetch = fetch,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  variant?: CmsImageVariant
 ) {
   throwIfAborted(signal)
   if (!(await isPublishedDirectusAsset(fileId))) return new Response(null, { status: 404 })
@@ -168,7 +179,20 @@ export async function fetchPublishedDirectusAsset(
   }
   let upstream: Response
   try {
-    upstream = await fetchImpl(`${getDirectusApiUrl()}/assets/${encodeURIComponent(fileId)}`, {
+    let upstreamUrl: string | URL = `${getDirectusApiUrl()}/assets/${encodeURIComponent(fileId)}`
+    if (variant) {
+      upstreamUrl = new URL(upstreamUrl)
+      const specification = cmsImageVariants[variant]
+      if ('width' in specification) {
+        upstreamUrl.searchParams.set('width', String(specification.width))
+        upstreamUrl.searchParams.set('withoutEnlargement', 'false')
+      } else {
+        upstreamUrl.searchParams.set('withoutEnlargement', 'true')
+      }
+      upstreamUrl.searchParams.set('quality', String(specification.quality))
+      upstreamUrl.searchParams.set('format', 'webp')
+    }
+    upstream = await fetchImpl(upstreamUrl, {
       headers,
       signal,
     })

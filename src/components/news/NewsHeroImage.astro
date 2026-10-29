@@ -1,0 +1,16 @@
+---
+import { siteImage } from '@/lib/site-images'
+
+interface Props {
+  imageClass: string
+}
+
+const { imageClass } = Astro.props
+const desktopHero = siteImage('/news-fashion-hero.webp', '100vw')
+const mobileHero = siteImage('/news-fashion-hero-mobile.webp', '100vw')
+---
+
+<picture aria-hidden="true">
+  <source media="(max-width: 767px)" {...mobileHero} />
+  <img {...desktopHero} alt="" class={imageClass} fetchpriority="high" />
+</picture>

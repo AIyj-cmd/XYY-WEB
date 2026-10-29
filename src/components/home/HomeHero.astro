@@ -26,12 +26,15 @@ const dataGap = locale === 'en' ? ' ' : ''
 ---
 
 <section id="s-hero" class="s-hero" aria-labelledby="hero-heading" data-locale={locale}>
-  <img
-    {...siteImage(image, 'max(100vw, 177.78vh, 1067px)')}
-    alt={copy.hero.imageAlt}
-    class="hero-img"
-    fetchpriority="high"
-  />
+  <picture>
+    <source media="(max-width: 767px)" {...siteImage('/index-mobile.webp', '100vw')} />
+    <img
+      {...siteImage(image, 'max(100vw, 177.78vh, 1067px)')}
+      alt={copy.hero.imageAlt}
+      class="hero-img"
+      fetchpriority="high"
+    />
+  </picture>
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-body">
     <p class="hero-eyebrow">{copy.hero.eyebrow}</p>

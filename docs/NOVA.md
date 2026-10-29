@@ -4951,3 +4951,23 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Nova独立production audit0，并在Luna干净runtime复测三种non-callable own toString的comma stringify输入均不抛错；共享根node_modules仍是旧6.16.0安装，不能代表候选，后续本地运行需先按lock干净安装。完整npm ci仍报告23项dev/tooling告警，本结论只接受合同规定的production-only修复，不称全依赖无漏洞。
 - 本轮不部署，生产仍是旧依赖；未来advisory亦可能变化。当前产品hash：package `1c097f6…32e`、lock `91a70bac…39b1`。待Sol形成精确staged tree后另给commit/push批准。报告`output/security/xyy-20261028-02/nova/review.{md,json}`。
 - GitHub CI成功后的纯状态收尾若严格仅改`DEV_STATE.md`与`docs/SOL.md`，可复用本次实现验证和准确CI结果，仅需两文件事实/diff/格式/`git diff --check`，不重复无关应用测试；混入代码、lock或行为则重新按实际风险验证。
+
+### XYY-20261029-02 — 图片性能优化最终实现 Review
+
+- **REJECTED**，存在两项 P1 契约缺口与一项 P2 HTML 问题。第一，英文新闻列表仍在 `EnglishNewsLanding.astro` 直接使用无 variant、无 `srcset` 的 CMS 原图 URL；中文列表已使用固定卡片变体，违反合同中新闻列表优化及中英文一致要求，且会保留上一轮确认的弱网大图风险。
+- 第二，所有变体请求都带 `withoutEnlargement=true`，但未知尺寸正文仍声明 `640w/960w/1200w`，新闻卡片与文章封面也在不知道源像素尺寸时声明固定宽度候选。源图小于请求宽度时 Directus 返回实际小图，描述符却仍声称请求宽度，浏览器会高估像素密度并可能选择模糊候选。已知作者宽度路径会过滤过大候选并为小于640px图片使用 original WebP，方向正确；未知尺寸应避免不可证明的宽度描述符，或引入受控、可信的尺寸事实，但不能靠 URL 转换参数推断。
+- P2：`NewsHeroImage.astro` 已由 `siteImage()` spread 输出 width/height，又按可选 props 再输出同名属性；中文调用还传入与清单实际 1920×1282 不同的 1920×1281，最终 SSR HTML 会包含重复且冲突的尺寸属性。应保留清单的唯一真实尺寸来源。
+- 其余架构与安全方向未发现阻断：query 仅允许单一命名 variant，未知/重复/附加参数拒绝；原图无 query 入口保持；公开引用鉴权、5秒引用缓存、300秒浏览器缓存、条件请求/Range/取消、上游错误语义及 CSP/nosniff 路径保持。固定变体只向 Directus 发送白名单 width/quality/WebP/withoutEnlargement。About 近视口触发、24张批次、错误 settle、observer/timer/controller 清理及157图 no-JS fallback合理，旧16资源族有哈希/像素保护，四张新增静态资源与manifest哈希闭合。
+- Luna R6 本地证据可信：完整 `npm run verify` exit0（164 files/1237 tests、typecheck 0 errors/6 hints、末 build）、format exit0、新闻E2E 2/2；R3 gallery 6/6、R5双语新闻四视口及弱网/DPR证据有效。现有安全测试覆盖发布引用、草稿/未来内容、304、取消和主动内容隔离；命名 query parser 覆盖非法参数。返工后需新增英文列表 variant 断言、未知/小源图不得产生虚假宽度描述符的回归，以及共享 Hero 不重复尺寸属性的渲染断言，再由 Luna 定向复测并重跑适用门禁。
+- 本结论仅针对基线 `265708a` 上未提交本地候选；不批准提交、推送或部署。Nova 未修改实现/测试，未访问生产/CMS/数据库；仅更新本日志。
+
+#### XYY-20261029-02 — R7 最终返工复审
+
+- **Task ID / Review Scope**：复审基线 `265708ac1a248304fdc7df32610ec5a0f4be137f` 上的 R7 本地候选，重点核对首轮三项缺陷、CMS 公开图片权限边界、正文/列表响应式契约、Hero 尺寸单一来源，以及 About/no-JS 与旧资源保护是否退化。当前 36 个非文档候选与 `output/image-performance/xyy-20261029-02/sol/r7-final-product-sha256.json` 全部哈希匹配；Nova 未修改实现或测试。
+- **Architecture**：中英文列表共同使用 `cmsImageSrcSet()` 的 `480/768` 固定卡片规格；正文只有已知小于 640px 的图片走无宽度 original WebP，其余走 `640/960/1200` 固定候选，不再把作者布局宽度伪装成源像素描述符。`NewsHeroImage` 仅展开 manifest 数据，不再接受第二套宽高。职责仍分别位于变体清单、公开代理、正文清洗和展示组件，没有新增 CMS 元数据读取或旁路数据源。
+- **Security / Contract Risks**：代理仍先验证发布内容引用，再使用服务端 token 取图；只接受一个命名 `variant`，未知、重复或附加参数均 404，原无 query 入口保持。固定宽变体显式 `withoutEnlargement=false`，无宽度 original 为 `true`；最大宽度固定 1200，无法由请求者构造任意尺寸。5 秒引用缓存、300 秒浏览器缓存、Range/条件请求/取消、上游错误映射及 CSP/nosniff 未退化。草稿和未来文章图片仍在上游取字节前返回 404。
+- **Maintainability**：变体名称、像素宽度和质量集中在 `src/lib/cms-image.ts`；中英文列表复用同一 URL/srcset 构造器，Hero 尺寸归 manifest 单一来源。R7 未通过放宽行数预算、断言或检查规则规避失败；新增列表 E2E 独立成文件。未发现越 Scope 重构或重复实现阻断。
+- **Test Coverage Review**：Luna R7 `PASS_LOCAL`。`npm run verify` 父进程 exit 0（797 类型文件、0 errors/6 hints，164 文件/1237 测试，审计、cache patch、维护预算、资产与 build 通过），`format:check` exit 0。正文 E2E 2/2 使用真实 Sharp 上游执行并解码核验 640/960/1200 精确宽度、320×180 original 与桌面 320px 布局、草稿/未来 404、Hero SSR 唯一宽高；新增中英文列表 1440/390 四视口 E2E 1/1 解码核验 WebP 与描述符宽度，英文 fixture 7/7。先前图库 6/6、双语页面/DPR/弱网及旧 16 资源族保护证据仍适用于未受 R7 影响路径。
+- **Result**：**APPROVED**。首轮两项 P1 与一项 P2 均已关闭，无未解决的安全、架构、Scope 或 CMS 契约阻断。批准 Sol 按任务合同和上述冻结清单形成精确 Git 候选并执行已获用户授权的提交、推送 `main` 与本地同步；本结论不批准部署、生产访问、CMS/数据库写入、权限或基础设施变更。
+- **Remaining Risks**：无真实源尺寸的极小图片会被固定规格有界插值到最高 1200px；这保证描述符真实性但不会产生新细节，属于已明确接受的质量/带宽取舍。所有性能与弱网结论来自 loopback/模拟，不能宣称生产 LCP、真实 Directus 转换缓存或用户网速已改善。历史正文缺失真实宽高仍未补齐。
+- **Handoff**：Sol 在提交前只需核对精确暂存范围、角色/状态文档事实和 `git diff --check`；若产品 36 路径任一哈希漂移、混入其他业务代码或改变代理权限/变体清单，应重新进入对应测试与 Review。部署继续另需用户明确授权和发布门禁。

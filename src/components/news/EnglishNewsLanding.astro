@@ -1,6 +1,9 @@
 ---
 import { ENGLISH_NEWS_CATEGORIES, formatEnglishNewsDate } from '@/lib/news-english'
 import { getDirectusAssetUrl, type EnglishNewsArticle } from '@/lib/directus'
+import { cmsImageSrcSet } from '@/lib/cms-image'
+import EnglishNewsResearchLibrary from './EnglishNewsResearchLibrary.astro'
+import NewsHeroImage from './NewsHeroImage.astro'
 
 interface Props {
   articles: EnglishNewsArticle[]
@@ -16,9 +19,10 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
   class="news-hero relative overflow-hidden bg-navy-900 pb-16 pt-[calc(8rem+var(--language-suggestion-visible-height,0px))] text-white sm:pt-[calc(6rem+var(--language-suggestion-visible-height,0px))]"
   aria-labelledby="insights-heading"
 >
+  <NewsHeroImage imageClass="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
   <div
-    class="absolute inset-0 bg-cover bg-[position:50%_35%]"
-    style="background-image: linear-gradient(105deg, rgba(8,20,42,0.96) 0%, rgba(8,20,42,0.82) 45%, rgba(8,20,42,0.50) 100%), url('/news-fashion-hero.webp');"
+    class="absolute inset-0"
+    style="background: linear-gradient(105deg, rgba(8,20,42,0.96) 0%, rgba(8,20,42,0.82) 45%, rgba(8,20,42,0.50) 100%);"
     aria-hidden="true"
   >
   </div>
@@ -64,25 +68,7 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
   </div>
 </nav>
 
-<aside class="border-b border-gray-100 bg-white" aria-label="Research library">
-  <div
-    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8"
-  >
-    <div>
-      <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">
-        Research library
-      </p>
-      <p class="mt-1 text-sm text-gray-600">
-        Browse English issue summaries and original Chinese whitepapers.
-      </p>
-    </div>
-    <a
-      href="/en/supply-chain-whitepapers"
-      class="rounded-full border border-navy-800 px-4 py-2 text-sm font-bold text-navy-800 transition-colors hover:bg-navy-800 hover:text-white"
-      >Explore whitepapers</a
-    >
-  </div>
-</aside>
+<EnglishNewsResearchLibrary />
 
 <section class="bg-gray-50 py-14 lg:py-16" aria-labelledby="news-list-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -111,7 +97,12 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
                 <div class="aspect-[3/2] overflow-hidden bg-[linear-gradient(135deg,#10284b,#244d7a)]">
                   {article.cover_image ? (
                     <img
-                      src={getDirectusAssetUrl(article.cover_image)}
+                      src={getDirectusAssetUrl(article.cover_image, 'news-card-768')}
+                      srcset={cmsImageSrcSet(article.cover_image, [
+                        'news-card-480',
+                        'news-card-768',
+                      ])}
+                      sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) calc((100vw - 4.5rem) / 2), 24rem"
                       alt={article.title}
                       width="720"
                       height="480"

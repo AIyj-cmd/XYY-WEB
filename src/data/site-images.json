@@ -457,6 +457,58 @@
           "sha256": "1f8542f81f8a646780bd83266dcd32f73041a2d79663808840ed9f862e19cdf5"
         }
       ]
+    },
+    "/index-mobile.webp": {
+      "width": 768,
+      "height": 1080,
+      "originalBytes": 205182,
+      "originalSha256": "04063588ce4df4ca38b1c1615dc781b90fdbb9f2c82561a5655e2f32ec6da952",
+      "variants": [
+        {
+          "src": "/media/seo-v1/index-mobile-w768-92bb6a28de3c.webp",
+          "width": 768,
+          "height": 1080,
+          "bytes": 82604,
+          "sha256": "92bb6a28de3c87baaec6b37a2ebba1a94fe71e17deecadcd8fd75b96988aef81"
+        }
+      ]
+    },
+    "/news-fashion-hero-mobile.webp": {
+      "width": 768,
+      "height": 1365,
+      "originalBytes": 285916,
+      "originalSha256": "a60a36f642f7dfe0fb98ab5dd78df0ad6a847f3ee8749e170d171cab466e2e99",
+      "variants": [
+        {
+          "src": "/media/seo-v1/news-fashion-hero-mobile-w768-925862d4e73f.webp",
+          "width": 768,
+          "height": 1365,
+          "bytes": 44874,
+          "sha256": "925862d4e73f1de1dd75cf2f7523f2127b4ed5a7ce2d45724f63caae73a63459"
+        }
+      ]
+    },
+    "/news-fashion-hero.webp": {
+      "width": 1920,
+      "height": 1282,
+      "originalBytes": 285916,
+      "originalSha256": "a60a36f642f7dfe0fb98ab5dd78df0ad6a847f3ee8749e170d171cab466e2e99",
+      "variants": [
+        {
+          "src": "/media/seo-v1/news-fashion-hero-w1280-4cbd017d7e8c.webp",
+          "width": 1280,
+          "height": 854,
+          "bytes": 76050,
+          "sha256": "4cbd017d7e8cdcfaa6b70564a30e12b015d458b8a79cb54f2e45b1256f481158"
+        },
+        {
+          "src": "/media/seo-v1/news-fashion-hero-w1920-a2445f58ab2a.webp",
+          "width": 1920,
+          "height": 1282,
+          "bytes": 124944,
+          "sha256": "a2445f58ab2a41b99806b6011cf998b9e460850f30f7ea1c6719b85aa506cfcc"
+        }
+      ]
     }
   },
   "shareCards": {

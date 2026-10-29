@@ -102,7 +102,7 @@ test('refactored about, cases, publications and Yundao modules preserve their co
   await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute('width', '1280')
   await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute('height', '960')
   await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute(
-    'src',
+    'data-src',
     /\/about\/gallery-thumbnails\/gallery-\d+\.webp$/
   )
   await page.reload()

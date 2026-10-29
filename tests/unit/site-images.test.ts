@@ -8,6 +8,11 @@ import { caseImage, siteImage } from '@/lib/site-images'
 
 const readAsset = (path: string) => readFile(resolve('public', `.${path}`))
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex')
+const artDirectedSources = {
+  '/index-mobile.webp': '/index.webp',
+  '/news-fashion-hero-mobile.webp': '/news-fashion-hero.webp',
+  '/news-fashion-hero.webp': '/news-fashion-hero.webp',
+} as const
 
 describe('reviewed display images', () => {
   it('preserves arbitrary CMS URLs without substituting unrelated local pictures', () => {
@@ -27,9 +32,16 @@ describe('reviewed display images', () => {
   })
 
   it('keeps all originals intact and every generated image decodable, smaller and correctly sized', async () => {
-    expect(Object.keys(manifest.images)).toHaveLength(16)
+    expect(Object.keys(manifest.images)).toHaveLength(19)
+    expect(
+      Object.keys(manifest.images).filter((source) => !Object.hasOwn(artDirectedSources, source))
+    ).toHaveLength(16)
+
     for (const [source, image] of Object.entries(manifest.images)) {
-      expect(hash(await readAsset(source)), source).toBe(image.originalSha256)
+      const originalSource = artDirectedSources[source as keyof typeof artDirectedSources] ?? source
+      const original = await readAsset(originalSource)
+      expect(hash(original), `${source} source=${originalSource}`).toBe(image.originalSha256)
+      expect(original.length, `${source} source=${originalSource}`).toBe(image.originalBytes)
       for (const variant of image.variants) {
         const bytes = await readAsset(variant.src)
         const metadata = await sharp(bytes).metadata()
