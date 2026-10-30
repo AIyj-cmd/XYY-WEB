@@ -24,3 +24,16 @@
 - Task02已审核实现、CI失败日志主目录 output/release/xyy-20261030-01/sol/image-ci-job.log，Task04 release-tools 与R7已部署修复证据。当前图谱只包含旧deploy.sh与verify节点，不能作为生产操作依据；以本次代码、明确目标和实时预检为准。
 - Node22.23.3/npm10、独立依赖 /tmp/xyy-20261029-02-deps/node_modules；原检查不变，TMPDIR使用任务专属data磁盘目录。无真实.env，测试仅loopback/dummy。
 - 证据统一主目录 output/release/xyy-20261030-01/{sol,terra,luna,nova}/；旧失败原件保留。任何代码/工具修正沿用本ID重跑相关闸门。
+
+## 已完成的发布前验证
+
+- 精确候选 `291cb5a1168193b128b2beddf9908d6b124a1d37` 已推送并同步；CI40983813293 completed/success。Luna 短 TMPDIR 完整 `verify:release` 父 exit0，164文件1237单测、434 E2E/18既有skip、formal6及最终build，格式和 diff 通过。首轮 Chrome 长路径启动失败保留，未修改实现或放宽规则。
+- 本地制品 release `20261030T010949Z-291cb5a`、390,144,326 bytes，SHA `c1d7bb4abec36c158eb2d4afe318b3a8f5aacc071bab08aa136911c81102b2b2`；caller binding SHA `29d0ef7ff8f303c61da716b477adbd1fbfdb45e860681d7029e60b694654cb27`。Luna 工具独测及 Nova 精确部署前 Review 已通过。
+- 相邻预检及新路径 guard 通过，原 10 个脏文件和冻结产品保持。
+
+## 完成与验收
+
+- 实际 upload/stage/check/apply 全部 exit0，正式 current 为 `20261030T010949Z-291cb5a`，1069文件精确匹配，候选独立生产依赖与 canary/正式健康检查通过；旧 release `20261029T055017Z-df11bf0` 保留。
+- 公网16项GET和真实Sharp解码验证版本、页面、480/640/original图片尺寸、非法query404及两新移动Hero hash；CMS615静态文件、配置内容/属性及非网站三服务PID保持。
+- Luna生产4路由×1440/390只读PASS，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收 DEPLOYED_ACCEPTED。完整本地release与精确提交CI均成功；收尾仅六份状态/角色文档，应用身份不变。未执行CMS/数据库/权限/基础设施写入。
+- 实际限制：Lighthouse仍有既有SEO/best-practices warning；本次浏览器矩阵为Chromium两视口，About生产检查仅首屏延迟请求；文件体积减少不等同生产LCP或所有弱网环境的速度保证。

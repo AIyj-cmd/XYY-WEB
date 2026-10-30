@@ -3454,3 +3454,16 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 应用提交ec9131b1858b9cf5da6c55dd58e67902c2aec56b（42路径）经现有本机代理普通push至AIyj-cmd/XYY-WEB/main，无force或持久Git配置变更。主目录fetch后fast-forward，HEAD/origin main一致、ahead/behind0/0，原10个脏文件SHA保持；未把其联系表单修改混入提交。应用CI40859354864已启动，回读in_progress，未宣称远端成功。当前收尾仅更新DEV_STATE、SOL及合同事实，应用冻结保持，未部署。
 
 - 纯状态收尾提交前按AGENTS要求再次运行完整npm run verify，父exit0：797类型文件0errors/6hints、164文件1237测试及最终build通过；36个非文档冻结路径仍零漂移。仅本任务新增文档区段做Markdown格式化，未重排历史记录；三个状态文件diff与git diff --check通过，未新增无关测试。证据sol/verify-closeout.log/.exit。
+
+### XYY-20261030-01 — 图片优化正式发布
+
+- 用户明确要求部署到服务器；目标为 `56xyy.com / 8.138.148.179`，风险 HIGH。Scope 仅 Task29 图片优化及必要测试修正、网站发布和 `xyy-web` 重启，排除 CMS/数据库/权限/环境配置/基础设施变更。复用隔离 worktree，主目录 10 个既有脏文件按初始 SHA 保留；合同 `docs/plans/xyy-20261030-01-image-release.md`。
+- 回读上轮 CI 发现旧无 JS 测试重复计数隐藏网格与 fallback：314 而非 157。Terra 仅收窄到 noscript 网格，并增加 JS 网格隐藏断言；Luna focused3/3、verify164文件/1237单测、格式与 diff 通过，Nova APPROVED_FOR_GIT_ONLY。提交 `291cb5a1168193b128b2beddf9908d6b124a1d37` 普通推送 main，主目录 fetch/fast-forward 后 0/0，既有脏文件保持。
+- 首次完整本地发布验证出现 12 项 Chrome 启动失败，日志明确为长 TMPDIR 导致 SingletonSocket 路径超限；不是页面断言失败。保留原始失败，只调整专属临时路径，定向复测 11 passed/1 skipped 后完整重跑 `npm run verify:release` 父 exit0：797 类型文件零错误/警告、164文件1237单测、434 E2E/18既有skip、formal6与最终build。Luna 阶段2 PASS，格式和 diff exit0。
+- 精确候选 GitHub CI40983813293 completed/success，完整发布验证和两套 Lighthouse 报告通过工作流；既有 SEO/best-practices warning 保留，不称全部指标达标。生产构建来自已提交的独立 clean worktree，manifest 使用原生七字段契约和毫秒时间戳；制品 SHA `c1d7bb4abec36c158eb2d4afe318b3a8f5aacc071bab08aa136911c81102b2b2`，390,144,326 bytes，绑定 release `20261030T010949Z-291cb5a`。
+- Terra 发布预检初版沿用错误字段口径，R2 已按实际七字段及 npm 路径修正；Luna helper/caller/manifest/stage8项/state-machine5场景独测通过，真实 root/systemd/npm/SSH 仍明确留给实际发布。Sol 公网验收脚本经 Nova 要求加强为完整 manifest 精确比较及 original WebP 与原图宽高一致，再获精确批准。所有工具、caller、制品及产品源码冻结无漂移；Nova APPROVED_FOR_EXACT_PRODUCTION_DEPLOYMENT。
+- 相邻服务器只读预检确认旧 current `20261029T055017Z-df11bf0`、Node22.23.2/npm10.9.8、配置哈希/属性、CMS615静态文件及四服务保持；新 release/stage/upload 路径无冲突、canary端口空闲、data磁盘约156GB可用。按批准流程实际 upload/stage/check/apply 各 exit0，APPLIED 回执准确绑定新旧 current；未重试、回退或清理旧版本。
+- 正式 current 为 `20261030T010949Z-291cb5a`。远端1069文件与冻结清单一致，独立生产 npm ci/audit/ls exit0，qs6.16.1，无开发工具安装，canary端口已释放。CMS615文件/包/属性及 web.env 内容/属性保持；CMS、通知、Nginx PID 与相邻基线一致，仅网站 PID 更新为4190944。
+- 公网16项GET通过：七字段manifest精确、health两依赖ok、5页面200；样本原图1080×810/79,490bytes，480×360 WebP19,820bytes、640×480 WebP31,252bytes，original WebP76,002bytes保持原宽高；未知/附加/重复query均404。两新移动Hero为82,604/44,874bytes，线上hash与制品完全一致且Sharp可解码。
+- Luna生产只读PASS：4路由×1440/390均200、图片decode成功、无pageerror/横溢，实际选中移动WebP；About每视口首屏仅3个图片请求。浏览器阻断统计/回放、跨源和非GET/HEAD，正常关闭，未登录、提交或写CMS。Sol视读桌面/手机截图并核对完整后验，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收 DEPLOYED_ACCEPTED。限制为Chromium两视口、About生产仅首屏验证、既有Lighthouse warning，不将编码体积下降当作生产LCP承诺。
+- 收尾仅更新本任务六份状态/角色记录。提交前的 `npm run verify` 已在本轮完整 `verify:release` 中实际通过；产品和测试此后零差异，仅对文档运行格式与 diff 检查，不重复扩张测试。最终 Git 同步及原10个脏文件保护证据见本任务 `sol/final-git-sync.json`。

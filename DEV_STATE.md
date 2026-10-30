@@ -1,6 +1,16 @@
 # DEV_STATE
 
-更新时间：2026-10-29
+更新时间：2026-10-30
+
+## 图片优化正式发布（2026-10-30）
+
+- `XYY-20261030-01`：DEPLOYED_ACCEPTED。正式网站已部署 `20261030T010949Z-291cb5a`，Luna 生产只读 PASS、Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol 已验收。用户明确授权部署到 `56xyy.com / 8.138.148.179`；发布应用为 `291cb5a1168193b128b2beddf9908d6b124a1d37`，包含 Task29 图片优化。应用已推送 GitHub/main 并同步本地，主目录 10 个既有联系表单/测试/角色日志脏文件保持；本轮收尾仅补录发布记录。
+- 上轮应用 CI40859354864 最终因旧无 JS 图库测试把隐藏 JS 图和 fallback 图一起计数而失败。仅修正 `tests/e2e/about-hero-accessibility.spec.ts` 的计数范围，并明确断言 JS 网格隐藏；可见 fallback 157 图、解码与布局检查保留。修正提交已推送 GitHub/main，主目录快进同步。
+- Luna 独立完整 `npm run verify:release` 父 exit0：797 类型文件 0 errors/0 warnings/6 hints，164 文件/1237 单测，434 E2E 通过/18 既有跳过，formal6 与最终构建通过；格式和 diff 检查 exit0。首次本地全量因临时路径过长导致 12 个 Chrome 启动失败，原始证据保留；只改为短的专属 TMPDIR，定向 11 通过/1 跳过后完整重跑通过，未降低检查规则。
+- 精确提交 [CI40983813293](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/40983813293) 已 completed/success；完整发布验证、全量/生产依赖审计及桌面/手机 Lighthouse 报告均完成。报告仍有既有 SEO/best-practices warning，不能解释为所有分数达标或生产加载耗时保证。
+- 发布工具经 Terra 修正真实七字段 manifest 预检，Luna 独立验证归档拒绝、环境漂移、canary、CAS 和回退行为，Nova 精确批准 release `20261030T010949Z-291cb5a` 与 390,144,326 字节制品。服务器相邻预检确认旧 current、配置哈希、CMS615文件及四服务保持，新路径不存在。合同 `docs/plans/xyy-20261030-01-image-release.md`，证据 `output/release/xyy-20261030-01/`。
+- 实际 upload/stage/check/apply 均 exit0，候选 canary 与正式切换后检查通过；1069 个发布文件精确匹配清单，独立生产依赖安装/审计/依赖树检查通过，qs6.16.1，旧 release `20261029T055017Z-df11bf0` 保留。配置内容/属性、CMS615静态文件和包、CMS/通知/Nginx PID 均保持，仅网站重启。
+- 公网 16 项 GET 验证精确版本、健康依赖、页面、CMS 图片与参数拒绝：抽查原图 1080×810/79,490 bytes，480px WebP 为 19,820 bytes，640px WebP 为 31,252 bytes；原尺寸 WebP 保持 1080×810。两张移动首图字节与制品一致、均可解码。Luna Chromium 4 路由×1440/390全部正常、无 pageerror/横溢、移动 WebP 实际选中；About 首屏每视口仅3个图片请求。以上是文件体积与本次浏览器验收，不是生产 LCP 或所有弱网/设备的速度保证。
 
 ## 图片性能优化与 GitHub 同步（2026-10-29）
 
