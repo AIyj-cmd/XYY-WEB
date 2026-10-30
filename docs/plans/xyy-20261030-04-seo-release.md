@@ -60,4 +60,8 @@
 
 ## 状态
 
-- IN_PROGRESS：准备本轮完整验证与发布材料，尚未提交、推送或发布。
+- DEPLOYED_ACCEPTED：应用 `c931a9f11ef8832e2130ad45c49cdd3cdc1b01f7` 已普通推送main、fetch同步0/0并部署为 `20261030T103840Z-c931a9f`。本地完整release exit0、精确GitHub CI41035305747 success、Luna PASS_RELEASE/PASS_CALLERS/PASS_PRODUCTION_READONLY、Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol已验收。
+- 真实upload/stage/check/apply、1069文件后验与公开34GET通过，旧版本保留；CMS/config/非网站服务保持，主目录原10脏文件内容保持。收尾仅5份状态/角色文档提交，线上应用SHA不因纯文档更新改变。
+- 生产桌面原始Range竖向5px判据失败保留。经[CSSOM View规范](https://www.w3.org/TR/cssom-view/#dom-range-getclientrects)、CDP实际字体及匹配Canvas实测确认，Range包含字体ascent/descent留白，不能等同实际字形绘制边界；补充实际字形/元素框/祖先裁切/跨卡交叠30项全部通过。没有扩大5px、改实现或覆盖原FAIL。源码E2E该竖向代理指标的字体敏感性记录为非阻断测试限制。
+- 固定Luna会话在caller阶段未返回结果，后续独立Luna职责由实际默认继承配置代理完成；保持与实施者/Review者独立，不宣称固定模型切换。独立实例只执行本合同内测试。
+- Bing验证与11篇CMS摘要仍未实际写入，搜索索引/排名未验收。完整证据在 `output/release/xyy-20261030-04/`。

@@ -2,12 +2,15 @@
 
 更新时间：2026-10-30
 
-## SEO 整改 GitHub 同步与正式发布（2026-10-30，进行中）
+## SEO 整改 GitHub 同步与正式发布（2026-10-30）
 
-- `XYY-20261030-04`：IN_PROGRESS。用户明确授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，并部署 `56xyy.com / 8.138.148.179`。继续使用隔离候选，保留主目录原9个联系表单/测试改动及旧Terra日志；新闻CMS草稿、Bing接入、数据库、权限及基础设施配置不在本次写入范围。
-- 发布验证发现并修正：首页title补回 `XINYIYUAN`；华南服务页同时精确兼容旧/当前SLA输入；首页测试同步已批准H1；产品保障值在桌面和手机自然换行，新增1440/390/360文字Range边界与卡片间重叠检查。既有新闻fixture、禁词和错误/空内容契约保持。
-- 首次完整发布测试的环境端口不一致与实际页面问题分别保留。R3完整verify实际exit0（166文件1245单测），38项已知失败定向和8项SEO复测通过；其后Nova发现桌面卡片文字重叠，R4修复后重新独立验证。之前两次提前终止的release运行均不计为通过。
-- Git提交前要求当前完整verify、Luna独立验收与Nova提交批准；本地完整verify:release与精确提交GitHub CI全部成功并完成准确制品/caller审阅后才可上传/发布。当前尚未提交、推送或部署，线上保持 `20261030T010949Z-291cb5a`。合同和本轮证据分别在 `docs/plans/xyy-20261030-04-seo-release.md` 与 `output/release/xyy-20261030-04/`。
+- `XYY-20261030-04`：DEPLOYED_ACCEPTED。应用 `c931a9f11ef8832e2130ad45c49cdd3cdc1b01f7` 已推送GitHub/main，正式站 `56xyy.com / 8.138.148.179` 已切换为 `20261030T103840Z-c931a9f`。Luna PASS_RELEASE / PASS_CALLERS / PASS_PRODUCTION_READONLY，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol已验收。应用推送阶段本地main/origin 0/0；本轮收尾仅同步5份状态/角色文档，生产应用身份保持。主目录原9个联系表单/测试文件和旧Terra日志内容保持。
+- Task03的中英文当日推单/揽收及合同限定、核心SEO、新闻真实404/noindex、白皮书摘要/主题内链/Article已上线。发布验证补回首页英文品牌、精确兼容华南旧/当前SLA输入、更新已批准H1测试，修复产品保障指标桌面/手机换行；没有写入11篇新闻CMS摘要草稿或接入Bing/IndexNow。
+- 本轮完整 `npm run verify:release` 父exit0：166文件1245单测、444 E2E通过/18既有条件跳过、formal6和最终构建；R4桌面/390/360几何与语言布局6/6，format exit0。[精确应用CI41035305747](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41035305747) completed/success。原环境端口失配、页面缺陷和中止记录均保留，不与最终通过混写。
+- 1819个Git文件与已提交候选逐项匹配，生产构建来自clean tree。制品390149919 bytes、SHA `f79b0496cb1361a3970c65eca577bce037bcc5b58faeee00befd292e6cd85c47`，1069应用文件清单一致。真实upload/stage/check/apply全部exit0，候选独立安装/审计/健康、原子切换及后验通过；旧版本 `20261030T010949Z-291cb5a` 保留。
+- 生产后34项公开GET通过版本、健康、13核心SEO、中英SLA合同、未知新闻404/noindex、自指canonical、14期Article/相关链接及robots/sitemap。CMS615静态文件/包、web.env内容与属性、CMS/通知/Nginx进程保持，仅网站重启。独立Chromium155的1440/390下14页面组合验收通过，未登录、提交表单或写CMS，浏览器已关闭。
+- 浏览器首轮13/14中的桌面Range竖向判据失败真实保留。CDP确认备用Noto字体的66px字体包围盒包含留白，实际字形与元素框均在卡片内；独立补充30/30及Nova复核关闭测量误报，未放宽源码E2E阈值或改线上。该竖向代理判据未来仍可能受字体影响，作为测试限制记录。固定Luna会话未返回该阶段结果后，使用默认继承配置的独立代理承担后续Luna职责，未宣称切换为固定模型。
+- 本轮未修改真实CMS数据、数据库、权限、DNS/TLS/Nginx或服务器配置。Bing仍待站点所有者提供验证材料并完成接入，11篇CMS摘要仍为草稿，搜索收录/排名效果未验收。合同 `docs/plans/xyy-20261030-04-seo-release.md`；证据 `output/release/xyy-20261030-04/`。
 
 ## 官网 SEO 整改（2026-10-30，本地完成）
 

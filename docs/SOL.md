@@ -2,11 +2,15 @@
 
 ### XYY-20261030-04 — SEO 整改 Git 同步与正式发布
 
-- 用户明确授权推送GitHub、同步本地Git和正式服务器部署；目标为 `AIyj-cmd/XYY-WEB/main` 与 `56xyy.com / 8.138.148.179`。HIGH合同限定Task03 SEO和发布测试发现的必要修复；原9个contact代码/测试与旧Terra日志按SHA保护，CMS新闻草稿及Bing等外部写入不包含在授权范围。
-- 发布验证按同Task返工：R1恢复首页英文品牌；R2只修发布工具Task04命名前缀；R3精确补齐华南当前SLA映射、更新已批准H1测试并修移动溢出；R4由Nova桌面视觉Review发现卡片文字重叠后再修自然换行，补真实文字Range跨1440/390/360几何检查。没有放宽既有禁词、宽度阈值、新闻fixture或CMS成功空/异常契约。
-- 测试环境先前4493端口与部分helper/fixture固定4399不一致，连接拒绝和新闻资源地址失配单独记录；改回默认4399后相关38项复测通过。R3完整verify父exit0（166files/1245tests）和SEO8项通过；之后R4代码需要新验证，不以旧结果替代。原全量失败及两次中止记录保留，未宣称release通过。
-- Terra准备网站完整候选发布工具，Luna隔离独测、Nova R2工具准备批准；工具准备批准不覆盖尚未产生的制品/caller。服务器只读预检确认当前release、Node22/npm10、配置hash/属性、CMS615文件及服务状态；真正生成调用前及上传前将再取相邻证据，不复用过时状态。
-- 提交阶段需Luna PASS_PRECOMMIT与Nova APPROVED_GIT_ONLY；后续本地完整release和精确GitHubCI可并行，但全部成功且准确制品/caller获审阅以前不上传。当前无Git提交或生产写入。直连GitHub曾超时，命令级使用已存在本机代理10809后fetch成功，main/origin仍76d23e2且0/0，未改持久Git或系统网络配置。
+- Sol最终验收DEPLOYED_ACCEPTED：用户明确授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地Git和部署 `56xyy.com / 8.138.148.179`。HIGH范围为Task03 SEO及发布验证发现的必要修复、网站发布；原9个contact代码/测试与旧Terra日志以SHA保护，真实CMS新闻草稿/Bing/数据库/权限/基础设施变更未包含在本轮写入中。
+- R1恢复首页英文品牌；R2修正发布工具Task04 namespace；R3精确补齐华南当前SLA映射、同步已批准H1断言并修移动溢出；R4由Nova发现桌面保障值交叠后修自然换行并补1440/390/360 Range几何检查。首轮4493与部分fixture4399失配独立归类，原失败和两次中止记录保留。R4完整verify父exit0（166/1245、804类型文件0error/6hints）、geometry6/6、format0；Luna PASS_PRECOMMIT、Nova APPROVED_GIT_ONLY后提交。
+- 应用 `c931a9f11ef8832e2130ad45c49cdd3cdc1b01f7`、tree `8e46f8a639c5b1ad9d22f508d709b35d6d36a480` 普通push成功，fresh fetch后main/origin 0/0；104提交路径只包含92实现/测试及可归属文档。Terra旧日志以单独index blob排除原差异，主目录10旧脏路径逐字节保持。GitHub直连曾超时，改为单命令使用现有本机代理10809，不改持久配置。
+- 完整本地 `npm run verify:release` 父exit0：1245单测、444 E2E/18既有skip、formal6及最终build；精确应用CI41035305747 completed/success。固定Luna会话在caller阶段未返回工具结果，按实际可用配置改由独立默认继承代理承担Luna职责，并如实记录配置；其79绑定检查、7语法检查及upload dry-run通过，Nova独立审阅实际tar及部署状态机。未以实施自测或Review替代独立测试。
+- Sol核对候选全部1819 Git文件等同appcommit后，只CAS更新owned detached HEAD/index，文件字节不变且source clean。production build显式正式公共origin、dummy loopback私有CMS及无真实env，exit0；首次准备误将.env.example归入env检查在执行npm前停止，修正该本地guard后继续，未改源码。容量不足风险以415文件SHA一致的Task03重复证据副本回收、旧trace完整校验归档和已结束纯编译缓存回收缓解；实际405317545字节payload再按gzip/header上界预留，未降低3GiB门槛。
+- 制品390149919 bytes，SHA `f79b0496cb1361a3970c65eca577bce037bcc5b58faeee00befd292e6cd85c47`，release `20261030T103840Z-c931a9f`。Nova批准准确应用/tree/archive及10个caller SHA。相邻完整预检证明current、配置、CMS、四服务/PID保持且新路径不存在；真实upload/stage/check/apply各exit0，APPLIED回执精确，未重试或回退，旧release保留。
+- 远端1069应用文件与清单一致，候选自有production依赖与审计通过、dev工具未安装，50034释放。CMS615文件/包/属性、web.env内容/属性及CMS/通知/Nginx PID保持，仅网站PID4190944→378665。公开34GET通过精确manifest/health、核心SEO、合同口径、404、14期白皮书Article/主题链接及robots/sitemap；原始响应保存在sol/public-seo-after-20261030T103840Z-c931a9f/。
+- Luna生产Chromium155的1440/390共14页面组合通过，routeguard阻断跨源统计回放/非GET-HEAD；无pageerror、意外资源失败或横溢。原始13/14 FAIL仅为桌面Range字体包围盒超出5px的代理判据：CDP实际NotoSansCJKsc-Black，Canvas同字体66px包围盒与DOM66px精确匹配，advance差≤0.01206px，实际字形在article顶部之下2/8px；补充30/30，元素框/真实字形/裁切祖先/交叠检查通过。原FAIL与初次不匹配字体的无效Canvas推断保留，源码和阈值未改；规范依据见Luna最终验收JSON。Sol视读代表桌面/手机截图，Nova最终APPROVED_PRODUCTION_ACCEPTANCE。
+- 收尾仅更新DEV_STATE、本日志、Task04合同及Luna/Nova任务日志5份文档，按增量格式/diff验证。产品与测试此后没有变化，沿用本轮实际完整verify/verify:release和CI证据，不重复无关全量测试；文档提交使用[skip ci]，生产仍绑定应用c931a9f。最终Git同步与原10旧脏文件保护记录见sol/final-git-sync.json。Bing接入、11篇CMS摘要写入及搜索索引效果仍未完成，不冒称包含在本次发布中。
 
 ### XYY-20261030-03 — SEO 本地整改与 Bing 接入准备
 
