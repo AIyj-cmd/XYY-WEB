@@ -28,6 +28,7 @@ const homeClaims = {
   servedStores: getClaimText('servedStores', 'home'),
   coveredCities: getClaimText('coveredCities', 'home'),
   shippingAccuracy: getClaimText('shippingAccuracy', 'home'),
+  managedSkus: getClaimText('managedSkus', 'home'),
 }
 
 // Parse "库存 260万件+ · ..." → { value: '260万件+', label: '库存' } for card display
@@ -66,8 +67,8 @@ const faqSchema = createFaqSchema(FAQS)
 ---
 
 <Layout
-  title="新亦源 XINYIYUAN｜鞋服仓储与一体化仓配服务"
-  description={`新亦源2011年成立，提供鞋服仓配、退货质检、瑕疵修复及全渠道库存管理。直营仓储${homeClaims.warehouseArea}，服务${homeClaims.partnerBrands}品牌，发货准确率与库存准确率${homeClaims.shippingAccuracy}。`}
+  title="鞋服云仓与仓配一体化服务｜新亦源 XINYIYUAN"
+  description={`新亦源为规模型鞋服品牌提供鞋服云仓、仓配一体化、退货质检与全渠道库存管理服务：直营仓储${homeClaims.warehouseArea}，管理${homeClaims.managedSkus}SKU，服务${homeClaims.partnerBrands}品牌。`}
   jsonLd={[orgSchema, webSiteSchema, breadcrumbSchema, faqSchema]}
   {siteSettings}
 >

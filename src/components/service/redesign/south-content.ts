@@ -92,7 +92,11 @@ export function groupSouthStats(
   return stats.reduce<SouthStatGroups>(
     (groups, stat) => {
       const label = stat.label.toLowerCase()
-      if (label.includes('截单') || (english && label.includes('cut-off')))
+      if (
+        label.includes('揽收') ||
+        label.includes('截单') ||
+        (english && (label.includes('pickup') || label.includes('cut-off')))
+      )
         groups.warehouse.push(stat)
       else if (
         label.includes('华南仓网') ||

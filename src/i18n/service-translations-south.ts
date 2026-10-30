@@ -6,7 +6,7 @@ const E = (key: Parameters<typeof englishClaim>[0]) =>
   englishClaim(key, 'service:huanan-xiefu-yuncang')
 
 export const SOUTH_ENGLISH_CONTENT: ServicePageContent = {
-  title: 'South China apparel fulfilment | Guangzhou, Dongguan, Foshan and Zhaoqing',
+  title: 'South China Apparel Fulfilment',
   description:
     'Apparel warehousing across Guangzhou, Dongguan, Foshan and Zhaoqing, supporting B2C, B2B, e-commerce dispatch, store replenishment and returns. Every warehouse has inspection capability.',
   eyebrow: 'South China apparel fulfilment · Pearl River Delta warehouse network',
@@ -26,7 +26,11 @@ export const SOUTH_ENGLISH_CONTENT: ServicePageContent = {
       sub: 'Guangzhou · Dongguan · Foshan · Zhaoqing',
     },
     { stat: 'Omnichannel', label: 'Fulfilment model', sub: 'B2C · B2B · returns handling' },
-    { stat: 'Before 18:00', label: 'Order cut-off', sub: 'Dispatch before 24:00 the same day' },
+    {
+      stat: 'Same-day',
+      label: 'Pickup arrangement',
+      sub: 'Same-day collection, subject to the contract',
+    },
     {
       stat: '300,000+ m²',
       label: 'Directly operated South China space',

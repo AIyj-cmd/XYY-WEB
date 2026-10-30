@@ -4971,3 +4971,24 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Result**：**APPROVED**。首轮两项 P1 与一项 P2 均已关闭，无未解决的安全、架构、Scope 或 CMS 契约阻断。批准 Sol 按任务合同和上述冻结清单形成精确 Git 候选并执行已获用户授权的提交、推送 `main` 与本地同步；本结论不批准部署、生产访问、CMS/数据库写入、权限或基础设施变更。
 - **Remaining Risks**：无真实源尺寸的极小图片会被固定规格有界插值到最高 1200px；这保证描述符真实性但不会产生新细节，属于已明确接受的质量/带宽取舍。所有性能与弱网结论来自 loopback/模拟，不能宣称生产 LCP、真实 Directus 转换缓存或用户网速已改善。历史正文缺失真实宽高仍未补齐。
 - **Handoff**：Sol 在提交前只需核对精确暂存范围、角色/状态文档事实和 `git diff --check`；若产品 36 路径任一哈希漂移、混入其他业务代码或改变代理权限/变体清单，应重新进入对应测试与 Review。部署继续另需用户明确授权和发布门禁。
+
+
+### XYY-20261030-03 — SEO 本地整改 R5 Review
+
+- **REJECTED**。冻结实现 70 路径与 `/tmp/xyy-20261030-03/implementation-freeze-r5.json` 全部哈希匹配；Nova 未修改实现或测试。新 SLA 已归入 `src/lib/claims/fulfillment-performance.ts` 单一公开口径并带合同限定，四个旧 CMS seed 经 Sol 独立 `git show` 还原均与 HEAD 原始对象一致；翻译只接受当前源或列举的精确旧源，成功空、changed/near-match/unknown 仍不被静态翻译放宽。中英文未知新闻使用 404、noindex、自指编码 canonical 且不生成 NewsArticle；白皮书 Article 未虚构作者或日期；Bing 仅为待执行方案，未描述为已接入。
+- **P1 — 英文 SLA 组合文案职责混淆**：`src/i18n/service-sources-footwear.ts` 当前 `Pickup arrangement` 的 sub 为 `Dispatch follows ${E('shippingSla')}`，渲染为 “Dispatch follows Orders submitted ... are collected ...”，把 dispatch 与 collection 混成一条规则，未做到合同 AC1/AC2 的新揽收口径统一。最小修复为直接以 pickup/collection 表述该 sub，并增加精确断言，避免以后重新引入 dispatch/cut-off 语义。
+- **P1 — 白皮书上下文内链存在不真实关联**：`src/data/whitepapers/related.ts` 将第 2 期“人效通系统正式启用”和第 6 期“薪资系统正式上线”链接到 `/wuliu-shuzihua`。目标页明确是 OTD 订单、库存、仓内作业与物流履约协同，HR/薪资系统不是该服务能力，属于为凑固定三条而牺牲相关性。第 1 期“日常培训剪影→仓配服务总览”等泛化关联也应一并复核。现有 `whitepaper-content.test.ts` 只断言每期恰好三条、href/label 非空和 section 标题存在，无法验证语义。最小修复是删除或替换弱关联，并让测试验证允许目标路由及已审核映射；不要以“每期必须恰好 3 条”迫使无关链接出现。
+- **Architecture / Security / Maintainability**：除此两项外未发现阻断。新闻 slug 经 `encodeURIComponent` 进入 canonical，404 分支不插入 slug 到可见 HTML/JSON-LD；Article JSON-LD 只含已有标题、摘要、语言、URL、mainEntity 与 publisher；旧 CMS 兼容采用深度精确相等，不接受多余 key、空白 near-match 或未知内容。广泛替换仍集中通过 claims 与审核源，没有旁路数字源或新外部请求。
+- **Test Coverage Review**：Luna R3 完整 `npm run verify` exit0（164 files / 1241 tests，audit0，typecheck 0 errors/0 warnings）；R5 type/lint/format、SEO/UI E2E 6、跨境 4、退货 4、旧 CMS 语义单测 4、Issue14 fixture 2 均 exit0。原始失败日志保留。上述两个语义缺口不在现有断言能力内，因此全绿不能关闭本次发现。
+- **Handoff**：沿用同 Task ID 由 Sol 派 Terra 做最小文案/映射修复，再由 Luna 定向复测英文可见文案与白皮书链接映射，最后回 Nova 复审。本结论不批准合回主工作区、提交、推送、部署、CMS 写入或 Bing 接入。
+
+#### XYY-20261030-03 — SEO 本地整改 R6 返工复审
+
+- **Task ID / Review Scope**：复审 R5 两项 P1 的最小返工，并确认其余已审合同边界未漂移。R5、R6 冻结清单均为 70 个实现路径；Nova 独立重算 R6 为 70/70 哈希匹配，R5→R6 仅 `src/i18n/service-sources-footwear.ts` 与 `src/data/whitepapers/related.ts` 两个哈希变化。R5 日志原“71”已更正为准确的 70。
+- **Architecture**：英文 Pickup 卡直接复用 `E('shippingSla')`，当前唯一可见口径为同日推单同日揽收并受合同约定限制，不再把 dispatch/cut-off 与 collection 拼接。白皮书链接继续由独立审核映射模块按真实 section title 插入；弱关联的人效、薪资、培训/例会及其他泛化映射已删除，每期允许 1–3 条，不再为固定数量制造关系。公开 SLA 单一来源、精确旧 CMS 等价源及当前/未知输入边界未改变。
+- **Security**：R6 未新增外部请求、动态 HTML、CMS 写入或用户输入路径。白皮书 href 仍是静态内部路由，Astro 文本插值保持转义；Article JSON-LD 仍只使用现有标题、摘要、URL、语言、mainEntity 与 publisher，没有新增作者或精确日期。未知新闻 404/XSS 安全契约与共享 JSON-LD 序列化路径的冻结哈希未漂移。
+- **Maintainability / Contract Risks**：`shippingSla` 仍来自 `src/lib/claims/`，未复制第二套履约承诺；英文断言明确禁止 `Dispatch follows` 与 cut-off。白皮书测试不再断言恰好三条，而是核对经审核的 section/target 对、目标路由白名单、section 实存与映射唯一性。映射 helper 与实现存在镜像维护成本，但它作为审核期望表可直接暴露未审变更，当前不构成阻断。未发现 Scope 外重构或 CMS/API 契约放宽。
+- **Test Coverage Review**：Luna R6 定向 PASS：Pickup Chromium/mobile 2/2；Issue 14 fixture Chromium/mobile 2/2，并检查 Article 无伪造 author/date、三个上下文链接及目标 HTTP 200；3 files/18 unit；format、ESLint、typecheck（803 files，0 errors/0 warnings/6 hints）、maintainability（968 files）与 diff-check 均 exit 0。完整 `npm run verify` 是 R3 的实际 exit 0 证据（164 files/1241 tests），R6 没有重跑，日志已准确限定，未冒称 R6 全量门禁。
+- **Result**：**APPROVED_LOCAL_CANDIDATE**。R5 两项 P1 均已关闭；未发现新的 P0/P1/P2、安全、架构、Scope、CMS/API 或数据边界阻断。
+- **Remaining Risks**：验证限本地 loopback/fixture；CMS 摘要仍只是待发布改稿，Bing 仍只是接入方案，未添加站点、提交 URL 或保证索引；未验证生产 CMS、生产路由、真实搜索平台、部署或排名效果。白皮书相关性属于人工审核事实，未来新增期次仍需逐条审阅，不能仅靠结构测试判定语义。
+- **Handoff**：返回 Sol 做最终本地验收与有界合回；本结论不等同提交、推送、部署、CMS/数据库写入或 Bing 接入授权。若 70 个冻结实现路径任一哈希变化，或相关映射重新引入非主题链接，应重新进入对应 Luna/Nova 闸门。

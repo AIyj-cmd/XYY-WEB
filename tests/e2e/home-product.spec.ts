@@ -7,7 +7,7 @@ test('homepage loads the shoe-apparel fulfillment message and primary CTA', asyn
 
   await expect(page.getByText('新亦源鞋服云仓 · XINYIYUAN', { exact: true }).first()).toBeVisible()
   await expect(
-    page.getByRole('heading', { name: '专注规模型鞋服品牌的仓配一体化解决方案。' })
+    page.getByRole('heading', { name: '鞋服云仓与仓配一体化服务，专注规模型鞋服品牌' })
   ).toBeVisible()
   await expect(page.getByRole('link', { name: '获取仓配方案' }).first()).toBeVisible()
   await expect(page.locator('.hero-data')).toContainText(

@@ -1,22 +1,26 @@
 import { ALL_PUBLIC_PAGES, type BrandClaim } from './types'
 
+/** Exact historical CMS input retained for reviewed pre-2026-10-30 service snapshots only. */
+export const LEGACY_SHIPPING_SLA_SOURCE = '18:00前截单，当日24:00前发出'
+
 export const FULFILLMENT_PERFORMANCE_CLAIMS = {
   shippingSla: {
     claimKey: 'shipping_sla',
-    displayValue: '18:00前截单，当日24:00前发出',
-    rawValue: '18:00/24:00',
+    displayValue: '当日推单、当日揽收，具体以双方合同约定为准',
+    rawValue: 'same-day-submission/same-day-collection',
     unit: '',
     scope: '正向订单履约',
     periodStart: null,
     periodEnd: null,
     sourceType: 'user_confirmation',
-    sourceReference: 'SEO/GEO上线审计 E-003；用户于2026-07-28确认',
+    sourceReference: '用户于2026-10-30确认',
     verifiedBy: '业务负责人',
-    verifiedAt: '2026-07-28',
+    verifiedAt: '2026-10-30',
     expiresAt: null,
     publishStatus: 'approved',
     allowedPages: ALL_PUBLIC_PAGES,
-    notes: '履约规则不适用单一统计周期；不得改写为17:00或当日揽收。',
+    notes:
+      '统计周期不适用；适用于当日推送且具备揽收条件的正向订单，具体揽收节点、范围和例外以双方合同约定为准。',
   },
   shippingAccuracy: {
     claimKey: 'shipping_accuracy',

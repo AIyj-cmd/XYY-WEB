@@ -1,5 +1,4 @@
 import type { AssuranceIcon } from '@/data/product/care-assurance'
-import { SERVICE_FACTS } from '@/lib/brand'
 import { englishClaim } from './claims'
 import type { SiteLocale } from './routes'
 
@@ -130,14 +129,14 @@ export const ENGLISH_ASSURANCE_COPY: {
       note: 'Locations and inventory status are managed continuously.',
     },
     {
-      value: SERVICE_FACTS.orderPickupCutoff,
-      label: 'Daily order cut-off',
+      value: 'Same-day order submission',
+      label: 'Pickup arrangement',
       note: 'Order rules follow the agreed project terms.',
     },
     {
-      value: `By ${SERVICE_FACTS.orderDispatchDeadline}`,
-      label: 'Eligible orders dispatched the same day',
-      note: 'Specific conditions follow the agreed solution and order rules.',
+      value: 'Agreed contract',
+      label: 'Applicable terms',
+      note: 'Specific conditions follow the agreed contract and order rules.',
     },
     {
       value: 'End to end',

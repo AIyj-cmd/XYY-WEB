@@ -140,6 +140,22 @@
 .whitepaper-article__table table {
   min-width: max-content;
 }
+.whitepaper-article__editorial-note {
+  margin-top: 1rem;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.whitepaper-article__editorial-note span {
+  color: #1b3a6b;
+  font-weight: 700;
+}
+.whitepaper-article__editorial-note a {
+  color: #1b3a6b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .whitepaper-article__footer {
   display: flex;
   flex-wrap: wrap;

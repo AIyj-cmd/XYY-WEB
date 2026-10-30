@@ -9,7 +9,7 @@ export const CASE_FAQS = [
   {
     contentKey: 'faq-cases-02',
     q: '案例中提到的“时效保障”和“SLA”具体是什么含义？',
-    a: `SLA（服务水平协议）是双方根据品牌业务特性在合同中约定的服务指标，通常包括截单后的仓内发出节点、库存准确率、退货处理时效、异常反馈方式和统计周期等。当前公开口径为${CLAIM_TEXT.shippingSla}；退货质检与二次上架${CLAIM_TEXT.returnTurnaround}；库存准确率${CLAIM_TEXT.inventoryAccuracy}。具体项目会结合品类、订单量、仓点和平台规则协商，并以双方最终确认的合同方案为准。`,
+    a: `SLA（服务水平协议）是双方根据品牌业务特性在合同中约定的服务指标，通常包括当日推单与揽收安排、库存准确率、退货处理时效、异常反馈方式和统计周期等。当前公开口径为${CLAIM_TEXT.shippingSla}；退货质检与二次上架${CLAIM_TEXT.returnTurnaround}；库存准确率${CLAIM_TEXT.inventoryAccuracy}。具体项目会结合品类、订单量、仓点和平台规则协商，并以双方最终确认的合同方案为准。`,
   },
   {
     contentKey: 'faq-cases-03',

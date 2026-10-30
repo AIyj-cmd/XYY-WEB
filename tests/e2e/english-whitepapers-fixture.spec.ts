@@ -22,7 +22,7 @@ test.describe.serial('English whitepaper independent CMS fixture', () => {
   test('renders 14 English summaries, source labels, FAQs and original links', async ({
     page,
     request,
-  }) => {
+  }, testInfo) => {
     expect((await request.get(pageUrl())).status()).toBe(200)
     await page.goto(pageUrl())
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -54,6 +54,47 @@ test.describe.serial('English whitepaper independent CMS fixture', () => {
     await expect(page).toHaveURL(/\/supply-chain-whitepapers\/14\/$/)
     await expect(page.locator('h1')).toHaveText('鞋服产品增长、跨境供应链与上海云仓实践')
     await expect(page.locator('.whitepaper-article__source')).toContainText('第14期')
+    const articleSchemas = (
+      await page.locator('script[type="application/ld+json"]').allTextContents()
+    )
+      .map((value) => JSON.parse(value))
+      .filter((schema) => schema['@type'] === 'Article')
+    expect(articleSchemas).toHaveLength(1)
+    expect(articleSchemas[0]).toMatchObject({
+      '@type': 'Article',
+      publisher: { '@type': 'Organization' },
+    })
+    expect(articleSchemas[0]).not.toHaveProperty('author')
+    expect(articleSchemas[0]).not.toHaveProperty('datePublished')
+    expect(articleSchemas[0]).not.toHaveProperty('dateModified')
+    const contextualLinks = page.locator('.whitepaper-article__editorial-note a')
+    await expect(contextualLinks).toHaveCount(3)
+    expect(
+      await contextualLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+    ).toEqual(['/xiefu-yuncang', '/kuajing-yuncang', '/huadong-xiefu-yuncang'])
+    for (const href of ['/xiefu-yuncang', '/kuajing-yuncang', '/huadong-xiefu-yuncang']) {
+      expect((await request.get(`${fixture.app.url}${href}`)).status(), `${href} target`).toBe(200)
+    }
+    await expect(
+      page.locator('.whitepaper-article__section .whitepaper-article__editorial-note')
+    ).toHaveCount(3)
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.screenshot({
+        path: testInfo.outputPath(`whitepaper-14-${width}.png`),
+        fullPage: false,
+      })
+      if (width === 390) {
+        await contextualLinks.first().scrollIntoViewIfNeeded()
+        await page.screenshot({
+          path: testInfo.outputPath('whitepaper-14-390-editorial.png'),
+          fullPage: false,
+        })
+      }
+    }
     await page.goto(pageUrl())
     await expect(
       page

@@ -18,7 +18,7 @@ const copy = (
 const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   '1': copy(
     '仓库六大守则与团队管理实践',
-    '本期记录仓库六大守则、人机复位、会议制度、员工培训与团队活动等内部管理实践，依据《新亦源森林双月刊》第1期整理。',
+    '从仓库六大守则、人机复位到培训与例会，本期整理仓内作业和团队管理的历史实践，供梳理现场协同与日常管理议题时参考。',
     '2022年第1期（封面标注）',
     'Warehouse principles and team management',
     'An archive of warehouse principles, reset routines, meetings, staff training and team activities from Issue 1.',
@@ -26,7 +26,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '2': copy(
     '五周年团队建设与仓储运营记录',
-    '本期收录五周年特刊、仓储运营应对、员工学习、内部推荐与团队关怀等内容，依据《新亦源森林双月刊》第2期整理。',
+    '本期围绕五周年记录、仓储运营应对、员工学习与团队关怀，保留当时的内部实践与活动内容，适合回看团队建设和运营协同议题。',
     '2022年第2期（封面标注）',
     'Five-year team and warehouse operations record',
     'A five-year special with warehouse operations, employee learning, referrals and team care from Issue 2.',
@@ -34,7 +34,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '3': copy(
     '供应链观察与团队发展记录',
-    '本期收录供应链行业观察、团队发展、年度会议、仓储实践与员工活动等内容，依据《新亦源森林双月刊》第3期整理。',
+    '本期汇集供应链行业观察、年度会议、仓储实践与团队发展记录；部分原刊内容未完整恢复，阅读时可结合原版 PDF 核对上下文。',
     '2022年第3期（封面标注）',
     'Supply-chain observations and team development',
     'Industry observations, team development, annual meetings, warehouse practice and staff activities from Issue 3.',
@@ -42,7 +42,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '4': copy(
     '客户签约、仓储管理与团队活动',
-    '本期收录客户签约、企业寄件方案、鞋服云仓6S管理、培训、自由行与团建等内容，依据《新亦源森林双月刊》第4期整理。',
+    '本期收录客户合作、企业寄件、鞋服云仓 6S 管理、培训和团队活动等历史内容；未完整恢复的原刊段落以 PDF 原版为准。',
     '2022年第4期（封面标注）',
     'Client engagements, warehouse management and team activities',
     'Client engagements, business shipping, apparel warehouse 6S management, training and team activities from Issue 4.',
@@ -50,7 +50,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '5': copy(
     '服装零售研究与仓配团队记录',
-    '本期收录服装零售行业研究、鞋服QC培训、仓储质检、门店服务与团队活动等内容，依据《新亦源森林双月刊》第5期整理。',
+    '本期聚焦服装零售观察、鞋服 QC 培训、仓储质检、门店服务与团队活动，提供质检和运营讨论的历史材料，并保留原刊核对入口。',
     '2023年第5期（封面标注）',
     'Apparel retail research and fulfilment team record',
     'Apparel retail research, quality-control training, warehouse inspection, store service and team activities from Issue 5.',
@@ -58,7 +58,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '6': copy(
     'AI虚拟试穿、服装品牌增长与云仓运营管理',
-    '收录管理者的总指挥意识、谷歌虚拟试穿、纺织服装行业数据、视频号运营，以及新亦源 QC、信息化和团队活动报道。',
+    '本期收录管理协同、虚拟试穿、纺织服装行业观察、视频号运营，以及 QC、信息化和团队活动的历史报道，适合按主题回看原刊。',
     '2023 年夏刊（总第 06 期）',
     'AI virtual try-on, apparel growth and cloud-warehouse operations',
     'Industry observations alongside reports on quality control, digital operations and team activities in Issue 6.',
@@ -66,7 +66,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '7': copy(
     '服装供应链、零库存印花与云仓服务之道',
-    '收录服装供应链、零库存印花、服务与团队运营相关的行业观察和企业报道。',
+    '本期汇集服装供应链、零库存印花、服务协同和团队运营的行业观察与企业报道，供了解当期议题和查阅原文语境时参考。',
     '2023 年秋刊（总第 07 期）',
     'Apparel supply chains, print-on-demand and cloud-warehouse service',
     'Industry observations and company reports on apparel supply chains, print-on-demand, service and team operations in Issue 7.',
@@ -74,7 +74,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '8': copy(
     '服装供应链数字化、零库存与物流创新',
-    '收录服装供应链数字化、零库存案例、行业奖项、培训与人才发展的历史报道。',
+    '本期围绕服装供应链数字化、零库存案例、行业奖项、培训与人才发展整理历史报道；具体案例条件和数据请回到原刊正文核验。',
     '2023 年冬刊（总第 08 期）',
     'Apparel supply-chain digitalisation, zero inventory and logistics innovation',
     'Historical reports on digitalisation, zero-inventory examples, industry awards, training and talent development in Issue 8.',
@@ -82,7 +82,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '9': copy(
     'ESG服务模式、服装行业经济与鞋服云仓质检',
-    '收录鞋服云仓 ESG 服务模式、服装行业经济运行、质检服务和周年活动报道。',
+    '本期收录鞋服云仓 ESG 服务模式、服装行业经济运行、质检服务与周年活动报道，适合从行业、质检和运营议题定位原刊内容。',
     '2024 年春刊（总第 09 期）',
     'ESG service models, apparel economics and fulfilment quality control',
     'Reports on ESG service models, apparel-industry economics, quality control and anniversary activities in Issue 9.',
@@ -90,7 +90,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '10': copy(
     '服装云仓破局、总部乔迁与供应链发展',
-    '收录轻奢女装直播、服装云仓、开仓乔迁和员工服务效率等内容；封面刊期与电子刊前言存在来源冲突。',
+    '本期涉及轻奢女装直播、服装云仓、开仓乔迁与员工服务效率；封面刊期和电子刊前言存在来源冲突，引用前请核对原版。',
     '封面标注：2024 年秋刊；电子刊前言标注：SUMMER（来源冲突未消解）',
     'Apparel cloud-warehouse change, headquarters relocation and supply-chain development',
     'Reports on livestream apparel, cloud warehousing, an opening and relocation, and service efficiency; the cover and e-publication foreword conflict on the issue season.',
@@ -98,7 +98,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '11': copy(
     '纺织服装市场、国际物流数字化与品质管理',
-    '收录纺织服装市场、国际物流数字化、品质管理和年度战略相关报道。',
+    '本期围绕纺织服装市场、国际物流数字化、品质管理与年度战略整理报道，为供应链团队查阅行业与运营议题提供原刊入口。',
     '2025 年春刊（总第 11 期）',
     'Textile and apparel markets, international logistics digitalisation and quality management',
     'Reports on textile and apparel markets, international logistics digitalisation, quality management and annual strategy in Issue 11.',
@@ -106,7 +106,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '12': copy(
     '服装品牌、云仓降本增效与物流运行分析',
-    '收录服装出口、行业经济、智能云仓、物流运行和质检运营相关内容。',
+    '本期涵盖服装出口、行业经济、智能云仓、物流运行与质检议题；其中的历史数据和效果陈述不构成当前服务承诺，阅读时请保留原刊上下文。',
     '2025 年夏刊（原图目录日期串 03-07）',
     'Apparel brands, cloud-warehouse efficiency and logistics operations',
     'Reports on apparel exports, industry economics, intelligent cloud warehousing, logistics operations and quality control in Issue 12.',
@@ -114,7 +114,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '13': copy(
     '服装大促仓储风控、智能云仓与战略合作',
-    '收录服装大促仓储风控、智能云仓、战略合作、运营质量和人才活动报道。',
+    '本期聚焦服装大促仓储风控、智能云仓、战略合作、运营质量与人才活动，供规划高峰期仓配讨论和回看历史材料时参考。',
     '2025 年秋刊（总第 13 期）',
     'Peak-season warehouse risk control, intelligent cloud warehousing and strategic partnerships',
     'Reports on peak-season risk control, intelligent cloud warehousing, partnerships, operating quality and talent activities in Issue 13.',
@@ -122,7 +122,7 @@ const WHITEPAPER_COPY: Record<string, ReturnType<typeof copy>> = {
   ),
   '14': copy(
     '鞋服产品增长、跨境供应链与上海云仓实践',
-    '本期收录鞋服行业产品升级与增长机会、纺织服装出口观察、跨境品牌仓配及上海云仓实践，并记录年度规划、团队培养与校企合作。依据《森林期刊》第14期整理，保留原文与PDF下载。',
+    '本期涵盖鞋服产品增长、纺织服装出口观察、跨境品牌仓配与上海云仓实践，并记录年度规划、团队培养与校企合作；保留原文和 PDF 下载供核对。',
     '2026年6月（封面标注）',
     'Apparel product growth, cross-border supply chains and Shanghai cloud-warehouse practice',
     'Apparel product growth, textile and apparel exports, cross-border brand fulfilment and Shanghai cloud-warehouse practice, with planning, team development and education partnerships in Issue 14.',

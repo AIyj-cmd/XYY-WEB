@@ -145,7 +145,7 @@ export const RETURNS_ENGLISH_SOURCE: EnglishServiceSource = {
   ),
   english: sourceContent(
     {
-      title: `Apparel returns inspection | ${E('recognizableAnomalies')} of apparel anomalies and re-listing`,
+      title: 'Apparel Returns Inspection in China',
       description: `Apparel returns inspection follows brand-approved A, B+, B- and C routing with inspection and re-listing in the ${E('returnTurnaround')} workflow.`,
       breadcrumbLabel: 'Returns inspection',
       eyebrow:

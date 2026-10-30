@@ -15,10 +15,8 @@
   font-weight: 800;
 }
 .returns-hero h1 span {
-  white-space: nowrap;
-}
-.returns-hero[data-locale='en'] h1 span {
   white-space: normal;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .returns-hero__actions {

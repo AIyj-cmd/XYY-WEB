@@ -7,14 +7,14 @@ export const ASSURANCE_POINTS = [
     note: '数据准，货位与状态持续管理',
   },
   {
-    value: SERVICE_FACTS.orderPickupCutoff,
-    label: '日常订单截单时间',
+    value: SERVICE_FACTS.sameDayPickup,
+    label: '日常订单揽收安排',
     note: '以项目约定的订单规则执行',
   },
   {
-    value: `${SERVICE_FACTS.orderDispatchDeadline}前`,
-    label: '符合条件订单当日发出',
-    note: '具体以合作方案与订单条件为准',
+    value: '合同约定',
+    label: '适用条件',
+    note: '具体以合作合同与订单条件为准',
   },
   { value: '全流程', label: '商品状态可追踪', note: '从入仓到交付，关键节点可追踪' },
 ] as const

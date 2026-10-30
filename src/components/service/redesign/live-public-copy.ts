@@ -2,7 +2,8 @@ import type { FaqItem, FeatureItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
 import { CLAIM_TEXT } from '@/lib/claims'
 
-const oldDescription = `新亦源直播电商仓配支持多平台订单协同，以弹性产能应对爆单，实际单仓单日峰值${CLAIM_TEXT.singleWarehousePeak}，${CLAIM_TEXT.shippingSla}，并提供退货质检与二次上架。`
+const legacyShippingSla = '18:00前截单，当日24:00前发出'
+const oldDescription = `新亦源直播电商仓配支持多平台订单协同，以弹性产能应对爆单，实际单仓单日峰值${CLAIM_TEXT.singleWarehousePeak}，${legacyShippingSla}，并提供退货质检与二次上架。`
 const oldHero = `新亦源直播电商仓配以弹性产能和多平台库存同步为核心，支持主流直播电商平台；动态人力池支持小时级调配，单仓峰值${CLAIM_TEXT.singleWarehousePeak}，帮助直播品牌和代播机构稳定履约。`
 const oldContent = `适合主流直播电商平台的服饰主播和品牌自播团队。直播订单集中、多平台库存同步和退货处理是主要难点。新亦源以动态人力池支持小时级调配，可按项目实时同步库存、降低超卖风险，退货质检与二次上架${CLAIM_TEXT.returnTurnaround}完成。`
 
@@ -46,8 +47,8 @@ const featureMap = new Map<string, FeatureItem>([
     },
   ],
   [
-    `${CLAIM_TEXT.shippingSla}\u0000${CLAIM_TEXT.shippingSla}`,
-    { title: CLAIM_TEXT.shippingSla, desc: '按项目约定安排截单、打包与出库。' },
+    `${legacyShippingSla}\u0000${legacyShippingSla}`,
+    { title: CLAIM_TEXT.shippingSla, desc: '按双方合同约定安排推单、打包、出库与揽收。' },
   ],
   [
     `高退货率快速处理\u0000直播电商退货就近回收至广州/华南仓，${CLAIM_TEXT.returnTurnaround}内完成拆包核对、质检分级、修复整理、二次上架，快速补充可售库存。`,
@@ -65,12 +66,19 @@ const featureMap = new Map<string, FeatureItem>([
   ],
 ])
 
-const statMap = new Map<string, { sub: string }>([
+const statMap = new Map<string, Partial<{ stat: string; label: string; sub: string }>>([
   [
     `${CLAIM_TEXT.singleWarehousePeak}\u0000单仓峰值\u0000动态人力池小时级调配`,
     { sub: '实际单仓单日运营峰值，具体安排按场次计划确认。' },
   ],
-  ['18:00前\u0000截单时间\u0000当日24:00前发出', { sub: '按项目约定安排截单、打包与出库。' }],
+  [
+    '18:00前\u0000截单时间\u0000当日24:00前发出',
+    {
+      stat: '当日推单',
+      label: '揽收安排',
+      sub: '按双方合同约定安排推单、打包、出库与揽收。',
+    },
+  ],
   [
     `${CLAIM_TEXT.inventoryAccuracy}\u0000库存准确率\u0000RFID+多平台实时同步`,
     { sub: '出入库核对与库存管理' },

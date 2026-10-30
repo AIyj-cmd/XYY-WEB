@@ -3,7 +3,7 @@ import type { SiteLocale } from '@/i18n/routes'
 import ContactLink from '@/components/conversion/ContactLink.astro'
 interface Props {
   serviceName: string
-  valueTitle: string
+  tagline?: string
   subheading: string
   description: string
   videoSrc: string
@@ -12,10 +12,8 @@ interface Props {
   locale?: SiteLocale
 }
 
-const { serviceName, valueTitle, subheading, description, videoSrc, poster, hasGrades } =
-  Astro.props
+const { serviceName, tagline, subheading, description, videoSrc, poster, hasGrades } = Astro.props
 const { locale = 'zh-CN' } = Astro.props
-const [titlePrefix = valueTitle, titleValue = ''] = valueTitle.split(locale === 'en' ? '.' : '，')
 ---
 
 <header class="returns-hero" data-locale={locale}>
@@ -23,10 +21,11 @@ const [titlePrefix = valueTitle, titleValue = ''] = valueTitle.split(locale === 
     <p class="returns-kicker">{locale === 'en' ? 'Returns inspection' : '退货质检'}</p>
     <p class="returns-hero__service-name">{serviceName}</p>
     <h1 id="lp-h1">
-      <span>{titleValue ? `${titlePrefix}${locale === 'en' ? '.' : '，'}` : titlePrefix}</span><span
-        >{titleValue}</span
+      <span>{locale === 'en' ? 'Apparel returns inspection' : '服装退货质检'}</span><span
+        >{locale === 'en' ? ' and re-listing' : '与二次上架服务'}</span
       >
     </h1>
+    {tagline && <p class="returns-hero__subheading">{tagline}</p>}
     {subheading && <p class="returns-hero__subheading">{subheading}</p>}
     <div class="returns-hero__actions">
       <ContactLink sourcePath={Astro.url.pathname} {locale} entry="hero" class="returns-button">

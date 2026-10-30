@@ -5,7 +5,7 @@ import type { FaqItem } from '@/data/service'
 const turnaround = englishClaim('returnTurnaround', 'service:kuajing-yuncang')
 
 export const CROSSBORDER_ENGLISH_CONTENT: ServicePageContent = {
-  title: 'Cross-border fulfilment | Domestic warehousing, inspection and packing',
+  title: 'Cross-border Fulfilment for Apparel',
   description:
     'Domestic warehousing, project-specific inspection, relabelling, repacking and returns preparation for cross-border apparel projects. Transport and customs responsibilities follow the contract.',
   eyebrow: 'Cross-border fulfilment · domestic warehousing and supporting services',

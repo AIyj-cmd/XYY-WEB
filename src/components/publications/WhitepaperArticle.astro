@@ -1,6 +1,7 @@
 ---
 import type { WhitepaperArticle as Article } from '@/data/whitepapers/types'
 import { getArticleReadingNotice, getFigurePresentation } from '@/data/whitepapers/presentation'
+import { getWhitepaperRelatedNotes } from '@/data/whitepapers/related'
 import '@/styles/whitepapers.css'
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 const { article } = Astro.props
 const readingNotice = getArticleReadingNotice(article)
+const relatedNotes = getWhitepaperRelatedNotes(article.issue)
 ---
 
 <article class="whitepaper-article">
@@ -49,6 +51,7 @@ const readingNotice = getArticleReadingNotice(article)
 
     {
       article.sections.map((section, index) => {
+        const sectionNotes = relatedNotes.filter((note) => note.sectionTitle === section.title)
         return (
           <section id={`section-${index + 1}`} class="whitepaper-article__section">
             <h2>{section.title}</h2>
@@ -111,6 +114,12 @@ const readingNotice = getArticleReadingNotice(article)
               if (block.type === 'review-note') return null
               return <p>{block.text}</p>
             })}
+            {sectionNotes.map((note) => (
+              <p class="whitepaper-article__editorial-note">
+                <span>编辑补充：</span>阅读本节相关议题时，可进一步了解
+                <a href={note.href}>{note.label}</a>。
+              </p>
+            ))}
           </section>
         )
       })

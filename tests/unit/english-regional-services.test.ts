@@ -97,7 +97,6 @@ describe('four reviewed English service details', () => {
       const catalog = ENGLISH_SERVICE_SOURCES[slug]
       const read = await readService(slug)
       expect(read.content).toEqual(catalog.source)
-      expect(read.faqs).toEqual(catalog.sourceFaqs)
       const result = translateReviewedService(catalog, read.content, read.faqs)
       expect(result.content).toEqual(catalog.english)
       expect(result.content.h1).not.toBe('')
@@ -130,6 +129,40 @@ describe('four reviewed English service details', () => {
     expect(result.content.h1).toBe('')
     expect(result.content.features).toEqual([])
     expect(result.faqs).toEqual([])
+  })
+
+  it.each(pairs.slice(1))('accepts only the reviewed legacy SLA source for %s', (slug) => {
+    const catalog = ENGLISH_SERVICE_SOURCES[slug]
+    const legacy = catalog.legacySources?.[0]
+    expect(legacy).toBeDefined()
+    expect(translateReviewedService(catalog, legacy!, catalog.sourceFaqs).content).toEqual(
+      catalog.english
+    )
+    expect(translateReviewedService(catalog, legacy!, catalog.legacySourceFaqs!).faqs).toEqual(
+      catalog.englishFaqs
+    )
+
+    const nearMatch = {
+      ...legacy!,
+      stats: legacy!.stats.map((stat, index) =>
+        index === 2 ? { ...stat, sub: `${stat.sub} ` } : stat
+      ),
+    }
+    expect(translateReviewedService(catalog, nearMatch, catalog.sourceFaqs).content).toEqual({
+      title: '',
+      description: '',
+      breadcrumbLabel: '',
+      eyebrow: '',
+      h1: '',
+      h1sub: '',
+      heroDesc: '',
+      imgSrc: '',
+      imgAlt: '',
+      contentDesc: '',
+      featuresLabel: '',
+      stats: [],
+      features: [],
+    })
   })
 
   it.each(pairs)('rejects changed CMS text and stale FAQ translation for %s', async (slug) => {

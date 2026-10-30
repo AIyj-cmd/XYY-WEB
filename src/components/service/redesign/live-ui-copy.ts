@@ -16,7 +16,7 @@ export const LIVE_UI_COPY = {
         '根据场次计划核对预计订单、SKU 与库存，安排包材与人员。',
       ],
       ['集中出单', '订单集中来，仓内有序做', '订单校验后，按波次组织拣货与出库复核。'],
-      ['发货跟进', '按约定发货，异常及时跟进', '安排截单、打包出库、异常跟进与状态回传。'],
+      ['发货跟进', '按约定发货，异常及时跟进', '安排推单、揽收、打包出库、异常跟进与状态回传。'],
     ],
     sync: [
       '库存同步',
@@ -91,7 +91,7 @@ export const LIVE_UI_COPY = {
       [
         'Dispatch follow-up',
         'Dispatch as agreed and follow up on exceptions',
-        'Arrange order cut-off, packing, outbound dispatch, exception follow-up and status updates.',
+        'Arrange same-day submission, collection, packing, outbound dispatch, exception follow-up and status updates.',
       ],
     ],
     sync: [

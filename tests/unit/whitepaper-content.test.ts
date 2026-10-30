@@ -26,6 +26,7 @@ describe('whitepaper content contract', () => {
       expect(article.originalTitle).toBeTruthy()
       expect(article.title).toBeTruthy()
       expect(article.description).toBeTruthy()
+      expect(article.description.length).toBeGreaterThan(40)
       expect(article.sourcePublishedLabel).toBeTruthy()
       expect(article.readingNotice).toBeTruthy()
       expect(article.title).not.toBe(article.originalTitle)

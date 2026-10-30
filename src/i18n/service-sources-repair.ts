@@ -146,7 +146,7 @@ export const REPAIR_ENGLISH_SOURCE: EnglishServiceSource = {
   ),
   english: sourceContent(
     {
-      title: `Garment care and repair | Nine specialist repair areas`,
+      title: 'Garment Care, Repair and Re-listing',
       description: `Garment care and repair covers cleaning, stitching, accessories, pressing, footwear repair, dry and wet cleaning, and label replacement. Reported repair success rate: ${E('repairSuccessRate')}.`,
       breadcrumbLabel: 'Garment care and repair',
       eyebrow: 'Garment care and repair · nine specialist areas',

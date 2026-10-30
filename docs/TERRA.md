@@ -3083,3 +3083,24 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 变更前 `npm audit --omit=dev --json` exit 1，仅报告 `qs@6.16.0` 的 GHSA-6pq8-jhm2-2vcw；更新锁文件后主工作区 production audit exit 0，`npm ls qs --all` 的全部实例为 `6.16.1`。差异严格为 package 的两行和 lock 中 `node_modules/qs` 的 version/resolved/integrity 三行。
 - 干净临时 clone 的 `npm ci --omit=dev --ignore-scripts` exit 0，生产依赖树为 `qs@6.16.1`，审计零告警。临时替身 npm 使 audit 返回 41，`npm run verify` 同样以 41 停止，且无任何后续验证命令调用，确认失败传播。自测摘要 `output/security/xyy-20261028-02/terra/self-check.json`；完整 verify 与独立验收仍由 Luna，未执行远程、CMS、数据库、提交、推送或部署。
 - 原始可复核输出已补存于同一 Terra 证据目录：变更后生产 audit JSON、干净安装/audit/依赖树日志和受控失败传播日志。初始工作树的 audit JSON 当时只记录进摘要、未逐字保存；现以隔离的 Git `HEAD` package/lock 执行 `--package-lock-only` 得到可复现实基线 JSON，并在 `evidence.md` 明确其与当时安装树审计的区别，未伪造历史原始输出。
+
+
+### XYY-20261030-03 — 官网 SEO 整改实施
+
+Status: CODE DONE（待 Luna 独立测试与 Nova Review）。
+
+- 公开履约口径统一为“当日推单、当日揽收，具体以双方合同约定为准”，英文同步为合同限定表述；旧 `18:00`/`24:00` 固定时段只保留在鞋服、直播、华南页面的显式历史 CMS 精确匹配输入，命中后输出新口径。CMS 成功空内容、非网络失败和精确匹配翻译边界未改。
+- 更新中文首页、联系、物流数字化、产品、新闻列表的 H1/metadata，保留原价值语作可见副文案；英文服务 title/description 改为更短、可读的服务名。中文未知新闻由重定向改为真实 404，输出 noindex、固定 canonical 和返回行业动态入口，不回显 slug。
+- 14 期白皮书仅更新 description 字段，新增不含虚构作者/精确发布日期的 Article schema。每期 3 条“编辑补充”在对应真实 section 内链接到相关服务或可公开案例；未改原刊段落、图片、坐标或历史语境。`docs/seo/xyy-20261030-03-cms-copy.md` 是基于匿名公开 HTML 快照的逐篇中文新闻摘要建议，明确不写 CMS、先核对当前记录，且中文改稿不自动更新独立英文新闻集合。
+- 实施侧验证：`npx prettier --write`（仅任务文件）、`git diff --check`、定向 ESLint 均通过；10 个相关 Vitest 文件 40 tests passed。`npm run typecheck` 未见本任务错误；输出仍含仓库既有 vendor/CommonJS warnings。`npm run build` 被 `output/capacity-baseline.json` 缺失阻断，未生成构建产物；未执行真实 CMS、Bing、部署、推送或提交。
+- Luna 请验证中英文服务在真实 CMS 旧精确字段/新字段/近似字段/空内容下的输出边界，中文未知新闻 404/noindex/无 slug 反射，以及 14 期白皮书 1440/390 下的正文内“编辑补充”链接与无横溢。Nova 请复核白皮书链接语境、Article schema 无作者/日期、新闻 404 canonical/noindex 和 CMS/英文独立集合契约。
+
+R1（Luna FAIL 返工）：将白皮书第 14 期关联数据移至 `related-14.ts`，主 `related.ts` 为 176 行，未改维护预算。英文服务翻译新增仅供已审核旧 SLA 快照使用的精确 `legacySources`/`legacySourceFaqs`：支持旧 stats-only 与完整旧 SLA 内容，其他近似字段仍返回空英文内容；针对华东旧“截单节点”FAQ 也仅作为同索引历史快照接受。中文新闻 404 canonical 改为经 `encodeURIComponent` 的未知路径自指 canonical，继续 noindex 且不回显 slug。定向英文服务、白皮书、claims/live 单测共 49 passed，`git diff --check` 通过。
+
+R3（Luna FAIL 返工）：历史 SLA 字面量由 claims 模块导出，`service-sources` 只引用该 claims 常量与当前 `CLAIM_TEXT.shippingSla`，未扩大 claims 扫描豁免；精确 legacy 内容和 FAQ 映射保持。按授权运行本地纯生成器 `node scripts/generate-cms-content-seeds.mjs`，同步 `scripts/data/approved-cms-page-seeds.mjs` 的当前 SLA stats，未访问 CMS。直播页分组将中文“推单”与英文“submitted”归入 after，恢复中英文相同的 source bucket。验证：定向四文件 42 tests passed；完整 `npm run test` 164 files、1241 tests passed；`npm run check:maintainability` PASS（964 files）；指派文件 Prettier check 与 `git diff --check` PASS。
+
+R4（Luna E2E 首屏发现）：跨境页保持 `content.h1` 仅作 kicker；新 SEO H1 保持不变，副文案恢复原价值语“把出海前的国内仓配准备好”及英文 `Prepare your domestic warehouse operations for export`，不再重复 CMS H1。检查其余五个本轮 H1 页面：首页、联系、物流数字化、退货质检的原口号均已有可见副文案；未发现同类 Crossborder 的重复输出。未修改 Luna 负责的 E2E 文件。
+
+R5（Luna 移动端截图发现）：退货 Hero 不再依逗号/句号拆分 H1；中文固定分为“服装退货质检”与“与二次上架服务”，英文固定分为“Apparel returns inspection”与“ and re-listing”，DOM 文本保持连续且唯一 H1。取消标题 span 的 nowrap，允许所有宽度自然断行并在 640px 以下按两段堆叠，防止 390/360 右侧裁切。仅改退货 Hero、调用页及其 CSS，未修改 Luna E2E；Prettier、定向 ESLint、`git diff --check` 通过。
+
+R6（Nova R5 REJECTED 返工）：鞋服页英文“Pickup arrangement”直接输出合同限定的完整 `shippingSla` claim，删除将揽收误表述为 `Dispatch follows` 的拼接；单测断言最终可见副文案没有 `dispatch follows` 或 `cut-off`。白皮书关联逐段按实际正文复审，不再凑满三条：删除第 1 期会议室“人机复位管理”、第 2 期人效系统、第 6 期薪资系统，以及产地仓地域、佛山办事处、双十一誓师、通用产品总览的行业分析与入库质检→后整修复等无明确服务事实支撑的关联；保留直接对应仓配、质检、寄件、跨境、直播或实际合作主题的链接。新增独立白皮书主题单测，以逐期 `section title → href` 审核映射验证真实 section、去重和已实现目标，不要求每期固定数量。验证：Prettier、定向 ESLint、`vitest` 3 files/18 tests、`npm run check:maintainability`（968 files）和 `git diff --check` 均通过。未执行 CMS、Bing、部署、推送或提交；待 Luna R6 复测与 Nova 再审。

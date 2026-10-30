@@ -2,8 +2,10 @@ import { expect, test } from '@playwright/test'
 
 test('crossborder redesign keeps documents, domestic return handling, and source content readable', async ({
   page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 })
+}, testInfo) => {
+  const viewport =
+    testInfo.project.name === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 }
+  await page.setViewportSize(viewport)
   const statisticRequests: string[] = []
   page.on('request', (request) => {
     if (new URL(request.url()).pathname === '/api/conversion-events')
@@ -13,7 +15,17 @@ test('crossborder redesign keeps documents, domestic return handling, and source
 
   await expect(page.locator('.crossborder-page')).toHaveCount(1)
   await expect(
-    page.getByRole('heading', { level: 1, name: /^把出海前的\s*国内仓配准备好$/ })
+    page.getByRole('heading', {
+      level: 1,
+      name: /^跨境鞋服云仓：\s*国内仓储、质检与换标换包装$/,
+    })
+  ).toBeVisible()
+  await expect(page.locator('.crossborder-hero .redesign-kicker')).toHaveCount(1)
+  await expect(page.locator('.crossborder-hero .redesign-kicker')).toHaveText(
+    '跨境出海鞋服仓配配套服务'
+  )
+  await expect(
+    page.locator('.crossborder-hero__sub').filter({ hasText: /把出海前的\s*国内仓配准备好/ })
   ).toBeVisible()
   await expect(page.locator('.crossborder-documents__grid article')).toHaveCount(3)
   await expect(page.getByText('模板确认', { exact: true })).toBeVisible()
@@ -22,7 +34,9 @@ test('crossborder redesign keeps documents, domestic return handling, and source
   await expect(page.locator('.crossborder-faq details')).toHaveCount(5)
   await page.locator('.crossborder-faq details').first().locator('summary').press('Enter')
   await expect(page.locator('.crossborder-faq details').first()).toHaveAttribute('open', '')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    viewport.width
+  )
   expect(statisticRequests).toEqual([])
 })
 

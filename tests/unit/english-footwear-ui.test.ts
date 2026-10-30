@@ -6,7 +6,6 @@ import {
   FOOTWEAR_ENGLISH_UI,
 } from '@/i18n/footwear-ui'
 import { englishClaim } from '@/i18n/claims'
-import { SERVICE_FACTS } from '@/lib/brand'
 
 describe('English footwear UI localization', () => {
   it('classifies translated feature and statistic labels without relying on item order', () => {
@@ -31,8 +30,8 @@ describe('English footwear UI localization', () => {
         sub: 'Dispatch checks.',
       },
       {
-        stat: SERVICE_FACTS.orderPickupCutoff,
-        label: FOOTWEAR_ENGLISH_STAT_LABELS.截单时间,
+        stat: 'Same-day order submission',
+        label: FOOTWEAR_ENGLISH_STAT_LABELS.揽收安排,
         sub: 'Agreed service rule.',
       },
       { stat: 'Unknown', label: 'Unknown metric', sub: 'Kept in the supplement.' },

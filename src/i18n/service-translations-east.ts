@@ -5,7 +5,7 @@ import type { FaqItem } from '@/data/service'
 const turnaround = englishClaim('returnTurnaround', 'service:huadong-xiefu-yuncang')
 
 export const EAST_ENGLISH_CONTENT: ServicePageContent = {
-  title: 'East China apparel fulfilment | Shanghai, Kunshan and Hefei',
+  title: 'East China Apparel Fulfilment',
   description:
     'Apparel warehousing across Shanghai, Kunshan and Hefei for e-commerce dispatch, store replenishment, inventory coordination and returns inspection. Every warehouse has inspection capability.',
   eyebrow: '',
@@ -22,7 +22,11 @@ export const EAST_ENGLISH_CONTENT: ServicePageContent = {
   stats: [
     { stat: '3 areas', label: 'East China network', sub: 'Shanghai · Kunshan · Hefei' },
     { stat: 'Omnichannel', label: 'Fulfilment model', sub: 'B2C · B2B · returns handling' },
-    { stat: 'Before 18:00', label: 'Order cut-off', sub: 'Dispatch before 24:00 the same day' },
+    {
+      stat: 'Same-day',
+      label: 'Pickup arrangement',
+      sub: 'Same-day collection, subject to the contract',
+    },
     {
       stat: 'No fee',
       label: 'System usage',
@@ -64,7 +68,7 @@ export const EAST_ENGLISH_FAQS: FaqItem[] = [
   },
   {
     q: 'How long does delivery to major Yangtze River Delta cities take?',
-    a: 'Transit timing depends on the active warehouse, destination, order cut-off, carrier and available route. XINYIYUAN verifies routes during project assessment and records the applicable scope and SLA in the mutually agreed service plan.',
+    a: 'Transit timing depends on the active warehouse, destination, pickup arrangements, carrier and available route. XINYIYUAN verifies routes during project assessment and records the applicable scope and SLA in the mutually agreed service plan.',
   },
   {
     q: 'Can East China and Guangzhou warehouses share inventory management?',

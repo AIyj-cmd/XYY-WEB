@@ -29,8 +29,7 @@ export const BRAND = {
 export const SERVICE_FACTS = {
   shippingSla: seoClaim('shippingSla'),
   returnTurnaround: seoClaim('returnTurnaround'),
-  orderPickupCutoff: '18:00',
-  orderDispatchDeadline: '24:00',
+  sameDayPickup: '当日推单、当日揽收',
   shippingAccuracy: seoClaim('shippingAccuracy'),
   inventoryAccuracy: seoClaim('inventoryAccuracy'),
   returnInspectionAnnual: seoClaim('returnInspectionAnnual'),

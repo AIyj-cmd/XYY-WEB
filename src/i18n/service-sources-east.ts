@@ -1,5 +1,10 @@
 import { CLAIM_TEXT as C } from '@/lib/claims'
-import type { EnglishServiceSource } from './service-sources'
+import {
+  withLegacyShippingSlaFaqs,
+  withLegacyShippingSlaSource,
+  withLegacyShippingSlaStats,
+  type EnglishServiceSource,
+} from './service-sources'
 import { EAST_ENGLISH_CONTENT, EAST_ENGLISH_FAQS } from './service-translations-east'
 
 // Frozen reviewed source: changes to Chinese configuration must be reviewed separately.
@@ -23,9 +28,9 @@ export const EAST_ENGLISH_SOURCE: EnglishServiceSource = {
         sub: 'B2C+B2B+退货处理',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '不收',
@@ -74,7 +79,7 @@ export const EAST_ENGLISH_SOURCE: EnglishServiceSource = {
     },
     {
       q: '华东仓发货到长三角主要城市需要多久？',
-      a: '运输时效取决于实际启用仓点、收货区域、截单节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
+      a: '运输时效取决于实际启用仓点、收货区域、揽收节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
     },
     {
       q: '华东仓和广州仓可以同时使用，统一管理库存吗？',
@@ -91,3 +96,9 @@ export const EAST_ENGLISH_SOURCE: EnglishServiceSource = {
   ],
   englishFaqs: EAST_ENGLISH_FAQS,
 }
+
+EAST_ENGLISH_SOURCE.legacySources = [
+  withLegacyShippingSlaStats(EAST_ENGLISH_SOURCE.source),
+  withLegacyShippingSlaSource(EAST_ENGLISH_SOURCE.source),
+]
+EAST_ENGLISH_SOURCE.legacySourceFaqs = withLegacyShippingSlaFaqs(EAST_ENGLISH_SOURCE.sourceFaqs)

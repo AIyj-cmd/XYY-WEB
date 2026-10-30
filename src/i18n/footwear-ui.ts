@@ -10,7 +10,7 @@ export const FOOTWEAR_ENGLISH_FEATURE_TITLES = {
 export const FOOTWEAR_ENGLISH_STAT_LABELS = {
   发货准确率: 'Dispatch accuracy',
   单仓峰值: 'Single-warehouse peak',
-  截单时间: 'Daily order cut-off',
+  揽收安排: 'Pickup arrangement',
   合作品牌: 'Partner brands',
 } as const
 

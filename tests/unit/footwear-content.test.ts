@@ -13,7 +13,7 @@ const claim = {
   partner: BRAND_CLAIMS.partnerBrands.displayValue,
   shippingSla: BRAND_CLAIMS.shippingSla.displayValue,
 }
-const shippingCutoff = claim.shippingSla.split('截单', 1)[0]
+const sameDaySubmission = claim.shippingSla.split('、', 1)[0]
 const feature = (title: string, desc: string): FeatureItem => ({ title, desc })
 const stat = (value: string, label: string, sub: string): StatItem => ({ stat: value, label, sub })
 const baseContent = (): ServicePageContent => ({
@@ -58,8 +58,8 @@ const knownStats = (): StatItem[] => [
   stat(claim.shippingAccuracy, '发货准确率', '出库扫码复核与发货核对。'),
   stat(claim.peak, '单仓峰值', '实际单仓单日运营峰值；具体项目安排按方案确认。'),
   stat(
-    shippingCutoff,
-    '截单时间',
+    sameDaySubmission,
+    '揽收安排',
     `${claim.shippingSla}；送达时效受承运商线路、目的地和平台规则影响。`
   ),
   stat(claim.partner, '合作品牌', '新亦源合作品牌。'),

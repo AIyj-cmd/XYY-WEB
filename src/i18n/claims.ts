@@ -18,11 +18,10 @@ const units: Record<string, string> = {
 export function englishClaim(key: BrandClaimKey, scope: string) {
   const claim = getApprovedClaim(key, scope)
   if (key === 'shippingSla') {
-    const [cutoff, dispatch] = String(claim.rawValue).split('/')
-    if (!/^\d{2}:\d{2}$/.test(cutoff) || !/^\d{2}:\d{2}$/.test(dispatch)) {
+    if (claim.rawValue !== 'same-day-submission/same-day-collection') {
       throw new Error(`Unsupported approved English claim presentation: ${key}`)
     }
-    return `Orders placed before ${cutoff} are dispatched before ${dispatch} the same day`
+    return 'Orders submitted on the same day are collected the same day, subject to the agreed contract'
   }
   if (typeof claim.rawValue === 'number') {
     const plus = claim.displayValue.includes('+') ? '+' : ''

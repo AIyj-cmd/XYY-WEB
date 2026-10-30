@@ -5,7 +5,7 @@ import type { FaqItem } from '@/data/service'
 const E = (key: Parameters<typeof englishClaim>[0]) => englishClaim(key, 'service:zhibo-cangpei')
 
 export const LIVE_ENGLISH_CONTENT: ServicePageContent = {
-  title: 'Livestream fulfilment | Peak capacity, inventory and returns',
+  title: 'Livestream Fulfilment for Apparel Brands',
   description: `Multi-platform order coordination and flexible capacity for livestream commerce, with a reported single-warehouse daily peak of ${E('singleWarehousePeak')}. ${E('shippingSla')}. Returns inspection and re-listing are also available.`,
   eyebrow: 'Livestream fulfilment · flexible capacity and inventory synchronisation',
   h1: 'Livestream fulfilment: manage order peaks, inventory and returns',
@@ -22,7 +22,11 @@ export const LIVE_ENGLISH_CONTENT: ServicePageContent = {
       label: 'Single-warehouse daily peak',
       sub: 'Hourly allocation from a dynamic labour pool',
     },
-    { stat: 'Before 18:00', label: 'Order cut-off', sub: 'Dispatch before 24:00 the same day' },
+    {
+      stat: 'Same-day',
+      label: 'Pickup arrangement',
+      sub: 'Same-day collection, subject to the contract',
+    },
     {
       stat: E('inventoryAccuracy'),
       label: 'Inventory accuracy',

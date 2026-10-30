@@ -39,12 +39,21 @@ const copy = crossborderUi(locale)
             <p class="redesign-kicker">{content.h1 || content.breadcrumbLabel}</p>
             <h1 id="lp-h1">
               <>
-                <span>{locale === 'en' ? 'Prepare your domestic ' : '把出海前的'}</span>
                 <span>
-                  {locale === 'en' ? 'warehouse operations for export' : '国内仓配准备好'}
+                  {locale === 'en' ? 'Cross-border apparel fulfilment: ' : '跨境鞋服云仓：'}
+                </span>
+                <span>
+                  {locale === 'en'
+                    ? 'domestic warehousing, inspection and packing'
+                    : '国内仓储、质检与换标换包装'}
                 </span>
               </>
             </h1>
+            <p class="crossborder-hero__sub">
+              {locale === 'en'
+                ? 'Prepare your domestic warehouse operations for export'
+                : '把出海前的国内仓配准备好'}
+            </p>
             {content.h1sub && <p class="crossborder-hero__sub">{content.h1sub}</p>}
             {content.heroDesc && <p class="crossborder-hero__desc">{content.heroDesc}</p>}
             <div class="mt-6">

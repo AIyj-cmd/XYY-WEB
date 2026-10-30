@@ -51,6 +51,12 @@
   margin-top: 1rem;
 }
 
+.product-video-sequence__assurance-slide .assurance-grid strong {
+  font-size: clamp(2.2rem, 3.2vw, 3.5rem);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 @media (max-width: 1100px) {
   .product-video-sequence__assurance-slide .warehouse-shell {
     width: min(100% - 8rem, 1360px);
@@ -81,6 +87,10 @@
   }
 
   .product-video-sequence__assurance-slide .assurance-grid strong {
-    font-size: clamp(1.6rem, 8vw, 2.4rem);
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+  }
+
+  .product-video-sequence__footer .site-footer::before {
+    inset: 0;
   }
 }

@@ -75,7 +75,7 @@ describe('Directus structured page content', () => {
               id: 1,
               slug: 'sample',
               stats: [],
-              features: [{ title: '截单规则：{{shippingSla}}', desc: '能力说明' }],
+              features: [{ title: '揽收规则：{{shippingSla}}', desc: '能力说明' }],
             },
           ]
         : []
@@ -99,7 +99,8 @@ describe('Directus structured page content', () => {
     const page = await getServicePageContent('sample', fallback)
 
     expect(page.features[0]?.title).not.toContain('{{shippingSla}}')
-    expect(page.features[0]?.title).toContain('18:00')
+    expect(page.features[0]?.title).toContain('当日推单')
+    expect(page.features[0]?.title).toContain('合同约定')
   })
 
   it('reads publications, about content and settings from their canonical collections', async () => {

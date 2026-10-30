@@ -25,11 +25,11 @@ const featureGroups = new Map<string, keyof Omit<FootwearFeatureGroups, 'unknown
 const statGroups = new Map<string, keyof Omit<FootwearStatGroups, 'unknown'>>([
   ['发货准确率', 'daily'],
   ['单仓峰值', 'daily'],
-  ['截单时间', 'daily'],
+  ['揽收安排', 'daily'],
   ['合作品牌', 'partner'],
   [FOOTWEAR_ENGLISH_STAT_LABELS.发货准确率, 'daily'],
   [FOOTWEAR_ENGLISH_STAT_LABELS.单仓峰值, 'daily'],
-  [FOOTWEAR_ENGLISH_STAT_LABELS.截单时间, 'daily'],
+  [FOOTWEAR_ENGLISH_STAT_LABELS.揽收安排, 'daily'],
   [FOOTWEAR_ENGLISH_STAT_LABELS.合作品牌, 'partner'],
 ])
 

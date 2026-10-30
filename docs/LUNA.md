@@ -8414,3 +8414,46 @@ Post-review cleanup：Nova 发现两轮已结束 private build 仍保留隐藏�
 - R7 prep 阶段旧 dist 的 variant 失败、JSON import 测试 harness 错误、以及 maintainability 227 行超限均保留于对应 `r7-prep-*` 日志；通过真实 Sharp fixture、manifest 文件读取和测试拆分解决，未删断言或提高预算。
 - 最终完整 `npm run verify` 父进程 exit **0**：audit 0 漏洞；typecheck 797 files、0 errors、6 hints；lint、maintainability、public/deployment assets、cache patch 候选路径/hash/行为、Vitest **164 files / 1237 tests**、Astro build 全部通过。证据：`output/image-performance/xyy-20261029-02/luna/verify-r7b.log/.exit`。非阻塞 hints 为既有 http-cache-semantics 声明/CommonJS、language suggestion async、两个 require 与 deprecated `toThrowError`。
 - 最终 `npm run format:check` 父进程 exit **0**，`git diff --check` exit **0**；R7 build exit **0**。证据：`format-check-r7.log/.exit`、`build-r7.log/.exit`。所有 loopback 服务已停止，未访问生产/CMS/数据库、未部署、未提交或推送；弱网结论仍仅限受控本地测量，未宣称真实生产速度收益。
+
+
+### XYY-20261030-03 — R5 独立复测
+
+Task ID：`XYY-20261030-03`
+
+Result：**PASS_LOCAL（R5 定向范围；完整 verify 沿用 R3 实际 exit 0 证据）**。
+
+本轮仅修改测试文件：`tests/e2e/service-redesign-crossborder.spec.ts`、`tests/e2e/service-redesign.spec.ts`、`tests/e2e/english-whitepapers-fixture.spec.ts`、新增 `tests/e2e/seo-remediation-20261030.spec.ts` 与 `tests/unit/seo-remediation-20261030.test.ts`；未修改业务实现、CMS、数据库、部署或外部环境。
+
+验证：
+
+- R3 真实容量 wrapper 的 `npm run verify` 父 exit `0`，证据 `/tmp/xyy-20261030-03/luna/verify-r3-with-baseline.log`、`.exit`、`capacity-baseline-r3.json`；摘要为 audit 0 vulnerabilities、Astro check 799 files/0 errors/0 warnings/6 hints、Vitest 164 files/1241 tests、build 完成。
+- R5 定向 `npm run typecheck` exit `0`（801 files/0 errors/0 warnings/6 hints）、`npm run lint` 与目标 ESLint exit `0`、`npm run format:check` exit `0`；最终证据 `/tmp/xyy-20261030-03/luna/typecheck-r5-final2.log`、`lint-r5-targeted-final.log`、`format-check-r5-final.log`。
+- R5 `seo-remediation-20261030.spec.ts` 在 Chromium 与 mobile 共 **6/6 passed**：首页、退货、跨境、物流数字化、contact 在 1440/390 下单一 H1、canonical、description、真实 H1 文本范围与无横溢；中文未知新闻为 HTTP 404、无 Location、`noindex,nofollow`、编码自指 canonical、无 hreflang、返回 `/news`；中英文退货 H1 在 1440/390/360 文本范围完整。证据 `/tmp/xyy-20261030-03/luna/e2e-seo-r5-final2.log`、`.exit`。
+- R5 跨境定向在 Chromium 与 mobile **4/4 passed**（跨境原口号副文案可见、hero kicker 仅一次、无 JS 分支）；退货单独复测 **4/4 passed**（记录/路由/FAQ/桌面移动布局），证据 `/tmp/xyy-20261030-03/luna/e2e-r5-crossborder-final.log`、`.exit` 与 `e2e-r5-return-final.log`、`.exit`。R5 前移动 H1 截断与重复副文案失败原件保留。
+- 独立旧 CMS 对象测试 **4/4 passed**：从当前 seed 重构 Git HEAD 已核实的 xiefu/east/live/south 旧 `18:00前`、`当日24:00前发出` stats，经 `getServicePageContent` → `translateReviewedService` 输出完整英文 reviewed content/FAQ，且当前输出不泄露旧固定时间。证据 `/tmp/xyy-20261030-03/luna/old-cms-baseline-vitest-final.log`、`.exit`、`git-head-old-cms-sla.txt`；四对象与 Git HEAD 逐字段等价证据由 Sol 保存于 `/tmp/xyy-20261030-03/old-cms-seed-equivalence.json`。
+- 英文白皮书 loopback fixture sample **2/2 passed**（Chromium/mobile）：14 期目录、Issue 14 Article JSON-LD（Organization publisher、无伪造 author/date）、正文 3 个分散 section contextual links（`/xiefu-yuncang`、`/kuajing-yuncang`、`/huadong-xiefu-yuncang`）与原 PDF 链接。证据 `/tmp/xyy-20261030-03/luna/e2e-whitepaper-r5-final.log`、`.exit`。
+
+截图：标准 Playwright 产物在 `/tmp/xyy-20261030-03/luna/e2e-seo-r5-final2/` 与 `/tmp/xyy-20261030-03/luna/e2e-whitepaper-r5-final/`；供 Sol 视读的副本为 `crossborder-1440.png`、`crossborder-390.png`、`return-zh-1440-final.png`、`return-zh-390-final.png`、`return-en-390-final.png`、`logistics-1440.png`、`logistics-390.png`、`whitepaper-14-1440.png`、`whitepaper-14-390.png`，均位于 `/tmp/xyy-20261030-03/luna/`。已视读退货中英文与跨境移动截图，H1/副文案完整可见。
+
+限制：R5 未重复无新增风险的全量 `npm run verify`，完整门禁结论引用 R3 真实 exit 0；所有 CMS 仅为 loopback fixture/fallback，未访问真实 CMS、数据库、生产站或外部写入。R1/R2 失败日志以及 R4 前跨境重复副文案、R4 前退货 H1 移动截断原件均保留，不冒充当前通过。
+
+Handoff：返回 Sol，交 Nova Review；未宣称部署或生产验收。
+
+### XYY-20261030-03 — R6 独立复测
+
+Task ID：`XYY-20261030-03`
+
+Result：**PASS_LOCAL（R6 定向范围）**。
+
+本轮仅维护测试与本日志，未修改业务实现、CMS、数据库、部署或外部环境。
+
+验证：
+
+- 英文鞋服 Pickup 卡片 Playwright 在 Chromium 与 mobile 共 **2/2 passed**。实际页面文案包含完整合同限定句 `Orders submitted on the same day are collected the same day, subject to the agreed contract`，并断言不存在 `Dispatch follows`、`18:00`、`24:00` 等旧固定时间。证据：`/tmp/xyy-20261030-03/luna/r6-pickup-e2e.log`、`.exit`。
+- 英文白皮书 Issue 14 loopback fixture 在 Chromium 与 mobile 共 **2/2 passed**。DOM 保留有效 Article JSON-LD（Organization publisher、无伪造 author/date），按实际相关映射保留 3 个分散正文 section 链接（`/xiefu-yuncang`、`/kuajing-yuncang`、`/huadong-xiefu-yuncang`），并逐一请求验证目标 HTTP 200；编辑补充区截图为 `/tmp/xyy-20261030-03/luna/whitepaper-14-390-editorial-r6.png`。证据：`/tmp/xyy-20261030-03/luna/r6-whitepaper-e2e.log`、`.exit`。
+- 相关 R6 单测 **3 files / 18 tests passed**，覆盖英文服务来源与白皮书实际映射数量/目标/section 关联；证据：`/tmp/xyy-20261030-03/luna/r6-related-vitest.log`、`.exit`。
+- 定向文件 Prettier、ESLint、`npm run typecheck`（803 files，0 errors/0 warnings/6 hints）、`npm run check:maintainability`（968 files）及 `git diff --check` 均 exit 0；证据前缀为 `/tmp/xyy-20261030-03/luna/r6-{format,eslint,typecheck,maintainability,diff-check}`。
+
+限制：未重复无新增风险的 R3 全量 `npm run verify`，完整门禁结论仍引用 R3 的真实 exit 0 证据；本轮所有页面和 CMS 均为 loopback fixture/fallback，未访问真实 CMS、数据库、生产站或执行外部写入。R6 证据不代表已部署或生产验收。
+
+Handoff：R6 定向 PASS 返回 Sol，交 Nova Review。

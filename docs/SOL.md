@@ -1,5 +1,22 @@
 # Sol
 
+### XYY-20261030-04 — SEO 整改 Git 同步与正式发布
+
+- 用户明确授权推送GitHub、同步本地Git和正式服务器部署；目标为 `AIyj-cmd/XYY-WEB/main` 与 `56xyy.com / 8.138.148.179`。HIGH合同限定Task03 SEO和发布测试发现的必要修复；原9个contact代码/测试与旧Terra日志按SHA保护，CMS新闻草稿及Bing等外部写入不包含在授权范围。
+- 发布验证按同Task返工：R1恢复首页英文品牌；R2只修发布工具Task04命名前缀；R3精确补齐华南当前SLA映射、更新已批准H1测试并修移动溢出；R4由Nova桌面视觉Review发现卡片文字重叠后再修自然换行，补真实文字Range跨1440/390/360几何检查。没有放宽既有禁词、宽度阈值、新闻fixture或CMS成功空/异常契约。
+- 测试环境先前4493端口与部分helper/fixture固定4399不一致，连接拒绝和新闻资源地址失配单独记录；改回默认4399后相关38项复测通过。R3完整verify父exit0（166files/1245tests）和SEO8项通过；之后R4代码需要新验证，不以旧结果替代。原全量失败及两次中止记录保留，未宣称release通过。
+- Terra准备网站完整候选发布工具，Luna隔离独测、Nova R2工具准备批准；工具准备批准不覆盖尚未产生的制品/caller。服务器只读预检确认当前release、Node22/npm10、配置hash/属性、CMS615文件及服务状态；真正生成调用前及上传前将再取相邻证据，不复用过时状态。
+- 提交阶段需Luna PASS_PRECOMMIT与Nova APPROVED_GIT_ONLY；后续本地完整release和精确GitHubCI可并行，但全部成功且准确制品/caller获审阅以前不上传。当前无Git提交或生产写入。直连GitHub曾超时，命令级使用已存在本机代理10809后fetch成功，main/origin仍76d23e2且0/0，未改持久Git或系统网络配置。
+
+### XYY-20261030-03 — SEO 本地整改与 Bing 接入准备
+
+- 用户明确更正当日推单/揽收口径并要求合同限定，授权其余 SEO 审核问题按判断处理；Bing 未添加站点。HIGH 合同在 `docs/plans/xyy-20261030-03-seo-remediation.md`，实施基线76d23e2，使用 `/tmp/xyy-seo-03` 隔离 worktree，未扩大到外部写入或发布。
+- Terra 完成单一 claims 来源、中文 H1/metadata、英文服务精简、真实新闻404、14期白皮书摘要/主题内链/Article及精确历史CMS兼容；11篇新闻摘要另交草稿。白皮书历史正文/PDF保持，未添加未经证实的作者、日期或业务数字。审核单的字数目标、固定链接数、HTML缓存及图库图片数量建议按实际代码取舍，未为凑字数或链接数扩充无依据内容。
+- Luna 独立 R3 完整 verify exit0（164 files/1241 tests、audit0、type0 errors/0 warnings及build）；R4–R6 对新增差异独立复测。R5 核心SEO/UI 6、跨境4、退货4、旧CMS4、白皮书2通过；R6英文揽收2、白皮书2和3files/18unit，以及typecheck803 files0errors/0warnings、格式/Lint/维护预算通过。完整verify未在R6重跑，未执行本轮verify:release；早期容量、依赖、旧断言、分组及UI失败证据均保留，不以实施自测代替独立验证。
+- Nova R5 REJECTED 的两项P1（Dispatch与collection拼接、HR/薪资等弱关联）已按同Task返工并经Luna复测，R6 APPROVED_LOCAL_CANDIDATE。Sol视读退货中英文桌面/手机、跨境及白皮书编辑补充截图；独立验证4份旧CMS对象与Git基线逐字段一致；R6冻结70个实现路径哈希全部匹配。
+- 本地合回83个已跟踪文件差异与9个新增文件（不含角色日志），92个文件与验收候选字节一致。原9个联系表单/测试脏文件未改、原Terra日志完整保留，只追加本Task角色记录；随后仅更新合同、本日志和DEV_STATE。合回验证 `output/seo/xyy-20261030-03/merge-verification.json`，历史 /tmp 证据已复制同目录。Sol验收LOCAL_READY；没有Git提交/推送、生产部署、真实CMS/数据库或Bing写入。
+- Bing交付为站点验证、sitemap与IndexNow方案。缺少实际站点验证文件、账号后台数据和准确外部动作授权，故不声称接入或收录成功。11篇新闻改稿待核对当前CMS内容后另行授权写入。生产版本保持20261030T010949Z-291cb5a，后续提交/发布仍分别遵守verify/verify:release门禁。
+
 ### XYY-20261028-04 — 开发工具依赖安全修复与正式发布
 
 - 用户明确授权修复开发工具依赖告警、推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，最后部署正式服务器 `8.138.148.179`。风险 HIGH；Git 基线 `efcc5bb`，使用隔离 worktree，主工作区 10 个既有联系表单/测试/角色日志差异的 SHA 均保持。执行 Terra → Luna → Nova → Sol，未扩大到真实 CMS/数据库写入、权限或基础设施配置变更。

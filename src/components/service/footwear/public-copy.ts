@@ -84,8 +84,8 @@ const statMap = new Map<string, StatItem>([
   [
     '18:00前\u0000截单时间\u0000当日24:00前发出',
     {
-      stat: '18:00前',
-      label: '截单时间',
+      stat: '当日推单',
+      label: '揽收安排',
       sub: `${CLAIM_TEXT.shippingSla}；送达时效受承运商线路、目的地和平台规则影响。`,
     },
   ],

@@ -17,13 +17,13 @@ const { stats, features, locale = 'zh-CN' } = Astro.props
 const labels =
   locale === 'en'
     ? FOOTWEAR_ENGLISH_STAT_LABELS
-    : { 发货准确率: '发货准确率', 截单时间: '截单时间', 单仓峰值: '单仓峰值' }
+    : { 发货准确率: '发货准确率', 揽收安排: '揽收安排', 单仓峰值: '单仓峰值' }
 const titles =
   locale === 'en'
     ? FOOTWEAR_ENGLISH_FEATURE_TITLES
     : { 全程监控追溯: '全程监控追溯', 弹性产能机制: '弹性产能机制' }
 const dailyStats = stats.filter(
-  ({ label }) => label === labels.发货准确率 || label === labels.截单时间
+  ({ label }) => label === labels.发货准确率 || label === labels.揽收安排
 )
 const peakStats = stats.filter(({ label }) => label === labels.单仓峰值)
 const dailyFeatures = features.filter(({ title }) => title === titles.全程监控追溯)

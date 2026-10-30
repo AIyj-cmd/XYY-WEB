@@ -1,5 +1,10 @@
 import { CLAIM_TEXT as C } from '@/lib/claims'
-import type { EnglishServiceSource } from './service-sources'
+import {
+  withLegacyShippingSlaFaqs,
+  withLegacyShippingSlaSource,
+  withLegacyShippingSlaStats,
+  type EnglishServiceSource,
+} from './service-sources'
 import { LIVE_ENGLISH_CONTENT, LIVE_ENGLISH_FAQS } from './service-translations-live'
 
 // Frozen reviewed source: changes to Chinese configuration must be reviewed separately.
@@ -17,9 +22,9 @@ export const LIVE_ENGLISH_SOURCE: EnglishServiceSource = {
         sub: '动态人力池小时级调配',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: `${C.inventoryAccuracy}`,
@@ -90,3 +95,9 @@ export const LIVE_ENGLISH_SOURCE: EnglishServiceSource = {
   ],
   englishFaqs: LIVE_ENGLISH_FAQS,
 }
+
+LIVE_ENGLISH_SOURCE.legacySources = [
+  withLegacyShippingSlaStats(LIVE_ENGLISH_SOURCE.source),
+  withLegacyShippingSlaSource(LIVE_ENGLISH_SOURCE.source),
+]
+LIVE_ENGLISH_SOURCE.legacySourceFaqs = withLegacyShippingSlaFaqs(LIVE_ENGLISH_SOURCE.sourceFaqs)

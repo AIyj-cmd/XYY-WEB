@@ -904,9 +904,9 @@ export const APPROVED_SERVICE_PAGE_SEEDS = [
         sub: 'B2C+B2B+退货处理',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '30万㎡+',
@@ -965,9 +965,9 @@ export const APPROVED_SERVICE_PAGE_SEEDS = [
         sub: '动态人力池小时级调配',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '{{inventoryAccuracy}}',
@@ -1100,9 +1100,9 @@ export const APPROVED_SERVICE_PAGE_SEEDS = [
         sub: 'B2C+B2B+退货处理',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '不收',
@@ -1232,9 +1232,9 @@ export const APPROVED_SERVICE_PAGE_SEEDS = [
         sub: '弹性产能保大促',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '{{partnerBrands}}',

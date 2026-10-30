@@ -1,5 +1,10 @@
 import { CLAIM_TEXT as C } from '@/lib/claims'
-import type { EnglishServiceSource } from './service-sources'
+import {
+  withLegacyShippingSlaFaqs,
+  withLegacyShippingSlaSource,
+  withLegacyShippingSlaStats,
+  type EnglishServiceSource,
+} from './service-sources'
 import { SOUTH_ENGLISH_CONTENT, SOUTH_ENGLISH_FAQS } from './service-translations-south'
 
 // Frozen reviewed source: changes to Chinese configuration must be reviewed separately.
@@ -23,9 +28,9 @@ export const SOUTH_ENGLISH_SOURCE: EnglishServiceSource = {
         sub: 'B2C+B2B+退货处理',
       },
       {
-        stat: '18:00前',
-        label: '截单时间',
-        sub: '当日24:00前发出',
+        stat: '当日推单',
+        label: '揽收安排',
+        sub: '当日揽收，具体以合同约定为准',
       },
       {
         stat: '30万㎡+',
@@ -91,3 +96,9 @@ export const SOUTH_ENGLISH_SOURCE: EnglishServiceSource = {
   ],
   englishFaqs: SOUTH_ENGLISH_FAQS,
 }
+
+SOUTH_ENGLISH_SOURCE.legacySources = [
+  withLegacyShippingSlaStats(SOUTH_ENGLISH_SOURCE.source),
+  withLegacyShippingSlaSource(SOUTH_ENGLISH_SOURCE.source),
+]
+SOUTH_ENGLISH_SOURCE.legacySourceFaqs = withLegacyShippingSlaFaqs(SOUTH_ENGLISH_SOURCE.sourceFaqs)

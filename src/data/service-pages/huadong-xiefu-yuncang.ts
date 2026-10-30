@@ -20,9 +20,9 @@ export const RAW_SERVICE_PAGE_CONFIG = {
       sub: 'B2C+B2B+退货处理',
     },
     {
-      stat: '18:00前',
-      label: '截单时间',
-      sub: '当日24:00前发出',
+      stat: '当日推单',
+      label: '揽收安排',
+      sub: '当日揽收，具体以合同约定为准',
     },
     {
       stat: '不收',
@@ -73,7 +73,7 @@ export const RAW_SERVICE_PAGE_CONFIG = {
     {
       contentKey: 'faq-huadong-xiefu-yuncang-02',
       q: '华东仓发货到长三角主要城市需要多久？',
-      a: '运输时效取决于实际启用仓点、收货区域、截单节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
+      a: '运输时效取决于实际启用仓点、收货区域、揽收节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
     },
     {
       contentKey: 'faq-huadong-xiefu-yuncang-03',

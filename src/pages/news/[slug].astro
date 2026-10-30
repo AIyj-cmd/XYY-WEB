@@ -13,18 +13,22 @@ import '@/styles/news.css'
 
 const { slug } = Astro.params as { slug: string }
 const article = await getNewsArticle(slug)
-if (!article) return Astro.redirect('/news', 302)
-
-const englishArticle = await getEnglishNewsArticle(article.slug)
+if (!article) Astro.response.status = 404
+const unavailableCanonical = new URL(
+  `/news/${encodeURIComponent(slug || 'unavailable')}`,
+  BRAND.url
+).href
+const englishArticle = article ? await getEnglishNewsArticle(article.slug) : null
 const localePair = englishArticle
-  ? ([`/news/${article.slug}`, `/en/news/${article.slug}`] as const)
+  ? ([`/news/${englishArticle.slug}`, `/en/news/${englishArticle.slug}`] as const)
   : undefined
 
-const relatedArticles = await getPublishedNews(3, 1)
-const related = relatedArticles.filter((item) => item.slug !== slug).slice(0, 3)
-const sanitizedContent = rewriteNewsRichTextAssets(article.content)
+const related = article
+  ? (await getPublishedNews(3, 1)).filter((item) => item.slug !== article.slug).slice(0, 3)
+  : []
+const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content) : ''
 
-const articleSchema = {
+const articleSchema = article && {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
   '@id': `${BRAND.url}/news/${article.slug}`,
@@ -43,7 +47,7 @@ const articleSchema = {
   ...(article.cover_image && { image: getDirectusAssetUrl(article.cover_image) }),
 }
 
-const breadcrumbSchema = {
+const breadcrumbSchema = article && {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -59,13 +63,39 @@ const breadcrumbSchema = {
 }
 ---
 
-<Layout
-  title={article.title}
-  description={article.summary}
-  canonical={`${BRAND.url}/news/${article.slug}`}
-  ogImage={article.cover_image ? getDirectusAssetUrl(article.cover_image) : undefined}
-  jsonLd={[articleSchema, breadcrumbSchema]}
-  {localePair}
->
-  <NewsArticleContent article={article} related={related} sanitizedContent={sanitizedContent} />
-</Layout>
+{
+  article ? (
+    <Layout
+      title={article.title}
+      description={article.summary}
+      canonical={`${BRAND.url}/news/${article.slug}`}
+      ogImage={article.cover_image ? getDirectusAssetUrl(article.cover_image) : undefined}
+      jsonLd={[articleSchema!, breadcrumbSchema!]}
+      {localePair}
+    >
+      <NewsArticleContent article={article} {related} {sanitizedContent} />
+    </Layout>
+  ) : (
+    <Layout
+      title="资讯未找到｜新亦源"
+      description="您访问的资讯不存在或已不再公开。"
+      canonical={unavailableCanonical}
+      noIndex
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">资讯未找到</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">您访问的资讯不存在或已不再公开。</p>
+          <a
+            href="/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            返回行业动态
+          </a>
+        </div>
+      </section>
+    </Layout>
+  )
+}

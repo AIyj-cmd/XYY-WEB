@@ -145,7 +145,7 @@ describe('east public copy and content grouping', () => {
     const stats: StatItem[] = [
       { stat: '3区域', label: '华东仓网', sub: '上海、昆山、合肥' },
       { stat: '全渠道', label: '仓配模式', sub: 'B2C+B2B+退货处理' },
-      { stat: '18:00前', label: '截单时间', sub: '当日24:00前发出' },
+      { stat: '当日推单', label: '揽收安排', sub: '具体以双方合同约定为准' },
       { stat: '不收', label: '系统使用费', sub: '接口实施和定制费用按方案确认' },
       { stat: '未知', label: '其他范围', sub: '按需确认' },
     ]

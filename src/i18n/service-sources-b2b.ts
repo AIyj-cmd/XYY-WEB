@@ -143,7 +143,7 @@ export const B2B_ENGLISH_SOURCE: EnglishServiceSource = {
   ),
   english: sourceContent(
     {
-      title: 'Retail distribution | Store allocation and replenishment',
+      title: 'Retail Distribution for Apparel Brands',
       description: `Retail distribution supports store replenishment, style-colour-size allocation, labels, allocation lists and ERP coordination across ${E('coveredCities')}.`,
       breadcrumbLabel: 'Retail distribution',
       eyebrow: 'Retail distribution · chain replenishment and wholesale allocation',

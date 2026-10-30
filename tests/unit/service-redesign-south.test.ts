@@ -71,7 +71,7 @@ describe('south network content grouping', () => {
 
   it('assigns every stat to one presentation area', () => {
     const stats = [
-      { stat: '18:00前', label: '华南仓网截单时间', sub: '当日发出' },
+      { stat: '当日推单', label: '华南仓网揽收安排', sub: '具体以双方合同约定为准' },
       { stat: '4区域', label: '华南仓网', sub: '四城仓库' },
       { stat: '全渠道', label: '仓配模式', sub: '订单服务' },
       { stat: '30万㎡+', label: '华南直营仓储', sub: '多仓布局' },
@@ -94,9 +94,16 @@ describe('south network content grouping', () => {
   })
 
   it('maps approved CMS fields only when every mapped field exactly matches', () => {
-    const legacyContentDesc = `适合需要在华南布局库存的鞋服品牌，尤其涉及电商订单、门店补货、唯品会JIT/JITX和退货处理的项目。华南多仓布局覆盖广州、东莞、佛山、肇庆，${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体启用仓点、仓容、承运商和到达时效以项目方案及线路SLA为准。`
+    const legacyContentDesc =
+      '适合需要在华南布局库存的鞋服品牌，尤其涉及电商订单、门店补货、唯品会JIT/JITX和退货处理的项目。华南多仓布局覆盖广州、东莞、佛山、肇庆，18:00前截单，当日24:00前发出。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体启用仓点、仓容、承运商和到达时效以项目方案及线路SLA为准。'
     const legacyReturn = `广州主仓设置专属退货质检与后整修复中心，华南区域退货可就近处理，减少跨城运输成本，退货${CLAIM_TEXT.returnTurnaround}内完成质检二次上架。`
-    const legacyFaq = `仓内正向履约口径为${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体以线路SLA为准。`
+    const legacyFaq =
+      '仓内正向履约口径为18:00前截单，当日24:00前发出。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体以线路SLA为准。'
+    const currentContentDesc = legacyContentDesc.replace(
+      '18:00前截单，当日24:00前发出',
+      CLAIM_TEXT.shippingSla
+    )
+    const currentFaq = legacyFaq.replace('18:00前截单，当日24:00前发出', CLAIM_TEXT.shippingSla)
     const content = {
       description:
         '新亦源华南鞋服云仓直营仓储30万㎡+，华南多仓布局覆盖广州、东莞、佛山、肇庆，支持B2C、B2B、全渠道库存协同及退货质检，具体启用仓点和线路方案由双方确认。',
@@ -127,6 +134,13 @@ describe('south network content grouping', () => {
     expect(result.content.contentDesc).toContain('具体以双方约定的配送方案为准。')
     expect(result.faqs[0].a).toContain('其他地区及具体订单的到达时间')
 
+    const currentResult = toSouthPublicCopy(
+      { ...content, contentDesc: currentContentDesc } as never,
+      [{ q: '时效', a: currentFaq }]
+    )
+    expect(currentResult.content.contentDesc).toBe(result.content.contentDesc)
+    expect(currentResult.faqs).toEqual(result.faqs)
+
     const nearMatch = {
       ...content,
       contentDesc: `${legacyContentDesc} `,
@@ -137,6 +151,7 @@ describe('south network content grouping', () => {
     }
     const nearFaqs = [
       { q: '时效', a: `${legacyFaq} ` },
+      { q: '当前时效', a: `${currentFaq} ` },
       { q: '空', a: '' },
     ]
     const nearResult = toSouthPublicCopy(nearMatch as never, nearFaqs)

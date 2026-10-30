@@ -1,14 +1,19 @@
 import { englishClaim } from '@/i18n/claims'
 import { CLAIM_TEXT } from '@/lib/claims'
 import type { EnglishServiceSource } from './service-sources'
-import { sourceContent } from './service-sources'
+import {
+  sourceContent,
+  withLegacyShippingSlaFaqs,
+  withLegacyShippingSlaSource,
+  withLegacyShippingSlaStats,
+} from './service-sources'
 
 const C = CLAIM_TEXT
 const E = (key: Parameters<typeof englishClaim>[0]) => englishClaim(key, 'service:xiefu-yuncang')
 const sourceStats = [
   { stat: C.shippingAccuracy, label: '发货准确率', sub: '出库扫码复核' },
   { stat: C.singleWarehousePeak, label: '单仓峰值', sub: '弹性产能保大促' },
-  { stat: '18:00前', label: '截单时间', sub: '当日24:00前发出' },
+  { stat: '当日推单', label: '揽收安排', sub: '当日揽收，具体以合同约定为准' },
   { stat: C.partnerBrands, label: '合作品牌', sub: '多数涉及全渠道运营' },
 ]
 const englishStats = [
@@ -22,7 +27,7 @@ const englishStats = [
     label: 'Single-warehouse peak',
     sub: 'Peak-period capacity preparation',
   },
-  { stat: 'By 18:00', label: 'Daily order cut-off', sub: `Dispatch follows ${E('shippingSla')}` },
+  { stat: 'Same-day', label: 'Pickup arrangement', sub: E('shippingSla') },
   { stat: E('partnerBrands'), label: 'Partner brands', sub: 'Many use omnichannel operations' },
 ]
 const sourceFeatures = [
@@ -141,7 +146,7 @@ export const FOOTWEAR_ENGLISH_SOURCE: EnglishServiceSource = {
   ),
   english: sourceContent(
     {
-      title: 'Apparel fulfilment | One inventory pool across channels',
+      title: 'Apparel Fulfilment for Brands in China',
       description: `Apparel fulfilment coordinates inventory and orders across B2C, B2B and O2O. Reported single-warehouse peak: ${E('singleWarehousePeak')}; ${E('shippingSla')}.`,
       breadcrumbLabel: 'Apparel fulfilment',
       eyebrow: 'Apparel fulfilment · warehouse operations for apparel',
@@ -159,3 +164,11 @@ export const FOOTWEAR_ENGLISH_SOURCE: EnglishServiceSource = {
   sourceFaqs,
   englishFaqs,
 }
+
+FOOTWEAR_ENGLISH_SOURCE.legacySources = [
+  withLegacyShippingSlaStats(FOOTWEAR_ENGLISH_SOURCE.source),
+  withLegacyShippingSlaSource(FOOTWEAR_ENGLISH_SOURCE.source),
+]
+FOOTWEAR_ENGLISH_SOURCE.legacySourceFaqs = withLegacyShippingSlaFaqs(
+  FOOTWEAR_ENGLISH_SOURCE.sourceFaqs
+)

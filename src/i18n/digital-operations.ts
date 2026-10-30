@@ -3,7 +3,7 @@ export const DIGITAL_OPERATIONS_CHINESE = {
 } as const
 
 export const DIGITAL_OPERATIONS_ENGLISH = {
-  title: 'Logistics digital operations | Order, inventory and fulfilment coordination',
+  title: 'Logistics Digital Operations',
   description:
     'A logistics control layer that connects order, inventory, warehouse execution, tracking and delivery status for coordinated fulfilment.',
   breadcrumb: 'Digital operations',

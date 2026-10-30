@@ -8,6 +8,17 @@ const article = getWhitepaper(Astro.params.issue)
 if (!article) return new Response(null, { status: 404 })
 
 const articlePath = `/supply-chain-whitepapers/${article.issue}/`
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${BRAND.url}${articlePath}`,
+  headline: article.title,
+  description: article.description,
+  inLanguage: 'zh-CN',
+  url: `${BRAND.url}${articlePath}`,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${BRAND.url}${articlePath}` },
+  publisher: { '@type': 'Organization', name: BRAND.name, url: BRAND.url },
+}
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -33,7 +44,7 @@ const breadcrumbSchema = {
   title={`${article.title}｜供应链白皮书｜新亦源`}
   description={article.description}
   canonical={`${BRAND.url}${articlePath}`}
-  jsonLd={breadcrumbSchema}
+  jsonLd={[articleSchema, breadcrumbSchema]}
 >
   <WhitepaperArticle {article} />
 </Layout>

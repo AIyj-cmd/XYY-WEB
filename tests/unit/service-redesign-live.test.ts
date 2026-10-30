@@ -5,9 +5,10 @@ import { CLAIM_TEXT } from '@/lib/claims'
 import type { FaqItem, FeatureItem, StatItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
 
+const legacyShippingSla = '18:00前截单，当日24:00前发出'
 const oldContent: ServicePageContent = {
   title: '直播电商仓配｜爆单弹性、库存同步与退货处理｜新亦源',
-  description: `新亦源直播电商仓配支持多平台订单协同，以弹性产能应对爆单，实际单仓单日峰值${CLAIM_TEXT.singleWarehousePeak}，${CLAIM_TEXT.shippingSla}，并提供退货质检与二次上架。`,
+  description: `新亦源直播电商仓配支持多平台订单协同，以弹性产能应对爆单，实际单仓单日峰值${CLAIM_TEXT.singleWarehousePeak}，${legacyShippingSla}，并提供退货质检与二次上架。`,
   breadcrumbLabel: '直播电商仓配',
   eyebrow: '直播电商仓配 · 爆单弹性 + 多平台实时同步',
   h1: '直播电商仓配：应对爆单、库存与退货',
@@ -30,7 +31,7 @@ const oldContent: ServicePageContent = {
       title: '波次分配',
       desc: '直播出单后由系统生成作业波次，结合RFID定位和复核流程组织批量拣货，具体产能按场次计划确认。',
     },
-    { title: CLAIM_TEXT.shippingSla, desc: CLAIM_TEXT.shippingSla },
+    { title: legacyShippingSla, desc: legacyShippingSla },
     {
       title: '高退货率快速处理',
       desc: `直播电商退货就近回收至广州/华南仓，${CLAIM_TEXT.returnTurnaround}内完成拆包核对、质检分级、修复整理、二次上架，快速补充可售库存。`,
@@ -42,7 +43,7 @@ const oldContent: ServicePageContent = {
   ],
   stats: [
     { stat: CLAIM_TEXT.singleWarehousePeak, label: '单仓峰值', sub: '动态人力池小时级调配' },
-    { stat: CLAIM_TEXT.shippingSla, label: '截单时间', sub: '正向订单履约规则' },
+    { stat: '18:00前', label: '截单时间', sub: '当日24:00前发出' },
     { stat: CLAIM_TEXT.inventoryAccuracy, label: '库存准确率', sub: 'RFID+多平台实时同步' },
     { stat: '主流平台', label: '直播电商协同', sub: '接口范围按项目确认' },
   ],
@@ -109,7 +110,7 @@ describe('live redesign grouping', () => {
   it('distributes stats by labels without relying on array positions', () => {
     const groups = groupLiveStats([
       { stat: 'fixture-inventory-accuracy', label: '库存准确率', sub: '同步' },
-      { stat: CLAIM_TEXT.shippingSla, label: '截单时间', sub: '正向订单履约规则' },
+      { stat: '当日推单', label: '揽收安排', sub: '正向订单履约规则' },
       { stat: CLAIM_TEXT.singleWarehousePeak, label: '单仓峰值', sub: '预排班' },
       { stat: '主流平台', label: '直播电商协同', sub: '联调' },
       { stat: '未知', label: '自定义统计', sub: '按需确认' },
@@ -140,6 +141,7 @@ describe('live redesign grouping', () => {
     expect(output.content.features).toHaveLength(6)
     expect(output.content.features[4].title).toBe('退货质检与二次上架')
     expect(output.content.stats).toHaveLength(4)
+    expect(output.content.stats[1]).toMatchObject({ stat: '当日推单', label: '揽收安排' })
     expect(output.content.stats[2].sub).toBe('出入库核对与库存管理')
     expect(output.faqs[0].a).toContain('短时间内集中')
     expect(output.faqs[1].a).toContain('平台授权')

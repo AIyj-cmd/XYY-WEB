@@ -21,9 +21,9 @@ describe('English claim presentation', () => {
     )
   })
 
-  it('derives the approved dispatch rule from its source value', () => {
+  it('derives the approved same-day collection rule from its source value', () => {
     expect(englishClaim('shippingSla', 'xiefu-yuncang')).toBe(
-      'Orders placed before 18:00 are dispatched before 24:00 the same day'
+      'Orders submitted on the same day are collected the same day, subject to the agreed contract'
     )
   })
 })

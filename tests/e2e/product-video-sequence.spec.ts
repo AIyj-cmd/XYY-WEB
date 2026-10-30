@@ -135,8 +135,8 @@ test('product page presents eight muted videos and a static assurance section in
   await expect(assurance.locator('.assurance-grid article')).toHaveCount(4)
   await expect(assurance.locator('.assurance-grid strong')).toHaveText([
     getClaimText('inventoryAccuracy', 'product'),
-    '18:00',
-    '24:00前',
+    '当日推单、当日揽收',
+    '合同约定',
     '全流程',
   ])
   await expect(assurance.locator('.assurance-mechanisms__list article')).toHaveCount(5)

@@ -81,7 +81,7 @@ export const YUNDAO_ENGLISH_SOURCE: EnglishServiceSource = {
   ),
   english: sourceContent(
     {
-      title: 'Smart shipping platform | Store shipping, transfers and return coordination',
+      title: 'Smart Shipping Platform for Retail Stores',
       description:
         'Coordinate store shipping, transfers, return-to-warehouse requests, tracking and exception follow-up through a route-specific carrier plan.',
       breadcrumbLabel: 'Smart shipping platform',

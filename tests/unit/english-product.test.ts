@@ -4,7 +4,6 @@ import {
   ENGLISH_PRODUCT_VIDEO_COPY,
   PRODUCT_SEQUENCE_LABELS,
 } from '@/i18n/product'
-import { SERVICE_FACTS } from '@/lib/brand'
 import { PRODUCT_VIDEO_SECTIONS } from '@/data/product/video-sections'
 import { englishClaim } from '@/i18n/claims'
 
@@ -49,8 +48,8 @@ describe('English product video localization', () => {
   it('uses approved values for assurance figures and English accessible navigation labels', () => {
     expect(ENGLISH_ASSURANCE_COPY.points.map(({ value }) => value)).toEqual([
       englishClaim('inventoryAccuracy', 'product'),
-      SERVICE_FACTS.orderPickupCutoff,
-      `By ${SERVICE_FACTS.orderDispatchDeadline}`,
+      'Same-day order submission',
+      'Agreed contract',
       'End to end',
     ])
     expect(ENGLISH_ASSURANCE_COPY.mechanisms).toHaveLength(5)

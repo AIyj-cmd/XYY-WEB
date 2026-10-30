@@ -74,6 +74,11 @@ describe('reviewed English service source catalogs', () => {
     ])
     expect(result.faqs).toHaveLength(5)
     expect(JSON.stringify(result)).not.toMatch(/[\u3400-\u9fff]/)
+    const pickup = result.content.stats.find(({ label }) => label === 'Pickup arrangement')
+    expect(pickup?.sub).toBe(
+      'Orders submitted on the same day are collected the same day, subject to the agreed contract'
+    )
+    expect(pickup?.sub).not.toMatch(/dispatch follows|cut-off/i)
   })
 
   it.each([

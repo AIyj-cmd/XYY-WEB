@@ -36,8 +36,14 @@ export function groupLiveFeatures(
     else if (title.includes('波次') || (english && title.includes('wave')))
       groups.peak.push(feature)
     else if (
+      title.includes('推单') ||
+      title.includes('揽收') ||
       title.includes('截单') ||
-      (english && (title.includes('cut-off') || title.includes('dispatch')))
+      (english &&
+        (title.includes('submitted') ||
+          title.includes('pickup') ||
+          title.includes('cut-off') ||
+          title.includes('dispatch')))
     )
       groups.after.push(feature)
     else if (title.includes('库存') || (english && title.includes('inventory')))
@@ -79,7 +85,11 @@ export function groupLiveStats(
       (english && (label.includes('inventory') || label.includes('livestream')))
     )
       groups.sync.push(stat)
-    else if (label.includes('截单') || (english && label.includes('cut-off')))
+    else if (
+      label.includes('揽收') ||
+      label.includes('截单') ||
+      (english && (label.includes('pickup') || label.includes('cut-off')))
+    )
       groups.after.push(stat)
     else groups.support.push(stat)
   }

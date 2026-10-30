@@ -2,13 +2,17 @@ import type { FaqItem, FeatureItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
 import { CLAIM_TEXT } from '@/lib/claims'
 
+const legacyShippingSla = '18:00前截单，当日24:00前发出'
 const legacyReturnDescriptions = [
   `广州主仓设置专属退货质检与后整修复中心，华南区域退货可就近处理，减少跨城运输成本，退货${CLAIM_TEXT.returnTurnaround}内完成质检二次上架。`,
   `广州仓库设置专属退货质检与后整修复中心，华南区域退货可就近处理，减少跨城运输成本，退货${CLAIM_TEXT.returnTurnaround}内完成质检二次上架。`,
 ]
 const publicReturn = `华南各仓库均具备质检能力，退货可就近回仓检查、分类。符合重新销售条件的商品，按服务约定在${CLAIM_TEXT.returnTurnaround}内完成质检与二次上架；需要后整修复的商品按实际情况安排。`
 const publicContentDesc = `正向订单${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日。到达时间会因收货地址、承运商及线路安排有所不同，具体以双方约定的配送方案为准。`
-const legacyContentDesc = `适合需要在华南布局库存的鞋服品牌，尤其涉及电商订单、门店补货、唯品会JIT/JITX和退货处理的项目。华南多仓布局覆盖广州、东莞、佛山、肇庆，${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体启用仓点、仓容、承运商和到达时效以项目方案及线路SLA为准。`
+const legacyContentDesc = `适合需要在华南布局库存的鞋服品牌，尤其涉及电商订单、门店补货、唯品会JIT/JITX和退货处理的项目。华南多仓布局覆盖广州、东莞、佛山、肇庆，${legacyShippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体启用仓点、仓容、承运商和到达时效以项目方案及线路SLA为准。`
+const currentContentDesc = legacyContentDesc.replace(legacyShippingSla, CLAIM_TEXT.shippingSla)
+const legacySlaFaq = `仓内正向履约口径为${legacyShippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体以线路SLA为准。`
+const currentSlaFaq = legacySlaFaq.replace(legacyShippingSla, CLAIM_TEXT.shippingSla)
 const textMap = new Map<string, string>([
   ['华南仓网节点', '华南仓储服务'],
   [
@@ -50,7 +54,11 @@ const faqMap = new Map<string, string>([
     '华南仓库分布在广州、东莞、佛山、肇庆，各仓均具备质检能力。我们会根据货源位置、订单去向和库存需求推荐合适的仓库，入仓前确认可用空间与服务安排。',
   ],
   [
-    `仓内正向履约口径为${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日；具体以线路SLA为准。`,
+    legacySlaFaq,
+    `正向订单${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日。其他地区及具体订单的到达时间，需结合收货地址和配送线路确认。`,
+  ],
+  [
+    currentSlaFaq,
     `正向订单${CLAIM_TEXT.shippingSla}。广州同城最快4小时；广东主要区域参考次日达；华南主要城市次日至两日。其他地区及具体订单的到达时间，需结合收货地址和配送线路确认。`,
   ],
   [
@@ -75,7 +83,9 @@ export function toSouthPublicCopy(content: ServicePageContent, faqs: FaqItem[]) 
       ...content,
       description: textMap.get(content.description) ?? content.description,
       contentDesc:
-        content.contentDesc === legacyContentDesc ? publicContentDesc : content.contentDesc,
+        content.contentDesc === legacyContentDesc || content.contentDesc === currentContentDesc
+          ? publicContentDesc
+          : content.contentDesc,
       featuresLabel: textMap.get(content.featuresLabel) ?? content.featuresLabel,
       features,
     },

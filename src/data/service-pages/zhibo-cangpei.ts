@@ -15,9 +15,9 @@ export const RAW_SERVICE_PAGE_CONFIG = {
       sub: '动态人力池小时级调配',
     },
     {
-      stat: '18:00前',
-      label: '截单时间',
-      sub: '当日24:00前发出',
+      stat: '当日推单',
+      label: '揽收安排',
+      sub: '当日揽收，具体以合同约定为准',
     },
     {
       stat: '{{inventoryAccuracy}}',
