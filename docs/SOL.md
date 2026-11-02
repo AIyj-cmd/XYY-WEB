@@ -3488,3 +3488,20 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 公网16项GET通过：七字段manifest精确、health两依赖ok、5页面200；样本原图1080×810/79,490bytes，480×360 WebP19,820bytes、640×480 WebP31,252bytes，original WebP76,002bytes保持原宽高；未知/附加/重复query均404。两新移动Hero为82,604/44,874bytes，线上hash与制品完全一致且Sharp可解码。
 - Luna生产只读PASS：4路由×1440/390均200、图片decode成功、无pageerror/横溢，实际选中移动WebP；About每视口首屏仅3个图片请求。浏览器阻断统计/回放、跨源和非GET/HEAD，正常关闭，未登录、提交或写CMS。Sol视读桌面/手机截图并核对完整后验，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收 DEPLOYED_ACCEPTED。限制为Chromium两视口、About生产仅首屏验证、既有Lighthouse warning，不将编码体积下降当作生产LCP承诺。
 - 收尾仅更新本任务六份状态/角色记录。提交前的 `npm run verify` 已在本轮完整 `verify:release` 中实际通过；产品和测试此后零差异，仅对文档运行格式与 diff 检查，不重复扩张测试。最终 Git 同步及原10个脏文件保护证据见本任务 `sol/final-git-sync.json`。
+
+### XYY-20261102-04 — 文章封面与英文列表布局优化
+
+- 用户明确要求落实此前两项诊断结论；风险 MEDIUM，合同限定三个展示组件与必要回归测试，不含 CMS 数据、提交、推送或部署。基线 HEAD `5ea78eb1b5fbd2f6067f9ed78cd8d5b8762a0dc3`，原九个应用/测试脏文件已按初始 SHA 保护；角色日志仅追加本任务内容。
+- Terra 移除中英文详情自动封面、保留作者正文图片和页面 OG/JSON-LD，英文列表对齐中文单列图文布局与响应式图片 sizes。Sol 审阅三组件 diff，确认没有修改查询、发布、图片代理、清洗器、中文列表或翻译内容。
+- 主目录容量预检 exit 1（3,146,285,056 < 3,221,225,472 bytes），Sol 在 `/tmp/xyy-news-ui04` 创建同 HEAD 的独立副本与独立依赖，未复制 `.env` 或原联系表单改动；保留原容量基线/规则。副本容量和依赖补丁检查通过，三组件加两新测试最终 SHA 与主目录一致。
+- Luna 独立构建通过，新增展示/导航各 3/3、英文 9/9、正文图片 2/2、列表图片 1/1、相关单测 29/29 通过；覆盖同图正文实际解码、无封面、空列表、四宽度布局、长标题、纵向相邻卡片、12 篇查看全部与分类筛选。最终旧回归在验证副本插入 loopback GET/HEAD guard 后重跑，guard-only diff 留证，主目录旧 spec 不变。
+- Nova 初审发现首次失败报告路径已被后续运行覆盖、长标题截图只含 Hero，以及旧回归拦截证据不足。Luna 如实纠正记录、滚动后补图复测并补齐 guard 回归，未伪造失败文件、未修改业务实现。Nova 最终 `APPROVED_LOCAL_CANDIDATE`，绑定 `sol/final-candidate-sha256.json`；Sol 视读桌面/手机/长标题截图后验收 `LOCAL_READY`。
+- Sol 补充副本 typecheck exit 0（807 文件，零错误/警告，6 个既有 hints；之后仅测试截图滚动一行变更）、维护预算和最终五文件格式通过。主目录维护预算 exit 1 来自原有 `tests/unit/contact.test.ts` 222 > 220 行，其初始 SHA 保持。本轮未提交/部署，未运行或冒称 `verify` / `verify:release`；主目录两项既有门禁限制如实保留。
+- 收尾仅补录状态与合同，检查本任务文档增量/格式及 Git diff；没有再改候选代码。证据位于 `output/news-ui/xyy-20261102-04/`，补充/guarded 英文/正文最终 HTML 已归档到 `luna/reports/`，列表报告在 `luna/guarded-list-report/`。验证范围为 Chromium loopback fixture，没有生产验收或非 Chromium 结论。
+
+### XYY-20261102-05 — 新闻展示优化 GitHub 同步与正式发布
+
+- 用户明确授权 Task04 优化的 GitHub/main 推送、本地 Git 同步及唯一正式网站发布；风险 HIGH，合同限定新闻展示五文件、可归属交付记录及门禁发现的最小开发依赖修复。隔离候选基于 `5ea78eb1b5fbd2f6067f9ed78cd8d5b8762a0dc3`，排除原九个联系表单脏文件和未提交的内容发布文档区段。
+- 首次完整发布审计失败后，Terra 完成 glob/minimatch/Chrome launcher 定向覆盖，production 锁节点零变化，全量与 production audit 均零。R2 Astro 默认堆 OOM；Sol 将候选根目录任务生成的旧依赖备份完整移至项目外，R3 默认堆类型检查通过，未降低门槛或改内存参数。
+- Luna R3 发布流程的完整 `verify` 阶段实际通过：806 类型文件零错误/警告、166文件1245单测及最终构建；474项 E2E 继续运行，完整发布与 CI 结论尚未形成。八个机械任务绑定的发布工具经 Luna 本地独测和 Nova APPROVED_RELEASE_TOOLS_ONLY；该批准不覆盖依赖、Git 或真实部署调用。
+- 生产初始只读预检确认 `l4`、current `20261030T103840Z-c931a9f`、Node22.23.2/npm10.9.8、配置元数据、615 CMS 静态文件与服务身份。公开 GET 确认中英各15篇、抽样详情含自动封面；正文20图样本源序列留档待上线比较。当前未远程写入、提交或推送。

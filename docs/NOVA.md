@@ -4992,3 +4992,21 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Result**：**APPROVED_LOCAL_CANDIDATE**。R5 两项 P1 均已关闭；未发现新的 P0/P1/P2、安全、架构、Scope、CMS/API 或数据边界阻断。
 - **Remaining Risks**：验证限本地 loopback/fixture；CMS 摘要仍只是待发布改稿，Bing 仍只是接入方案，未添加站点、提交 URL 或保证索引；未验证生产 CMS、生产路由、真实搜索平台、部署或排名效果。白皮书相关性属于人工审核事实，未来新增期次仍需逐条审阅，不能仅靠结构测试判定语义。
 - **Handoff**：返回 Sol 做最终本地验收与有界合回；本结论不等同提交、推送、部署、CMS/数据库写入或 Bing 接入授权。若 70 个冻结实现路径任一哈希变化，或相关映射重新引入非主题链接，应重新进入对应 Luna/Nova 闸门。
+
+### XYY-20261102-04 — 文章封面与英文列表布局优化 R1 Review
+
+- **Task ID / Review Scope**：MEDIUM。只读审阅三个实现组件、两个新增 Playwright spec、路由 OG/JSON-LD、Luna 验证记录、五文件候选哈希、隔离验证副本和桌面/手机截图；未改实现/测试，未访问真实 CMS、远程、数据库或部署。
+- **Architecture / Security**：实现 PASS。中英文详情只移除自动封面 `<figure>`，正文手动图片继续走原 rich-text/代理链；中文与英文路由仍由 `cover_image` 生成 OG image 和 `NewsArticle.image`。英文列表仅在展示层对齐中文单列行式结构、断点和 `sizes`，筛选、显示全部、Hero、研究区、CMS 查询/错误边界未改。无新 raw HTML、用户输入 sink、外部请求、凭据或写入路径。
+- **Maintainability / Contract Risks**：候选五文件与 `/tmp/xyy-news-ui04` 逐 SHA 一致；三个组件和两测试为 91/115/173/147/132 行，隔离副本维护预算 971 文件 PASS，Nova 独立 Prettier/ESLint/diff-check exit0。主目录维护预算仅被既有且哈希保持的 `tests/unit/contact.test.ts` 222>220 阻断，不归入本任务。CMS/API、fallback、图片代理、正文清洗、分类和可见性契约均无变更。
+- **Test Coverage Review**：产品覆盖充分：隔离 build exit0；presentation3/3、补充 navigation3/3、展示组合5/5、正文图片2/2、英文 fixture9/9、相关单测29/29。覆盖同封面正文只渲染一次并解码、OG/JSON-LD、四宽度、相邻行、长标题几何、无封面/空列表、WebP、View all 与分类。桌面/手机截图支持列表布局；`english-long-title-390.png` 只显示 Hero，长标题结论来自 DOM 几何断言。新增两 spec 有导航前阻断非 GET/HEAD 与非 loopback；不得泛化为旧 9/9、2/2 也使用同一 guard。
+- **Finding / Result**：**NEEDS_EVIDENCE_CORRECTION**，无产品 P0/P1/P2。Luna `verification.md` 声称首次 strict-mode 失败目录 `/tmp/xyy-ui04-artifacts/test-results/news-presentation-navigati-7b417--with-more-than-ten-records-chromium/` 已保留，但当前目录不存在，最终 PASS 运行已覆盖共享 `outputDir`，只剩 `.last-run.json`。可以准确记录“首次观察到测试选择器错误、修正后3/3”，不能宣称失败原件仍保存。主目录容量预检 exit1、未跑 `npm run verify`，`verify:release` 也未跑，均不得扩大为通过。
+- **Remaining Risks / Handoff**：验证限 Chromium loopback fixture，未覆盖真实 Directus、生产网络和非 Chromium。返回 Sol，请 Luna 只修正验证记录：明确失败 artifact 未保留、长标题截图是 Hero-only、request guard 仅覆盖两个新 spec；无需 Terra 改码或重跑测试。五文件 SHA 不变后回 Nova 最终批准。完整 R1 报告：`output/news-ui/xyy-20261102-04/nova/review-r1.md`。
+
+#### XYY-20261102-04 — 最终复审
+
+- **Task ID / Review Scope**：复审 R1 证据记录、更新后的长标题图证、旧回归导航前 guard 及最终五文件冻结。最终 SHA 为中文详情 `73138034…979f3f`、英文详情 `2d36c33e…90d67f`、英文列表 `e7604967…1a7371`、presentation spec `6269aef9…948f35`、navigation spec `9066fe4f…caaa3a`；主目录与 `/tmp/xyy-news-ui04` 全部匹配。
+- **Architecture / Security**：PASS。实现仍只在展示层移除详情自动封面并对齐英文列表，正文图片、列表封面、OG 与 `NewsArticle.image` 保持；CMS查询/错误边界/代理/清洗/筛选未改。新增两 spec 均导航前限制 loopback GET/HEAD；旧英文9项、正文图片2项、列表图片1项在临时副本只注入 guard 后分别9/9、2/2、1/1 PASS，guard-only patch已保存，主目录旧spec零差异。
+- **Maintainability / Contract Risks**：候选五文件均在行数预算内，隔离维护预算971文件PASS；最终文件Prettier、ESLint、diff-check通过。主目录仅既有且哈希保持的`contact.test.ts` 222>220导致维护预算失败，非本任务变更。没有新增外部请求、凭据、写入、权限、claims或CMS/API契约变动。
+- **Test Coverage Review**：isolated build exit0；presentation3/3、补充navigation3/3、guarded English9/9、guarded body2/2、guarded list1/1、相关单测29/29。typecheck在最终截图滚动这一测试证据调整前为807文件、0 errors/0 warnings/6既有hints；最终测试文件另经Prettier/ESLint/diff-check。Nova目视桌面行式、手机堆叠及更新后的长标题卡片均符合目标。R1虚假的失败artifact路径已删除，准确记录为原文件被重跑覆盖。
+- **Result**：**APPROVED_LOCAL_CANDIDATE**。R1证据问题和列表图片guard遗漏均关闭；无未解决产品、架构、安全、Scope、CMS/API、数据边界、维护性或回归阻断。完整报告 `output/news-ui/xyy-20261102-04/nova/review-final.md`。
+- **Remaining Risks / Handoff**：仅验证 Chromium loopback fixture，未验证真实Directus、生产网络或非Chromium；主目录容量低于门槛，未运行也不得宣称`npm run verify`/`verify:release`通过。本批准只绑定上述五文件，不等同提交、推送、部署、CMS/数据库写入、权限或基础设施授权；未来提交先满足verify，未来部署另需明确授权和release门禁。

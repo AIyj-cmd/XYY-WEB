@@ -1,7 +1,6 @@
 ---
-import { cmsImageSrcSet } from '@/lib/cms-image'
 import { formatEnglishNewsDate } from '@/lib/news-english'
-import { getDirectusAssetUrl, type EnglishNewsArticle } from '@/lib/directus'
+import { type EnglishNewsArticle } from '@/lib/directus'
 import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
 
 interface Props {
@@ -50,27 +49,6 @@ const content = rewriteNewsRichTextAssets(article.content)
         {article.summary}
       </p>
     </header>
-    {
-      article.cover_image && (
-        <figure class="mb-10 aspect-video overflow-hidden rounded-2xl">
-          <img
-            src={getDirectusAssetUrl(article.cover_image, 'news-article-1200')}
-            srcset={cmsImageSrcSet(article.cover_image, [
-              'news-article-640',
-              'news-article-960',
-              'news-article-1200',
-            ])}
-            sizes="(max-width: 768px) calc(100vw - 2rem), min(896px, calc(100vw - 3rem))"
-            alt={article.title}
-            width="800"
-            height="450"
-            class="h-full w-full object-cover"
-            itemprop="image"
-            fetchpriority="high"
-          />
-        </figure>
-      )
-    }
     <div
       class="news-article-body prose prose-lg max-w-none prose-headings:text-navy-800 prose-headings:font-bold prose-a:text-navy-700 prose-a:underline prose-strong:text-navy-800 prose-blockquote:border-brand-orange"
       itemprop="articleBody"

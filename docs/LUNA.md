@@ -8457,3 +8457,31 @@ Result：**PASS_LOCAL（R6 定向范围）**。
 限制：未重复无新增风险的 R3 全量 `npm run verify`，完整门禁结论仍引用 R3 的真实 exit 0 证据；本轮所有页面和 CMS 均为 loopback fixture/fallback，未访问真实 CMS、数据库、生产站或执行外部写入。R6 证据不代表已部署或生产验收。
 
 Handoff：R6 定向 PASS 返回 Sol，交 Nova Review。
+
+### XYY-20261102-04 — 文章封面与英文列表布局优化
+
+Task ID：`XYY-20261102-04`
+
+Result：`PASS_LOCAL`
+
+独立验证使用 `/tmp/xyy-news-ui04`：基于任务 HEAD，仅叠加 Terra 三个组件改动、测试文件与合同；三组件及 `tests/e2e/news-presentation.spec.ts` SHA 与主目录逐项一致。主目录容量门禁真实 exit 1（3,146,285,056 bytes < 3,221,225,472 bytes），故未在主目录构建；独立副本 `node scripts/check-capacity.mjs` 和 `node scripts/verify-http-cache-semantics-patch.mjs` 均 exit 0。未连接生产、未访问真实 CMS、未部署。首轮只在新增展示测试中有导航前 guard；旧英文/正文图片回归首轮没有统一 guard，后续仅在临时副本插入 guard-only diff 后重跑，详见本节末尾修正记录。
+
+验证命令与结果：
+
+- 独立副本 `CI=1 ... npm run build`：exit 0，Astro server build 完成。
+- 独立副本 `npx playwright test tests/e2e/news-presentation.spec.ts --config=playwright.news-ui.config.ts --project=chromium`：3/3 passed；覆盖中英文详情自动封面移除、正文手动图片保留、OG image/JSON-LD 封面保持、1440/768 行式左图右文、390/360 上图下文、无横溢、无封面回退和空列表。
+- 独立副本展示回归组合（`news-presentation`、既有 `english-news-layout`、`news-list-images`）：5/5 passed；其中列表封面受控 WebP 变体与中英文路由均通过。
+- `playwright.news-images.config.ts`：2/2 passed，正文六张图片代理、original/640/960/1200 变体和草稿/未来 ID 404 回归通过。
+- `playwright.english-news.config.ts`：9/9 passed，英文独立 CMS 可见性、404/hreflang、sitemap、fallback、布局回归通过。
+- `vitest run tests/unit/news-rich-text.test.ts tests/unit/news-english-adapter.test.ts`：29/29 passed。
+- 主目录 `npx eslint tests/e2e/news-presentation.spec.ts`、`npx prettier --check tests/e2e/news-presentation.spec.ts`、`git diff --check`：均 exit 0。
+
+证据：`output/news-ui/xyy-20261102-04/luna/english-list-1440.png`、`english-list-390.png`；临时副本 Playwright 报告在 `/tmp/xyy-ui04-artifacts/`。截图显示英文列表桌面为横向图文行、手机为上图下文。未运行 `npm run verify` / `verify:release`，原因是本任务不提交/部署且主目录容量低于门禁；本地构建和范围相关回归已独立完成。
+
+Remaining risks：截图与浏览器证据来自 Chromium loopback fixture；未覆盖真实 Directus 数据差异、非 Chromium 浏览器和生产网络。主目录容量仍低于本地门槛，Sol 验收前需保留该阻塞事实，不能将其解释为实现或测试失败。
+
+补充验证（同一 Task ID）：新增 `tests/e2e/news-presentation-navigation.spec.ts`，补齐长标题无裁切、相邻卡片行距、中文/英文无封面详情、12 条记录 View all 和分类筛选的实际行为；新增断言让正文同图滚动后 `naturalWidth > 0`。补充用例首次因分类链接选择器未限定导航而出现 strict mode 测试错误，未触及业务断言；收窄到 `nav[aria-label="Insight categories"]` 后在同步副本第二次运行 3/3 PASS。准确命令、exit code、runner 拦截机制、首次失败证据与最终报告见 `output/news-ui/xyy-20261102-04/luna/verification.md`。本次未重跑构建和既有回归。
+
+Nova 证据修正（同一 Task ID）：首次补充运行的 strict-mode 工具输出被后续通过运行复用默认 `outputDir` 覆盖，原始失败文件并未保存；`verification.md` 已删除虚假失败路径，仅保留真实输出说明。此前 `english-news` 9 项和 `news-body-images` 2 项首轮未统一拦截远端请求；在 `/tmp/xyy-news-ui04` 临时插入 guard-only diff（主目录旧 spec 未改）后，用独立输出目录重跑为 9/9 与 2/2 PASS。guard 只允许 loopback 的 GET/HEAD；正文图片 guard 注册在每个新 browser context 的导航前。长标题截图已在滚动到文章卡片后重跑并更新 `english-long-title-390.png`，不再使用只有 Hero 的旧图。主目录既有 `contact.test.ts` 222 行维护预算问题与本任务无关，未归因于本次 UI 变更。
+
+Nova 最终补充（同一 Task ID）：`news-list-images.spec.ts` 旧回归也在 `/tmp/xyy-news-ui04` 临时插入同一 `page.route` guard，主目录旧 spec 保持不变；独立命令 exit 0，1/1 PASS，报告已复制到 `output/news-ui/xyy-20261102-04/luna/guarded-list-report/index.html`。`guard-only-diff.patch` 已追加该旧 spec 差异；因此旧英文 9 项、正文图片 2 项、列表图片 1 项均有独立 guard 后证据。未改实现、未重跑 build/unit。

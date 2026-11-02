@@ -3104,3 +3104,10 @@ R4（Luna E2E 首屏发现）：跨境页保持 `content.h1` 仅作 kicker；新
 R5（Luna 移动端截图发现）：退货 Hero 不再依逗号/句号拆分 H1；中文固定分为“服装退货质检”与“与二次上架服务”，英文固定分为“Apparel returns inspection”与“ and re-listing”，DOM 文本保持连续且唯一 H1。取消标题 span 的 nowrap，允许所有宽度自然断行并在 640px 以下按两段堆叠，防止 390/360 右侧裁切。仅改退货 Hero、调用页及其 CSS，未修改 Luna E2E；Prettier、定向 ESLint、`git diff --check` 通过。
 
 R6（Nova R5 REJECTED 返工）：鞋服页英文“Pickup arrangement”直接输出合同限定的完整 `shippingSla` claim，删除将揽收误表述为 `Dispatch follows` 的拼接；单测断言最终可见副文案没有 `dispatch follows` 或 `cut-off`。白皮书关联逐段按实际正文复审，不再凑满三条：删除第 1 期会议室“人机复位管理”、第 2 期人效系统、第 6 期薪资系统，以及产地仓地域、佛山办事处、双十一誓师、通用产品总览的行业分析与入库质检→后整修复等无明确服务事实支撑的关联；保留直接对应仓配、质检、寄件、跨境、直播或实际合作主题的链接。新增独立白皮书主题单测，以逐期 `section title → href` 审核映射验证真实 section、去重和已实现目标，不要求每期固定数量。验证：Prettier、定向 ESLint、`vitest` 3 files/18 tests、`npm run check:maintainability`（968 files）和 `git diff --check` 均通过。未执行 CMS、Bing、部署、推送或提交；待 Luna R6 复测与 Nova 再审。
+
+### XYY-20261102-04 — 文章封面与英文列表布局优化（Terra）
+
+- 按 Sol 合同仅修改三个新闻组件。中文和英文详情页均移除了标题/摘要与正文之间由 `cover_image` 自动生成的 `<figure>`，并清除了对应的未使用图片导入；`articleBody` 仍完整渲染已清洗的正文，因此作者在正文中手动插入的图片不会被删除或过滤。
+- 英文文章列表由 `md:grid-cols-2` / `xl:grid-cols-3` 卡片网格改为与中文 `NewsGrid` 对齐的单列行式卡片：`sm` 起左图右文、640px 以下上图下文、固定封面宽度 18rem/20rem；受控 `news-card-480/768` 变体、封面 fallback、链接、分类、日期、标题、摘要与“Read article”均保留。图片 `sizes` 同步中文行式布局，摘要统一两行截断；仅在小屏隐藏总数以对齐中文标题行。
+- Terra 自测：三个组件 `npx prettier --check`、`npx eslint`、`git diff --check` 均通过；`npm run typecheck` 通过（804 files，0 errors、0 warnings、6 个既有 hints）。组件行数为 91/115/173，均低于 `.astro` 180 行维护上限。受当前约 3GiB 工作区容量限制，未运行构建或全量门禁；未执行真实 CMS/数据库、远程、提交、推送或部署。
+- 交给 Luna 的重点：在 loopback fixture 验证中英文详情有封面但自动封面节点不存在、正文图片仍在；英文列表在 1440/768 为左图右文、390/360 为上图下文且无横溢，同时保持固定 WebP 变体、无封面及空列表行为。Nova 请复核范围仅限展示层、路由的 OG/JSON-LD 封面字段未变。
