@@ -149,6 +149,8 @@ test.describe.serial('English whitepaper independent CMS fixture', () => {
   test('keeps successful CMS empty results empty and omits unknown issues or stale FAQ', async ({
     page,
   }) => {
+    // Playwright routing disables HTTP cache for this local fixture URL; cache policy is tested separately.
+    await page.route(pageUrl(), (route) => route.continue())
     fixture.cms.setMode('publications', 'empty')
     await page.goto(pageUrl())
     await expect(page.locator('#issues article')).toHaveCount(0)

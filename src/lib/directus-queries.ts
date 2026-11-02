@@ -7,6 +7,7 @@ import {
   parseNewsPublicationTime,
 } from './news-publication-time'
 import { resolveHomepageClaimStat } from './claims/cms'
+import { NEWS_LIST_FIELDS } from './news-list-fields'
 import type {
   Case,
   FaqItem,
@@ -217,15 +218,6 @@ function isPublicNewsArticle(article: NewsArticle) {
   )
 }
 
-const NEWS_LIST_FIELDS = [
-  'id',
-  'title',
-  'slug',
-  'summary',
-  'category',
-  'published_at',
-  'cover_image',
-]
 async function getVisibleNews(category?: string) {
   const items = await requestItems<NewsArticle[]>('news', {
     filter: {

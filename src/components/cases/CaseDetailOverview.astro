@@ -11,6 +11,7 @@ interface Props {
 
 const { detail, summary, locale = 'zh-CN' } = Astro.props
 const en = locale === 'en'
+const descriptionParagraphs = detail.description.split(/\n\s*\n/).filter(Boolean)
 ---
 
 <section
@@ -25,7 +26,9 @@ const en = locale === 'en'
       <h2 id="case-overview-heading" class="text-3xl font-black text-[#0a1a33]">
         {en ? 'Brand background and operating scope' : '品牌背景与服务场景'}
       </h2>
-      <p class="mt-6 leading-8 text-slate-600">{detail.description}</p>
+      <div class="mt-6 space-y-5 leading-8 text-slate-600">
+        {descriptionParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
       {
         summary && (
           <div class="mt-8">

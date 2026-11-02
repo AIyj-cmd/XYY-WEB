@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { CASE_DETAILS } from '@/data/brand/case-details'
 import { translateCases } from '@/i18n/cases'
+import { ENGLISH_CASE_COPY } from '@/i18n/cases-copy'
 import {
   INITIAL_CASE_SOURCE_DIGESTS,
   PUBLISHED_CASE_SOURCE_DIGESTS,
@@ -81,8 +82,7 @@ describe('reviewed initial CMS case content', () => {
       expect(translated[5]).toMatchObject({
         label: 'Inman',
         category: 'Natural-fibre lifestyle apparel',
-        case_description:
-          'Inman is a natural-fibre lifestyle apparel brand with established online and offline operations. A shared inventory view supports coordinated fulfilment across sales channels.',
+        case_description: ENGLISH_CASE_COPY.inman.description('cases'),
         stats: [
           { label: 'Inventory management', value: 'All-channel unified management', unit: '' },
           {

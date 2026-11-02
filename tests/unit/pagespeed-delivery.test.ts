@@ -122,11 +122,11 @@ describe('stylesheet-only inlining', () => {
 })
 
 describe('native nginx candidate', () => {
-  it('uses HTTP/2 consistently and stages HSTS only on the two named HTTPS hosts', async () => {
+  it('uses HTTP/2 consistently and sets 180-day HSTS only on the two named HTTPS hosts', async () => {
     const config = await readFile('deploy/production/web/nginx-56xyy-native.conf', 'utf8')
     expect(config.match(/listen 443 ssl http2(?: default_server)?;/g)).toHaveLength(3)
     expect(
-      config.match(/add_header Strict-Transport-Security "max-age=604800" always;/g)
+      config.match(/add_header Strict-Transport-Security "max-age=15552000" always;/g)
     ).toHaveLength(2)
     expect(config).not.toMatch(
       /add_header Strict-Transport-Security [^;]*(?:includeSubDomains|preload)/

@@ -31,6 +31,16 @@ export const PUBLISHED_CASE_SOURCE_DIGESTS = {
   toyouth: 'c3303a968296a1d265e5fa2620f13012b5f884a0924b5b448893d28d39b86f55',
 } as const
 
+/** Reviewed source digests after only the six candidate `case_description` values change. */
+export const CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS = {
+  ur: 'c977fc86e375d93bd155333b0555a72e7e6d422659ac3b835393a78188a8f701',
+  maxrieny: 'c94a95ef47dfc2da96a7f29c435b68e0b6479358afdbd9f3601b70cf81302694',
+  xingmian: 'c5511fa7aa8bae16a82284b46b1d9f7a6fa13087b95a6f5478b47aa85066c5d1',
+  meiyi: '3d67237962ec100ab54e7f0fa4e4d8e53fe4e5fe0ce3e79ccd2d7cf1d90712e0',
+  'romi-studio': 'd4edbb559a2064d028a914cd5573a71f6b10b990467014176fe83e2996a1491d',
+  inman: '759cc6583d2f6045f5c13f89645403eae8f11b7c2a43b11dada4999f18c0442d',
+} as const
+
 /**
  * Reviewed initial CMS content (XYY-20261010-08), after getCases normalizes
  * details and metrics. These are fixed review snapshots, never derived from

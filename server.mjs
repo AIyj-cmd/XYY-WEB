@@ -16,6 +16,7 @@ import {
 } from './server/request-policy.mjs'
 import { getRuntimeConfig } from './server/runtime-config.mjs'
 import { createStaticAssetCacheHeaders } from './server/static-asset-cache.mjs'
+import { createPublicHtmlCachePolicy } from './server/public-html-cache.mjs'
 import { assertBuildPublicSiteOrigin, PUBLIC_SITE_ORIGIN_MANIFEST } from './config/public-site.mjs'
 import {
   ForwardedAddressError,
@@ -44,6 +45,7 @@ const app = express()
 
 app.disable('x-powered-by')
 app.set('trust proxy', false)
+app.use(createPublicHtmlCachePolicy())
 
 app.use((req, res, next) => {
   try {
@@ -78,8 +80,6 @@ app.get(
   })
 )
 
-app.get('/privacy', (_req, res) => res.sendFile(join(clientDir, 'privacy/index.html')))
-
 // Gzip/deflate/br compress all responses
 app.use(compression({ threshold: 512 }))
 
@@ -91,11 +91,7 @@ app.use(
   })
 )
 
-// Dynamic CMS-backed HTML must be re-rendered on every request.
-app.use((_req, res, next) => {
-  res.setHeader('Cache-Control', 'no-store')
-  next()
-})
+app.get('/privacy', (_req, res) => res.sendFile(join(clientDir, 'privacy/index.html')))
 
 // Astro SSR for all dynamic/server-rendered routes
 app.use((req, res, next) => ssrHandler(req, res, next, { requesterIp: res.locals.requesterIp }))

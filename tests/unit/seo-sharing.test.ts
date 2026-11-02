@@ -8,10 +8,18 @@ import { shareImage } from '@/lib/site-images'
 vi.mock('@/lib/directus', () => ({
   getCases: vi.fn(async () => []),
   getPublishedNews: vi.fn(async () => [
-    { slug: 'reviewed-article', published_at: '2026-10-18T08:00:00.000Z' },
+    {
+      slug: 'reviewed-article',
+      published_at: '2026-10-18T08:00:00.000Z',
+      date_updated: '2026-10-20T08:00:00.000Z',
+    },
   ]),
   getPublishedEnglishNews: vi.fn(async () => [
-    { slug: 'reviewed-english', published_at: '2026-10-19T08:00:00.000Z' },
+    {
+      slug: 'reviewed-english',
+      published_at: '2026-10-19T08:00:00.000Z',
+      date_updated: '2026-10-21T08:00:00.000Z',
+    },
   ]),
 }))
 
@@ -35,14 +43,14 @@ describe('sharing metadata and sitemap dates', () => {
     }
   })
 
-  it('omits unverified static dates while retaining article publication dates and whitepaper URLs', async () => {
+  it('omits unverified static dates while retaining credible article update dates and whitepaper URLs', async () => {
     const { GET } = await import('@/pages/sitemap.xml')
     const response = await GET({} as Parameters<typeof GET>[0])
     const xml = await response.text()
     expect(xml).not.toContain('2026-08-08')
     expect(xml.match(/<lastmod>/g)).toHaveLength(2)
-    expect(xml).toContain('<lastmod>2026-10-18</lastmod>')
-    expect(xml).toContain('<lastmod>2026-10-19</lastmod>')
+    expect(xml).toContain('<lastmod>2026-10-20</lastmod>')
+    expect(xml).toContain('<lastmod>2026-10-21</lastmod>')
     expect(xml).toContain('/supply-chain-whitepapers/14/</loc>')
     expect(xml).toContain('/en/supply-chain-whitepapers</loc>')
   })

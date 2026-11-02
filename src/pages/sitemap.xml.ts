@@ -5,6 +5,7 @@ import { getWhitepapers } from '@/data/whitepapers'
 import { getCases, getPublishedEnglishNews, getPublishedNews } from '@/lib/directus'
 import { translateCases } from '@/i18n/cases'
 import { localizedCasePath } from '@/i18n/case-routes'
+import { newsSitemapLastmod } from '@/lib/news-sitemap-lastmod'
 
 const STATIC_PAGES = [
   { url: '/', priority: '1.0', changefreq: 'weekly' },
@@ -91,24 +92,26 @@ export const GET: APIRoute = async () => {
     .join('\n')
 
   const newsEntries = news
-    .map(
-      (article) => `  <url>
+    .map((article) => {
+      const lastmod = newsSitemapLastmod(article)
+      return `  <url>
     <loc>${BRAND.url}/news/${encodeURIComponent(article.slug)}</loc>
-    <lastmod>${article.published_at.slice(0, 10)}</lastmod>
+    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`
-    )
+    })
     .join('\n')
   const englishNewsEntries = englishNews
-    .map(
-      (article) => `  <url>
+    .map((article) => {
+      const lastmod = newsSitemapLastmod(article)
+      return `  <url>
     <loc>${BRAND.url}/en/news/${encodeURIComponent(article.slug)}</loc>
-    <lastmod>${article.published_at.slice(0, 10)}</lastmod>
+    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`
-    )
+    })
     .join('\n')
   const whitepaperEntries = getWhitepapers()
     .map(

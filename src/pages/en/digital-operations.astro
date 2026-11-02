@@ -6,9 +6,11 @@ import LogisticsDigitalModules from '@/components/digital/LogisticsDigitalModule
 import LogisticsDigitalProof from '@/components/digital/LogisticsDigitalProof.astro'
 import { DIGITAL_OPERATIONS_ENGLISH } from '@/i18n/digital-operations'
 import { createBreadcrumbSchema, createServiceSchema } from '@/lib/seo'
+import { englishServiceSeoMetadata } from '@/lib/english-seo'
 import '@/styles/logistics-digital.css'
 
 const copy = DIGITAL_OPERATIONS_ENGLISH
+const metadata = englishServiceSeoMetadata('digital-operations', copy)
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Home', path: '/en' },
   { name: 'Services', path: '/en/services' },
@@ -16,7 +18,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
 ])
 const serviceSchema = createServiceSchema({
   name: copy.breadcrumb,
-  description: copy.description,
+  description: metadata.description,
   path: '/en/digital-operations',
   providerName: 'Guangzhou XINYIYUAN Supply Chain Management Co., Ltd.',
   countryName: 'China',
@@ -24,8 +26,8 @@ const serviceSchema = createServiceSchema({
 ---
 
 <EnglishLayout
-  title={copy.title}
-  description={copy.description}
+  title={metadata.title}
+  description={metadata.description}
   jsonLd={[breadcrumbSchema, serviceSchema]}
 >
   <LogisticsDigitalHero locale="en" />

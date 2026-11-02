@@ -1,37 +1,40 @@
-# 56xyy.com 原生 Nginx 本地候选
+# 56xyy.com HSTS 180 天候选（XYY-20261102-07）
 
-`nginx-56xyy-native.conf` 是 **本地候选，尚未部署**。它从 2026-10-23 只读取得的
-`8.138.148.179` 原生 Nginx 主配置派生；不是站点 include，也不适用于历史 Docker
-模板 `deploy/nginx-56xyy.conf` 或其安装脚本。
+`nginx-56xyy-native.conf` 仅是本地候选，未部署。候选将 `www.56xyy.com` 与
+`56xyy.com` 的两个 HSTS 响应头由 `max-age=604800` 调整为
+`max-age=15552000`（180 天）。未添加 `includeSubDomains` 或 `preload`，也未更改
+HTTP 跳转、ACME、证书、include、代理、端口或其他 Nginx 规则。
+候选配置中对应的两条注释同样标为 180 天；它们不属于任何远端执行差异。
 
-本次仅调整三处共享 443 监听的 HTTP/2 参数，以及主域和 www 域的 HSTS 时长：
+生产配置的只读快照由 Sol 于本任务取得：主机必须为 `l4`，路径必须为
+`/etc/nginx/nginx.conf`，SHA-256 必须为
+`4ba40e0453cce9138d09801b105bb72214b5cd2e47908c6870006fd5f0b3582b`。这是执行前
+条件，并不构成生产执行授权。
 
-- 三处均使用 `listen 443 ssl http2`，保留默认监听的 `default_server`。
-- `56xyy.com` 和 `www.56xyy.com` 的 HTTPS 响应继续使用 `always`，包括 www 重定向和错误响应。
-- HSTS 从一天 `86400` 增至初阶段七天 `604800`。IP/default 主机不新增 HSTS。
-- HTTP 80 跳转、ACME、证书路径、应用端口 `50031`、CMS 端口 `8055`、代理头、超时、请求限制等保持快照原值。
+## 受控执行候选
 
-## 后续上线条件
+`update-hsts.py` 是仅供 Sol 在取得准确 HSTS 生产授权后于目标主机本地运行的执行器。
+无 `--execute` 时只报告会拒绝写入；它不会 SSH、上传、连接 CMS 或调用发布 caller。生产入口
+不接受路径或命令覆写，固定为 `/etc/nginx/nginx.conf`、`/var/backups/xyy-nginx-hsts`、
+`/usr/sbin/nginx` 与 `/usr/bin/systemctl`。
 
-本轮本地测试不能代替真实服务器验证。未来部署前需比对最新生产配置，确认没有快照后的变更，
-并核对实际 `nginx -V` 版本、`--with-http_v2_module`、TLS/ALPN 支持和证书路径。
-候选采用旧版也支持的 `listen ... ssl http2` 语法；新版可能提示弃用警告，应以实际服务器
-版本及语法测试结果为准。所有共享 443 监听必须使用一致协议参数。
+即使带有该参数，也会在任何写入前依次校验固定 host `l4`、非软链常规配置文件、当前 SHA 和
+恰好两处旧目标值。既有备份目录必须为 `root:root` 且恰为 `0700`，否则拒绝；新目录也以该
+属性创建。执行器原子写入时保留配置原 uid、gid 和 mode，并验证备份 SHA。它只允许将两个值
+替换为 `15552000`，随后运行一次候选 `nginx -t`。测试失败会恢复原始字节、复验原配置，并在
+receipt 保留两次命令的 stdout、stderr 与 exit code，且不 reload。
 
-部署动作不在本轮授权内。得到部署授权后，还需对完整配置执行 `nginx -t`，再验证主域、www、
-HTTP 跳转、ACME、CMS、页面/API、错误响应、证书链及 HTTP/2 协商；本文件不包含安装或重载执行器。
+主机名由 Python `socket.gethostname()` 取得，不经由受 `PATH` 影响的外部 `hostname` 命令。
 
-## HSTS 分阶段观察
+测试通过后只执行一次 `systemctl reload nginx`。如果初次 reload 失败，执行器恢复磁盘上的原
+配置、复验它，并只请求一次受控恢复 reload；receipt 分别保留每一步结果，同时将运行态标记为
+未独立验证，绝不将仅磁盘恢复写成运行态成功。成功也只说明受控命令返回成功，仍须后续只读验收。
+配置漂移、其他 HSTS 指令、`includeSubDomains` 或 `preload` 都会失败关闭。
 
-| 阶段 | max-age | 进入条件 |
-| --- | ---: | --- |
-| 初阶段候选 | 604800（7 天） | 主域和 www 证书、HTTPS 跳转、续期和告警验证完成 |
-| 后续阶段 | 2592000（30 天） | 生产观察确认 HTTPS、续期和告警持续正常后单独批准 |
-| 长期阶段 | 31536000（1 年） | 再次评估恢复能力、证书续期与长期维护后单独批准 |
+如真实执行获得授权，Sol 仍须独立核对备份、receipt、`nginx -t`、reload 状态，并以只读
+HTTPS HEAD 分别验收主域与 www 的 HSTS 头。该文档和本地离线测试不代表生产通过。
 
-本轮不添加 `includeSubDomains` 或 `preload`，也不向预加载列表提交域名。
-这避免未经核验的子域被连带强制 HTTPS。七天候选并不承诺消除所有“强 HSTS”审计提示，
-长期缓存和子域覆盖须经过后续单独评估。
+## 回退边界
 
-HSTS 会被浏览器记住。撤回候选文件或回退 Nginx 并不能立即清除浏览器已缓存的策略；
-需要继续提供有效 HTTPS，必要时通过 HTTPS 返回 `max-age=0`，且只有重新访问的客户端才会更新。
+`nginx -t` 失败时执行器恢复原始字节；不把失败掩盖为成功。HSTS 已被客户端缓存时，恢复文件
+本身不会清除策略；任何以 HTTPS 返回 `max-age=0` 的撤回都需要另行评估、授权和验收。

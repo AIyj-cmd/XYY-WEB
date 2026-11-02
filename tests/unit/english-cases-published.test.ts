@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { translateCases } from '@/i18n/cases'
+import { ENGLISH_CASE_COPY } from '@/i18n/cases-copy'
 import { __setDirectusRequesterForTests, getCases } from '@/lib/directus'
 import publishedCases from '../fixtures/cases.published.json'
 
@@ -84,7 +85,7 @@ describe('English published case adaptation', () => {
       metrics: 'Unified all-channel inventory management · Synchronized multi-platform dispatch',
     })
     expect(translated.find(({ slug }) => slug === 'ur')?.case_description).toBe(
-      'UR is a leading Chinese fast-fashion womenswear brand. During a Tmall Super Brand Day, its official flagship store grew 116% year on year; in the mid-year promotion, it ranked first in womenswear across Tmall, Douyin and JD. It has 400+ stores globally, including in Singapore, Thailand and the Philippines.'
+      ENGLISH_CASE_COPY.ur.description('cases')
     )
     expect(
       translated.map(({ slug, stats }) => [

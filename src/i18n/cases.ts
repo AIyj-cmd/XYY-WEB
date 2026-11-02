@@ -5,11 +5,13 @@ import type { Case, FaqItem } from '@/lib/directus'
 
 import type { CaseClaimPageScope } from '@/lib/claims/cases'
 import {
+  CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS,
   INITIAL_CASE_SOURCE_DIGESTS,
   PUBLISHED_CASE_SOURCE_DIGESTS,
   reviewedCaseSourceDigest,
 } from './case-sources'
 import { ENGLISH_CASE_COPY, ENGLISH_CASE_FAQS, resolveEnglishCaseStats } from './cases-copy'
+import { CANDIDATE_ENGLISH_CASE_DESCRIPTIONS } from './case-description-candidates'
 
 export type EnglishCaseDiagnostic = {
   readonly slug: string | undefined
@@ -34,13 +36,36 @@ function caseDiagnostic(item: Case): EnglishCaseDiagnostic | undefined {
     PUBLISHED_CASE_SOURCE_DIGESTS[item.slug as keyof typeof PUBLISHED_CASE_SOURCE_DIGESTS]
   const expectedInitial =
     INITIAL_CASE_SOURCE_DIGESTS[item.slug as keyof typeof INITIAL_CASE_SOURCE_DIGESTS]
+  const expectedCandidate =
+    CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS[
+      item.slug as keyof typeof CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS
+    ]
   if (
     sourceDigest !== expectedFallback &&
     sourceDigest !== expectedPublished &&
-    sourceDigest !== expectedInitial
+    sourceDigest !== expectedInitial &&
+    sourceDigest !== expectedCandidate
   ) {
     return { slug: item.slug, reason: 'stale-source' }
   }
+}
+
+function isCandidateDescriptionSlug(
+  slug: string
+): slug is keyof typeof CANDIDATE_ENGLISH_CASE_DESCRIPTIONS {
+  return Object.hasOwn(CANDIDATE_ENGLISH_CASE_DESCRIPTIONS, slug)
+}
+
+function candidateCaseDescription(item: Case) {
+  const slug = item.slug
+  if (!slug || !isCandidateDescriptionSlug(slug)) return undefined
+  const expectedCandidate =
+    CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS[
+      item.slug as keyof typeof CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS
+    ]
+  return expectedCandidate && reviewedCaseSourceDigest(item) === expectedCandidate
+    ? CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[slug]
+    : undefined
 }
 
 function reportCaseOmission({ slug, reason }: EnglishCaseDiagnostic) {
@@ -55,7 +80,10 @@ export function translateCases(items: Case[], pageScope: CaseClaimPageScope = 'c
       reportCaseOmission(diagnostic)
       return []
     }
-    const copy = ENGLISH_CASE_COPY[item.slug as keyof typeof ENGLISH_CASE_COPY]
+    const slug = item.slug
+    if (!slug) return []
+    const copy = ENGLISH_CASE_COPY[slug]
+    const description = candidateCaseDescription(item) ?? copy.description(pageScope)
     return [
       {
         ...item,
@@ -63,10 +91,10 @@ export function translateCases(items: Case[], pageScope: CaseClaimPageScope = 'c
         name: copy.name,
         full_name: copy.fullName,
         category: copy.category,
-        case_description: copy.description(pageScope),
+        case_description: description,
         stats: resolveEnglishCaseStats(copy.stats, pageScope),
         metrics: copy.metrics(pageScope),
-        details: copy.description(pageScope),
+        details: description,
         tags: [...copy.tags(pageScope)],
       },
     ]

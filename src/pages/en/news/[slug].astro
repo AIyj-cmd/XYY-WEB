@@ -9,6 +9,7 @@ import {
   getPublishedEnglishNews,
 } from '@/lib/directus'
 import { createBreadcrumbSchema } from '@/lib/seo'
+import { englishNewsSeoMetadata } from '@/lib/english-seo'
 import '@/styles/news.css'
 
 const slug = Astro.params.slug ?? ''
@@ -23,6 +24,7 @@ const unavailableCanonical = new URL(
 const related = article
   ? (await getPublishedEnglishNews(4, 1)).filter((item) => item.slug !== article.slug).slice(0, 3)
   : []
+const metadata = article ? englishNewsSeoMetadata(article) : undefined
 const page = article
   ? (() => {
       const path = `/en/news/${article.slug}`
@@ -60,8 +62,8 @@ const page = article
 {
   article && page ? (
     <EnglishLayout
-      title={article.title}
-      description={article.summary}
+      title={metadata!.title}
+      description={metadata!.description}
       canonical={`${BRAND.url}${page.path}`}
       ogImage={page.image}
       jsonLd={page.schemas}

@@ -25,6 +25,7 @@ import { translateReviewedService } from '@/i18n/service-sources'
 import { ENGLISH_SERVICE_SOURCES } from '@/i18n/service-source-catalog'
 import { englishPathFor, type SiteLocale } from '@/i18n/routes'
 import { getEnglishSiteSettings } from '@/i18n/site-settings'
+import { serviceSeoMetadata } from '@/lib/english-seo'
 interface Props extends ServicePageContent {
   variant: ServiceVariant
   slug: string
@@ -90,7 +91,9 @@ const english =
     : undefined
 const visibleContent = english?.content ?? displayContent
 const visibleFaqs = english?.faqs ?? publicFaqs
+const metadata = serviceSeoMetadata(locale, slug, visibleContent)
 const hasVisibleClassicContent = locale !== 'en' || Boolean(visibleContent.h1)
+const hideClassicFaqSchema = presentation === 'classic' && !hasVisibleClassicContent
 const uniqueClass = ['service-unique', `service-unique--${variant}`]
 const breadcrumbSchema = seo.createBreadcrumbSchema([
   { name: locale === 'en' ? 'Home' : '首页', path: locale === 'en' ? '/en' : '/' },
@@ -102,21 +105,19 @@ const breadcrumbSchema = seo.createBreadcrumbSchema([
 ])
 const serviceSchema = seo.createServiceSchema({
   name: visibleContent.h1,
-  description: visibleContent.description,
+  description: metadata.description,
   path: localizedPath,
   providerName:
     locale === 'en' ? 'Guangzhou XINYIYUAN Supply Chain Management Co., Ltd.' : undefined,
   countryName: locale === 'en' ? 'China' : undefined,
 })
-const faqSchema = seo.createFaqSchema(
-  presentation === 'classic' && !hasVisibleClassicContent ? [] : visibleFaqs
-)
+const faqSchema = seo.createFaqSchema(hideClassicFaqSchema ? [] : visibleFaqs)
 const heroMedia = getServiceHeroMedia(slug)
 ---
 
 <Layout
-  title={visibleContent.title}
-  description={visibleContent.description}
+  title={metadata.title}
+  description={metadata.description}
   canonical={seo.absoluteUrl(localizedPath)}
   jsonLd={[breadcrumbSchema, serviceSchema, faqSchema]}
   locale={locale}

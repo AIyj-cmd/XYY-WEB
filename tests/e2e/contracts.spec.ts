@@ -96,12 +96,14 @@ test('health endpoint fails closed when configured CMS is unreachable', async ({
   test.skip(testInfo.project.name !== 'chromium', 'Dependency contract only needs one request')
   const response = await request.get('/healthz')
   expect(response.status()).toBe(503)
+  expect(response.headers()['cache-control']).toBe('no-store')
   await expect(response.json()).resolves.toEqual({
     status: 'degraded',
     dependencies: { cmsContent: 'unreachable', contactStorage: 'unreachable' },
   })
   const version = await request.get('/version')
   expect(version.status()).toBe(503)
+  expect(version.headers()['cache-control']).toBe('no-store')
   await expect(version.json()).resolves.toEqual({
     status: 'unavailable',
     error: 'release_identity_unavailable',
@@ -115,7 +117,7 @@ test('health endpoint fails closed when configured CMS is unreachable', async ({
   expect(pageResponse.headers()['content-security-policy']).toContain("default-src 'self'")
   expect(pageResponse.headers()['x-robots-tag']).toBe('noindex, nofollow')
   expect(pageResponse.headers()['x-powered-by']).toBeUndefined()
-  expect(pageResponse.headers()['cache-control']).toBe('no-store')
+  expect(pageResponse.headers()['cache-control']).toBe('public, max-age=60, s-maxage=300')
 
   const imageResponse = await request.get('/images/services/warehouse-hanging.webp')
   expect(imageResponse.ok()).toBe(true)

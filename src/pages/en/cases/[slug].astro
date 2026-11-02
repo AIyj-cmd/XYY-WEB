@@ -31,7 +31,8 @@ const detail = {
 const casePath = `/en/cases/${detail.slug}`
 const localePair = caseLocalePair(detail.slug)
 const imageUrl = detail.image.startsWith('http') ? detail.image : `${BRAND.url}${detail.image}`
-const pageTitle = `${detail.fullName} apparel operations case`
+const pageTitle =
+  detail.slug === 'ur' ? 'UR apparel operations case' : `${detail.fullName} apparel operations case`
 const pageDescription = `${detail.fullName}: public apparel fulfilment and operations case summary from XINYIYUAN.`
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Home', path: '/en' },
