@@ -2,12 +2,15 @@
 
 更新时间：2026-11-02
 
-## 新闻展示优化 GitHub 与正式发布（2026-11-02，验证中）
+## 新闻展示优化 GitHub 与正式发布（2026-11-02）
 
-- `XYY-20261102-05`：用户已授权将 Task04 新闻展示优化推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，并部署既有 `56xyy.com / 8.138.148.179` 网站。使用隔离候选保护原九个联系表单改动及内容发布记录；当前尚未提交、推送或部署。
-- 发布审计发现开发工具链 glob/minimatch 漏洞，已最小更新 `package.json` / lock 的覆盖版本，全量与 production audit 均为零，production 锁节点零变化。首次失败日志保留；类型检查 OOM 来自候选根目录旧依赖备份污染，已完整移到项目外，默认堆复测通过，未调整规则或内存参数。
-- Luna 本轮完整发布流程中的 `verify` 阶段已通过：806 类型文件零错误/警告、166 文件1245单测、Lint/预算/资产/补丁/构建通过；474 项 E2E 正在运行，不能视为完整 `verify:release` 通过。精确 GitHub CI、制品及生产验收仍待后续门禁。
-- 合同 `docs/plans/xyy-20261102-05-news-release.md`，本轮原始证据 `output/release/xyy-20261102-05/`。发布范围不包括 CMS/数据库/Schema/权限或服务器配置变更。
+- `XYY-20261102-05`：DEPLOYED_ACCEPTED_WITH_RECORDED_QA_DEVIATION。应用 `ae1049d71d394e697040ee36ea4ddd2c6c14400b` 已推送 `AIyj-cmd/XYY-WEB/main`，正式站 `56xyy.com / 8.138.148.179` 已切换为 `20261102T090553Z-ae1049d`。Luna PASS_RELEASE / PASS_CALLERS_R2 / 生产只读 PASS，Nova 最终 APPROVED_PRODUCTION_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION，Sol 已验收。
+- 中英文详情页已去除自动重复封面，作者正文图片、列表封面及 OG/NewsArticle JSON-LD 图片保留。英文列表统一为单列，桌面左图右文、手机上图下文。改动为三个新闻组件、两个回归测试及门禁所需最小开发依赖修复；production 锁节点零变化，未混入九个既有联系表单改动。
+- 本轮完整 `npm run verify:release` 父 exit0：806 类型文件零错误/警告、166 文件1245单测、456 E2E通过/18既有条件跳过、formal6及最终构建通过，format exit0。[精确应用 CI41415029019](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41415029019) completed/success，含 Node22、完整发布、容量及桌面/手机 Lighthouse。初次审计失败、旧依赖备份导致的类型检查 OOM，以及预检缺少清除 PYTHONOPTIMIZE 的拒绝/修复证据均保留，未弱化门槛。
+- 生产构建来自1826个Git文件逐字节匹配的clean候选；制品390148502 bytes，SHA `84334468b739c73eeb8fe238bbc1cf1d74999804f7b4084d4dcdd838cf599e71`，1069应用文件清单一致。真实upload/stage/check/apply均exit0，独立production安装/审计/依赖检查、canary和切换通过，旧release `20261030T103840Z-c931a9f` 保留。
+- 公开8项GET通过版本/健康、两列表及四详情；正文图片src序列与SEO图片信息保持。独立Chromium在1440/390的中英列表各15封面解码、全部英文标题/纵排/横溢检查，以及四详情×两视口的autofigure0、正文0/20图解码通过。Sol/Nova目视三张实际内容截图；浏览器已关闭。615个CMS静态文件/包、web.env及CMS/通知/Nginx状态保持，仅网站重启。
+- 真实QA执行偏差必须保留：早期本地guard探索误用了Node侧fetch，绕过浏览器拦截。两份服务器access日志确认同9个POST `/api/local-smoke-write` 及4个probe GET，均404；不重复计算双日志，不把404当作业务或数据库零写入证明。原“无写请求”结论已撤回、旧探索不计验收；之后使用重新审阅的combined GET-only脚本完成独立生产复验。未查询数据库或删除日志/数据。
+- 应用推送时主目录HEAD/origin main一致、ahead/behind0/0，原九个联系文件与内容发布记录保持；收尾仅补录本任务六份文档，生产应用身份保持。主目录既有容量/联系测试行数限制未改，本次完整验证在隔离候选执行。合同 `docs/plans/xyy-20261102-05-news-release.md`，证据 `output/release/xyy-20261102-05/`。
 
 ## 文章封面与英文列表布局优化（2026-11-02，本地完成）
 

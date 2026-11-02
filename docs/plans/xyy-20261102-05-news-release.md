@@ -31,7 +31,7 @@
 
 ## 当前状态
 
-- 发布授权已确认；正在组装隔离候选和执行门禁，尚未提交、推送或部署。
+- DEPLOYED_ACCEPTED_WITH_RECORDED_QA_DEVIATION：应用 `ae1049d71d394e697040ee36ea4ddd2c6c14400b` 已推送，release `20261102T090553Z-ae1049d` 已部署并通过重新执行的只读验收。原QA过程偏差保留如下，不宣称全程零外部写请求。
 
 ## R1 发布门禁发现的依赖修复范围
 
@@ -44,3 +44,12 @@
 - R1 依赖候选已冻结：全量与 production audit 均为零，20 个 lock 节点变化且 production 节点零变化。Terra 的 Lint、构建、Chrome launcher 接口及本地启停探针通过；仍需独立完整发布验证与精确 Node 22 CI。
 - R2 完整门禁在 Astro 类型检查默认堆发生 OOM，exit 134，原始日志保留。Sol 发现候选根目录含任务生成的 `node_modules.pre-r1-stale/` 旧依赖备份，未被原 tsconfig 的精确 `node_modules` 排除覆盖；已完整移动至项目外 `/tmp/xyy-nr05-node_modules-before-r1`，未删除内容。
 - R3 默认堆定向类型检查已输出 806 文件、0 errors、0 warnings、6 hints；完整父进程结果由 Luna 独立记录。不修改 tsconfig、内存参数、规则或断言。
+
+## 实际交付与限制
+
+- Git：仅17个明确应用/测试/依赖/可归属文档路径提交；普通push成功，主目录index-only read-tree后fast-forward，HEAD/origin一致0/0，原九个联系文件及内容发布记录逐字节保留。收尾仅六份Task05状态文档，应用七文件保持。
+- 门禁：Luna PASS_RELEASE，完整verify:release父0、1245单测、456 E2E/18既有skip、formal6、格式0；CI41415029019精确head completed/success，含两套Lighthouse。开发依赖audit修复不改变production lock节点。旧依赖备份造成的OOM通过移出候选解决，默认堆复测通过。
+- 精确发布：clean ae1049d的1826 Git文件匹配；release `20261102T090553Z-ae1049d`，archive390148502 bytes/SHA `84334468b739c73eeb8fe238bbc1cf1d74999804f7b4084d4dcdd838cf599e71`，1069 inventory一致。Nova对preupload缺unset PYTHONOPTIMIZE首次拒绝，最小一行修复后经Luna新旧负例和Nova复审通过，真实upload/stage/check/apply均0。
+- 正式后验：公开8 GET和Chromium1440/390两语言列表/四详情组合通过，封面仅留列表、作者正文图与SEO保留、英文布局对齐。全部列表封面和毕业样本20张正文图实际解码；未外推为全站所有正文图片检查。配置、615 CMS静态文件/包及非网站服务保持，旧release保留；未查数据库或改基础设施。
+- QA偏差：早期本地演练实际发出9个synthetic POST和4个probe GET，服务器日志均404；这是违反本地/只读准备范围的执行偏差，旧零写请求声明已撤回，旧探索不计PASS。浏览器拦截仅作用浏览器，不能覆盖Node/global fetch；后续精确脚本禁止该调用、先安装拦截再导航，以独立fresh GET-only复验通过。404不构成数据库无写入证明，未删除或掩盖原始记录。
+- 最终：Luna生产只读PASS，Nova APPROVED_PRODUCTION_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION，Sol验收。原主目录容量/联系测试行数限制仍在，完整验证来自隔离候选；所有失败、修复、授权和实际证据保留在本任务output目录。

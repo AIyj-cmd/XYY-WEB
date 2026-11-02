@@ -3505,3 +3505,12 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 首次完整发布审计失败后，Terra 完成 glob/minimatch/Chrome launcher 定向覆盖，production 锁节点零变化，全量与 production audit 均零。R2 Astro 默认堆 OOM；Sol 将候选根目录任务生成的旧依赖备份完整移至项目外，R3 默认堆类型检查通过，未降低门槛或改内存参数。
 - Luna R3 发布流程的完整 `verify` 阶段实际通过：806 类型文件零错误/警告、166文件1245单测及最终构建；474项 E2E 继续运行，完整发布与 CI 结论尚未形成。八个机械任务绑定的发布工具经 Luna 本地独测和 Nova APPROVED_RELEASE_TOOLS_ONLY；该批准不覆盖依赖、Git 或真实部署调用。
 - 生产初始只读预检确认 `l4`、current `20261030T103840Z-c931a9f`、Node22.23.2/npm10.9.8、配置元数据、615 CMS 静态文件与服务身份。公开 GET 确认中英各15篇、抽样详情含自动封面；正文20图样本源序列留档待上线比较。当前未远程写入、提交或推送。
+
+- Nova APPROVED_GIT_ONLY 后，Sol 仅提交17个明确路径为 `ae1049d71d394e697040ee36ea4ddd2c6c14400b`，普通推送 `AIyj-cmd/XYY-WEB/main` 成功，精确 GitHub CI41415029019 已启动。候选 clean tree，冻结七个代码/依赖路径保持。主目录 fetch 后以 index-only `read-tree` 加 `merge --ff-only` 快进，同步前后所有工作文件逐字节保持；HEAD/origin main一致、ahead/behind0/0、index干净，原九个联系改动及Task01文档仍在本地。未部署。
+
+- Luna R3 完整发布父exit0（806类型文件零错误/警告、166文件1245单测、456 E2E/18既有skip、formal6和最终build），format0；精确应用CI41415029019 completed/success，包含Node22和两套Lighthouse。Sol从clean ae1049d候选生产构建，1826 Git文件逐项一致，manifest为 `20261102T090553Z-ae1049d`；制品390148502bytes/SHA84334468b739c73eeb8fe238bbc1cf1d74999804f7b4084d4dcdd838cf599e71，inventory1069。
+- Nova精确发布R1因preupload guard未清除PYTHONOPTIMIZE而拒绝；Terra仅新增unset一行，原版本/失败冻结保留。Luna在PYTHONOPTIMIZE=1下独立新旧对照证明新版断言生效、旧版被跳过，六shell语法/11文件绑定通过。Nova R2材料及精确CI批准后，Sol运行fresh guard并唯一执行upload/stage/check/apply，均exit0，APPLIED至新release，旧版本保留。
+- 生产后验1069文件与runtime receipt匹配，独立npm ci/audit/ls均0，Node22.23.2/npm10.9.8，canary已释放。615 CMS静态文件/包、web.env和Directus/通知/Nginx服务逐项不变，仅web PID由378665改为3448372。8个固定公网GET通过版本/健康、两列表和四详情，自动封面0、原正文图序列及SEO图片信息保持。
+- 必须披露本轮QA偏差：Luna本地guard探索误用run-code的Node/global fetch，浏览器route无法拦截；Sol发现并停止探索、要求撤回“未执行写请求”。服务器两个实际access日志对同9个POST `/api/local-smoke-write` 与4个probe GET均记404；未重复算双日志，未查询DB/删除日志或数据，不以404推断数据库无写入。该探索全部排除生产验收。
+- 后续Luna仅在fresh about:blank执行Nova冻结批准的combined GET-only QA脚本：1440/390中英列表均15封面实际解码、英文单列图文/全部标题/纵排/无横溢，四详情×两视口autofig0、body0/20且20图全解码，pageErrors空。24个统计/回放脚本GET被guard拦截，浏览器关闭；Sol/Nova目视三图。Nova最终APPROVED_PRODUCTION_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION，Sol验收，无需回退。
+- 收尾仅同步DEV_STATE、本合同、SOL及三份Task05角色日志；产品/测试/依赖七文件相对ae1049d零变化，提交前完整verify已在本次发布流程通过，不重复扩张测试。最终文档diff/格式检查和本地Git同步保护证据见本任务sol目录。生产身份保持ae1049d，不将文档收尾推送称作再次部署。
