@@ -2,6 +2,14 @@
 
 更新时间：2026-11-03
 
+## 原有未提交工作归档（2026-11-03）
+
+- `XYY-20261103-01`：LOCAL_ACCEPTED，Luna独立PASS、Nova APPROVED_LOCAL_COMMIT，Sol已验收；原有工作随本次授权的本地提交归档。范围为原15个已修改/新增文件及必要修正、回归和记录，共22个路径；本轮不推送或部署。
+- 联系表单保留每来源五次/十分钟的固定窗口，第六次返回429、Retry-After与JSON剩余秒数，拒绝不延长窗口。中英文显示倒计时及到期提示，失败保留输入、成功才清空、进行中防重复；补正缺失/非法header回退和HeadersInit三种形态，并强制JSON/no-store。Review发现旧倒计时覆盖再次提交的本地校验提示，已将停止计时移至校验前并补跨tick回归。
+- 最终完整 `npm run verify` R4父exit0：822类型文件零错误/警告、173文件1292单测、全量audit零告警、Lint/维护预算/资源/缓存补丁/构建通过。修正后受影响回归20/20、完整倒计时spec10/10，均含桌面与手机且父exit0。此前94/94联系回归对应计时修正前版本；前轮类型、行数和容量检查失败均保留，未降低220行或3GiB门槛。
+- 此前英文内容发布的6个文档差异纳入归档，历史正文保持，不重新执行CMS发布；本轮应用验证仅用本地loopback fixture，无生产CMS、数据库、配置或部署动作。完整验证在隔离worktree以原生容量监测完成；空间不足时完整迁移已完成Task07的临时证据并逐文件核对SHA，旧路径保留symlink，没有丢弃历史证据。
+- 本轮未推送GitHub或部署；上轮已验收生产应用为Task07的6f31680。本地提交身份与状态以 `output/commit/xyy-20261103-01/sol/final-git-state.json` 为准。合同 `docs/plans/xyy-20261103-01-pending-commit.md`，详细记录 `docs/task-logs/xyy-20261103-01-sol.md`。
+
 ## SEO 审计问题修复与正式发布（2026-11-03）
 
 - `XYY-20261102-07`：DEPLOYED_ACCEPTED。应用 `6f31680c81cd6d7fd1f1a26c00e2c97b3d749db0` 已推送 GitHub/main，唯一正式站 `56xyy.com / 8.138.148.179` 已运行 `20261102T121540Z-6f31680`。应用及六案例CMS、HSTS均完成，Luna独立PASS、Nova `APPROVED_COMPLETE_TASK07_PRODUCTION_ACCEPTANCE`，Sol已验收，无需回退。
@@ -29,6 +37,14 @@
 - 在 `/tmp/xyy-news-ui04` 的同 HEAD 加本任务五文件独立副本完成构建与验证，最终五文件哈希与主目录一致。新增展示/导航各 3/3、带导航前请求拦截的英文回归 9/9、正文图片 2/2、列表图片 1/1、相关单测 29/29 通过；类型检查 807 文件零错误/警告、6 个既有 hints（之后仅增加截图滚动动作），最终格式/Lint 与副本维护预算通过。1440/768/390/360 布局和长标题已验证，Sol/Nova 目视核对桌面/手机图证。
 - 主目录容量检查真实失败：可用 3,146,285,056 bytes 低于原 3 GiB 门槛；主目录维护预算还被既有 `tests/unit/contact.test.ts` 222 行超过 220 行阻挡。未修改这些规则或既有文件，验证副本两项均通过。未运行或宣称全量 `verify` / `verify:release` 通过。
 - QA 首次分类选择器歧义已修正；失败报告被后续运行覆盖，已如实记录缺少原始文件，未伪造保留证据。长标题截图初次未拍到内容，已滚动后复测补图；旧回归初次未统一拦截请求，已在仅验证副本加 guard 全部补验。没有修改真实 CMS、提交、推送或部署，线上应用保持原状；浏览器证据仅覆盖 Chromium loopback fixture。合同 `docs/plans/xyy-20261102-04-news-ui.md`，证据 `output/news-ui/xyy-20261102-04/`。
+
+## 中文文章英译与英文内容发布（2026-11-02）
+
+- `XYY-20261102-01`：PUBLISHED_ACCEPTED_WITH_RECORDED_QA_DEVIATION。用户明确授权连接现有服务器，将中文文章全文翻译并发布至英文文章管理，另明确确认保留历史原文数字。正式 Directus `english_news` 已创建并发布15篇，真实ID为2–16；包含处理中新增的3篇。英文入口 `https://56xyy.com/en/news?all=1`，逐篇清单 `output/content/xyy-20261102-01/sol/published-articles.md`。
+- 标题、摘要和正文均全文翻译，保留历史日期、slug、分类映射、封面和120张正文图片；原图内嵌文字未重新制作。源码快照中ID10/12各删除正文首图的并行编辑已同步。Sol/Luna独立回读确认中文15条全部16字段保持，英文15条8个发布字段精确匹配冻结候选。
+- Luna全文、最终绑定、发布器独立测试与真实只读预演通过；Nova精确批准后Sol仅执行一次apply，15/15 created_and_readback_verified、无失败/不确定结果/重试。15个英文详情HTTP200及canonical/hreflang通过，1440/390列表和ID5/ID13抽样通过；15列表封面及抽样文章图片实际解码，未冒称120正文图全部浏览器解码。Nova最终APPROVED_FINAL_PRODUCTION_CONTENT_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION，Sol已验收。
+- 真实QA偏差：首轮浏览器在拦截安装前观察到1次站点统计POST至 `https://8.138.148.179/api/send`；没有删除统计数据。后续干净上下文预先拦截并完成GET-only复验，浏览器已关闭。页脚二维码未解码属于本轮文章验收范围外限制，未据此修改网站。
+- 本轮应用版本保持，原9个应用/测试脏文件及原Terra日志前缀均保留；仅追加状态/角色/合同记录和ignored译稿、发布工具及证据。未提交、推送、部署或修改数据库、Schema、权限及服务器配置。证据目录 `output/content/xyy-20261102-01/`，合同 `docs/plans/xyy-20261102-01-english-article-publication.md`。
 
 ## SEO 整改 GitHub 同步与正式发布（2026-10-30）
 

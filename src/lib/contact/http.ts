@@ -1,12 +1,17 @@
 export const MAX_CONTACT_BODY_BYTES = 8 * 1024
 
-export function contactJson(data: Record<string, unknown>, status = 200) {
+export function contactJson(
+  data: Record<string, unknown>,
+  status = 200,
+  headers: HeadersInit = {}
+) {
+  const responseHeaders = new Headers(headers)
+  responseHeaders.set('Content-Type', 'application/json; charset=utf-8')
+  responseHeaders.set('Cache-Control', 'no-store')
+
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-    },
+    headers: responseHeaders,
   })
 }
 

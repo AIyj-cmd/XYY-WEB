@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { englishContactFailure } from '@/lib/contact/client-copy'
+import { contactRateLimitMessage, englishContactFailure } from '@/lib/contact/client-copy'
 
 describe('English contact client copy', () => {
   it('uses stable mapped messages for known API error codes', () => {
@@ -21,5 +21,12 @@ describe('English contact client copy', () => {
       expect(englishContactFailure(code)).toBe(expected)
       expect(typeof englishContactFailure(code)).toBe('string')
     }
+  })
+})
+
+describe('contact rate limit copy', () => {
+  it('renders a rounded, positive wait in both locales', () => {
+    expect(contactRateLimitMessage('en', 3.1)).toBe('Too many submissions. Please try again in 4s.')
+    expect(contactRateLimitMessage('zh-CN', 0)).toBe('提交过于频繁，请在 1 秒后重试。')
   })
 })

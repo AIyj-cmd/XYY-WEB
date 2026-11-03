@@ -3489,6 +3489,19 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Luna生产只读PASS：4路由×1440/390均200、图片decode成功、无pageerror/横溢，实际选中移动WebP；About每视口首屏仅3个图片请求。浏览器阻断统计/回放、跨源和非GET/HEAD，正常关闭，未登录、提交或写CMS。Sol视读桌面/手机截图并核对完整后验，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收 DEPLOYED_ACCEPTED。限制为Chromium两视口、About生产仅首屏验证、既有Lighthouse warning，不将编码体积下降当作生产LCP承诺。
 - 收尾仅更新本任务六份状态/角色记录。提交前的 `npm run verify` 已在本轮完整 `verify:release` 中实际通过；产品和测试此后零差异，仅对文档运行格式与 diff 检查，不重复扩张测试。最终 Git 同步及原10个脏文件保护证据见本任务 `sol/final-git-sync.json`。
 
+### XYY-20261102-01 — 中文文章全文英译与英文 CMS 发布
+
+- 用户明确授权连接现有服务器，将中文文章翻译英文并在英文文章管理发布；唯一目标为 `8.138.148.179` / `56xyy.com` 的 Directus `english_news`。风险 HIGH，合同 `docs/plans/xyy-20261102-01-english-article-publication.md`。起始 HEAD `5ea78eb1b5fbd2f6067f9ed78cd8d5b8762a0dc3`，原 9 个应用/测试脏文件哈希保持，Terra 原脏日志只追加。
+- 真实 SSH 核对 `l4`，复用固定目标/主机密钥校验包装器；通过 loopback CMS API 读取。最初 12 篇中文均 published、英文 0；处理中新增 3 篇，ID10/12 各移除正文首图，已按最新 15 篇全字段快照纳入，同步图序。原始失败的 full/legacy 导出保留为失败，不作为有效数据证据。
+- 用户明确选择按历史原文忠实翻译并发布，保留未在当前 claims 收录或已更新的原文数字。初稿概述/图片集中与后续段落缺漏均未获发布，已完整返工；项目名统一 Morning Star Management Trainee Programme，机构名称按官方英文站核实。最终15篇标题/摘要/正文逐段校对，120张正文图及图文位置保持，新增20问全部保留。
+- Luna A/B/C 内容均 PASS_LOCAL，最终manifest精确绑定15篇冻结译稿/源九字段/四类映射；Sol清洗器检查15篇正文有效、120图保留。源SHA `97808f1898e73531d2157a7f945c810da5d3d1fe36d0a068166144b4fa0150cc`，manifest文件SHA `2549be11d988ccb512388eb8f7021cdd5e4a7597dcc1145a88b9fc0d049dbae6`。
+- 发布器R1存在env未导出、远端临时文件清理和中途回执丢失，Sol/Luna均判失败；R2改为env显式导出、stdin执行无远端程序落盘、逐条回执持久化。Luna9/9及独立边界验证通过，真实只读dry-run15/15 would_create、write_performed:false，未POST。工具SHA `ff656015be048e900cb37f260942e983934d0172391b5619181c77a2b58fc3d0`，证据 `output/content/xyy-20261102-01/`。此记录时尚未执行发布，待Nova精确Review与Sol执行、生产回读验收。
+
+- Nova精确批准后，Sol按冻结hash与不存在的回执路径执行唯一一次apply，父exit0、stderr为空，15/15 created_and_readback_verified，实际英文ID2–16，无uncertain/失败/自动重试。Sol与Luna分别重新GET全字段，中文15×16字段全部保持，英文15×8字段精确等manifest，两个after快照字节一致；应用/version字节保持。发布清单在 sol/published-articles.md。
+- Luna生产验收PASS：15详情HTTP200/英文标题正文/canonical/hreflang；1440/390列表15卡片封面滚动解码、ID5长文26图与ID13封面/20问及20条标准通过，无横溢。Sol亲看桌面lazy-loaded列表与两篇手机header/正文截图；手机列表header截图只证明hero/header，卡片结论来自程序化滚动检查，不误用图证。未外推为120张正文图全量浏览器解码，页脚二维码未解码单独列为范围外限制。
+- 必须保留本次QA真实偏差：Luna首轮探索在预安装拦截前观察到1次POST https://8.138.148.179/api/send；这是QA边界偏差，不是全程零外部写入。后续全新上下文先拦截再复验仅GET，浏览器关闭，没有清理或修改统计数据。Nova最终APPROVED_FINAL_PRODUCTION_CONTENT_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION，Sol验收15篇内容发布完成。
+- 收尾仅更新DEV_STATE、本合同和角色日志；原9个应用/测试脏文件哈希及Terra原日志前缀全部保持。无提交/推送/网站部署，因此不运行与内容操作无关的npm全量验证；本次文档增量和格式检查单独完成，真实工具/内容/CMS/浏览器证据如上，不借用历史测试宣称通过。
+
 ### XYY-20261102-04 — 文章封面与英文列表布局优化
 
 - 用户明确要求落实此前两项诊断结论；风险 MEDIUM，合同限定三个展示组件与必要回归测试，不含 CMS 数据、提交、推送或部署。基线 HEAD `5ea78eb1b5fbd2f6067f9ed78cd8d5b8762a0dc3`，原九个应用/测试脏文件已按初始 SHA 保护；角色日志仅追加本任务内容。
@@ -3522,3 +3535,10 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - CMS六description唯一一次apply成功，Luna独立回读确认四段407–461汉字、其他业务字段保持，仅date_updated变化。HSTS首轮缺父目录而在配置写前失败，最小父目录工具经独测/Review后执行，原HSTS工具再执行成功；备份、配置差异仅两header、nginx-t/reload和双域180天实际响应头全部通过。未改其他CMS业务字段、DB、DNS、证书、既有权限或其他配置。
 - 最终公开104GET/HEAD、92页面、39英文meta/social/H1、六中六英新正文及缓存/HSTS通过；Browser R5 new-CMS 24案例检查加2样本通过、24PNG、无pageerror/WS/非读取请求，52个跨域统计脚本GET被阻断，session关闭。Sol目视四张代表图；Nova最终 `APPROVED_COMPLETE_TASK07_PRODUCTION_ACCEPTANCE`，Sol验收 `DEPLOYED_ACCEPTED`，无需回退；不能把检查通过当作排名/CWV保证。
 - 详尽实施、真实失败/中断、构建遥测与首轮mock/测试形状偏差均在 `docs/task-logs/xyy-20261102-07-sol.md`，证据 `output/release/xyy-20261102-07/`。收尾仅提交Task07文档，复用本轮相同应用代码已通过的verify，另查文档diff/格式；原主目录工作保留。最终本地/远程Git状态见 `sol/final-git-sync.json`，文档提交不改变线上应用身份。
+
+### XYY-20261103-01 — 原有未提交工作本地提交
+
+- 用户明确要求提交此前保留的15个已修改/新增文件。本轮基线494864e，仅本地Git；原件/完整diff/SHA冻结后，复用已结束Task07的clean隔离worktree验证。9个联系实现/测试文件与6个历史发布文档纳入范围，加必要回归与任务记录共22路径，没有扩展到统计脚本、生产CMS、配置或部署。
+- Terra补正header缺失/非法回退、HeadersInit兼容及强制JSON/no-store，保持原220行预算和固定窗口意图。Luna首次24定向单测、94联系桌面/手机回归及完整verify R3通过；Nova随后复现旧timer覆盖无效邮箱校验，要求最小返工，将停止计时移至校验前。
+- 修正后Luna受影响回归20/20、完整倒计时spec10/10均父exit0；完整verify R4父exit0，822类型文件零错误/警告、173文件1292单测、audit0及最终构建通过。11个源码/测试SHA冻结无漂移。类型/行数/容量失败记录保留；完整迁移已完成任务的临时证据恢复空间，没有降低门槛或删除证据。Nova增量复核关闭唯一MEDIUM，最终APPROVED_LOCAL_COMMIT，Sol已验收。提交身份与工作区结果记入final-git-state.json。
+- 历史6文档作为已完成工作的记录归档，不作本轮生产执行证据。详细证据、授权边界、原始保护及最终Git状态见 `docs/task-logs/xyy-20261103-01-sol.md`、`output/commit/xyy-20261103-01/`。本次未推送或部署。

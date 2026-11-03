@@ -62,7 +62,10 @@ export function getContactRequesterId(requesterIp?: string) {
   return requesterIp || 'unknown'
 }
 
-export function isContactRateLimited(key: string, now = Date.now()) {
+export type ContactRateLimitResult =
+  { limited: false } | { limited: true; retryAfterSeconds: number }
+
+export function getContactRateLimit(key: string, now = Date.now()): ContactRateLimitResult {
   discardExpiredBuckets(now)
 
   const bucket = buckets.get(key)
@@ -72,11 +75,19 @@ export function isContactRateLimited(key: string, now = Date.now()) {
     const resetAt = now + WINDOW_MS
     buckets.set(key, { count: 1, resetAt })
     pushExpiry({ key, resetAt })
-    return false
+    return { limited: false }
   }
 
   bucket.count += 1
-  return bucket.count > MAX_REQUESTS
+  if (bucket.count <= MAX_REQUESTS) return { limited: false }
+  return {
+    limited: true,
+    retryAfterSeconds: Math.max(1, Math.ceil((bucket.resetAt - now) / 1_000)),
+  }
+}
+
+export function isContactRateLimited(key: string, now = Date.now()) {
+  return getContactRateLimit(key, now).limited
 }
 
 export function resetContactRateLimitForTests() {

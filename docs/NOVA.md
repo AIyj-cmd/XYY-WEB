@@ -4993,6 +4993,25 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Remaining Risks**：验证限本地 loopback/fixture；CMS 摘要仍只是待发布改稿，Bing 仍只是接入方案，未添加站点、提交 URL 或保证索引；未验证生产 CMS、生产路由、真实搜索平台、部署或排名效果。白皮书相关性属于人工审核事实，未来新增期次仍需逐条审阅，不能仅靠结构测试判定语义。
 - **Handoff**：返回 Sol 做最终本地验收与有界合回；本结论不等同提交、推送、部署、CMS/数据库写入或 Bing 接入授权。若 70 个冻结实现路径任一哈希变化，或相关映射重新引入非主题链接，应重新进入对应 Luna/Nova 闸门。
 
+### XYY-20261102-01 — 15 篇英文文章发布前 Review
+
+- **Task ID / Review Scope**：HIGH，只读审查 15 篇冻结译稿/源快照/manifest、Directus 字段契约、create-only publisher、固定 SSH wrapper、Luna 全文/绑定/工具证据及真实远端 dry-run；未执行 apply/POST、部署、数据库、Schema、权限或其他远端写入。批准对象为 source `97808f1…150cc`、manifest file `2549be1…dbae6` / internal `f499375…cd04`、publisher `ff65601…fc3d0`、tests `c949dad…f1aa`、wrapper `3df8a4e…5b22e` mode0600。
+- **Architecture / Security**：PASS。工具只读 `news`、查询并 create `english_news`，无 PATCH/DELETE/update/legacy/Schema/权限/DB/部署路径；每篇先核对中文九字段，再检查同 slug 目标，空目标才 POST，existing exact 只 skip，冲突/多目标停止。POST 不确定只做一次只读回查，绝不重试；成功 POST 仍字段级回读。host/hostname/wrapper/StrictHostKeyChecking 固定，凭据仅来自远端进程环境，不进入 argv、payload、stdout 或 receipt；远端代码走 stdin，无远端临时程序。
+- **Maintainability / Contract Risks**：PASS。R1 env export、临时残留、增量 receipt 三缺陷均已关闭。Nova 独立复算 15 source/15 candidate/15 unique slug，源九字段和 A/B/C title-summary-content 全部精确绑定；15 篇文本节点与 tag 序列一致，120 图的 UUID/尺寸/query/顺序一致，2 个链接 href 保持，无残留汉字，标题最长186字符。历史数字按用户明确选择保留；战略第一名仍为目标语气，机构英文名统一，ID10/12 首图删除与最新源一致。
+- **Test Coverage Review**：PASS_PREPUBLICATION。Luna 全文逐段 A/B/C、manifest binding、publisher R2 均 PASS；真实无apply dry-run 15/15 `would_create`、`write_performed:false`。Nova 重跑 py_compile 和 9/9 publisher tests，并独立解析全15篇，零 binding/structure failure。本阶段无应用代码/部署，不跑无关 full verify；真实发布后仍须 CMS 精确回读和英文列表/详情双端验收。
+- **Result**：**APPROVED_FOR_EXACT_SINGLE_PUBLICATION_APPLY**。Sol 只可用上述冻结字节执行一次，必须带 `--apply --confirm-host 8.138.148.179 --run-authorized-by Sol`，receipt 写入当前不存在的 Sol-owned `output/content/xyy-20261102-01/sol/publication-apply-receipt.json`。任一 SHA/mode 漂移即失效；任何非零、漂移、冲突或 uncertain POST 立即停止，禁止自动重跑，先保存 receipt 并只读回查。
+- **Remaining Risks / Handoff**：真实 POST、最终 CMS ID/字段、公开路由和图片尚未知；15篇非跨记录事务，中途失败可形成有回执的部分完成；进程/存储异常仍可能令最后回执不完整，此时也不得盲重试。历史数字口径仅限本次用户确认的翻译，不扩展为新承诺。发布后交 Luna 做15条CMS回读、中文不变、桌面/移动网页与图片验收，再回 Nova 最终Review。完整报告 `output/content/xyy-20261102-01/nova/prepublication-review.{md,json}`。
+
+#### XYY-20261102-01 — 发布后最终 Review
+
+- **Review Scope / Architecture**：复核唯一一次精确 apply、receipt、发布前后全字段 CMS、公开 15 路由、双端图片/布局、网络边界与并行保护。父 exit0、stderr0；15/15 均 `created_and_readback_verified` / write=true，真实英文 ID2–16，无 skip/retry/uncertain/conflict/update/delete。receipt SHA `114361b…1916`。source/manifest/publisher/tests/wrapper SHA 不变。
+- **CMS/API Contract**：PASS。Nova 独立比较 before/after：中文15条×16字段逐值相等；英文15条×8发布字段精确等 manifest，legacy均null。Sol after 与 Luna 独立GET回读字节相同，SHA `391dca4…9359`。列表200含15唯一链接，15详情均200、英文H1/正文、lang、canonical、三路hreflang通过；`/version`前后SHA相同，未部署。
+- **Security**：PASS WITH RECORDED QA EXECUTION DEVIATION。凭据未进入stdout/receipt/postcheck。Luna首轮浏览器在安装拦截前实际发出1次analytics POST至`https://8.138.148.179/api/send`；这是本次QA真实越界写偏差，不称全程零外部写，不清理或改统计数据。它不是CMS写；随后新clean context在导航前拦截，观测仅GET/mock204，无CMS写或其他写方法。
+- **Maintainability / Scope**：应用代码、schema、权限、数据库、部署和中文集合未改；9个原应用/测试脏文件及TERRA原前缀保持。只完成获批的15条`english_news` create，未顺手重构、覆盖人工英文或触及排除项。
+- **Test Coverage Review**：PASS_FINAL_CONTENT_ACCEPTANCE。Luna最终报告SHA `edc2d28…d77fa`；1440/390程序化验证15卡/15封面、无横溢；ID5两端26图，ID13两端20问/20判断标准与cover通过。Nova目视桌面完整列表和ID5/ID13手机header/body无明显裁切。手机列表截图只证明hero/header，15卡片解码依赖程序化滚动检查，未扩大图证。动态图片范围是15封面+ID5/13抽样，不冒称120正文图全量。
+- **Result**：**APPROVED_FINAL_PRODUCTION_CONTENT_ACCEPTANCE_WITH_RECORDED_QA_DEVIATION**。15篇英文已精确发布并公开可访问，中文和应用版本保持，无未解决产品/契约阻断；此结论不合理化analytics POST，也不批准后续CMS写入、部署、重试、清理或统计操作。
+- **Remaining Risks / Handoff**：analytics payload/统计侧影响未知且未清理；页脚WeChat QR未解码属范围外；浏览器限Chromium1440/390。返回Sol收尾，最终交付须披露QA POST与图片覆盖边界。完整报告 `output/content/xyy-20261102-01/nova/final-production-review.{md,json}`。
+
 ### XYY-20261102-04 — 文章封面与英文列表布局优化 R1 Review
 
 - **Task ID / Review Scope**：MEDIUM。只读审阅三个实现组件、两个新增 Playwright spec、路由 OG/JSON-LD、Luna 验证记录、五文件候选哈希、隔离验证副本和桌面/手机截图；未改实现/测试，未访问真实 CMS、远程、数据库或部署。

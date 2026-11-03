@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { isContactRateLimited, resetContactRateLimitForTests } from '@/lib/contact/rate-limit'
+import {
+  getContactRateLimit,
+  isContactRateLimited,
+  resetContactRateLimitForTests,
+} from '@/lib/contact/rate-limit'
 
 describe('contact rate limit capacity', () => {
   beforeEach(() => {
@@ -29,5 +33,17 @@ describe('contact rate limit capacity', () => {
 
     expect(isContactRateLimited('new-999', now + 1)).toBe(false)
     expect(isContactRateLimited('oldest', now + 1)).toBe(false)
+  })
+
+  it('returns the fixed-window wait without extending it for rejected requests', () => {
+    const now = 1_000
+    for (let index = 0; index < 5; index += 1) getContactRateLimit('stable', now)
+
+    expect(getContactRateLimit('stable', now)).toEqual({ limited: true, retryAfterSeconds: 600 })
+    expect(getContactRateLimit('stable', now + 1_001)).toEqual({
+      limited: true,
+      retryAfterSeconds: 599,
+    })
+    expect(getContactRateLimit('stable', now + 600_000)).toEqual({ limited: false })
   })
 })

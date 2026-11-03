@@ -19,6 +19,12 @@ export function englishContactFailure(code: unknown) {
   return message
 }
 
+export function contactRateLimitMessage(locale: 'en' | 'zh-CN', seconds: number) {
+  const safeSeconds = Math.max(1, Math.ceil(seconds))
+  if (locale === 'en') return `Too many submissions. Please try again in ${safeSeconds}s.`
+  return `提交过于频繁，请在 ${safeSeconds} 秒后重试。`
+}
+
 export const englishContactClientValidation = {
   missingEmail: 'Please enter your email address.',
   invalidEmail: 'Please enter a valid email address.',

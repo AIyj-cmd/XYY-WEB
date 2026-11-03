@@ -48,6 +48,15 @@ Full-stack Implementation Engineer。
 
 ## Work Log
 
+### XYY-20261028-04 — 第一批应用层安全加固
+
+Status: CODE DONE（联系表单部分，待 Luna 独立验证；统计脚本固定版本等待 Sol 提供已审核的现网脚本字节）。
+
+- 联系限流保持同一来源五次/十分钟的固定窗口。第六次及之后的 `429` 现在返回 `Retry-After` 秒数和 JSON `retryAfterSeconds`，仍为 `Cache-Control: no-store`；拒绝请求不会延长窗口。客户端中英文读取该值并显示秒级倒计时，到期明确允许再次提交；仅成功后清空表单，限流和所有失败均保留原输入，提交进行时继续防重复。
+- 已补定向单测，覆盖固定窗口剩余秒数不因重复拒绝延长、429 响应头与结构化秒数以及中英文倒计时文案。实现侧 Prettier 和 4 个相关 Vitest 文件 24 项通过。英文端到端 fixture 也改为真实 `Retry-After`/结构化秒数契约，但尚未由 Terra 运行浏览器套件。
+- 未写生产、Git、CMS/数据库、权限、Nginx 或环境配置。统计脚本不能在未取得当前 `script.js`/`recorder.js` 的真实审核字节和采集协议前安全地改为同源/SRI，已交 Sol 获取并决定后续实现；不得猜测脚本或上报协议。
+- Luna 请独立验证：第六次同来源请求的 `429` 同时具备准确 `Retry-After`、结构化秒数和 `no-store`；临近到期的秒数向上取整，拒绝不延长固定窗口；中英页面在倒计时、到期提示和重复点击时保留全部字段且无请求绕过。另确认现网脚本证据到位后才验收统计迁移。
+
 ### XYY-20261027-02 — 英文关于页品牌识别与站内链接
 
 Status: CODE DONE（待 Luna 独立验证与 Nova Review）。
@@ -2958,7 +2967,6 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 自测最终 10 个目标测试文件共 76 项通过，覆盖 dry-run、确认参数、旧数据不排队、幂等读回、并发保存配置保护、类型冲突、读回失败与 setup 全局写前阻断。全部为纯 mock；目标 ESLint、Prettier 和 `git diff --check` 通过。首次旧集合枚举断言失败已保留在会话证据并同步修正；没有执行真实 CMS/数据库/权限写入、通知、部署或提交。完整 typecheck/verify 与独立 Luna/Nova 验收由 Sol 后续统一执行，本交接不代表生产生效。
 - 交接前按 Sol 指出的类型/预算问题，将新 schema 测试的联合类型字段访问改为结构断言，删去既有 setup 测试一个空行；受影响 3 文件 18 项复测通过。随后实际完整 typecheck 检查 788 文件，仍有 4 个错误，均在并行实现的 notification worker/control 测试注入签名，已报 Sol；本分工路径无类型错误，不能宣称全项目类型通过。
 
-
 ### XYY-20261026-02 — 存储、通知与集成交接补录
 
 - 表单存储切至私有Directus create-only身份，完整字段及pending一次写入；health、CI/本地隔离/生产模板按同契约同步，无xiansuo运行调用。通知独立worker以专用只读/状态更新身份读取私有配置，严格限定企业微信Webhook，失败/未知/恢复/人工补发及UTF8消息边界完成。
@@ -2996,7 +3004,6 @@ Health triage: 只读确认 health、权限契约、运行配置、相关客户�
 - 正式 CSP 在原有精确来源上仅增加 `https://8.138.148.179/recorder.js`、`https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder`、`https://8.138.148.179/api/record`；不增加脚本 unsafe-inline/eval 或主机通配。非正式 CSP 保持 self。recorder 源码自带配置读取、document complete 和 session cache 等待（100ms 轮询、约5秒），本次未重复实现轮询。
 - 目标 Vitest 2/2、ESLint、Prettier、diff check 通过。Astro 编译器确认一个 processed loader；以编译器提取代码、esbuild 生产替换和 DOM stub 验证8种情形及重复执行：正式两域各只加载一次；localhost、127.0.0.1、相似非目标域、非production、缺tracker、已有recorder均不新增加载，src/ID/defer一致。此为无网络源码执行验证，未冒充真实浏览器或完整构建测试。
 - 实际构建外链产物、浏览器 CSP、模拟配置与回放/热力图请求仍由 Luna R4 独立验证。后台开关、Nginx及发布归 Sol，本轮未修改后台或生产、没有真实录制请求。
-
 
 ### XYY-20261027-01 — 公开 CMS 图片 robots 放行
 
@@ -3104,6 +3111,28 @@ R4（Luna E2E 首屏发现）：跨境页保持 `content.h1` 仅作 kicker；新
 R5（Luna 移动端截图发现）：退货 Hero 不再依逗号/句号拆分 H1；中文固定分为“服装退货质检”与“与二次上架服务”，英文固定分为“Apparel returns inspection”与“ and re-listing”，DOM 文本保持连续且唯一 H1。取消标题 span 的 nowrap，允许所有宽度自然断行并在 640px 以下按两段堆叠，防止 390/360 右侧裁切。仅改退货 Hero、调用页及其 CSS，未修改 Luna E2E；Prettier、定向 ESLint、`git diff --check` 通过。
 
 R6（Nova R5 REJECTED 返工）：鞋服页英文“Pickup arrangement”直接输出合同限定的完整 `shippingSla` claim，删除将揽收误表述为 `Dispatch follows` 的拼接；单测断言最终可见副文案没有 `dispatch follows` 或 `cut-off`。白皮书关联逐段按实际正文复审，不再凑满三条：删除第 1 期会议室“人机复位管理”、第 2 期人效系统、第 6 期薪资系统，以及产地仓地域、佛山办事处、双十一誓师、通用产品总览的行业分析与入库质检→后整修复等无明确服务事实支撑的关联；保留直接对应仓配、质检、寄件、跨境、直播或实际合作主题的链接。新增独立白皮书主题单测，以逐期 `section title → href` 审核映射验证真实 section、去重和已实现目标，不要求每期固定数量。验证：Prettier、定向 ESLint、`vitest` 3 files/18 tests、`npm run check:maintainability`（968 files）和 `git diff --check` 均通过。未执行 CMS、Bing、部署、推送或提交；待 Luna R6 复测与 Nova 再审。
+
+### XYY-20261102-01 — 英文新闻翻译及发布候选（Terra 阶段）
+
+Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未写 CMS）。
+
+- 通过 Sol 指定、SHA-256 已核对的既有私有 SSH 包装器，仅连接 `yanjiang@8.138.148.179`，在主机 `l4` 内通过 `/data/xyy/config/web.env` 的 `127.0.0.1:8055` Directus API 完成只读导出。凭据仅在远端进程内使用，未输出；未连接旧 IP/历史域，未执行数据库、权限、Schema 或 CMS 写入。
+- 保存去密源快照 `output/content/xyy-20261102-01/terra/directus-source-snapshot.json`（SHA-256 `9bb44c09580415108f020797ab77823878e5cc2ea81e2ad058c6ce762277b85b`）及 schema 快照（SHA-256 `d18263fc3ba1f01cb94a50cf44bf35035d141ec973ac5664da67e3df173e791e`）：`news` 12/12 均为已发布，`english_news` 为 0；英文集合实际字段已回读。遗留英文列因只读策略返回 403，未尝试改权或回退掩盖。
+- 已完成 ID1–6 原 HTML 骨架的英文译稿，保留 slug、发布日期、外链与图片 UUID 的位置和顺序。`node output/content/xyy-20261102-01/terra/validate-part-a.mjs` 实测通过：图序/计数分别 5、5、5、17、25、6，且无 CJK 残留。ID5 的历史数字、AQL、人员与跨境表述依用户确认按原文忠实保留。
+- 早期压缩式概述生成器明确改名/标记为 `UNAPPROVED-summary-draft.json`，不得作为发布候选。待 Part B 译稿独立冻结后，才可合并 12 篇最终 manifest、生成默认 dry-run 的逐篇 create/readback 工具并交 Luna/Nova；本记录不表示可发布或已发布。
+
+#### XYY-20261102-01 R1 — 全文翻译修复与 Part A/B 冻结
+
+- 接续 Sol 明确授权，ID1–6 已固化为 `translation-part-a/translations.json`；ID3、ID4、ID5 恢复为逐文本节点全文，节点数为 11、8、39，图片数为 5、17、25。A1–6 的总节点数为 21/4/11/8/39/16，图数为 5/5/5/17/25/6；标签序列、图序均与源一致。品牌统一为 `XINYIYUAN`，启明星统一 `Morning Star Management Trainee Programme`/`management trainees`。
+- ID7–12 的 Part B 已根据 Sol 提供的真实 CMS 漂移删除 ID10、ID12 已移除的正文首图，封面字段未改；B 图数现为 2/9/11/9/20/6（57）。`广检集团` 统一为 `Guangzhou Inspection Testing and Certification Group`，依据 Sol 已核对的官方英文页 `https://www.gttctech.com/en/about` 页脚链接。旧 B 冻结哈希已失效；当前 B 候选 SHA-256 为 `5df772613c9b24b74a107ea9678f715a724968cccbf838bb55b3b3014ff5cafe`。
+- A 候选 SHA-256 为 `7f7188d53aed73da9a1547e2079da83b9e7aaa959f8d6eb9249a84e240af12a7`；A 映射 SHA-256 为 `1366617fd0ab2cb1bb2a28abbf7a20ba8dd4df7aaafd3de231153c42417bab0b`。本地 JSON、定向节点/图序检查、`validate-part-a.mjs` 和 scoped `git diff --check` 均通过。未写 CMS、数据库、远程、生产或业务源码；待 Luna/Nova 独立审阅，ID13–15 和最终 15 篇 manifest 由独立职责继续处理。
+
+#### XYY-20261102-01 R2 — 15 篇最终发布候选合并
+
+- 基于 Sol 的最新只读 `cms-all-fields-before.json` 生成 `terra/source-snapshot-15.json`，只保留每篇九个发布器核对字段；其中 15 篇 `news` 均为 published，`english_news` 为 0。源快照 SHA-256 为 `97808f1898e73531d2157a7f945c810da5d3d1fe36d0a068166144b4fa0150cc`。
+- 已生成独立于旧 `UNAPPROVED` 摘要稿的 `terra/final-english-news-manifest.json`：15 条候选均精确采用 A/B/C 冻结的 title、summary、content；slug、历史发布日期和 cover 原样保留；没有 `legacy_news_id`。完整类别映射为 行业资讯→`industry-news`、物流干货→`logistics-guides`、政策解读→`policy-updates`、新亦源动态→`xinyiyuan-news`。manifest 文件 SHA-256 为 `2549be11d988ccb512388eb8f7021cdd5e4a7597dcc1145a88b9fc0d049dbae6`，内部 SHA-256 为 `f49937547d0ce54077c009c0e5c23ab07da8716773b0290137355a1f588dcd04`。
+- 本地发布器 `validate_inputs` 以精确两份文件 SHA 通过；15 条一一映射、目标字段、日期/cover/slug、类别和冻结译稿字面量均复核通过。源/目标图序逐篇一致，合计 120 图（A63、B57、C0）；发布器 `py_compile` 与 scoped `git diff --check` 通过。发布候选的 `APPROVED_FOR_PUBLICATION` 只是发布器契约标签，未替代 Luna/Nova 审批、Sol 决策或用户外部写授权。
+- 已在 `final-english-news-manifest-README.md` 写明冻结哈希和仅供 Sol 在所有闸门/授权完成后的 dry-run 命令。本阶段未 SSH、未请求 Directus、未写 CMS/数据库、未改 publisher、未发布或部署。
 
 ### XYY-20261102-04 — 文章封面与英文列表布局优化（Terra）
 

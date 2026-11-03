@@ -11,7 +11,6 @@ const chineseLead = {
   message: '想了解仓配一体方案',
   privacyConsent: 'on',
 }
-
 function request(body: Record<string, unknown>, headers: Record<string, string> = {}) {
   const payload = JSON.stringify(body)
   return new Request('https://56xyy.com/api/contact', {
@@ -35,7 +34,6 @@ function requestWithoutContentLength(
     body: JSON.stringify(body),
   })
 }
-
 describe('contact API', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
@@ -175,6 +173,11 @@ describe('contact API', () => {
     }
 
     expect(lastResponse.status).toBe(429)
+    expect(lastResponse.headers.get('retry-after')).toBe('600')
+    await expect(lastResponse.json()).resolves.toMatchObject({
+      code: 'rate_limited',
+      retryAfterSeconds: 600,
+    })
   })
 
   it('rejects oversized bodies even when Content-Length is absent', async () => {
@@ -211,5 +214,6 @@ describe('contact API', () => {
     }
 
     expect(lastResponse.status).toBe(429)
+    expect(lastResponse.headers.get('retry-after')).toBe('600')
   })
 })

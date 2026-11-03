@@ -1,4 +1,4 @@
-import { englishContactFailure } from '@/lib/contact/client-copy'
+import { contactRateLimitMessage, englishContactFailure } from '@/lib/contact/client-copy'
 import {
   type ContactFormField,
   isContactFormField,
@@ -19,6 +19,7 @@ const timeoutFailure =
     : '提交超时，请重试并保留已填写的信息。'
 
 let submitting = false
+let rateLimitTimer: number | undefined
 
 const isSuccessPayload = (payload: unknown) =>
   Boolean(
@@ -55,6 +56,43 @@ function setResult(message: string, state: 'error' | 'success') {
   result.textContent = message
 }
 
+function stopRateLimitCountdown() {
+  if (rateLimitTimer !== undefined) window.clearInterval(rateLimitTimer)
+  rateLimitTimer = undefined
+}
+
+function readRetryAfter(response: Response, payload: unknown) {
+  const toPositiveSeconds = (value: unknown) => {
+    const seconds = Number(value)
+    return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : null
+  }
+  const header = response.headers.get('Retry-After')
+  const payloadValue =
+    payload && typeof payload === 'object' && 'retryAfterSeconds' in payload
+      ? (payload as { retryAfterSeconds?: unknown }).retryAfterSeconds
+      : undefined
+  return (header === null ? null : toPositiveSeconds(header)) ?? toPositiveSeconds(payloadValue)
+}
+
+function showRateLimitCountdown(seconds: number) {
+  stopRateLimitCountdown()
+  const endsAt = Date.now() + seconds * 1_000
+  const render = () => {
+    const remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1_000))
+    if (remaining === 0) {
+      stopRateLimitCountdown()
+      setResult(
+        locale === 'en' ? 'You can submit your enquiry again.' : '现在可以再次提交咨询。',
+        'success'
+      )
+      return
+    }
+    setResult(contactRateLimitMessage(locale, remaining), 'error')
+  }
+  render()
+  rateLimitTimer = window.setInterval(render, 1_000)
+}
+
 function focusSummary() {
   result?.focus()
 }
@@ -77,6 +115,7 @@ form?.addEventListener('submit', async (event) => {
   event.preventDefault()
   if (!button || !result || submitting) return
 
+  stopRateLimitCountdown()
   const formData = new FormData(form)
   const validationIssue = validateContactForm(formData, locale)
   if (validationIssue) {
@@ -87,6 +126,7 @@ form?.addEventListener('submit', async (event) => {
   submitting = true
   const controller = new AbortController()
   let timedOut = false
+  let rateLimited = false
   const timeout = window.setTimeout(() => {
     timedOut = true
     controller.abort()
@@ -117,10 +157,16 @@ form?.addEventListener('submit', async (event) => {
 
     if (!response.ok || !isSuccessPayload(payload)) {
       failureField = responseField(payload)
-      failureMessage =
-        locale === 'en'
-          ? englishContactFailure(responseCode(payload))
-          : (responseErrorMessage(payload) ?? genericFailure)
+      const retryAfter =
+        responseCode(payload) === 'rate_limited' ? readRetryAfter(response, payload) : null
+      if (retryAfter) {
+        rateLimited = true
+        showRateLimitCountdown(retryAfter)
+      } else
+        failureMessage =
+          locale === 'en'
+            ? englishContactFailure(responseCode(payload))
+            : (responseErrorMessage(payload) ?? genericFailure)
       throw new Error('contact_submission_failed')
     }
 
@@ -132,7 +178,7 @@ form?.addEventListener('submit', async (event) => {
     )
     form.reset()
   } catch {
-    setResult(timedOut ? timeoutFailure : failureMessage, 'error')
+    if (!rateLimited) setResult(timedOut ? timeoutFailure : failureMessage, 'error')
     if (failureField) focusField(failureField)
     else focusSummary()
   } finally {

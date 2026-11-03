@@ -1,11 +1,12 @@
 import { expect, test, type Page, type Route } from '@playwright/test'
-
 type ContactMode =
   | 'busy'
   | 'success'
   | 'validation'
   | 'storage'
   | 'rate-limited'
+  | 'rate-limited-json'
+  | 'rate-limited-invalid-header'
   | 'unknown'
   | 'unknown-toString'
   | 'unknown-constructor'
@@ -16,7 +17,6 @@ type ContactMode =
   | 'malformed200-invalid-json'
   | 'malformed'
   | 'network'
-
 const enquiry = {
   name: 'QA apparel brand',
   countryOrRegion: 'United Kingdom',
@@ -31,7 +31,13 @@ const emailField = (page: Page) => page.getByRole('textbox', { name: 'Email', ex
 const requirementsField = (page: Page) =>
   page.getByRole('textbox', { name: 'Your requirements', exact: true })
 const submitButton = (page: Page) => page.locator('#contact-form button[type="submit"]')
-
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') return route.continue()
+    return route.abort('blockedbyclient')
+  })
+})
 async function fillEnglishEnquiry(page: Page) {
   await page.getByLabel('Your name').fill(enquiry.name)
   await page.getByLabel('Country or region').fill(enquiry.countryOrRegion)
@@ -40,7 +46,6 @@ async function fillEnglishEnquiry(page: Page) {
   await requirementsField(page).fill(enquiry.requirements)
   await page.getByRole('checkbox').check()
 }
-
 async function serveContact(route: Route, mode: Exclude<ContactMode, 'busy'>) {
   if (mode === 'network') return route.abort('failed')
   if (mode === 'malformed') return route.fulfill({ status: 502, body: '{' })
@@ -67,10 +72,23 @@ async function serveContact(route: Route, mode: Exclude<ContactMode, 'busy'>) {
       json: { error: '提交失败，请稍后重试', code: 'storage_unavailable' },
     })
   }
-  if (mode === 'rate-limited') {
+  if (
+    mode === 'rate-limited' ||
+    mode === 'rate-limited-json' ||
+    mode === 'rate-limited-invalid-header'
+  ) {
+    const retryAfterSeconds = mode === 'rate-limited' ? 3 : mode === 'rate-limited-json' ? 1 : 2
     return route.fulfill({
       status: 429,
-      json: { error: '提交过于频繁，请稍后再试', code: 'rate_limited' },
+      headers:
+        mode === 'rate-limited-json'
+          ? undefined
+          : { 'retry-after': mode === 'rate-limited' ? '3' : 'not-a-number' },
+      json: {
+        error: '提交过于频繁，请稍后再试',
+        code: 'rate_limited',
+        retryAfterSeconds,
+      },
     })
   }
   if (mode === 'unknown-toString') {
@@ -84,7 +102,6 @@ async function serveContact(route: Route, mode: Exclude<ContactMode, 'busy'>) {
   }
   return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code: 'mystery' } })
 }
-
 const responseCases: Array<[Exclude<ContactMode, 'busy'>, string]> = [
   ['success', thankYou],
   ['validation', 'Please provide your name, country or region, a valid email address'],
@@ -92,7 +109,9 @@ const responseCases: Array<[Exclude<ContactMode, 'busy'>, string]> = [
     'storage',
     'We could not save your enquiry. Please try again and keep your details in the form.',
   ],
-  ['rate-limited', 'Too many submissions. Please try again later.'],
+  ['rate-limited', 'Too many submissions. Please try again in 3s.'],
+  ['rate-limited-json', 'Too many submissions. Please try again in 1s.'],
+  ['rate-limited-invalid-header', 'Too many submissions. Please try again in 2s.'],
   ['unknown', fallback],
   ['unknown-toString', fallback],
   ['unknown-constructor', fallback],
@@ -104,7 +123,6 @@ const responseCases: Array<[Exclude<ContactMode, 'busy'>, string]> = [
   ['malformed', fallback],
   ['network', fallback],
 ]
-
 async function expectSubmissionState(page: Page, mode: Exclude<ContactMode, 'busy'>) {
   const result = page.locator('#form-result')
   await expect(result).not.toContainText('提交')
@@ -125,7 +143,21 @@ async function expectSubmissionState(page: Page, mode: Exclude<ContactMode, 'bus
   await expect(page.getByRole('checkbox')).toBeChecked()
   await expect(result).not.toContainText('Thank you')
 }
-
+test('uses the JSON retry delay when Retry-After is absent and announces expiry', async ({
+  page,
+}) => {
+  await page.route('**/api/contact', (route) => serveContact(route, 'rate-limited-json'))
+  await page.goto('/en/contact')
+  await fillEnglishEnquiry(page)
+  await submitButton(page).click()
+  await expect(page.locator('#form-result')).toContainText(
+    'Too many submissions. Please try again in 1s.'
+  )
+  await expect(page.locator('#form-result')).toContainText('You can submit your enquiry again.', {
+    timeout: 2_000,
+  })
+  await expectSubmissionState(page, 'rate-limited-json')
+})
 test('localizes busy English contact submission and clears on success', async ({ page }) => {
   let releaseBusy: (() => void) | undefined
   await page.route('**/api/contact', async (route) => {
@@ -152,7 +184,6 @@ test('localizes busy English contact submission and clears on success', async ({
   await expect(page.locator('#form-result')).toContainText(thankYou)
   await expectSubmissionState(page, 'success')
 })
-
 for (const [mode, expected] of responseCases) {
   test(`shows ${mode} English contact response`, async ({ page }) => {
     await page.route('**/api/contact', (route) => serveContact(route, mode))
@@ -163,7 +194,6 @@ for (const [mode, expected] of responseCases) {
     await expectSubmissionState(page, mode)
   })
 }
-
 test('rejects invalid English fields locally and preserves values', async ({ page }) => {
   let requests = 0
   await page.route('**/api/contact', async (route) => {

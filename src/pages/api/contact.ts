@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro'
 import { contactJson, MAX_CONTACT_BODY_BYTES, readContactJson } from '@/lib/contact/http'
 import {
   getContactRequesterId,
-  isContactRateLimited,
+  getContactRateLimit,
   resetContactRateLimitForTests,
 } from '@/lib/contact/rate-limit'
 import { storeContactLead } from '@/lib/contact/storage'
@@ -23,8 +23,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
       return contactJson({ error: '请求格式不正确', code: 'unsupported_content_type' }, 415)
     }
 
-    if (isContactRateLimited(getContactRequesterId(locals?.requesterIp))) {
-      return contactJson({ error: '提交过于频繁，请稍后再试', code: 'rate_limited' }, 429)
+    const rateLimit = getContactRateLimit(getContactRequesterId(locals?.requesterIp))
+    if (rateLimit.limited) {
+      return contactJson(
+        {
+          error: '提交过于频繁，请稍后再试',
+          code: 'rate_limited',
+          retryAfterSeconds: rateLimit.retryAfterSeconds,
+        },
+        429,
+        { 'Retry-After': String(rateLimit.retryAfterSeconds) }
+      )
     }
 
     const parsed = await readContactJson(request)

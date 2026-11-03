@@ -8456,8 +8456,135 @@ Result：**PASS_LOCAL（R6 定向范围）**。
 
 限制：未重复无新增风险的 R3 全量 `npm run verify`，完整门禁结论仍引用 R3 的真实 exit 0 证据；本轮所有页面和 CMS 均为 loopback fixture/fallback，未访问真实 CMS、数据库、生产站或执行外部写入。R6 证据不代表已部署或生产验收。
 
+### XYY-20261102-01 — Part B（ID 7–12）独立译文审查
+
+Task ID：`XYY-20261102-01`
+
+Result：**FAIL（Part B 局部内容闸门；结构 PASS，语义/术语一致性未通过）**。
+
+本轮只审查冻结 Part B ID7–12；未读取/验收尚在修复的 Part A 或最终工具，未连接远端、未写 CMS、未修改译稿/实现。证据：`output/content/xyy-20261102-01/luna/part-b-review.md`。
+
+验证：
+
+- 实际逐段人工核对全部标题、摘要和正文文本节点：ID7–12 分别为 30/34/38/34/44/23 段；未发现确凿数字遗漏、事实反转、摘要压缩或战略目标被译成既成排名。
+- 只读 parse5 结构检查：每篇源/译文本节点数、标签及属性序列、图片序列和相对位置均一致；图片数分别为 2/9/11/10/20/7（共59），链接均为0。
+- target SHA `e673d260b95ef9122f1853d975dc5184597702c9421caf997e81d3550bbe839f`，mapping SHA `e84731be940956edb32c8c703d87725e753d5119621dc1b33bf56ec16f827d3e`。
+
+FAIL 报告：
+
+- Expected：12篇合并候选使用统一的“启明星储备干部”项目英文名，并对“广检集团”使用可核验且统一的英文实体名。
+- Actual：ID11 使用 `Morning Star Management Trainee Programme`，与 Part A ID1/4/6 的 `Morning Star Reserve Cadre Programme` / `reserve-cadre development programme` 不统一；ID8/9/12 共6处使用未有源内官方依据的 `GGI`。
+- Reproduction：对比 `terra/translation-part-b/translations.json` ID11 与 `terra/translation-part-a/01-morning-star-phase-2.mjs`、`04-2026-rising-stars-launch.mjs`、`06-xinyiyuan-2026-cadre-training.mjs`；搜索 Part B `GGI` 得 ID8=3、ID9=2、ID12=1。
+- Evidence：上述证据文件及当前冻结哈希；Part B结构检查及数字复核均通过，问题限于术语/实体一致性。
+- Likely affected area：Part A/Part B 合并候选的统一术语表及发布前实体英文名确认。
+- Severity：P2，内容一致性/实体识别风险，发布前阻断；不涉及应用实现、CMS、数据库或发布工具。
+
+Handoff：返回 Sol；待 Terra 按官方口径统一实体名并确认全局项目名后，沿用本 Task ID 做新 hash 的增量复测。当前局部结果不可作为 Part B PASS 或整任务 PASS。
+
 Handoff：R6 定向 PASS 返回 Sol，交 Nova Review。
 
+### XYY-20261102-01 — A+B 内容独立复测（A1–6、B7–12）
+
+Task ID：`XYY-20261102-01`
+
+Result：**PASS_LOCAL（A+B 内容范围；不代表 C、最终工具、CMS 发布或整任务 PASS）**。
+
+本轮以最新只读源 `output/content/xyy-20261102-01/sol/cms-all-fields-before.json`（15 篇 published）为准，审查 A1–6 与 B7–12；未触及 ID13–15，未连接远端、未写 CMS、未修改译稿/实现。完整证据：`output/content/xyy-20261102-01/luna/a-b-review-r2.md`。
+
+验证：
+
+- A1–6 全部标题、摘要和正文逐段人工核对，正文节点分别 21/4/11/8/39/16；未发现确凿遗漏、误译、数字/时效/价格漂移、人员/地点/服务事实反转或战略语气错误。
+- A 图片数 5/5/5/17/25/6；图片 UUID、尺寸、query 顺序和图文相对位置保持；ID5 的 2 个 `<a>` 链接属性逐一相等。
+- B 新 hash 增量复核通过：文本节点 30/34/38/34/44/23，图片数 2/9/11/9/20/6，标签/属性及图片序列逐篇相等；ID10/12 正文首图删除与最新源一致。
+- 项目名已统一为 `Morning Star Management Trainee Programme`；`GGI` 已清零，广检集团统一为 `Guangzhou Inspection Testing and Certification Group`。A5/B8/B9/B12 的对应实体出现次数与源节点一致。
+- A target SHA `7f7188d53aed73da9a1547e2079da83b9e7aaa959f8d6eb9249a84e240af12a7`；A map SHA `1366617fd0ab2cb1bb2a28abbf7a20ba8dd4df7aaafd3de231153c42417bab0b`；B target SHA `5df772613c9b24b74a107ea9678f715a724968cccbf838bb55b3b3014ff5cafe`；B map SHA `5114c61e8e10b2439805b16b2bf06aebd31fd54c6364874964f307b63c55723b`。
+
+限制：A1/A2/A5/A6 部分图片 src 从绝对 URL 规范化为相同 UUID、尺寸和 query 的站内相对 URL；图片身份/顺序/位置和链接未漂移。本轮不代替最终发布契约对 URL 形式的确认，也不覆盖 ID13–15、最终 manifest、工具、CMS 回读和桌面/移动网页验收。
+
+Handoff：A+B 内容交 Sol/Nova；待 C13–15 冻结后进行同口径全文审查。
+
+### XYY-20261102-01 — C 内容独立审查（ID 13–15）
+
+Task ID：`XYY-20261102-01`
+
+Result：**PASS_LOCAL（C13–15 内容范围）**。
+
+本轮只审查最新源 `sol/cms-all-fields-before.json` 的 ID13–15 与 C 冻结译文，未连接远端、未写 CMS、未修改译稿/实现。证据：`output/content/xyy-20261102-01/luna/c-review.md`。
+
+验证：
+
+- ID13–15 标题、摘要和正文逐段人工核对通过；ID13 Question 1–20 及每项判断标准完整对应，六组标题、三轮筛选建议和新亦源参照样本均保留。
+- 历史日期、融资/仓网/人员/品牌/门店/SKU、AQL、效率、时效、准确率、成本等数字未发现遗漏或替换。
+- parse5 结构检查：文本节点 31/16/15 对齐，标签签名一致；三篇正文均无图片/链接，未发生位置漂移。
+- C target SHA `889b7e64c86d57e7dcd2c90b4993418934b588b52cee8fd2bcc59d3898428c9d`；map SHA `aaa041b33586f38944bb5d170308c6b329089e4792af2886780f7620e210bff3`；structure handoff SHA `9ae25dbdbd03e6e61b491f0c0e8d9dea1cbb8187efceaf7728365ac40beeb739`。
+
+限制：本结果仅覆盖 C 内容；最终 15 篇 manifest、发布工具、CMS 回读和网页双端验收仍未完成。
+
+Handoff：C 内容 PASS_LOCAL 返回 Sol，进入 publisher 工具独立审查。
+
+### XYY-20261102-01 — publisher 工具独立审查 R1
+
+Task ID：`XYY-20261102-01`
+
+Result：**FAIL（publisher 工具 R1；未执行远端 dry-run）**。
+
+验证：publisher 主/测试脚本 `py_compile` 通过，Terra 自测 6/6 通过；Luna 独立离线 harness 对最终 15 候选 manifest、host/source drift、duplicate source/slug、未授权 apply、mode、multiple target、一次 uncertain POST readback、secret-output 和 remote-script mode 均通过。最终 manifest 本地 `validate_inputs` 及逐候选 source hash/date/cover/译文绑定通过。
+
+FAIL 报告：
+
+- Expected：远端 env 变量可靠注入；Actual：`render_remote_script()` source env 后未 `set -a` 或显式 export，普通 shell assignments 可能不进入 Python `os.environ`；Likely affected area：真实 dry-run/apply Directus URL/token；Severity：P1。
+- Expected：远端临时 Python 文件清理；Actual：`trap ... EXIT` 后 `exec python3 "$tmp"` 替换 shell，EXIT trap 可能不执行并遗留 `/tmp/xyy-english-publisher.*.py`；Likely affected area：候选内容残留；Severity：P1。
+- Expected：中途失败仍保留此前成功 receipt；Actual：`publish()` 仅在 candidates loop 完成后写 receipt，第二条 SSH/parse 异常会丢失第一条结果；Likely affected area：CMS 高风险操作审计与断点判断；Severity：P1。
+
+Evidence：`output/content/xyy-20261102-01/luna/publisher-review-r1.md`；未连接远端、未发送 GET/POST、未修改 publisher 或应用实现。等待 Terra R2 后沿用本 Task ID 复测。
+
+### XYY-20261102-01 — 最终 15 篇 manifest 独立绑定审计
+
+Task ID：`XYY-20261102-01`
+
+Result：**PASS_LOCAL（manifest/content binding only）**。
+
+验证：
+
+- `source-snapshot-15.json` SHA `97808f1898e73531d2157a7f945c810da5d3d1fe36d0a068166144b4fa0150cc`；`final-english-news-manifest.json` 文件 SHA `2549be11d988ccb512388eb8f7021cdd5e4a7597dcc1145a88b9fc0d049dbae6`；内部 manifest SHA `f49937547d0ce54077c009c0e5c23ab07da8716773b0290137355a1f588dcd04`。
+- publisher `validate_inputs` 对候选/源快照、状态、数量、字段、唯一 ID/slug 和内部 hash 绑定通过；15 个 target 的 title/summary/content 逐字等于已审 A/B/C 冻结译文。
+- source 九字段（`id/slug/status/published_at/title/summary/content/category/cover_image`）逐字来自 `sol/cms-all-fields-before.json`；slug、日期、cover 保留，无 `legacy_news_id`；15 项均 published。
+- 分类映射正确：`新亦源动态 → xinyiyuan-news` 12 篇，`行业资讯 → industry-news` 3 篇；正文内联图共 120 张（A 63、B 57、C 0）。
+
+Evidence：`output/content/xyy-20261102-01/luna/manifest-binding-audit.md`。
+
+限制：本轮未连接远端、未执行 CMS GET/POST；publisher R2 需独立复测。manifest 中 `APPROVED_FOR_PUBLICATION` 仅为工具契约状态字符串，不等同 Sol/Nova 实际审批。
+
+### XYY-20261102-01 — publisher 工具独立复测 R2
+
+Task ID：`XYY-20261102-01`
+
+Result：**PASS_LOCAL + PASS_REMOTE_DRY_RUN（publisher dry-run 范围；非整任务 PASS）**。
+
+验证：
+
+- R2 主脚本 SHA `ff656015be048e900cb37f260942e983934d0172391b5619181c77a2b58fc3d0`；tests SHA `c949dadc92084f060069a24a81219a9fba9c66030dac859f7cd8462c467ef1aa`；README SHA `14f09672a20ac6fefb53189028e68dd425b8e10b4886a46351c655d95d65d359`；固定 wrapper `0600` 且 pin hash 正确。
+- `py_compile` 通过；Terra 离线测试 9/9 通过；Luna 独立 harness 通过 dry-run 零写入、source drift、冲突/重复、uncertain POST 单次回读不重试、env export、stdin 无远端临时程序、hostname/secret 边界及逐条 receipt 保留。
+- 真实命令不带 `--apply`，15/15 远端 dry-run 成功，15 个唯一 slug，结果均 `would_create`，`write_performed: false` 共 15；无失败项、无 secret 字段。
+
+证据：`output/content/xyy-20261102-01/luna/publisher-review-r2.md`；`output/content/xyy-20261102-01/luna/publisher-dry-run-receipt-r2.json`（SHA `ccb4105775afccbab0ab70873b85ca9649b32b14851ff8394efb0e96fae8caa8`）。
+
+限制：未执行真实 CMS POST/apply、数据库、部署或网页双端验收；该结果不替代 Sol/Nova 审批，不代表整任务 PASS。
+
+### XYY-20261102-01 — 发布后生产只读验收
+
+Task ID：`XYY-20261102-01`
+
+Result：**PASS（生产只读验收；非写入）**。
+
+验证：
+
+- 通过固定 pinned helper 重新执行只读 CMS 回读（仅 Directus GET）；`news`/`english_news` 均 15 条。15 条英文 CMS 记录（实际 ID 2–16）八字段与最终 manifest 精确一致；中文全部 16 字段与 `cms-all-fields-before.json` 逐条完全一致，零差异。证据：`output/content/xyy-20261102-01/luna/cms-readonly-after-r2.json`，SHA `391dca4f4c64096db00a77741ec3aaa660299bcc2211d4d82b1dd7b3b1db9359`。
+- Chromium 真实导航 `/en/news?all=1` 显示 15 篇；15 个详情均 HTTP 200、英文标题/正文非空、`lang=en`、自指 canonical、`en/zh-CN/x-default` hreflang 正确。
+- 1440/390 列表滚动触发懒加载后 15/15 卡片封面图解码；ID5 两端 26/26 图解码、无横溢；ID13 两端 Question 1–20 与 20 条 Evaluation criterion 完整、封面解码、无横溢。手机列表截图为 hero/header 视口，15 卡片及封面解码由程序化滚动检查支持；ID5/ID13 截图显示文章 header/正文。详细结果见 `output/content/xyy-20261102-01/luna/production-readonly-acceptance-r2.md`。
+- 干净浏览器上下文预先拦截 `https://8.138.148.179/**` 后，最终请求仅 GET（统计 origin 返回 mock 204），无 POST/PUT/PATCH/DELETE、无 CMS 写入或无关跨源请求。
+
+限制/风险：首轮 QA 在安装拦截前加载页面，实际观察到 1 次 analytics POST（目标 `8.138.148.179/api/send`）；这是本次 QA 执行边界偏差，未删除或隐去，后续干净上下文先拦截后复验为 GET-only。页脚 WeChat QR 图在列表探测未解码，但不属于 15 篇文章卡片/抽样正文；解码证据仅覆盖 15 张列表封面及抽样 ID5/ID13 文章图，不外推为 15 篇正文图全量解码。未登录后台、提交表单、修改 CMS、配置、数据库或部署。
 ### XYY-20261102-04 — 文章封面与英文列表布局优化
 
 Task ID：`XYY-20261102-04`
