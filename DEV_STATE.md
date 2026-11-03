@@ -2,6 +2,15 @@
 
 更新时间：2026-11-03
 
+## 联系表单变更 GitHub 同步与正式发布（2026-11-03）
+
+- `XYY-20261103-02`：DEPLOYED_ACCEPTED。应用 `53494570f6da6a6af9b104163e373c29dc8022ea` 已推送 `AIyj-cmd/XYY-WEB/main`，唯一正式环境 `56xyy.com / 8.138.148.179` 已运行 `20261103T031037Z-5349457`；Luna生产只读PASS、Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol已验收，无需回退。原15项未提交工作已由Task01提交，本轮完成其发布。
+- 联系表单固定窗口五次/十分钟、第六次429及中英文倒计时、失败保留输入/成功清空/防重复行为随本次上线。唯一额外源码差异为SEO测试增加H1可见等待，修复入场动画与即时innerText读取的时序冲突；未改网站动画或降低原非空等断言。
+- [精确应用CI41570200013](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41570200013) completed/success，实际完整 `npm run verify:release` 包含verify：173文件1292单测、556 E2E通过/18明确既有scope跳过、formal6及最终build，audit与容量通过；Lighthouse桌面/手机各8路由×3次成功并上传。首页SEO0.69、best-practices0.81等非阻断warning保留，不宣称全部指标达标。本地全发布曾因容量中止，旧CI曾2项H1测试失败，均保留，不能视为通过。
+- 新制品390158673bytes/SHA `4bad871cce69e25b6bfee199a2d5451f8dc0ffbf6bd167eb49960ee6821a0be5`，1071文件清单及精确源tree匹配。实际guard/upload/stage/check/apply/post-inventory/postsnapshot均父exit0，生产npm ci/audit/ls与canary通过，旧release `20261102T121540Z-6f31680` 保留。615个CMS静态文件/包、web.env及Directus/通知/Nginx身份保持，仅网站重启。
+- 上线8固定GET核对精确version/health、四页面title/H1/canonical、92项sitemap、180天HSTS和缓存；Luna中英文联系页×1440/390四场景字段/表单/布局通过，pageerror/非读取/WS尝试均0，外部统计脚本GET预先阻断，浏览器关闭。未提交真实表单或写CMS/数据库。Sol首轮误期待GET API405，当前仅POST路由实际404/no-store，按源码纠正QA预期并复核原响应；保留失败、未改产品或重复联网。截图裁切及本地R3 stdout未另存等证据限制见Sol日志。
+- 合同 `docs/plans/xyy-20261103-02-contact-release.md`，证据 `output/release/xyy-20261103-02/`，大制品另保留于本地临时目录及服务器已验证stage。收尾仅提交本任务状态/合同/角色记录，生产身份保持5349457；最终Git状态以 `sol/final-git-sync.json` 为准。
+
 ## 原有未提交工作归档（2026-11-03）
 
 - `XYY-20261103-01`：LOCAL_ACCEPTED，Luna独立PASS、Nova APPROVED_LOCAL_COMMIT，Sol已验收；原有工作随本次授权的本地提交归档。范围为原15个已修改/新增文件及必要修正、回归和记录，共22个路径；本轮不推送或部署。
