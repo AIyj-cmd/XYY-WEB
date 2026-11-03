@@ -146,6 +146,7 @@ test.describe('SEO release cache and English pages', () => {
         description ?? ''
       )
 
+      await expect(page.locator('main h1').first()).toBeVisible()
       const h1 = await page.locator('main h1').first().innerText()
       expect(compact(h1), path).not.toBe('')
       expect((await page.locator('main').innerText()).trim().length, path).toBeGreaterThan(80)
