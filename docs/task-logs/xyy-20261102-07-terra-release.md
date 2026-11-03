@@ -112,3 +112,8 @@
   `c9f0e5ef0b20840f3545112738370f6d4767ef4cdc062ac8e658f51a54895d3d`，new payload SHA-256
   `b754de913ef373c30b2e4d20c7b8ab266d815785308d8119ebe1fd458b943b94`。这些并不代表生产浏览器验收；
   仍待 Luna/Nova 接手及适用的生产只读授权。
+
+### 2026-11-03 — HSTS backup parent precondition candidate
+
+- 在 HSTS R3 首次调用 `BACKUP_DIR_CREATE_FAILED` 后，仅创建本地一次性候选 `/tmp/xyy-seo07-evidence/hsts-precondition-20261103/`；没有重试、连接生产或修改冻结 `update-hsts.py`、原 R3 caller。失败发生在工具创建缺失父目录前，早于任何 config/backup 写入、`nginx -t` 或 reload。
+- 候选固定 l4/root/config SHA，验证 `/`、`/var` 安全链；仅在 `/var/backups` 缺失时创建 root:root `0700`，既有目录仅验证非链接、root:root `0700`，不 chmod/chown。定向离线测试 3/3 PASS；默认 CLI exit 2 拒绝，生成 caller `bash -n` PASS。Sol 已确认既有准确 `backupTestReload` 授权覆盖该必要前置；仍待 Luna/Nova 工具门禁与 Sol 执行，细节、SHA 见同目录 `report.md`。

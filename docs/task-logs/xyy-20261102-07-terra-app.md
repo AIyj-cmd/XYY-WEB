@@ -46,3 +46,11 @@ Status: CODE DONE（待 Luna 独立验证与 Nova Review）。
 
 - 仅为资源缓存 HTTP 回归中的 credential headers 数组声明 `readonly (HeadersInit | undefined)[]`，消除对象数组推断出的可选字段联合无法传入 `fetch` 的类型错误；请求方法、headers 值和所有断言均未改变。
 - 自测：该测试文件 Prettier、ESLint、Vitest 9/9 与 `npm run typecheck`（820 files，0 errors、0 warnings、6 existing hints）通过；`git diff --check` 通过。未运行 build/full gate、Git、远程、CMS 或生产动作；待 Luna 重跑完整门禁。
+
+## R5 缓存收口与应用阶段只读验收工具
+
+- R5 缓存实现与 typecheck 补修后，Terra 的最后定向自测保持为：资源缓存三文件 55 项通过、typecheck 820 files 0 errors/0 warnings/6 existing hints、目标 Prettier/ESLint 与 `git diff --check` 通过。独立 Luna 证据（非 Terra 自测）随后报告真实 HTTP 缓存探针、55 项缓存单测及定向桌面/移动检查通过；完整门禁复跑由 Luna 负责。
+- 新增隔离目录 `/tmp/xyy-seo07-evidence/public-app-only-tools/` 的 application-phase wrapper。它保留原完整 `public-seo-tools` checker 不变且校验其 SHA `f2f04fdef2d660db1ac006ad119e9909defabcca0f61de39ec72eb28318475d4`；默认只离线，`--run` 才能用精确 production manifest 发起固定 apex/www 无凭据 GET/HEAD，不能传入任意 origin、路径、method、redirect 或写接口。
+- wrapper 固定 current-case 输入 SHA `9cae38fcb3c6d8ccbd8ff911be99f1a4cee272c7f6e38545de6640fa57ec9a5a`、Task06 parsed/sitemap SHA，以及 39 条英文 H1 map SHA `ea57223f82b0f15a940a90c1b4be8b524636bcb9a302729c2cc586173dffa827`；任何输入漂移、helper SHA 漂移或缺失冻结文件都在新输出目录内写 `FAIL_APPLICATION_PHASE` summary 后失败。成功状态仅为 `PASS_APPLICATION_PHASE`，明确 `case_content_expansion` 与 `hsts_180_days` 为 `NOT_APPLIED_PENDING_USER_AUTH`，不等同完整 SEO 整改通过。
+- Terra 自测：R3 wrapper `py_compile`、离线单测 8/8 和默认 offline `PASS_APPLICATION_PHASE` 通过；R3 wrapper SHA `a4889c3a9ff53e8ac1fcfb19a7c9edc8bb53db0d3d347e96d3d97fc2af08a072`。未使用 `--run`，未联网、未改原 checker、未 build/full gate、未 Git、CMS 或部署。Luna/Nova 的 app-only 独立 mock/socket-guard、Review 结论属于其证据，不替代本段 Terra 自测。
+- Sol 已提供应用 release `6f31680` 已部署这一阶段状态；本日志未对生产进行访问或验证。CMS 案例扩写与 HSTS 180 天仍须用户单独授权；在此之前只能使用 application-phase 工具，不得把结果表述为完整验收。

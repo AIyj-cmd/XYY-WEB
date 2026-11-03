@@ -1,6 +1,16 @@
 # DEV_STATE
 
-更新时间：2026-11-02
+更新时间：2026-11-03
+
+## SEO 审计问题修复与正式发布（2026-11-03）
+
+- `XYY-20261102-07`：DEPLOYED_ACCEPTED。应用 `6f31680c81cd6d7fd1f1a26c00e2c97b3d749db0` 已推送 GitHub/main，唯一正式站 `56xyy.com / 8.138.148.179` 已运行 `20261102T121540Z-6f31680`。应用及六案例CMS、HSTS均完成，Luna独立PASS、Nova `APPROVED_COMPLETE_TASK07_PRODUCTION_ACCEPTANCE`，Sol已验收，无需回退。
+- 匿名公开HTML采用60秒浏览器/300秒共享短缓存，私有响应保持no-store，既有hash静态资源和公开CMS图片缓存保持；英文新闻/服务元数据收敛，完整H1/正文保留；新闻sitemap使用可信更新/发布日期。六条CMS案例正文已扩为四段407–461汉字，对应英文按精确源匹配显示；只改case_description，其他业务字段保持，仅编辑时间自然更新。
+- 本轮完整 `npm run verify:release` 父exit0，包含提交前verify：820类型文件零错误/警告、172文件1287单测、540 E2E通过/18既有条件跳过、formal6及构建通过，全量audit零告警。[精确应用CI41439394182](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41439394182) completed/success。原失败与修正证据保留，未降低门槛。
+- 生产制品1071文件及1849源Git blobs已核对；guard/upload/stage/check/apply/post-inventory均exit0，旧release `20261102T090553Z-ae1049d` 保留。CMS615静态文件/包、web.env及相关服务保持。续行获用户准确授权后，CMS唯一一次apply与Luna独立回读通过；HSTS仅主域/www两处从7天改180天，备份/语法/重载和独立实际GET/HEAD通过，无includeSubDomains/preload。
+- HSTS首轮因缺少备份父目录在写配置前失败；只读确认后，经Terra实施、Luna独测、Nova精确Review，仅创建必要的root0700备份父目录，再使用原冻结工具成功执行。原配置备份及receipt为root0600，线上配置保持root0644且差异恰两处header。未修改既有权限、DNS、证书、数据库或其他Nginx规则。
+- 最终公开检查104个固定GET/HEAD通过，覆盖92个sitemap页面、39英文meta/social/H1、六中六英新正文、缓存、HSTS和重定向。Luna Browser R5 new-CMS在1440/390下24案例检查及2英文样本通过、24截图；pageerror/WS/非读取请求均0，统计跨域脚本被guard阻断，浏览器关闭。Sol查看中英桌面/手机四图；不据此承诺搜索排名或真实CWV改善。
+- 主目录15个既有脏/未跟踪路径受保护；收尾只提交Task07状态/合同/角色记录，原未提交工作继续保留，生产应用身份保持6f31680。构建遥测被阻止、首轮mock可能一次版本GET及测试形状误报等真实偏差见完整Sol日志，未改写为全程零尝试。合同 `docs/plans/xyy-20261102-07-seo-release.md`，证据 `output/release/xyy-20261102-07/`。
 
 ## 新闻展示优化 GitHub 与正式发布（2026-11-02）
 

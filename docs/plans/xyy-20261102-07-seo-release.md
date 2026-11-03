@@ -39,3 +39,15 @@ Cache R5补充：Terra应用拥有server/static-asset-cache.mjs及tests/unit/pub
 ## 环境约束
 
 主目录磁盘不足3GiB，使用/tmp隔离候选，禁止降低容量门槛。node_modules是与已完成Task05候选同锁版本的硬链接副本，仅供读取；禁止在此共享副本执行安装/更新/patch写入，若需依赖修改先通知Sol隔离。构建仅loopback/dummy CMS，不读主目录.env。浏览器导航前拦截统计回放与非GET/HEAD，禁止Node侧fetch绕过拦截。
+
+## 2026-11-03 续行授权与最小前置修复
+
+用户“继续”承接此前准确的CMS/HSTS确认稿。Sol先重述准确目标和两项动作，随后将其作为六条案例 `case_description` 及主域/www两处HSTS从7天至180天的续行授权；不扩大至其他业务字段、数据库、DNS、证书或既有权限。六条CMS已唯一一次apply并由Luna独立只读回验通过。
+
+HSTS首次在创建备份目录时失败，尚未改配置。只读证据确认服务器缺少 `/var/backups`。授权动作所需的最小前置准备限定为：在固定root/l4及原Nginx SHA下，仅创建缺失的 `/var/backups` 为root:root0700；既有路径权限不改，非安全父链/配置漂移拒绝。Terra只拥有证据目录 `hsts-precondition-20261103/` 中一次性工具、自测、固定caller及其角色日志；原HSTS工具和caller保持。Luna离线独测、Nova精确Review后由Sol执行，并继续原HSTS备份/语法/重载/实际双域响应头验收。子代理不执行生产写入。
+
+最终验收仍须新CMS的完整公开SEO检查与Browser R5 new-CMS两视口验证通过；应用已验收的release及所有原脏文件继续保护。收尾只更新任务记录，不能将文档推送描述为再次部署。
+
+## 最终结果
+
+`DEPLOYED_ACCEPTED`。应用6f31680已推送并部署为20261102T121540Z-6f31680，六条CMS正文和两域180天HSTS已生效。完整verify:release、精确CI41439394182、独立CMS/HSTS回验、104公开请求及Browser R5 new-CMS 24案例检查加2英文样本通过；Nova最终APPROVED_COMPLETE_TASK07_PRODUCTION_ACCEPTANCE，Sol验收。旧release与原Nginx备份保留，无需回退。收尾仅文档普通推送/本地同步，所有原未提交工作继续保留；详见Task07 Sol日志和output/release/xyy-20261102-07证据。
