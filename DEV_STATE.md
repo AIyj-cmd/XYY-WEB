@@ -2,11 +2,13 @@
 
 更新时间：2026-11-04
 
-## 表格修复 GitHub 同步与正式发布（2026-11-04，进行中）
+## 表格修复 GitHub 同步与正式发布（2026-11-04）
 
-- `XYY-20261104-05`：VERIFY_PASSED_RELEASE_PENDING。用户授权检查未推送文件、提交推送GitHub/main、同步状态后部署正式服务器。fresh fetch确认起始b100397/main与origin/main一致、ahead/behind0/0，发现七个未提交文件，连同本任务合同共八文件纳入范围。
-- Luna本轮R2已完整通过提交前npm run verify：173文件1292单测、823类型文件0错误/0警告（6提示）、audit0、Lint/维护预算/资源/缓存及build通过，随后继续完整598 E2E/formal/最终build。R1因新增表格测试硬编码54万㎡失败，已改用CLAIM_TEXT.warehouseArea，文字不变且不放宽规则，失败证据保留。
-- Nova对本次源码及最小测试修正批准本地提交。发布工具已适配现有/data/xyy原生release流程，服务器当前20261103T031037Z-5349457及web.env/615个CMS静态文件已只读记录；完整发布验证和最终制品审阅通过前不执行应用切换。
+- `XYY-20261104-05`：DEPLOYED_ACCEPTED。八个授权文件已提交并推送为应用 `c6672b54e2a9d40aba8a157e613142411e00fed1`，正式服务器8.138.148.179/l4已运行 `20261104T082026Z-c6672b5`。Luna生产验收PASS，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol已验收；旧5349457 release保留，无需回退。
+- 本轮完整本地verify/verify:release父exit0：173文件1292单测、580 E2E通过/18既有条件跳过、formal6及最终build；类型823文件0错误/0警告6提示，全量audit0。[精确应用CI41798632403](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41798632403) completed/success。R1因新表格测试硬编码54万㎡失败，已最小改用CLAIM_TEXT.warehouseArea，文字不变、不放宽规则，原失败保留。
+- 从clean精确提交构建390157859字节制品，1071文件清单与source tree/manifest/hash核对通过；唯一上传、stage、check、apply及运行时/清单后验通过。web.env身份与SHA、615个CMS静态文件、Directus/通知/Nginx进程状态保持，仅网站版本切换。
+- Luna独立23个公开GET与4个真实桌面/手机浏览器场景通过，21篇正文、48内链、129图片及128表格单元格保持；7图目视通过、页无横溢、末列可滚动到达，非读取/WS尝试及pageerror为0。证据 `output/release/xyy-20261104-05/`；合同 `docs/plans/xyy-20261104-05-table-release.md`。
+- 收尾仅同步本任务发布记录。另一个并行Task06正在新增外部报道功能，其12个未提交文件保留，不混入本次提交或部署；Git已提交历史与origin同步状态以本任务final-git-state.json为准，不把整个并行工作区称为干净。
 
 ## 全部行业动态正文内链上线（2026-11-04）
 
