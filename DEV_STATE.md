@@ -1,6 +1,40 @@
 # DEV_STATE
 
-更新时间：2026-11-03
+更新时间：2026-11-04
+
+## 表格修复 GitHub 同步与正式发布（2026-11-04，进行中）
+
+- `XYY-20261104-05`：VERIFY_PASSED_RELEASE_PENDING。用户授权检查未推送文件、提交推送GitHub/main、同步状态后部署正式服务器。fresh fetch确认起始b100397/main与origin/main一致、ahead/behind0/0，发现七个未提交文件，连同本任务合同共八文件纳入范围。
+- Luna本轮R2已完整通过提交前npm run verify：173文件1292单测、823类型文件0错误/0警告（6提示）、audit0、Lint/维护预算/资源/缓存及build通过，随后继续完整598 E2E/formal/最终build。R1因新增表格测试硬编码54万㎡失败，已改用CLAIM_TEXT.warehouseArea，文字不变且不放宽规则，失败证据保留。
+- Nova对本次源码及最小测试修正批准本地提交。发布工具已适配现有/data/xyy原生release流程，服务器当前20261103T031037Z-5349457及web.env/615个CMS静态文件已只读记录；完整发布验证和最终制品审阅通过前不执行应用切换。
+
+## 全部行业动态正文内链上线（2026-11-04）
+
+- `XYY-20261104-04`：CMS_BATCH_ACCEPTED。用户将补链范围扩大到全部已发布文章，真实CMS共21篇；20篇新增42处语义相关站内链接，Task03已处理的ID21保留六内链不重复修改。全部正文现有48处站内链接，原两处外链保留。
+- 逐篇编辑计划仅以a/underline包裹原段落文字，人才/团建类采用企业介绍等自然入口，业务文章关联实际服务；未机械堆词或改正文。21篇全文、129张图片、128个表格单元格与原链接保持。最终CMS全量回读确认仅20篇content及系统审计时间变化，ID21全字段完全不变。
+- Luna独立13项本地测试（包含336个字段漂移子情形）、Nova冻结R2代码/候选生产执行批准、远端21条GET-only预检通过后，Sol唯一执行批次，20条各一次PATCH/content并回读，ID21 NOOP。Luna独立21次公开GET全部200，42新增链接准确并有下划线。
+- 原文已备份于本任务snapshot.json和服务器/tmp/xyy-news-links04-snapshot.json；冻结计划、候选、绑定、执行回执和逐篇验收见 `output/news-links/xyy-20261104-04/`。合同docs/plans/xyy-20261104-04-all-news-links.md。未提交推送或部署应用，未混入Task02表格样式，既有渲染器nofollow规则保持。
+
+## 行业动态正文内链上线（2026-11-04）
+
+- `XYY-20261104-03`：CMS_UPDATED_ACCEPTED。用户明确授权直接连接正式服务器，为 `apparel-cloud-warehouse-strengths` 补正文内链。通过已记录账号连接8.138.148.179，主机确认l4；唯一一次PATCH更新news ID21的content。
+- 新增六处带下划线链接：鞋服云仓、华南仓网、华东仓网、退货质检、后整修复、物流数字化。去新增a标签后原正文逐字一致，表格18格、图片及其他业务字段保持，仅系统date_updated自然变化。
+- Luna本地12项测试通过，Nova冻结工具/候选APPROVED_FOR_PRODUCTION_EXECUTION，R2远端只读dryrun及apply回读通过；Luna独立7个公开GET全部200，确认六内链、18格文字与图片保持。证据 `output/news-links/xyy-20261104-03/`，包含原文备份、冻结候选和执行回执。
+- 现有渲染器仍给站内a添加nofollow：本轮实现正文可点击导航，未修正该应用规则，不宣称follow策略已优化。未部署应用或上线Task02的表格样式；未改其他文章、权限、数据库或配置。
+
+## 新闻正文表格显示修复（2026-11-04）
+
+- `XYY-20261104-02`：LOCAL_ACCEPTED。中英文新闻正文统一补充表格边框、单元格留白、交替行和表头样式，兼容 Word 的首行 td/strong；手机表格内横向滚动，避免撑宽页面。仅改 `src/styles/news.css`，不改文章内容或安全清洗规则。
+- Luna 独立最终 R2 15/15 浏览器用例通过：12 项 Word/标准表头 × 中英文 × 1440/390/360px 检查，以及3项既有新闻图片/列表回归。18个单元格文字完全保留，手机最后一列可滚动到达，整页无横向溢出。Sol 已目视桌面、手机起点/末端三张截图；Nova代码审阅 APPROVED。
+- 容量监测本地构建 R2 exit0；正文清洗/图片处理20单测、定向 ESLint、Prettier、维护预算及 diff 检查通过。首版嵌套 :has 选择器无效，根审阅发现后由 Terra 修正；R1 1失败/9通过/5未运行的证据保留，最终用R2验收。
+- 证据 `output/news-tables/xyy-20261104-02/`，新增回归 `tests/e2e/news-tables.spec.ts`；合同 `docs/plans/xyy-20261104-02-news-tables.md`。仅本地完成，未提交、推送或部署；线上文章需另行部署样式后生效，本轮未运行完整 verify/verify:release。
+
+## 本地项目恢复与启动（2026-11-04）
+
+- `XYY-20261104-01`：LOCAL_RUNNING。从精简归档恢复主项目到原路径 `/home/yj/data/website`，补齐跨工作区硬链接文件；启动前 Git 工作区检查干净，未改业务源码。
+- 按容量基线工具监测执行 `npm ci --no-audit --no-fund`，773 个包安装成功；安装容量记录 `output/capacity-install-20261104.json`。
+- `npm run dev:local` 已输出 `LOCAL_DEV_READY`，监听 `http://127.0.0.1:4321`；本次中英文首页 GET 均 HTTP 200，并核对页面标题。
+- 使用本地隔离 CMS 地址与源码回退内容；未连接生产 CMS、写数据库或部署。此次仅恢复和启动，未运行完整 verify 或发布验证。
 
 ## 联系表单变更 GitHub 同步与正式发布（2026-11-03）
 

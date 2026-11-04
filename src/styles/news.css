@@ -68,3 +68,58 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 32rem;
 }
+
+.news-article-body table {
+  width: 100%;
+  margin-block: 1.75rem;
+  border-collapse: collapse;
+  color: #334155;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.news-article-body :is(th, td) {
+  min-width: 7rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d9e2ec;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.news-article-body :is(th, td) p {
+  margin: 0;
+}
+
+.news-article-body :is(th, td) p + p {
+  margin-top: 0.5rem;
+}
+
+.news-article-body tbody > tr:nth-child(even) > td {
+  background: #f8fafc;
+}
+
+/* Word exports can represent the header as a first row of bold td cells. */
+.news-article-body th,
+.news-article-body table:not(:has(thead)) > tbody > tr:first-child > td:has(strong) {
+  background: #edf2f7;
+  color: #17324d;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .news-article-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .news-article-body :is(th, td) {
+    padding: 0.75rem;
+  }
+
+  .news-article-body tr > :is(th, td):last-child {
+    min-width: 20rem;
+  }
+}
