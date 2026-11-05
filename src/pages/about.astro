@@ -8,6 +8,7 @@ import AboutHistory from '@/components/about/AboutHistory.astro'
 import AboutWarehouseNetwork from '@/components/about/AboutWarehouseNetwork.astro'
 import AboutWarehouseRegions from '@/components/about/AboutWarehouseRegions.astro'
 import AboutHonors from '@/components/about/AboutHonors.astro'
+import ExternalReportCards from '@/components/evidence/ExternalReportCards.astro'
 import { ABOUT_FAQS, ABOUT_HISTORY, groupWarehouses } from '@/data/about'
 import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { BRAND, HONORS, WAREHOUSES } from '@/lib/brand'
@@ -80,6 +81,7 @@ const faqSchema = createFaqSchema(faqs)
       </Fragment>
     </AboutExplorer>
   </AboutHero>
+  <ExternalReportCards />
   <AboutScrollGallery />
 </Layout>
 

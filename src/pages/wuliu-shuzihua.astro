@@ -4,6 +4,7 @@ import LogisticsDigitalChain from '@/components/digital/LogisticsDigitalChain.as
 import LogisticsDigitalHero from '@/components/digital/LogisticsDigitalHero.astro'
 import LogisticsDigitalModules from '@/components/digital/LogisticsDigitalModules.astro'
 import LogisticsDigitalProof from '@/components/digital/LogisticsDigitalProof.astro'
+import ExternalReportReference from '@/components/evidence/ExternalReportReference.astro'
 import { DIGITAL_OPERATIONS_CHINESE } from '@/i18n/digital-operations'
 import { createBreadcrumbSchema, createServiceSchema } from '@/lib/seo'
 import '@/styles/logistics-digital.css'
@@ -45,5 +46,6 @@ const serviceSchema = createServiceSchema({
   <LogisticsDigitalHero />
   <LogisticsDigitalModules modules={MODULES} />
   <LogisticsDigitalChain steps={CHAIN} />
+  <ExternalReportReference reportId="digital-wms" placement="service" />
   <LogisticsDigitalProof />
 </Layout>

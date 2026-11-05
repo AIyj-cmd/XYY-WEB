@@ -3134,6 +3134,35 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 本地发布器 `validate_inputs` 以精确两份文件 SHA 通过；15 条一一映射、目标字段、日期/cover/slug、类别和冻结译稿字面量均复核通过。源/目标图序逐篇一致，合计 120 图（A63、B57、C0）；发布器 `py_compile` 与 scoped `git diff --check` 通过。发布候选的 `APPROVED_FOR_PUBLICATION` 只是发布器契约标签，未替代 Luna/Nova 审批、Sol 决策或用户外部写授权。
 - 已在 `final-english-news-manifest-README.md` 写明冻结哈希和仅供 Sol 在所有闸门/授权完成后的 dry-run 命令。本阶段未 SSH、未请求 Directus、未写 CMS/数据库、未改 publisher、未发布或部署。
 
+### XYY-20261104-08 — 新增物流进化报道（Terra）
+
+- 按 Sol 的 LOW 合同仅改三处实现：`external-reports.ts` 追加审核过的 `industry-profile` 卡片，`ExternalReportCards.astro` 引导语纳入行业媒体，`external-reports.css` 将桌面网格改为两列；900px 以下已有单列规则未动。首页、服务页、英文、CMS、共享动画、依赖和测试均未改。
+- 新卡片逐字采用合同事实：物流进化、2026-10-09/2026.10.09、鞋服云仓与退货质检实践、行业报道以及审核摘要和精确 URL。未加入成立年份、规模、员工比例、业绩、图片、logo 或全文。原站直接 GET 403、常规抽取失败；Exa 可读片段支持合同摘要，本轮未重试联网或外部导航。
+- 对本任务 before 副本作 `diff -u`：数据文件只增加 union 成员和一条 11 行记录，原三条逐字不变；CSS 只将 `repeat(3, ...)` 改为 `repeat(2, ...)`。Prettier 写入/检查、定向 ESLint 和 `git diff --check` 均 exit 0；合同要求未运行 build、浏览器、typecheck、完整验证或任何外部操作。
+- 证据 `output/external-reports/xyy-20261104-08/terra/self-check.md`。交 Luna：更新四卡断言，精确验证新卡字段/锚点和原三条保持，1440 二列、390/360 单列，无横溢/裁切，使用既有本地服务且不重启其他 Agent 的 4321 进程。
+
+### XYY-20261104-09 — 外部报道卡片来源标识（Terra）
+
+- 按 LOW 合同只修改报道数据与卡片组件：四条既有报道分别绑定本地广检集团、通天晓软件、广州华南商贸职业学院和 TransLog 物流进化标识；标题、分类、摘要和原文链接均未变。追加范围内，卡片不再渲染右上角日期，`campus-talk` 发布方改为“广州华南商贸职业学院经济管理学院”；源数据日期字段仍保留。每张图提供本地 URL、替代文本和原始尺寸属性，卡片组件局部样式固定 112×44 标识区并置于分类左侧。
+- 四个原始文件以字节不变方式复制至 `public/images/external-reports/`。输入与输出 SHA-256 分别一致：广检 `eefaa706993c9f34d2cc8ccbaa5ae98d90c8ea7840b6199c80f3afcd264336d1`、通天晓 `88225f62481e14d3274a552da4034586f55f63f2ace1b80df5b660d7846953da`、学院 `304254d62ffdca6c06db5029441b311671e16a561949d17bd4910733fee67563`、物流进化 `95157f29651c369cf2efc38c6518365339ca983c0a0433163ee23821901b9208`。学院白色标识使用 Sol 核实的官网导航蓝 `#004098` 作为局部容器背景；通天晓 SVG 扫描未见 script、foreignObject 或外链。
+- Terra 自测：任务文件 Prettier 写入/检查、定向 ESLint、`npm run check:maintainability`（993 files）和 `git diff --check` 均通过；未运行构建、浏览器、完整验证或外部操作，未改全局 CSS、页面、测试、CMS、远程、提交、推送或部署。证据：`output/external-reports/xyy-20261104-09/terra/self-check.md`。
+- 交 Luna：沿用 4321 本地服务，确认 `/about` 四卡仅从本地 `/images/external-reports/` 请求且均为 200，1440 为两列、390/360 为单列；四个 logo 位于分类左侧、学院白 logo 在蓝底清晰可见、无横溢/裁切，右上角不显示日期，服务页与首页不出现 logo。
+- R2（Luna logo 检查返工）：仅修正同组件 logo 局部 CSS。112×44 容器从 grid 改为 flex 居中；普通 `img` 使用 `width/height: auto`、`max-width/max-height: 100%`、`min-width/min-height: 0` 与 `flex: 0 1 auto`。因此 TransLog 的 572:293 固有比例按 44px 高度约束为约 85.9×44，完整包含于容器；通天晓仍可为 112×44，学院既有 102×36 规则未动。R2 的 Prettier 写入/检查、定向 ESLint 和 `git diff --check` 均通过。组件 SHA-256：`32659bb8dc723e1a51b7d88fbd2216ffe5b313c73d659b522b4f22e6489484d8`；交 Luna 定向浏览器复测，Terra 未运行浏览器或全量检查。
+
+### XYY-20261105-01 — 外部报道正式发布工具准备（Terra）
+
+- HIGH 合同下，仅在本任务 `terra/` 复制并最小适配经审阅的 Task05 原生 `/data/xyy` 发布工具；业务源码、Git、生产、CMS、数据库和远程均未操作。所有工具身份、stage/upload/runtime 临时目录、计划和 network-guard 日志前缀均更新为 `XYY-20261105-01`；clean source/manifest/archive/inventory/hash、fresh preflight、host/runtime/env/current、容量、canary、原子切换和 rollback 守卫均保留。
+- 候选 canary 路由改为本次四卡功能的 `/`、`/en`、`/about`、`/tuihuo-zhijian`、`/wuliu-shuzihua` 及四个 `/images/external-reports/*` 原件；rollback 只验证旧 release 已有路由，不错误要求新 logo 资源。fresh 输入钉住 `sol/production-preflight.json` SHA-256 `4ee7394a4e44e946d5493c13e498f014f439f3a2baf50295f15aedbd99bb96dd`（current `20261104T082026Z-c6672b5`）和私有 wrapper SHA-256 `831f3a1e1fd374840da5b51ad29bf48cd4a7cdfe5a2d691dfe4ef683fde6f5fd`，不记录凭据。
+- 本地自测：所有 Python 工具 `py_compile`、preflight `bash -n`、network guard `node --check` 通过；rebound fixture self-test PASS；顶层动态 binding self-test 18 项 PASS（包括 preflight/env drift 拒绝、Task01 路由/四 logo、dry-run `executed:false`、输出不覆盖和 wrapper 静态 argv/mode/hash），remoteActions 为 0。工具冻结、逐文件实际 unified diff `reviewed-tool-adaptation.diff`、范围说明 `reviewed-tool-adaptation-summary.md` 和使用步骤见 `output/release/xyy-20261105-01/terra/`。尚无精确 clean 提交、manifest、包或生成的生产调用材料；待 Sol 提供后生成，再交 Luna/Nova 独验。
+
+### XYY-20261104-06 — 合作报道接入官网（Terra）
+
+- 按 Sol 合同新增审核静态来源数据、关于我们三卡片模块和可复用的服务/首页来源入口组件。三个来源均只输出审核过的事实摘要、发布方、准确 URL 及可核日期：广检为 2023-07-11，院校为 2026-07-05，通天晓无已核日期因此不渲染日期。无来源图片、标志、全文、规模数据、成立年份、排名或新 claims。
+- `/about` 在 `AboutHero` 后、图库前展示全部三篇；中文退货页面在证据区后、FAQ 前展示广检培训事实；物流数字化页在系统链后、咨询收尾前展示通天晓 WMS 协同事实。首页入口依据 `resolveHomeServiceHref` 的业务路由识别退货与数字化，即使 CMS fallback slug 为 `quality-inspection`/`logistics-cloud` 也定位正确，未按数组位置硬绑；英文首页和英文退货页不渲染新增中文内容。
+- 外部链接使用真实 `<a href>`、`target=_blank` 和 `rel=noopener noreferrer`；内部入口跳至有唯一 ID 的 About 卡片。样式有键盘焦点、`:target`、桌面三列与移动单列布局，无新依赖或远程资产。
+- Terra 自测：任务文件 Prettier/ESLint、`git diff --check` 均 exit 0；`npm run typecheck` 为 826 files、0 errors/0 warnings/6 既有 hints；`npm run check:maintainability` 为 992 files；`npm run build:local-preview` exit 0。build 未显式覆写 Directus；Sol 随后核对本进程无 URL 覆写、有效 `.env` 两项为 `127.0.0.1:8055`、无 mode 覆写，客户端又优先 process 值；唯一 Directus 日志为 `/404.html` 的 `[directus:fallback] reason=network`，没有网络抓包。未运行浏览器、CMS、远程、提交、推送或部署。
+- 证据 `output/external-reports/xyy-20261104-06/terra/self-check.md`。交 Luna：用 loopback fixture 验证三卡来源/日期/链接、服务页精确单来源、首页 fallback slug 的内部锚点、英文隔离、1440/390/360 无横溢和现有咨询入口；交 Nova：复核事实边界、slot/CMS 空态和英文隔离。
+
 ### XYY-20261102-04 — 文章封面与英文列表布局优化（Terra）
 
 - 按 Sol 合同仅修改三个新闻组件。中文和英文详情页均移除了标题/摘要与正文之间由 `cover_image` 自动生成的 `<figure>`，并清除了对应的未使用图片导入；`articleBody` 仍完整渲染已清洗的正文，因此作者在正文中手动插入的图片不会被删除或过滤。

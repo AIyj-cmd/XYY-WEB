@@ -1,0 +1,92 @@
+---
+import { EXTERNAL_REPORT_LIST, externalReportAnchor } from '@/data/external-reports'
+import '@/styles/external-reports.css'
+---
+
+<section class="external-reports" aria-labelledby="external-reports-heading">
+  <div class="external-reports__shell">
+    <header class="external-reports__heading">
+      <p>EXTERNAL REFERENCES</p>
+      <h2 id="external-reports-heading">合作与外部报道</h2>
+      <span>来自合作机构、行业媒体与院校的公开报道，供您了解相关实践。</span>
+    </header>
+    <div class="external-reports__grid">
+      {
+        EXTERNAL_REPORT_LIST.map((report) => (
+          <article id={externalReportAnchor(report.id)} class="external-report-card" tabindex="-1">
+            <div class="external-report-card__meta">
+              <span class="external-report-card__source">
+                <span
+                  class:list={[
+                    'external-report-card__logo',
+                    {
+                      'external-report-card__logo--college': report.logo.surface === 'college-blue',
+                    },
+                  ]}
+                >
+                  <img
+                    src={report.logo.src}
+                    alt={report.logo.alt}
+                    width={report.logo.width}
+                    height={report.logo.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span>{report.category}</span>
+              </span>
+            </div>
+            <h3>{report.title}</h3>
+            <p>{report.summary}</p>
+            <footer>
+              <span>发布：{report.publisher}</span>
+              <a href={report.url} target="_blank" rel="noopener noreferrer">
+                查看原文 <span aria-hidden="true">↗</span>
+              </a>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .external-report-card__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .external-report-card__logo {
+    display: flex;
+    flex: 0 0 7rem;
+    width: 7rem;
+    height: 2.75rem;
+    border-radius: 0.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .external-report-card__logo--college {
+    background: #004098;
+  }
+
+  .external-report-card__logo img {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .external-report-card__logo--college img {
+    width: calc(100% - 0.625rem);
+    height: calc(100% - 0.5rem);
+  }
+</style>

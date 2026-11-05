@@ -9,6 +9,7 @@ import {
 } from '@/data/home'
 import type { Service } from '@/lib/directus'
 import HomeServiceFeatures from './HomeServiceFeatures.astro'
+import ExternalReportReference from '@/components/evidence/ExternalReportReference.astro'
 import { homeUi } from '@/i18n/home-ui'
 import type { SiteLocale } from '@/i18n/routes'
 import { siteImage } from '@/lib/site-images'
@@ -27,14 +28,20 @@ const english =
     ? copy.solutions.bySlug[service.slug as keyof typeof copy.solutions.bySlug]
     : undefined
 const display = locale === 'en' ? english : current
-const serviceHref =
-  locale === 'en' ? (english?.href ?? '/en/contact') : resolveHomeServiceHref(service, index)
+const resolvedChineseServiceHref = resolveHomeServiceHref(service, index)
+const serviceHref = locale === 'en' ? (english?.href ?? '/en/contact') : resolvedChineseServiceHref
 const serviceLink = locale === 'en' ? (english?.link ?? 'Discuss your operation →') : current.cta
 const features =
   locale === 'en'
     ? service.features.slice(0, 4)
     : ([CLOUD_WAREHOUSE_FEATURES, RETURN_QUALITY_FEATURES, DIGITAL_LOGISTICS_FEATURES][index] ??
       service.features.slice(0, 4))
+const externalReportId =
+  locale === 'zh-CN' && resolvedChineseServiceHref === '/tuihuo-zhijian'
+    ? 'quality-training'
+    : locale === 'zh-CN' && resolvedChineseServiceHref === '/wuliu-shuzihua'
+      ? 'digital-wms'
+      : undefined
 ---
 
 <section
@@ -100,6 +107,7 @@ const features =
     }
     <p class="svc-desc">{service.description}</p>
     <HomeServiceFeatures features={features} />
+    {externalReportId && <ExternalReportReference reportId={externalReportId} placement="home" />}
     <div class="svc-scenarios" aria-label={copy.solutions.scenarios}>
       <span>{copy.solutions.scenarios}</span><div>
         {(display?.scenarios ?? []).map((scenario) => <b>{scenario}</b>)}

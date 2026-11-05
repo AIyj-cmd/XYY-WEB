@@ -3591,3 +3591,43 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 线上l4/current为20261104T082026Z-c6672b5，runtime安装/审计/依赖检查及canary/版本健康检查通过，旧5349457保留。web.env与615CMS静态文件/Directus、通知、Nginx状态全等；未写CMS、SQL/迁移、权限或其他服务配置。发布前确认56xyy.com解析8.138.148.179，公开旧manifest与服务器一致。
 - Luna23个公开GET验证精确version/health及21篇全文/48内链/129图片/128格不变；4个真实浏览器场景（文章21的1440/390/360及文章17四列390）通过，7图全部目视，根抽看4图。56个放行请求全GET，8外域统计脚本预拦截，写入/WS尝试/pageerror0。Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收，无需回退。
 - 用户原七未提交文件和Task05合同已经推送；收尾仅提交DEV_STATE/SOL/Task05合同文档，复用同一代码本轮已通过的完整验证，另查文档diff/格式，不重复绿测试。收尾时发现另一并行Task06在当前工作区新增12个外部报道功能文件，按其明确只做本地的合同保留，不stage、不推送、不部署，不承诺整个工作区clean。清单parallel-pending-files.json，最终HEAD/origin状态final-git-state.json。
+
+### XYY-20261104-06 — 合作报道接入官网（本地验收）
+
+- 用户先要求优化方案，随后明确由 Agent 实施并继续。MEDIUM；Scope/文件所有权/排除项/AC 见 `docs/plans/xyy-20261104-06-external-reports.md`。起点 c6672b5 工作区干净；并行 Task05 后续完成正式发布及文档提交 9901d68，仅其文档变化，本任务代码/测试保持本地未提交。
+- Terra 新增单一来源数据、两展示组件和局部样式，接入关于我们三卡片、退货质检广检来源、物流数字化通天晓来源，以及中文首页两内部锚点入口。共 8 实现文件，首页按解析业务路由关联，保留英文与 returns available 门禁；无 CMS、claims、依赖或共享动画修改。
+- 本轮通过 Exa 再核读三篇完整来源，摘要只使用培训、WMS 合作和校园宣讲事实；通天晓没有虚构日期，未复制有分歧的成立年份、规模和自研系统口径。来源记录 `sol/source-review.json`。
+- Luna 最终 R8 Chromium/mobile 6/6 通过，覆盖关于我们/两服务页 1440/390/360、首页390两链接真实 click 后目标入视口、SSR/日期/href、英文200及隔离、咨询入口和无横溢；既有退货内容逻辑单测 2/2。补充既有可信 dev4321 的首页1440/360，四入口观测文字/opacity/视口/横溢通过，浏览器 guard 仅放行 loopback GET/HEAD，违规0；未停止原dev进程。
+- 根视读截图发现初版退货来源文字透明、about取景缺卡片及home截图实际是目标页，要求修正证据而非强制CSS显示。Terra初步误判产品缺陷后，根依据800ms/最高320ms stagger与finish清理逻辑要求实测，最终等待动画自然结束确认文字正常；没有扩大修改共享动画。测试选择器、文字断言与截图时序的返工均属QA修正，最终用R8及补证验收。
+- 根最终 `npm run typecheck` 父exit0：827文件0 errors/0 warnings/6既有hints（`sol/final-typecheck.log`）。Terra本地构建/格式/Lint通过；Nova独立Prettier、ESLint、维护预算993文件、diff-check通过，审阅9个实现/测试候选SHA后给出 APPROVED_LOCAL_CANDIDATE，P0/P1/P2=0。Sol目视关于我们桌面/手机、退货与数字化手机及首页入口图后 LOCAL_ACCEPTED。
+- 限制：浏览器使用本地CMS网络失败静态回退；成功空响应只有hasReturnContent逻辑单测与组件门禁、不是HTTP E2E。Terra初次build未显式覆盖Directus，根随后只读核对有效.env两URL均127.0.0.1:8055且无mode覆盖，日志为network fallback，未捕获网络trace；Luna独立构建明确固定loopback。无生产数据验证、曝光增长结论、提交/推送/部署/CMS或数据库写入，故未执行完整verify/verify:release。证据根目录 `output/external-reports/xyy-20261104-06/`，Nova报告 `nova/review.md` 与 `review.json`。
+
+### XYY-20261104-07 — 启动本地项目
+
+- LOW；Scope 为启动本地主项目并验证可访问性，Sol 只写本次 DEV_STATE/SOL 记录，不改业务源码。基线 HEAD 9901d68；识别并保留 Task06 既有未提交实现、测试与日志。排除真实 CMS/数据库、提交、推送与部署。AC 为 LOCAL_DEV_READY 身份验证通过、首页和关于我们 HTTP 200。
+- 本次 `npm run dev:local` 完成157张图库缩略图准备后输出 LOCAL_DEV_READY，identityVerified=true、reused=false、PID152428，地址 http://127.0.0.1:4321。随后本地 GET / 与 /about 均200，均包含 external-report-quality-training，确认当前源码优化可预览。
+- 仅使用脚本内本地隔离 CMS 与审核静态回退；相关回退日志为预期network失败。无业务代码变更，不运行全量测试；仅审阅本次记录并执行git diff --check。
+
+### XYY-20261104-08 — 新增物流进化报道
+
+- LOW；用户明确要求增加指定Translog文章，沿用本地实施。基线9901d68，完整保留Task06/07既有未提交文件，所涉4文件先复制到本任务before目录；最小Scope/AC/所有权见合同docs/plans/xyy-20261104-08-industry-report.md。Terra→Luna→Sol完成，没有扩大至生产或其他页面。
+- Exa读取文章可访问正文片段并核对站点首页，确认媒体物流进化与2026-10-09日期；web.open失败、直接HTTP403如实记录，未尝试登录或越权读取。摘要仅采用鞋服云仓、退货质检体系和标准化实践，不复用年份、规模、员工比例或排名。
+- Terra仅在external-reports.ts增加industry-profile union/记录，在卡片组件引导语加入行业媒体，CSS桌面repeat(3)改repeat(2)，原三条数据逐字保持。Luna只增量更新既有spec；首轮首页/服务4项通过，about2项由于测试将显示日期与ISO datetime混用失败；修正后仅重跑about，2/2通过（18.1秒），不把首轮失败记成通过。
+- 最终1440两列两行、390/360单列无横溢；四来源精确标题/摘要/发布方/链接/日期、唯一锚点、键盘、SSR、英文隔离与原关联通过。预导航guard只允许loopback GET/HEAD，违规0；使用原4321/PID152428，未重启或构建。根目视chromium-about-1440和390完整四卡截图并对before副本逐项审阅增量，LOCAL_ACCEPTED。
+- 格式、定向ESLint、git diff --check通过，测试219行符合预算。无本任务提交/推送/部署、CMS/数据库或第三方写入，未跑完整verify/verify:release；只验本地dev，不代表实时CMS或生产。证据output/external-reports/xyy-20261104-08/，最终判据见luna/verification.md与sol/acceptance.json。
+
+### XYY-20261104-09 — 外部报道卡片标识与信息调整
+
+- LOW；用户要求四张来源卡片在分类左侧加网站Logo，并追加去掉右上角时间、学院发布方使用“广州华南商贸职业学院经济管理学院”。基线9901d68，保留Task06–08既有改动；最小范围和所有权见docs/plans/xyy-20261104-09-report-logos.md，副本/SHA见本任务before与sol/baseline.json。
+- Sol从四个官网定位并保存原始图片，学校白色标识使用浏览器核实的官网#004098蓝底；TransLog普通HTTP403，正常浏览器及上下文GET200取得原件，未重绘/裁剪。Terra仅修改来源数据、卡片组件和四个本地资产；源日期字段保留，卡片不渲染time，其余文字和原文链接保持。
+- Luna相关E2E Chromium/mobile 6/6 PASS、53.4s。Sol审阅R1截图与JSON发现TransLog图片高57.36超出44px容器，返回Terra最小CSS修复；Luna补四边包含断言，R2定向1440/390/360检查通过，实际约85.89×43.98，资源200、解码、左侧定位、全称/无日期、隔离和无横溢通过。R1证据保留，R2另存；未重复无关全量检查。
+- Sol已审阅两实现文件与测试的本任务增量，目视R2桌面/360完整四卡截图并核对冻结文件，LOCAL_ACCEPTED。截图瞬态隐藏固定导航/开发工具栏仅为避免遮挡，不改产品。格式、定向Lint、维护预算与diff检查通过；收尾文档仅检查本任务diff和格式，不新增文档测试。
+- 本地4321继续复用，未停止/重启/构建；未提交、推送、部署、修改CMS/数据库或生产，未运行完整verify/verify:release。验证限于本地dev，不代表实时CMS或生产。证据output/external-reports/xyy-20261104-09/，无本任务遗留阻塞。
+
+### XYY-20261105-01 — 外部报道优化 GitHub 同步与正式发布（进行中）
+
+- 用户明确授权推送GitHub、同步本地信息后部署现有正式服务器；HIGH，合同docs/plans/xyy-20261105-01-external-reports-release.md。fresh fetch后main/HEAD/origin均9901d68，ahead/behind0/0。21个待提交文件均属于Task06–09，完整副本/SHA及候选清单已留存，不混入.env/产物/凭据。
+- 创建隔离worktree /home/yj/data/xyy-release-20261105-01，复制授权候选并冻结13个应用/测试/Logo文件，主目录预览保留。Terra只准备本地原生发布工具；Luna负责Node22、loopback假CMS的完整发布验证，生产动作由Sol在门禁通过后唯一执行。
+- 本次生产只读预检确认l4/current20261104T082026Z-c6672b5、Node22.23.2/npm10.9.8、四服务active、canary50034可用。56xyy.com解析8.138.148.179，公开version与服务器manifest匹配；version/health和四个目标页面均200。web.env身份/SHA、615CMS静态文件、运行时及非Web服务状态已冻结，只读无生产写入。证据output/release/xyy-20261105-01/sol/。
+- Luna前置完整verify已完成并进入604项E2E：audit0、827类型0错误/0警告/6既有提示、173文件1292单测、Lint/维护预算/资产/cache与build通过；13冻结文件三方一致。单测stdout的Terminated来自maintenance-capacity.test.ts的预期SIGTERM负例，非整轮中断。初次安装调用缺容量测量、原生库下载的环境处理均单独保留；最终npm ci父exit0、773包且固定SHA native加载通过。
+- Nova提交阶段APPROVED_FOR_LOCAL_COMMIT、P0/P1/P2=0；Sol核对授权及精确文件后负责普通提交/推送以触发精确CI，不将提交审阅扩大为生产批准。完整本地verify:release、CI和精确制品/调用材料仍是实际部署前门禁。

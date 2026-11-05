@@ -8612,3 +8612,56 @@ Remaining risks：截图与浏览器证据来自 Chromium loopback fixture；未
 Nova 证据修正（同一 Task ID）：首次补充运行的 strict-mode 工具输出被后续通过运行复用默认 `outputDir` 覆盖，原始失败文件并未保存；`verification.md` 已删除虚假失败路径，仅保留真实输出说明。此前 `english-news` 9 项和 `news-body-images` 2 项首轮未统一拦截远端请求；在 `/tmp/xyy-news-ui04` 临时插入 guard-only diff（主目录旧 spec 未改）后，用独立输出目录重跑为 9/9 与 2/2 PASS。guard 只允许 loopback 的 GET/HEAD；正文图片 guard 注册在每个新 browser context 的导航前。长标题截图已在滚动到文章卡片后重跑并更新 `english-long-title-390.png`，不再使用只有 Hero 的旧图。主目录既有 `contact.test.ts` 222 行维护预算问题与本任务无关，未归因于本次 UI 变更。
 
 Nova 最终补充（同一 Task ID）：`news-list-images.spec.ts` 旧回归也在 `/tmp/xyy-news-ui04` 临时插入同一 `page.route` guard，主目录旧 spec 保持不变；独立命令 exit 0，1/1 PASS，报告已复制到 `output/news-ui/xyy-20261102-04/luna/guarded-list-report/index.html`。`guard-only-diff.patch` 已追加该旧 spec 差异；因此旧英文 9 项、正文图片 2 项、列表图片 1 项均有独立 guard 后证据。未改实现、未重跑 build/unit。
+# XYY-20261104-06 — 合作报道接入官网
+
+Task ID：`XYY-20261104-06`
+
+Result：**PASS_LOCAL**。
+
+Luna 独立新增 `tests/e2e/external-reports.spec.ts`，覆盖 `/about` 三篇来源卡片、两服务页的来源隔离与咨询入口、首页两个内部锚点、英文页面中文模块隔离、SSR 文本/原文链接、外链安全属性、内部锚点到达、桌面/手机响应式及 loopback GET/HEAD 请求边界。首次 R1 只发现测试断言问题：关于页没有指向自身的内部链接，且咨询入口使用 ContactLink 生成带来源信息的链接；测试已修正为直接访问内部 hash，并检查可见 `[data-conversion-cta]` 链接，未改实现。
+
+独立命令：
+
+- `npx prettier --write tests/e2e/external-reports.spec.ts`：exit 0。
+- `npx eslint tests/e2e/external-reports.spec.ts`：exit 0。
+- `git diff --check`：exit 0。
+- 最终 R8 显式固定 `DIRECTUS_URL`/`PUBLIC_DIRECTUS_URL` 到 `http://127.0.0.1:1` 的 Playwright：Chromium + mobile 共 6/6 PASS，约1.4m；使用 CI=1、单 worker、独立端口4463。所有浏览器请求由导航前 guard 限制为 loopback GET/HEAD，未访问三篇外部原文。R1/R2发现的截图时序问题已通过等待标题/摘要动画完成并确认 `data-service-detail-reveal` 清理关闭，最终服务页截图文字完整可见。
+- `npx vitest run tests/unit/service-redesign-content.test.ts`：2/2 PASS，覆盖既有 fixture/逻辑中的 CMS 成功返回空内容分支；不是实时 CMS 成功响应验证。
+
+证据：`output/external-reports/xyy-20261104-06/luna/verification.md`、`output/external-reports/xyy-20261104-06/luna/playwright-r8/report/index.html` 及项目命名截图。R8覆盖三种宽度的实际卡片入视口、动画结束后的标题/摘要与 pending 属性清理、无虚构数字化日期、首页两个锚点 click 后目标卡片入视口、键盘 focus、英文首页/关于/退货路由 200 与隔离检查。测试文件 182 行，未超过 tests/ts 220 行维护预算。
+
+Remaining risks：本轮按合同使用 Directus 不可用的静态回退，未覆盖 CMS 成功返回和真实生产网络；未执行 `npm run verify`/`verify:release`，未连接生产、写 CMS、数据库、部署或推送。Terra 已独立报告 typecheck/build/lint/维护预算通过，需由 Nova 进行最终只读 Review。
+
+### XYY-20261104-06 — 首页桌面/360 补充证据
+
+同一 Task ID，仅补合同首页入口视口覆盖，未修改冻结 spec 或实现。复用现有 `127.0.0.1:4321` dev server（PID 88161，未停止），执行 `node output/external-reports/xyy-20261104-06/luna/home-viewport-check.mjs | tee output/external-reports/xyy-20261104-06/luna/home-viewport-check.json`，exit 0。导航前 guard 仅允许 loopback GET/HEAD，无违规请求。
+
+结果：1440×900 与 360×844 的两个首页内部入口均在滚动后等待动画稳定，文字非空、opacity=1、尺寸有效且实际入视口；两端 `scrollWidth === innerWidth`，无横向溢出。1440 截图：[home-entries-1440.png](../output/external-reports/xyy-20261104-06/luna/home-entries-1440.png)，原始几何结果：[home-viewport-check.json](../output/external-reports/xyy-20261104-06/luna/home-viewport-check.json)。仅验证本地 dev，不代表生产环境或实时 CMS。
+
+### XYY-20261104-08 — 新增物流进化行业报道独立验证
+
+Task ID：`XYY-20261104-08`
+
+Result：**PASS_LOCAL**。
+
+仅增量更新 `tests/e2e/external-reports.spec.ts` 与本任务证据，未修改实现。测试现为 219 行，保留原三条来源回归并新增 `industry-profile` 的精确标题、摘要、分类、发布方、ISO `time[datetime]`、显示日期、URL、唯一锚点、外链安全属性、键盘 focus；断言 `/about` 恰有 4 卡，1440 为两列两行，390/360 为单列且无横溢。服务页原绑定、咨询 CTA、首页两入口和英文隔离继续覆盖。
+
+验证：初次 6 项相关浏览器运行结果 4/6 PASS、2 项因测试把显示日期 `2026.10.09` 口径误用于 ISO datetime 而失败；无产品断言失败。修正测试为 ISO 属性比较后，仅重跑受影响 about 用例：`env -u CI PLAYWRIGHT_PORT=4321 PLAYWRIGHT_ARTIFACTS_DIR=output/external-reports/xyy-20261104-08/luna/playwright-r2 npx playwright test tests/e2e/external-reports.spec.ts --config=playwright.config.ts --grep 'about page exposes all four sources' --project=chromium --project=mobile --workers=1`，**2/2 PASS，18.1s**；首轮其余服务页/首页 **4/4 PASS** 复用。Prettier、定向 ESLint、`git diff --check` 均 exit 0，spec 219 行。
+
+证据：`output/external-reports/xyy-20261104-08/luna/verification.md`、`playwright-r2/report/index.html`、`chromium-about-1440.png`、`chromium-about-390.png`、`chromium-about-360.png`、`mobile-about-390.png`、`mobile-about-360.png`。复用现有 `127.0.0.1:4321` dev server（PID 152428，未停止/重构建），导航前 guard 仅允许 loopback GET/HEAD，违规请求 0；未导航新外部原文。
+
+Remaining risks：仅本地 dev 证据，未覆盖实时 CMS 成功响应、生产网络、外部原文导航、CMS/数据库、部署或推送；截图中的固定浮动工具为既有页面 chrome，卡片几何、文字和横溢断言通过。
+
+### XYY-20261104-09 — 外部报道卡片 logo 独立验收
+
+Task ID：`XYY-20261104-09`
+
+Result：**PASS_LOCAL**（R1 缺陷修复后的 R2 定向复测）。
+
+仅更新 `tests/e2e/external-reports.spec.ts` 的学院全称、无日期断言和 Task09 证据路径；最终 210 行。既有相关浏览器回归命令使用 `env -u CI PLAYWRIGHT_PORT=4321 ... --project=chromium --project=mobile --workers=1`，**6 passed，53.4s**；覆盖四卡内容/锚点/外链、无 `time`、服务与首页绑定、英文隔离、响应式和横溢。
+
+R1 曾发现真实实现缺陷：TransLog 图片 rect `112×57.359375` 超出 `112×44` logo 容器，R1 JSON/截图保留。Terra 修复后新增四边包含断言，执行 `LOGO_ARTIFACT_DIR=output/external-reports/xyy-20261104-09/luna/r2 node output/external-reports/xyy-20261104-09/luna/logo-check.mjs | tee output/external-reports/xyy-20261104-09/luna/r2/logo-check.json`，exit 0。R2 在 1440/390/360 验证四图 HTTP 200、自然尺寸解码、明确 src/alt/width/height、logo 位于分类左侧、学校蓝底、四边不越界、四卡无 `time`、服务/首页无 logo、无横溢；R2 截图临时隐藏固定导航/已知开发工具栏，不改实现。
+
+证据：[verification.md](../output/external-reports/xyy-20261104-09/luna/verification.md)、`luna/r2/logo-check.json`、`luna/r2/logo-about-1440.png`、`luna/r2/logo-about-390.png`、`luna/r2/logo-about-360.png`、`asset-integrity.txt`。四个 logo SHA 与合同核实原件一致，SVG 仅保留根命名空间，无脚本或外部加载。Prettier、定向 ESLint、`git diff --check` 均 exit 0。
+
+Remaining risks：仅本地 dev 验证，未覆盖实时 CMS 成功响应、生产网络、外部原文、CMS/数据库、部署或推送；R1 失败证据保留用于审计，R2 为修复后有效 logo 证据。

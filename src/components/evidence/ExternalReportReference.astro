@@ -1,0 +1,40 @@
+---
+import { EXTERNAL_REPORTS, type ExternalReportId } from '@/data/external-reports'
+import '@/styles/external-reports.css'
+
+interface Props {
+  reportId: ExternalReportId
+  placement: 'service' | 'home'
+}
+
+const { reportId, placement } = Astro.props
+const report = EXTERNAL_REPORTS[reportId]
+const aboutHref = `/about#external-report-${report.id}`
+---
+
+{
+  placement === 'service' ? (
+    <aside class="external-report-reference" aria-labelledby={`report-reference-${report.id}`}>
+      <div>
+        <p>公开合作报道</p>
+        <h2 id={`report-reference-${report.id}`}>{report.title}</h2>
+      </div>
+      <p>{report.summary}</p>
+      <div class="external-report-reference__links">
+        <a href={report.url} target="_blank" rel="noopener noreferrer">
+          查看 {report.publisher} 原文 <span aria-hidden="true">↗</span>
+        </a>
+        <a href={aboutHref}>
+          查看全部合作报道 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+  ) : (
+    <p class="external-report-home-link">
+      <span>公开报道</span>
+      <a href={aboutHref}>
+        {report.publisher}：{report.title} <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  )
+}

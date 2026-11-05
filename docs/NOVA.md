@@ -5029,3 +5029,19 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Test Coverage Review**：isolated build exit0；presentation3/3、补充navigation3/3、guarded English9/9、guarded body2/2、guarded list1/1、相关单测29/29。typecheck在最终截图滚动这一测试证据调整前为807文件、0 errors/0 warnings/6既有hints；最终测试文件另经Prettier/ESLint/diff-check。Nova目视桌面行式、手机堆叠及更新后的长标题卡片均符合目标。R1虚假的失败artifact路径已删除，准确记录为原文件被重跑覆盖。
 - **Result**：**APPROVED_LOCAL_CANDIDATE**。R1证据问题和列表图片guard遗漏均关闭；无未解决产品、架构、安全、Scope、CMS/API、数据边界、维护性或回归阻断。完整报告 `output/news-ui/xyy-20261102-04/nova/review-final.md`。
 - **Remaining Risks / Handoff**：仅验证 Chromium loopback fixture，未验证真实Directus、生产网络或非Chromium；主目录容量低于门槛，未运行也不得宣称`npm run verify`/`verify:release`通过。本批准只绑定上述五文件，不等同提交、推送、部署、CMS/数据库写入、权限或基础设施授权；未来提交先满足verify，未来部署另需明确授权和release门禁。
+### XYY-20261104-06 — 合作报道接入官网 Review
+
+- **Review Scope**：MEDIUM，只读审阅八个实现文件、一个新增 E2E、Sol 三来源审核、Terra 自检、Luna R8 及首页补证；未改实现/测试，未访问 CMS、远程、数据库，未提交、推送或部署。实现/测试精确 SHA 及完整报告见 `output/external-reports/xyy-20261104-06/nova/review.{md,json}`。
+- **Architecture / Security**：PASS。三篇来源集中于单一静态数据模块并被关于页、服务页、首页复用；首页按既有 `resolveHomeServiceHref` 最终路由绑定，兼容 fallback slug。退货引用严格位于 `hasReturnContent` available 分支且仅中文；英文与 CMS 空态不被新模块补回。外链固定 HTTPS、真实 `a[href]`、`target=_blank` + `noopener noreferrer`，无 raw HTML、用户输入、远程脚本/图片或依赖。
+- **Facts / Contract**：PASS。广检只陈述 QC 培训理论/实操/考试；通天晓只陈述其 WMS 与履约系统协同且不编造日期；院校只陈述校园宣讲和培养安排。没有成立年份、规模、排名、全套自研、整体认证或效果承诺，没有改 claims、CMS 查询/fallback、SEO schema 或英文路由。
+- **Maintainability**：Nova 独立 Prettier、定向 ESLint、维护预算 993 files、diff-check 均 PASS；任务数据/组件/CSS/E2E 分别不超过 52/40/187/182 行。Terra local-preview build exit0；测试冻结后 Sol 最终 typecheck 827 files、0 error/0 warning/6 existing hints、父 exit0。
+- **Test Coverage**：Luna 最终 loopback R8 Chromium+mobile 6/6 PASS，既有 returns 空态逻辑 2/2；覆盖三精确来源/日期、通天晓无 time、SSR、服务单来源/CTA/外链安全、首页两锚点真实 click、英文三路由 200 隔离、1440/390/360 布局及动画结束后文字可见。首页补证 1440×900/360×844 两入口入视口、opacity1、无横溢、guard 违规0；根目视关键截图。早期透明截图为既有 reveal 时序，最终 pending 清理后关闭，未改产品动画。
+- **Result**：**APPROVED_LOCAL_CANDIDATE**，P0/P1/P2=0。CMS 成功空响应未做真实 HTTP E2E，仅有 `hasReturnContent` 逻辑回归与代码门禁；浏览器使用不可用 loopback Directus 的静态回退，均作为限制保留，不外推生产。未运行 full verify/verify:release，因为本轮无提交/部署；任何后续提交/部署仍须对应门禁及精确用户授权。本批准不包含提交、推送、部署、CMS/DB/权限或外部传播。
+### XYY-20261105-01 — 外部报道优化提交阶段 Review
+
+- **Task ID / Review Scope**：HIGH，只读审查基线 `9901d68275e3d77d412880ac9aa402137906fb56` 上 Task06–09 的 21 个原候选文件、当前发布合同、13 个冻结应用/测试/Logo 文件及隔离候选提交门禁；未改业务实现/测试/工具，未连接生产、CMS、数据库或远程 Git。
+- **Architecture / Security**：PASS。四来源集中于单一静态数据模块；退货引用仍在 `hasReturnContent` 有内容分支且仅中文，首页按既有最终中文路由绑定，英文隔离保持。外链固定 HTTPS 且 `noopener noreferrer`；四 Logo 全部本地化，SVG 仅含基础绘图/裁切元素，无脚本、事件、外部引用或 data URL。候选高置信凭据/敏感文件名扫描无真实 Secret 命中。
+- **Facts / Contract / Maintainability**：PASS。四摘要分别只覆盖已核 QC 培训、WMS 协同、校园宣讲/培养、鞋服云仓/退货质检/标准化事实；无规模、排名、整体认证、全套自研或效果承诺，未改 claims/CMS/API/SEO schema。13 冻结文件三方 SHA 一致、差异 0，聚合 SHA-256 `7705322…12c973`；维护预算 993 文件通过。三份角色/状态文档在隔离验证后仅追加本任务记录，已复核无应用夹带或敏感值。
+- **Test Coverage Review**：Luna `verify-stage-pass.json` 证明前置 `npm run verify` 父 exit 0：audit0、827 类型文件 0 error/0 warning/6 既有 hints、Lint、资产/cache、173 文件 1292 单测全通过及 build 完成。日志 `Terminated` 是容量单测预期 SIGTERM 负例，不是父流程中断。Task09 R2 同源码 1440/390/360 证据仍匹配，Nova 目视桌面/360四图完整、桌面2×2/手机单列、无日期/明显横溢。
+- **Result**：**APPROVED_FOR_LOCAL_COMMIT**，P0/P1/P2=0。只批准 Sol 按冻结应用范围、21 原候选、当前合同及同 Task ID 必要记录形成精确本地提交；不批准 push、部署或生产动作。
+- **Remaining Risks / Handoff**：完整 604 项 E2E、formal contract、最终 release build 仍在运行，精确提交 SHA CI、clean 制品、caller、生产 GET-only 验收均未审；CMS 成功空响应仍仅有既有逻辑回归与代码门禁。后续需完成这些证据并另轮 Luna/Nova 审阅。完整报告 `output/release/xyy-20261105-01/nova/commit-review.{md,json}`。
