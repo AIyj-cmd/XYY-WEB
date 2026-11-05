@@ -17,6 +17,7 @@ import {
 import { getRuntimeConfig } from './server/runtime-config.mjs'
 import { createStaticAssetCacheHeaders } from './server/static-asset-cache.mjs'
 import { createPublicHtmlCachePolicy } from './server/public-html-cache.mjs'
+import { createPageCache } from './server/page-cache.mjs'
 import { assertBuildPublicSiteOrigin, PUBLIC_SITE_ORIGIN_MANIFEST } from './config/public-site.mjs'
 import {
   ForwardedAddressError,
@@ -55,6 +56,7 @@ app.use((req, res, next) => {
       trustedProxyCidrs,
     })
     res.locals.requesterIp = requester.clientAddress
+    res.locals.requesterTrustedProxy = requester.trustedPeer
     res.locals.requestProtocol = resolveRequestProtocol({
       socketEncrypted: Boolean(req.socket.encrypted),
       trustedPeer: requester.trustedPeer,
@@ -94,6 +96,7 @@ app.use(
 app.get('/privacy', (_req, res) => res.sendFile(join(clientDir, 'privacy/index.html')))
 
 // Astro SSR for all dynamic/server-rendered routes
+app.use(createPageCache({ origin: runtime.publicSiteOrigin }))
 app.use((req, res, next) => ssrHandler(req, res, next, { requesterIp: res.locals.requesterIp }))
 
 // Astro's middleware delegates unknown paths to Express; serve the branded 404.
