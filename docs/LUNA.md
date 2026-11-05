@@ -8703,3 +8703,23 @@ CI 最终独立审计（同一 Task ID）：`gh run view 41946827084 --repo AIyj
 首轮 R1 的真实父 exit 为 **1**，具体失败为 `home@390: target card not in viewport`：click 后锚点滚动尚未稳定，脚本立即做几何断言，属于测试时序问题；失败记录为 `production-qa-r1-failure.json`。R1 没有单独 stdout/exit 文件，不能虚构日志路径；R1 截图仍保留。最小增加自然视口轮询后 R2 全矩阵 exit 0。原 R2 截图中固定导航遮挡手机卡片，未改变产品，仅以 Task09R2 已知 selector 临时隐藏固定 header/contact/dev toolbar，并逐卡滚动等待 lazy logo `complete/naturalWidth/decode` 后补 clean 390 图：`production-qa-r2/about-390-clean-r2.png`；旧图改存 `about-390-clean-r1.png`、`about-360-clean-r1.png`。clean helper exit 0，guard violations 0。
 
 独立 GET logo 核验 exit 0：四图均 HTTP 200（PNG/ SVG 类型正确），证据 `production-logo-get-r1.json`。独立重算 `protected-before.json` 与 `protected-after.json`：web env、CMS 615 文件/包/dist、规范化 web 文件、web runtime settings、Directus/通知/nginx 非 Web 服务均保持；current/manifest/web PID 仅为上线预期变化，cwd 保持既有 `/`（不采用错误的“必须等于 release”假设），disk free 仅记录环境漂移。证据 `protected-comparison-independent.json`。未执行远端保护脚本、CMS、数据库或其他写操作。
+
+### XYY-20261105-02 — 新闻正文语义排版独立验证
+
+Task ID：`XYY-20261105-02`。Result：**PASS_LOCAL**。基线 `470a1d6d9af287ae900a056a232656947b2ae0e1`；主目录与 `/tmp/xyy-typography02-luna` 的 CSS/import/测试四文件哈希一致，正文 CSS SHA 为 `8c26dacd3dc8d457e8f79e0e8fed279c99e678259e17eeab804773b980f54213`。Luna 仅新增/完善 `tests/e2e/news-typography.spec.ts`、`tests/helpers/news-typography-fixture.ts` 和本日志，未改产品实现。
+
+既有原始新闻图片2、展示3、表格12共 **17/17 PASS**；最终新排版/公开样本 **8/8 PASS，17.0s，exit 0**，覆盖中英文1440/390/360和公开正文样本1440/390。验证标题字重/大小、段间距、列表/缩进、链接/引用/代码、无整页横溢；原表格滚动/单元格与六图尺寸/懒加载保持。公开样本全文及表格文本保持，截图使用 fixture 记录头“中文 related article”和本地蓝色 mock 图片，仅代表已清洗公开正文复现，不代表当前 CMS 原文或完整线上文章。Luna目视桌面/手机关键图通过，Sol另行目视样本两图。
+
+R1 英文错误字符串断言、235行超220预算，以及 new spec/遗留 probe 的 `routeWebSocket` 类型错误均保留证据；只修测试，按 Sol 授权将隔离临时 probe 带SHA保留后移出 tests。最终 spec202行；类型829文件0错误0警告6既有提示，维护预算996文件、定向格式/Lint/diff检查均exit0。R2 8/8通过后，`--list` 检查覆盖了同配置报告，原stdout保留；R3仅重跑新8项生成最终JSON/HTML，无代码变化。未重复17项已通过旧回归。早前CSP图片失败未确定根因；本轮未改原图片套件且2/2通过，不把历史失败改写为PASS。
+
+证据：`output/cms-diagnosis/xyy-20261105-02/repair/luna-final/verification.md`、`final-result.json`、`r3/report/index.html`、`r3/screenshots/`、`r2/typecheck.log`；失败与环境调整记录同目录保留。新测试/样本在导航前限制loopback GET/HEAD并阻断WS，旧图片套件保持原样使用本地mock，未新增其请求计数证明。仅本地隔离构建/模拟CMS验证，无真实CMS/数据库操作、提交、推送、部署；未运行完整verify/verify:release。Nova审查与Sol最终验收仍由各角色完成。
+
+### XYY-20261105-03 — 新闻正文排版发布前独立验证
+
+Task ID：`XYY-20261105-03`。第一阶段 Result：**PASS_FOR_COMMIT**。独立候选 `/home/yj/data/xyy-release-20261105-03` 基于 `470a1d6d9af287ae900a056a232656947b2ae0e1`，10 个候选文件逐项 SHA 与 Sol 冻结基线一致；运行后再次匹配，无应用/测试修改。未复制真实 `.env`；Node 22.23.4、npm 10.9.8，CMS 固定 `127.0.0.1:1`、站点 `127.0.0.1:4399`、假令牌、禁用遥测。
+
+本次 `npm ci` 父 exit 0：791 包安装、793 包审计、零漏洞；cn-font-split 原生库按 CI 固定 SHA `db4690e3b9c4b04f6dfa5965792585c389914038f6a4c90fbe73baaf16bbf19c`、6145760 bytes 核对后复制，ldd 与 Node 加载通过。本次完整 `npm run verify` 父 exit 0：audit 零漏洞；类型 829 文件零错误/零警告、6 既有提示；Lint、维护预算996文件、73引用/103部署资源、缓存补丁检查通过；173文件1292单测全部通过；最终 Astro build 完成。容量 wrapper 保持原门槛，verify 峰值436506624 bytes/2297 inodes。单测子进程曾输出 `Terminated`，但单测总结果和父命令最终正常 exit 0，原日志保留。
+
+独立 `npm run format:check` 父 exit 0；候选 `git diff --check` exit 0。证据：`output/release/xyy-20261105-03/luna/verify-stage-pass.json`、`candidate-baseline-check.json`、`verify.log`（SHA `f6c4cdd64c0b6efab5e75f518cf9cf98aeb02fc44204fc2e66da6d27f9537ea7`）、各 exit/capacity/context 文件。当前仅完成提交前门禁；未本地运行完整verify:release、未连接生产或真实CMS、未提交推送部署。精确推送SHA的CI发布门禁、工具/制品独验及生产GET-only验收按Sol后续调度完成。
+
+同一 Task ID 本地工具独验：`run-tool-self-test.py` 父 exit 0，18 项动态提交/current/canary/容量/运行时/web.env/不可覆盖输出/固定wrapper与upload dry-run检查通过，临时fixture仅写Luna目录；`run-rebound-self-test.py` 父 exit 0，原生caller生成、manifest反例与env link身份检查通过。`tool-freeze-check.json` 校验10个工具SHA与preflight/protected-before/wrapper三份固定输入，Python语法与Shell语法通过；与Task01归一比较仅任务路径、新闻candidate routes及rollback路由隔离变化，未执行远端脚本。结论 **PASS_LOCAL_TOOL_FREEZE**，`remoteActions: 0`；尚不包含后续精确提交制品与真实callers审计。

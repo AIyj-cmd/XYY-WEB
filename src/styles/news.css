@@ -1,3 +1,5 @@
+@import './news-article-typography.css';
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

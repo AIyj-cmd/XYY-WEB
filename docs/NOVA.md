@@ -5062,3 +5062,23 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Maintainability / Contract Risks**：Luna独立复算保护状态与Sol一致；四Logo GET均200。首轮错误假设web.cwd应等于release，实际前后均`/`且WorkingDirectory均空，最终按既有runtimeSettings不变验收并保留错误证据，未改服务配置。R1 home390即时几何检查为滚动时序exit1，R2只加稳定等待且全矩阵exit0。关于页四Logo/全称/无日期、服务来源、首页两入口、英文隔离及三视口无横溢均通过；Sol与Nova目视桌面/手机通过。
 - **Test Coverage Review**：完整门禁为精确SHA CI run41946827084/job126981019947 success：173/1292、E2E 586 pass+18 existing skip=604、formal6、finalbuild/capacity；本地318/604 exit143明确不是PASS。生产R2覆盖8路径×1440/390/360；最终记录已把第三方统计GET从错误60校正为原始结果72，其他违规均0。Lighthouse仍有18条非阻断warning。
 - **Result**：**APPROVED_PRODUCTION_ACCEPTANCE**，P0/P1/P2=0。生产验收只限GET/HEAD并阻断既有analytics；未验证live CMS成功空态、表单/通知/存储写入或外部原文。Sol可据此完成状态与文档收尾；本结论不批准额外部署、旧release清理、CMS/DB、配置或其他服务动作。完整报告 `output/release/xyy-20261105-01/nova/production-acceptance-review.{md,json}`。
+
+### XYY-20261105-02 — 新闻正文排版修复最终 Review
+
+- **Task ID / Review Scope**：`XYY-20261105-02`，MEDIUM。复核基线 `470a1d6d9af287ae900a056a232656947b2ae0e1` 上 `src/styles/news-article-typography.css`、`src/styles/news.css` 导入、Luna 两个新增测试文件、任务合同与最终独立证据；目视 R3 中文语义桌面、英文 360px、公开正文样本 1440/390px 截图。用户只授权本地修复第一项正文排版，封面保存问题继续排除。Nova 未改实现/测试，未访问远程、真实 CMS 或数据库，未提交、推送或部署。
+- **Architecture**：**PASS**。新规则全部以 `.news-article-body` 为根；中英文详情路由均已导入 `news.css`，页面 headline/summary、列表卡片和其他业务页不在选择器范围。Typography 文件先于既有图片/表格规则导入；后置且更具体的 `:is(th, td) p` 继续覆盖单元格段落 margin，既有表格移动横滚、末列宽度、正文图片 `max-width/height` 与懒加载脚本没有改变。标题、段落、列表、链接、引用、行内/块代码规则未新增第二套内容源，也未触及 `src/lib/claims/`。
+- **Security**：**PASS**。产品差异仅 CSS 与局部导入；sanitizer、`set:html` 调用、富文本资产重写、代理、CMS/API、鉴权、依赖和 package/lock 均未改。CSS 无外部 URL、脚本或数据入口。新浏览器 spec 在导航前仅允许 loopback GET/HEAD 并关闭 WebSocket；公开样本通过本地文件显式注入，缺失时可收集并明确 skip，不形成 clean-checkout 的隐藏依赖。
+- **Maintainability**：**PASS**。局部 167 行样式文件避免引入全站 Typography 插件；选择器单一前缀、无 `!important`、无依赖或无关重构。最终 spec 202 行低于 220 行预算；Prettier、ESLint、996 文件维护预算和 tracked/untracked diff whitespace 检查均 exit 0。四候选文件主目录与独立副本 SHA-256 一致，其中 CSS 为 `8c26dacd3dc8d457e8f79e0e8fed279c99e678259e17eeab804773b980f54213`。
+- **Contract Risks**：**PASS**。没有改 CMS 内容、字段/权限、成功空内容或失败回退语义、封面保存、图片代理、清洗契约、API 或公开数字。公开正文样本只复现已保存的清洗后 body；fixture 标题/元数据和本地蓝色 mock 图片不冒称实时 CMS、原始编辑器内容或完整线上页面。
+- **Test Coverage Review**：**PASS_LOCAL**。Luna 最终 R3 新 typography/sample **8/8 PASS**、17.0s、exit 0、0 skip/0 flaky/0 unexpected；R1 中未改的正文图片 2、展示 3、表格 12 共 **17/17 PASS**。类型检查 829 文件、0 error/0 warning、6 个既有 hints。覆盖中英文 1440/390/360 的 h1–h6、h2 大小/字重、段落行距/间距、列表与嵌套标记、链接、strong/em、blockquote、代码块、长 token 与整页无横溢；表格回归覆盖两类表头、文字保持、手机横滚和末列可达；图片回归覆盖尺寸、解码、响应式候选与 draft/future 排除。Nova 目视最终截图未见排版或宽度回归。R1 错误英文 token、235 行预算和 routeWebSocket 类型问题均只在测试所有权内修正并保留原失败；R2 reporter 被后续 `--list` 覆盖的限制由同源码无改动 R3 明确关闭。
+- **Result**：**APPROVED_LOCAL_CANDIDATE**，P0/P1/P2=0。AC、Scope、架构、安全、维护性、CMS/API/数据边界与回归证据均无阻断。
+- **Remaining Risks / Handoff**：验证限本地隔离 mock CMS 与 Chromium；未验证当前真实 CMS 原文、编辑器像素级一致、生产网络或非 Chromium。旧图片 suite 本身未新增逐导航出网 guard，Luna 未声称重新测得零外联；其原测试与本地 mock 原样通过。未运行 full `npm run verify` / `verify:release`，符合本轮无提交/发布请求的合同，但未来提交和部署仍须各自门禁与用户明确授权。本批准不包含封面保存修复、提交、推送、部署、CMS/数据库/权限或任何外部写入。完整报告：`output/cms-diagnosis/xyy-20261105-02/repair/nova/review.{md,json}`。
+
+### XYY-20261105-03 — 新闻正文排版发布提交阶段 Review
+
+- **Task ID / Review Scope**：`XYY-20261105-03`，HIGH；只读复核基线 `470a1d6d9af287ae900a056a232656947b2ae0e1` 上 Task02 原 10 路径与 Task03 发布合同组成的精确 11 路径、冻结实现/测试、相关中英文新闻入口/组件及 Luna 完整提交门禁。Nova 未改实现/测试/工具，未做 Git mutation、远程连接、推送或生产操作。
+- **Architecture / Security**：PASS。排版 CSS 只由中英文详情共用 `news.css` 导入并受 `.news-article-body` 限定；既有图片/表格后置覆盖关系保持，无第二内容源或跨层实现。sanitizer、CMS/API、claims、鉴权、代理、依赖均未改；11 路径无高置信 Secret、`.env`、备份、二进制或构建产物。
+- **Maintainability / Contract Risks**：PASS。当前工作区正好 11 候选路径，四份实现/测试与 Task02 冻结 SHA 逐项一致；167 行局部 CSS、202 行测试均在维护预算内，diff/whitespace/format 通过。`candidate-paths.json` 是 Task02 原 10 路径，精确提交必须另并 Task03 合同；封面问题、CMS/DB/配置及 ignored 发布工具均不在 Git 候选。
+- **Test Coverage Review**：PASS_FOR_COMMIT。Luna 完整 `npm run verify` 父 exit0：audit0、类型829文件0 error/0 warning/6既有 hints、Lint、996维护预算、资产/cache、173文件1292单测与最终build全通过；`format:check` 父 exit0。Nova复算 `verify-stage-pass.json` 所列证据哈希全部一致。单测中间 `Terminated` 后有明确173/1292 PASS，父流程继续完成build并exit0。发布后追加的纯合同/记录由本轮单独diff/格式审阅覆盖，冻结实现/测试未变。
+- **Result**：**APPROVED_FOR_LOCAL_COMMIT**，P0/P1/P2=0。Sol可仅按精确11路径提交，并结合用户既有授权决定普通main推送；此结论不是生产执行批准。
+- **Remaining Risks / Handoff**：精确提交路径/tree/SHA fresh核对、推送SHA的GitHub CI完整 `verify:release`、clean制品/manifest/archive、工具/caller和生产保护材料仍待 Luna/Nova 后续闸门。任何候选、冻结哈希、CI、制品或生产身份漂移须停止。本批准不覆盖部署、CMS/数据库、配置/权限或封面问题。完整报告：`output/release/xyy-20261105-03/nova/commit-review.{md,json}`。

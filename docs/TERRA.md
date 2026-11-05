@@ -3155,6 +3155,18 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 候选 canary 路由改为本次四卡功能的 `/`、`/en`、`/about`、`/tuihuo-zhijian`、`/wuliu-shuzihua` 及四个 `/images/external-reports/*` 原件；rollback 只验证旧 release 已有路由，不错误要求新 logo 资源。fresh 输入钉住 `sol/production-preflight.json` SHA-256 `4ee7394a4e44e946d5493c13e498f014f439f3a2baf50295f15aedbd99bb96dd`（current `20261104T082026Z-c6672b5`）和私有 wrapper SHA-256 `831f3a1e1fd374840da5b51ad29bf48cd4a7cdfe5a2d691dfe4ef683fde6f5fd`，不记录凭据。
 - 本地自测：所有 Python 工具 `py_compile`、preflight `bash -n`、network guard `node --check` 通过；rebound fixture self-test PASS；顶层动态 binding self-test 18 项 PASS（包括 preflight/env drift 拒绝、Task01 路由/四 logo、dry-run `executed:false`、输出不覆盖和 wrapper 静态 argv/mode/hash），remoteActions 为 0。工具冻结、逐文件实际 unified diff `reviewed-tool-adaptation.diff`、范围说明 `reviewed-tool-adaptation-summary.md` 和使用步骤见 `output/release/xyy-20261105-01/terra/`。尚无精确 clean 提交、manifest、包或生成的生产调用材料；待 Sol 提供后生成，再交 Luna/Nova 独验。
 
+### XYY-20261105-03 — 新闻正文排版 GitHub 同步与正式发布（Terra）
+
+- HIGH 合同下，仅新增本任务 `output/release/xyy-20261105-03/terra/` 的本地发布工具、离线 fixture 证据、冻结清单与使用说明，并追加本日志；未改业务源码、Task02 候选、Git、CMS、数据库、生产配置或远程。Task01 原生 upload/stage/check/apply/rollback、严格 package/preflight/current/runtime/env/wrapper 身份绑定、容量/canary、原子切换与自动回退守卫均保留；工具 Task ID、stage/upload/runtime 临时目录与 network guard 日志前缀已更新为 Task03。
+- 候选 canary 固定 `/`、`/news`、`/news/returns-refurbishment-resale-value`、`/en/news`、Sol 提供的 `/en/news/logistics-tracking-visualization`；rollback 固定旧 Task01 已存在的 `/`、`/en`、`/about`、`/tuihuo-zhijian`、`/wuliu-shuzihua`，不以新详情页错误断言旧 release。fresh 输入冻结：preflight `eb7bed1100c2b75eafd4ecacbb2ed7e7301355cb46cb3a17a4ba225908338bc3`（current `20261105T012008Z-4c38c63`）、private wrapper `831f3a1e1fd374840da5b51ad29bf48cd4a7cdfe5a2d691dfe4ef683fde6f5fd`（`1000:1000`/`0600`）及 protected-before `e5505d30a173f0449ec11336e65e950e68b16022fef5c590d00acf8154240809`；无凭据写入输出。
+- 本地自测：10 个工具 Python `py_compile`、preflight `bash -n`、network guard `node --check` 均通过；rebound fixture PASS；顶层动态 binding fixture PASS，18 项检查、`remoteActions:0`，上传只以 `--dry-run` 验证 `executed:false`。`tool-freeze.json` 已逐文件固定 10 个工具 SHA-256，并回验 freeze、18 项报告哈希、JSON 格式和任务范围 `git diff --check` 均通过。使用与延后所需精确 clean SHA/manifest/package/caller 输入见 `output/release/xyy-20261105-03/terra/USAGE.md`；尚未产生精确提交制品或任何真实调用材料，待 Sol 在 Luna/Nova 闸门后提供输入并决定执行。
+
+### XYY-20261105-02 — 新闻正文排版修复（Terra）
+
+- 按 MEDIUM 合同，只新增局部 `news-article-typography.css` 并由 `news.css` 导入。样式均限定在 `.news-article-body`：恢复中英文正文的标题层级、段落行距与间距、嵌套有序/无序列表、链接、引用、强调、分隔线、行内/块代码和图注显示；移动端正文为 16px，`768px` 以上为 18px。未改 CMS 原文、清洗器、图片代理、表格、组件、依赖或封面保存流程。
+- 既有 `news.css` 的图片、表格和表格内段落规则保留在导入规则之后，继续拥有相同选择器的后置优先级；正文容器设定 `overflow-wrap:anywhere`，代码块限宽并横向滚动，以避免长链接或代码造成窄屏整页横溢。
+- Terra 自测：新旧 CSS 的 Prettier 检查、`npm run check:maintainability`（994 文件）与 `git diff --check` 通过；`npm run typecheck` 为827文件、0 errors、0 warnings、6个既有 hints。未运行浏览器、E2E、完整 verify 或远程操作；独立 1440/390/360 页面验证交 Luna，最终范围/安全边界交 Nova。
+
 ### XYY-20261104-06 — 合作报道接入官网（Terra）
 
 - 按 Sol 合同新增审核静态来源数据、关于我们三卡片模块和可复用的服务/首页来源入口组件。三个来源均只输出审核过的事实摘要、发布方、准确 URL 及可核日期：广检为 2023-07-11，院校为 2026-07-05，通天晓无已核日期因此不渲染日期。无来源图片、标志、全文、规模数据、成立年份、排名或新 claims。

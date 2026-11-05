@@ -3645,3 +3645,21 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 根目视桌面1440/手机原390及clean390-r2确认四Logo完整、长全称、无角落时间和正文可读。原移动图有固定导航覆盖；补图首轮fresh页面下方lazy图片未触发，根指出后逐卡自然解码，仅截图时隐藏既有固定UI，完整clean-r2通过，失败/旧图保留。视觉证据sol/visual-review.json。生产独立验收完成；Nova最终APPROVED_PRODUCTION_ACCEPTANCE、P0/P1/P2=0，Sol验收为DEPLOYED_ACCEPTED。
 
 - 收尾仅五份状态/合同/角色文档，13应用文件SHA与已部署精确版本保持一致。复用本轮已通过的完整verify与精确CI门禁，文档只审本任务diff/段落格式及git diff --check，不重复无关全量测试；整文件格式化触及历史空白时已恢复历史前缀/后缀原字节，不纳入无关格式变化。原本地全发布中断、LHCI warning、R1测试/截图取证限制如实记录；不新增修复/发布范围。记录提交与最终fresh fetch同步以sol/final-git-sync.json为准，线上应用身份保持4c38c63。
+
+### XYY-20261105-02 — 新闻正文排版诊断与本地修复
+
+- 用户先请求只读诊断，提供 returns-refurbishment-resale-value 文章，并授权只读查看现有正式 CMS 日志。诊断确认公开正文缺少有效 prose 排版规则；日志仅确认两次文章创建 HTTP400，不能判定具体字段或绑定到该文章。用户随后明确先修第一项、暂缓封面报错；本轮实施仅本地，风险 MEDIUM，基线470a1d6且初始clean，合同见docs/plans/xyy-20261105-02-news-typography.md。
+- Terra只新增局部新闻正文CSS并在news.css导入。标题、正文、列表、引用、链接及代码有可读排版；现有表格与图片规则后置保持。未改新闻组件、CMS原文/字段、清洗器、代理或依赖；Sol复算受保护文件哈希全部不变。
+- 原固定Luna职责会话未完整交付，Sol停止并保留测试草稿/失败证据；后续独立Luna职责会话使用实际会话默认配置完成验证，不宣称切换特定模型。既有图片2/展示3/表格12共17项通过，最终R3新语义排版/公开样本8项通过17.0s。类型829文件零错误/零警告6既有提示，格式/Lint/维护预算996文件/diff通过。四候选文件与隔离副本哈希一致。
+- 返工均为测试范围：英文断言引用了fixture不存在的字符串、spec超220行、WS拦截漏匹配参数；隔离临时probe按Sol授权原字节留档后移出测试目录。旧CSP图片失败的精确源配置未确定；当前不改产品或原图片spec，Sol及独立Luna分别2/2通过。R2机器报告被后续list覆盖的过程如实保留，最终R3重跑同8项生成明确报告，没有将R1整体失败冒称全绿。
+- Sol已目视桌面/手机公开正文复现与语义排版图。样本正文全文和表格单元格保持；页面标题/元数据及图片为本地fixture，只验证正文排版，不冒称当前CMS原文或完整线上页面。Nova最终APPROVED_LOCAL_CANDIDATE、P0/P1/P2=0，Sol验收LOCAL_ACCEPTED。证据output/cms-diagnosis/xyy-20261105-02/repair/，最终luna-final/verification.md、final-result.json及nova/review.json。
+- 收尾仅同步状态/合同/角色记录，审阅新增diff与Markdown段落结构，git diff --check通过；普通记录不新增行为测试。未运行完整verify/verify:release，未提交、推送、部署、写CMS/数据库或修改生产配置。第二项封面保存错误按用户要求搁置。
+
+### XYY-20261105-03 — 新闻正文排版 GitHub 同步与正式发布（执行中）
+
+- 用户明确授权推送 GitHub、同步本地后部署现有正式服务器，HIGH；合同 docs/plans/xyy-20261105-03-news-typography-release.md。基线 470a1d6，Task02 十个既有修改均已快照；四份源码/测试冻结，其他范围排除。普通 Git 首次连接超时保留；使用临时 curloptResolve 且保留 TLS 校验成功 fresh fetch，HEAD/main/origin 一致、ahead/behind 0/0，无全局网络配置修改。
+- 生产只读预检确认 l4/current 20261105T012008Z-4c38c63、四服务 active、Node22.23.2/npm10.9.8；用户中文文章和已观察英文文章 logistics-tracking-visualization、version/health 均 200。保护快照冻结 web.env 身份/SHA、CMS 静态文件/packages 和非 Web 服务；没有 CMS/数据库写入。
+- Luna职责独立会话完成完整 npm run verify，父 exit0，173 文件1292单测、类型829文件0错误/0警告6提示、Lint/996维护预算/资产/cache/最终构建通过，format:check exit0。npm ci父exit0、audit0；原生字体库固定SHA验证后使用。单测stdout Terminated属于预期子进程负例，verify父进程正常完成。Terra本地工具18/18自测、remoteActions0，待独立工具核验。
+- 本轮完整 verify:release 由后续精确推送 SHA 的 GitHub CI 执行，保持全部用例和门禁，不把局部测试拼接为完整发布通过。当前尚未提交/推送/部署，Nova提交审阅进行中。
+
+- Nova提交阶段APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0；11候选路径与四份冻结源文件核对通过。Sol只按此明确清单提交；本批准不替代后续精确SHA CI、制品及生产执行审阅。
