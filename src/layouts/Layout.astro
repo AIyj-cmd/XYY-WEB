@@ -79,6 +79,8 @@ const enableAnalytics =
 </html>
 
 <script>
+  import { scheduleRecorder } from '@/scripts/recorder-loader'
+
   if (
     import.meta.env.PROD &&
     ['56xyy.com', 'www.56xyy.com'].includes(window.location.hostname) &&
@@ -87,10 +89,6 @@ const enableAnalytics =
     ) &&
     !document.querySelector('script[src="https://8.138.148.179/recorder.js"]')
   ) {
-    const recorder = document.createElement('script')
-    recorder.src = 'https://8.138.148.179/recorder.js'
-    recorder.defer = true
-    recorder.dataset.websiteId = '807dbc95-9572-47e3-b149-7383e8237b32'
-    document.head.append(recorder)
+    scheduleRecorder()
   }
 </script>
