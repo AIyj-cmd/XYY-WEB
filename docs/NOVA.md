@@ -5045,3 +5045,20 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Test Coverage Review**：Luna `verify-stage-pass.json` 证明前置 `npm run verify` 父 exit 0：audit0、827 类型文件 0 error/0 warning/6 既有 hints、Lint、资产/cache、173 文件 1292 单测全通过及 build 完成。日志 `Terminated` 是容量单测预期 SIGTERM 负例，不是父流程中断。Task09 R2 同源码 1440/390/360 证据仍匹配，Nova 目视桌面/360四图完整、桌面2×2/手机单列、无日期/明显横溢。
 - **Result**：**APPROVED_FOR_LOCAL_COMMIT**，P0/P1/P2=0。只批准 Sol 按冻结应用范围、21 原候选、当前合同及同 Task ID 必要记录形成精确本地提交；不批准 push、部署或生产动作。
 - **Remaining Risks / Handoff**：完整 604 项 E2E、formal contract、最终 release build 仍在运行，精确提交 SHA CI、clean 制品、caller、生产 GET-only 验收均未审；CMS 成功空响应仍仅有既有逻辑回归与代码门禁。后续需完成这些证据并另轮 Luna/Nova 审阅。完整报告 `output/release/xyy-20261105-01/nova/commit-review.{md,json}`。
+
+#### XYY-20261105-01 — 生产执行材料 Review
+
+- **Review Scope**：HIGH，只读审查精确提交 `4c38c639…8c18` / tree `d64672f…e88` / release `20261105T012008Z-4c38c63` 的 clean 制品、1077 inventory、1079 tar members、10 工具、8 调用者、CI 完整门禁、Luna 独验和 fresh 生产保护快照；未执行任何上传、stage、apply、rollback 或生产写入。
+- **Architecture / Security**：PASS。归档 SHA `31064a2…70ba`、390252419 bytes，1881 个 tracked blob 与精确 Git 源闭合；无链接、`.env`、node_modules、Secret/DB/备份路径。上传/stage/installer 均有 O_NOFOLLOW/O_EXCL、大小/SHA、父目录、uid/mode/current/env/runtime 守卫；只创建新 release、原子切换 current 并重启 `xyy-web`。CMS/DB/Nginx/通知服务无写路径；canary 与激活后健康失败会明确停止或切回旧 release。
+- **Contract / Maintainability**：10 工具、8 caller 全部冻结匹配，caller mode0600；Luna 18 自测、tool binding、uploader dry-run、package audit 均 PASS/remoteActions0。fresh predeploy `2026-11-05T01:54:30Z` 与初始快照的 old current、web.env、615 CMS 文件、CMS packages/dist、web package/lock、runtime、四服务 PID/状态和 canary 全相同，remoteMutations0。
+- **Test Coverage**：本地 verify 173/1292 PASS；本地 verify:release 在 E2E 318/604 收到 SIGTERM/exit143，明确不是 PASS。相同精确 SHA 的 CI run41946827084/job126981019947 执行完整未删减命令并 success：173/1292、E2E 586 pass+18 existing skip=604、formal6/6、final build/capacity PASS。Luna 独立 live/saved log SHA `ce94d5b…b90a` 一致、error annotation0。Lighthouse 桌面/手机各8路由×3完成并上传，但仍有18条非阻断 warning（best-practices .81、SEO .69），不宣称全类别达标。
+- **Result**：**APPROVED_FOR_PRODUCTION_EXECUTION**，P0/P1/P2=0。只批准 Sol 在唯一目标 `8.138.148.179` / `l4` / `/data/xyy` 严格按冻结 upload→stage→check→apply 执行，必要时使用冻结 rollback；任何 archive/caller/tool/current/web.env/runtime/服务身份漂移或守卫失败均须停止，不得绕过或手工修补。
+- **Remaining Risks / Handoff**：本地 exit143 具体外层来源未证实，完整门禁以精确SHA CI成功为准；Lighthouse warning保留。apply仍包含production npm安装及一次web重启，可能因网络/容量/健康失败而停止或回退。上线后必须运行冻结post inventory并由Luna GET/HEAD-only验收、复比配置/CMS/旧release/四服务；最终报告 `output/release/xyy-20261105-01/nova/production-execution-review.{md,json}`。
+
+#### XYY-20261105-01 — 最终生产验收 Review
+
+- **Task ID / Review Scope**：HIGH，最终验收精确应用 `4c38c639…8c18` / tree `d64672f…e88` / release `20261105T012008Z-4c38c63` / archive `31064a2…70ba` 的五段执行回执、post inventory、公开身份、保护比较、Luna GET/HEAD-only 生产QA与关键截图；Nova未连接或写生产，未改实现/测试/工具。
+- **Architecture / Security**：upload、stage、check、apply、post-inventory父exit均0；1077文件与运行时`RUNTIME_VERIFIED`，公开version为精确SHA/release且health200。仅current/version/web PID按预期变化；web.env、615 CMS文件、CMS packages/dist、Web runtime settings、旧release及Directus/通知/Nginx服务与PID保持。生产QA非读/外部非读/WS/pageerror/action均0，未开原文、未提交表单或写CMS/DB。
+- **Maintainability / Contract Risks**：Luna独立复算保护状态与Sol一致；四Logo GET均200。首轮错误假设web.cwd应等于release，实际前后均`/`且WorkingDirectory均空，最终按既有runtimeSettings不变验收并保留错误证据，未改服务配置。R1 home390即时几何检查为滚动时序exit1，R2只加稳定等待且全矩阵exit0。关于页四Logo/全称/无日期、服务来源、首页两入口、英文隔离及三视口无横溢均通过；Sol与Nova目视桌面/手机通过。
+- **Test Coverage Review**：完整门禁为精确SHA CI run41946827084/job126981019947 success：173/1292、E2E 586 pass+18 existing skip=604、formal6、finalbuild/capacity；本地318/604 exit143明确不是PASS。生产R2覆盖8路径×1440/390/360；最终记录已把第三方统计GET从错误60校正为原始结果72，其他违规均0。Lighthouse仍有18条非阻断warning。
+- **Result**：**APPROVED_PRODUCTION_ACCEPTANCE**，P0/P1/P2=0。生产验收只限GET/HEAD并阻断既有analytics；未验证live CMS成功空态、表单/通知/存储写入或外部原文。Sol可据此完成状态与文档收尾；本结论不批准额外部署、旧release清理、CMS/DB、配置或其他服务动作。完整报告 `output/release/xyy-20261105-01/nova/production-acceptance-review.{md,json}`。

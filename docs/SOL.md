@@ -3624,10 +3624,24 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Sol已审阅两实现文件与测试的本任务增量，目视R2桌面/360完整四卡截图并核对冻结文件，LOCAL_ACCEPTED。截图瞬态隐藏固定导航/开发工具栏仅为避免遮挡，不改产品。格式、定向Lint、维护预算与diff检查通过；收尾文档仅检查本任务diff和格式，不新增文档测试。
 - 本地4321继续复用，未停止/重启/构建；未提交、推送、部署、修改CMS/数据库或生产，未运行完整verify/verify:release。验证限于本地dev，不代表实时CMS或生产。证据output/external-reports/xyy-20261104-09/，无本任务遗留阻塞。
 
-### XYY-20261105-01 — 外部报道优化 GitHub 同步与正式发布（进行中）
+### XYY-20261105-01 — 外部报道优化 GitHub 同步与正式发布（完成）
 
 - 用户明确授权推送GitHub、同步本地信息后部署现有正式服务器；HIGH，合同docs/plans/xyy-20261105-01-external-reports-release.md。fresh fetch后main/HEAD/origin均9901d68，ahead/behind0/0。21个待提交文件均属于Task06–09，完整副本/SHA及候选清单已留存，不混入.env/产物/凭据。
 - 创建隔离worktree /home/yj/data/xyy-release-20261105-01，复制授权候选并冻结13个应用/测试/Logo文件，主目录预览保留。Terra只准备本地原生发布工具；Luna负责Node22、loopback假CMS的完整发布验证，生产动作由Sol在门禁通过后唯一执行。
 - 本次生产只读预检确认l4/current20261104T082026Z-c6672b5、Node22.23.2/npm10.9.8、四服务active、canary50034可用。56xyy.com解析8.138.148.179，公开version与服务器manifest匹配；version/health和四个目标页面均200。web.env身份/SHA、615CMS静态文件、运行时及非Web服务状态已冻结，只读无生产写入。证据output/release/xyy-20261105-01/sol/。
 - Luna前置完整verify已完成并进入604项E2E：audit0、827类型0错误/0警告/6既有提示、173文件1292单测、Lint/维护预算/资产/cache与build通过；13冻结文件三方一致。单测stdout的Terminated来自maintenance-capacity.test.ts的预期SIGTERM负例，非整轮中断。初次安装调用缺容量测量、原生库下载的环境处理均单独保留；最终npm ci父exit0、773包且固定SHA native加载通过。
-- Nova提交阶段APPROVED_FOR_LOCAL_COMMIT、P0/P1/P2=0；Sol核对授权及精确文件后负责普通提交/推送以触发精确CI，不将提交审阅扩大为生产批准。完整本地verify:release、CI和精确制品/调用材料仍是实际部署前门禁。
+- Nova提交阶段APPROVED_FOR_LOCAL_COMMIT、P0/P1/P2=0；Sol核对授权及精确文件后负责普通提交/推送以触发精确CI，不将提交审阅扩大为生产批准。完整verify:release、精确SHA CI和精确制品/调用材料仍是实际部署前门禁；完整发布验证的实际执行位置与中断情况见下条。
+- Sol普通提交22个明确路径为4c38c63959386fc966a81bee786857c5167a8c18（tree d64672fbfa87aacb6b81109b392e77d774866e88），push main成功。fresh fetch后HEAD/origin相同、ahead/behind0/0、推送时clean；完整保存staged-files与git-pushed-and-synced证据。精确应用CI41946827084已启动，当前in_progress，不当作部署通过。后续本地状态追加仅文档，应用冻结保持。
+
+- 本地完整发布在E2E318/604后真实终止：Luna启动session66358于01:00:51.722Z，01:24:52.336Z返回143，wrapper未能写完成exit文件，formal/最终build未执行。Luna未对本次进程发signal；工具证据符合外层约24分钟session限制，主机OOM日志无可用结论，不能认定原因。此前单测内SIGTERM负例与这次真实中断区分。Sol决定以同一4c38c63 CI完整verify:release及Luna独立核对完成部署前门禁，所有测试保留，不拼接或伪造本地PASS。
+- clean精确4c38c63生产构建exit0、12个guard安装且无连接；包390252419bytes、SHA31064a2b5456ae7a767f2a567c9fdbc73f86de5471b70f2ab371b7ea9ea070ba，release20261105T012008Z-4c38c63。Luna独立18工具自测、1077清单文件/1079tar条目/1881源Git blobs与8caller逐字节匹配，上传dryrun executed:false；目前无生产变更，等待CI及Nova发布批准。
+
+- 精确应用CI41946827084最终completed/success，Luna独立实时日志与保存日志SHA一致：173文件1292单测、604 E2E=586通过+18既有skip、formal6、最终build与容量全部成功。Lighthouse桌面/手机各8路由×3次并上传成功；18条非阻断警告（首页best-practices0.81、各路由SEO0.69）如实保留，不称全指标达标。01:54Z再次回读保护状态与初始全等，未提前生产写入。
+
+- Nova精确材料APPROVED_FOR_PRODUCTION_EXECUTION后，Sol于01:58Z启动冻结上传，02:06Z上传完成，390252419bytes与SHA一致；stage/check/apply顺序父exit0，02:07Z新release20261105T012008Z-4c38c63已APPLIED。冻结post-inventory父exit0，1077清单文件、runtime安装/审计/依赖树及receipt均正确，旧c667保留。公开version精确4c38c63，health200且依赖ok。
+- 发布后web.env与615CMS静态文件/packages、Node/npm、Directus/通知/Nginx身份PID完全保持，仅网站PID/current/version正常变化。Sol首轮自行增加cwd等于release的断言不符既有systemd配置（前后cwd均/、WorkingDirectory均空），保留R1错误预期并更正为前后设置保持；没有为测试修改服务或产品。保护比较最终PASS，生产浏览器验收进行中。
+
+- Luna生产R2父exit0/PASS：1440/390/360覆盖四卡Logo/全称/无time/原文href、home两锚点实际导航、服务来源和英文隔离，无横溢；非读取/WS/pageerror0，统计GET预阻断72次。四Logo独立GET200，保护比较独立复算PASS。R1是home390点击后滚动未稳定即几何检查的时序误报，真实exit1、无独立stdout/exit文件的限制记录；未改产品。
+- 根目视桌面1440/手机原390及clean390-r2确认四Logo完整、长全称、无角落时间和正文可读。原移动图有固定导航覆盖；补图首轮fresh页面下方lazy图片未触发，根指出后逐卡自然解码，仅截图时隐藏既有固定UI，完整clean-r2通过，失败/旧图保留。视觉证据sol/visual-review.json。生产独立验收完成；Nova最终APPROVED_PRODUCTION_ACCEPTANCE、P0/P1/P2=0，Sol验收为DEPLOYED_ACCEPTED。
+
+- 收尾仅五份状态/合同/角色文档，13应用文件SHA与已部署精确版本保持一致。复用本轮已通过的完整verify与精确CI门禁，文档只审本任务diff/段落格式及git diff --check，不重复无关全量测试；整文件格式化触及历史空白时已恢复历史前缀/后缀原字节，不纳入无关格式变化。原本地全发布中断、LHCI warning、R1测试/截图取证限制如实记录；不新增修复/发布范围。记录提交与最终fresh fetch同步以sol/final-git-sync.json为准，线上应用身份保持4c38c63。

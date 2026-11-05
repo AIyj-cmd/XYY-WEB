@@ -8665,3 +8665,41 @@ R1 曾发现真实实现缺陷：TransLog 图片 rect `112×57.359375` 超出 `1
 证据：[verification.md](../output/external-reports/xyy-20261104-09/luna/verification.md)、`luna/r2/logo-check.json`、`luna/r2/logo-about-1440.png`、`luna/r2/logo-about-390.png`、`luna/r2/logo-about-360.png`、`asset-integrity.txt`。四个 logo SHA 与合同核实原件一致，SVG 仅保留根命名空间，无脚本或外部加载。Prettier、定向 ESLint、`git diff --check` 均 exit 0。
 
 Remaining risks：仅本地 dev 验证，未覆盖实时 CMS 成功响应、生产网络、外部原文、CMS/数据库、部署或推送；R1 失败证据保留用于审计，R2 为修复后有效 logo 证据。
+
+### XYY-20261105-01 — 发布前独立验证与工具绑定检查
+
+Task ID：`XYY-20261105-01`
+
+Result：**BLOCKED（环境终止，非产品断言失败）**。
+
+候选目录为 `/home/yj/data/xyy-release-20261105-01`，验证脚本显式固定 `DIRECTUS_URL`/`PUBLIC_DIRECTUS_URL` 到 `http://127.0.0.1:1`、CI 假 token、禁遥测/更新，并使用独立端口 4399/4401/4402；未停止既有 4321，未连接生产或真实 CMS。容量包裹的完整 `npm run verify` 阶段已通过并保存 `verify-stage-pass.json`：audit 0 vulnerabilities、typecheck 827 files/0 errors/0 warnings/6 hints、Vitest 173 files/1292 tests、维护性 993 files、资产检查通过、构建完成；13 个冻结应用源文件 SHA 与合同完全一致。
+
+独立完整命令由 `/bin/bash -lc 'bash output/release/xyy-20261105-01/luna/verify-release.sh'` 启动（exec process/session `66358`；session 首次回传 `2026-11-05T01:00:52.927Z`，终止记录 `2026-11-05T01:24:52.336Z`，约 24 分钟），父进程以 exit **143** 在移动端 E2E 第 318/604 项后被终止。脚本中的 `capacity-baseline.mjs` 无时间限制；保留日志无 `capacity_baseline_floor_blocked`、测试失败、正式汇总或 `verify-release.exit`，因此不宣称完整发布门禁通过。Luna 未向当前 `66358` 发送 signal；此前 `kill -TERM -- -199525` 只针对更早的直接运行进程组，已单独保留，不能归因给本次。`Terminated` 是容量负例单测的预期子进程输出，完整 `verify` 阶段仍为 exit 0。可用代理证据最符合外层执行/session 限时，但主机 earlyoom/OOM 归因留给 Sol 核对；原始日志未覆盖。
+
+工具独验不连接远端：`run-tool-self-test.py` exit 0，Terra 18 项离线反例/动态提交、旧 current、canary、web env、不可覆盖输出、wrapper 静态约束及 upload dry-run 检查全部 PASS；`tool-binding-check.py` exit 0，10 个工具与 8 个 caller SHA、生产包 390252419 bytes/SHA、commit `4c38c63959386fc966a81bee786857c5167a8c18`、source tree、5 个新旧路由 canary/rollback 绑定均匹配。`stream-upload.py --dry-run` exit 0 且 `executed:false`，远端动作 0。
+
+证据：`output/release/xyy-20261105-01/luna/verify-stage-pass.json`、`verify-release.log`、`verify-termination-investigation.json`、`tool-self-test-release01.json`、`tool-binding-check.json`、`audit-package.json`、`uploader-dryrun-r2.json` 及对应 exit 文件；由于外层终止发生在容量 wrapper 返回前，`verify-release-baseline.json` 与 `verify-release.exit` 未生成。包审计 exit 0，逐字节核验 1077 inventory files、1079 tar members、1881 clean Git blobs、source-proof 四项 hash、8 caller hashes。Remaining risks：完整 E2E 及 formal-contract 尚未完成，生产 GET-only 验收未由 Luna 执行；在 Sol 决定如何处理运行时终止并完成完整门禁前，不应将本任务标为发布通过。
+
+### XYY-20261105-01 — CI 与发布后只读脚本静态复核（追加）
+
+同一 Task ID，未重跑本地全量、未执行远端调用。`gh run view 41946827084 --repo AIyj-cmd/XYY-WEB --json databaseId,status,conclusion,headSha,workflowName,jobs` exit 0；观察到 CI head `4c38c63959386fc966a81bee786857c5167a8c18`、job `126981019947` 仍 `in_progress`，已完成格式、候选身份、依赖审计、生产依赖审计，当前在 `Measure first full release verification capacity`，因此尚无完整 CI PASS 结论。
+
+对 Sol 的 `post-inventory-readonly.sh` 仅做静态兼容审计，未在生产执行：`python3 output/release/xyy-20261105-01/luna/audit-post-inventory.py` exit 0。脚本 SHA `cff3f5cf0e8c8cdfd1f1587fe7e26b3824317d4c791ca7d3c57ddfb2f6b574aa` 与合同一致；其 exact release ID、commit/source tree、inventory SHA、`full-pinned-release.py` SHA、l4/root、current→candidate、runtime inventory、receipt、旧 release 保留门禁均与发布材料匹配，静态检查未发现网络/进程调用或文件变更动作。证据：`output/release/xyy-20261105-01/luna/ci-check-r1.json`、`audit-post-inventory.json`。CI 完整门禁和生产 GET/HEAD QA 仍待 Sol 的后续调度，当前不改变 BLOCKED 判定。
+
+追加只读复核（同一 Task ID）：2026-11-05 09:39（Asia/Shanghai）再次执行上述 `gh run view`，exit 0；CI `41946827084` 仍以精确 head `4c38c63959386fc966a81bee786857c5167a8c18` 运行中，job `126981019947` 当前仍在 `Measure first full release verification capacity`，formal/full E2E、final build 与 Lighthouse 尚无结论。证据：`output/release/xyy-20261105-01/luna/ci-check-r2.json`。
+
+已准备但未执行生产浏览器验收脚本：`output/release/xyy-20261105-01/luna/production-qa.mjs`。脚本强制要求 Sol 明确设置 `QA_RUN_PRODUCTION=1` 和 `TARGET_ORIGIN`，导航/资源 guard 只放行目标 origin 的 GET/HEAD，阻断 CMS API、WebSocket、外部统计及外链原文；覆盖 1440/390/360 的四卡、logo 解码与本地 src、发布方全称、无 `time`、外链属性、服务绑定/咨询 CTA、首页两内部锚点、英文隔离及横向溢出，并仅保存截图/JSON，不提交表单、不访问外部原文。当前未连接生产，脚本无执行结果。
+
+QA 脚本修正（同一 Task ID）：修复 hash 比较为完整 `URL(...).hash`，锚点 click 后等待精确 URL 与卡片稳定；动画检查改为自然轮询 opacity、visibility、文字和 `data-service-detail-reveal` 清理，服务页同时检查 h2/摘要；logo 滚入后等待自然解码并核验 44px 容器四边及分类左侧关系；`routeWebSocket`、pageerror、外部第三方 GET 阻断分别记录，非读取请求/WS 单独失败，预期第三方 GET 不再误判为请求违规；首页截图停留在入口视口。`node --check`、Prettier check、`git diff --check` 均 exit 0，脚本仍未执行。
+
+补充独立审核：`python3 output/release/xyy-20261105-01/luna/audit-post-inventory.py` exit 0，`audit-post-inventory.json` 为 `PASS_STATIC_POST_INVENTORY_AUDIT`，且 `executed:false`；已核对脚本 SHA、l4/root/current→候选、release/source tree、inventory/runtime receipt、旧版本保留和无网络/进程/变更调用。CI 后续观察（2026-11-05 09:45）exit 0：同一 head/job 的 step 11、12 已 success，当前 step 13 Lighthouse 运行中，仍不构成完整发布 PASS。证据：`ci-check-r3.json`。
+
+QA 脚本最终小修（同一 Task ID）：`context.routeWebSocket(...)` 改为 `await`，确保 WebSocket guard 注册完成后才创建页面并导航；`node --check output/release/xyy-20261105-01/luna/production-qa.mjs` exit 0。仍未联网或执行生产 QA。
+
+CI 最终独立审计（同一 Task ID）：`gh run view 41946827084 --repo AIyj-cmd/XYY-WEB --json databaseId,status,conclusion,headSha,workflowName,createdAt,updatedAt,jobs` exit 0，run/job 均 completed/success，head 精确为 `4c38c63959386fc966a81bee786857c5167a8c18`。另执行 `gh run view 41946827084 --repo AIyj-cmd/XYY-WEB --log` exit 0；实时完整日志 SHA 与 Sol 保存的 `sol/ci-final.log` 均为 `ce94d5bb8f2b2e4dfe46a524001daac8bbcfa38cb84dfe7ac43116920f70b90a`，无 `##[error]` 注解。日志核对：`npm run verify:release` 的 173 files/1292 unit、604 E2E 中 586 passed/18 skipped、formal contract 6/6、final build、capacity budget 均成功；desktop/mobile Lighthouse 各 8 routes×3 runs 且 artifact upload 成功。Lighthouse 保留 18 条非阻断阈值警告（桌面9、手机9；best-practices root 0.81<0.9，SEO 各路由 0.69<0.9），不宣称所有 Lighthouse 指标达标。CI 发布门禁独立结果为 **PASS（带已记录 Lighthouse warnings）**，证据：`output/release/xyy-20261105-01/luna/ci-final-audit.json`。该轮未执行生产 QA。
+
+生产只读验收（Sol 已明确授权，同一 Task ID）：先执行 `curl --fail --silent --show-error --max-time 20 https://56xyy.com/version` 与 `/healthz`，均 exit 0；返回精确 `gitSha=4c38c63959386fc966a81bee786857c5167a8c18`、`releaseId=20261105T012008Z-4c38c63`、health `200/status=ok`。随后执行 `QA_RUN_PRODUCTION=1 TARGET_ORIGIN=https://56xyy.com QA_ARTIFACT_DIR=.../luna/production-qa-r2 node .../production-qa.mjs`，`node --check` exit 0，QA 父 exit 0。覆盖 1440/390/360 的 about、首页、两中文服务页和四个英文页；四卡/四 logo 解码、容器边界与分类左侧、学院全称、无 `time`、准确原文 href/安全属性、服务绑定与 CTA、首页两个锚点真实 click/入视口、英文隔离、无横溢均通过。请求违规、外部非读取、WebSocket、pageerror 均 0；浏览器拦截第三方统计 GET **72** 次（`8.138.148.179/script.js`/`recorder.js`），clean 截图辅助另阻断 2 次；未打开任何外部原文，未提交表单。结果：`output/release/xyy-20261105-01/luna/production-qa-final.json`、`production-qa-r2/result.json`。
+
+首轮 R1 的真实父 exit 为 **1**，具体失败为 `home@390: target card not in viewport`：click 后锚点滚动尚未稳定，脚本立即做几何断言，属于测试时序问题；失败记录为 `production-qa-r1-failure.json`。R1 没有单独 stdout/exit 文件，不能虚构日志路径；R1 截图仍保留。最小增加自然视口轮询后 R2 全矩阵 exit 0。原 R2 截图中固定导航遮挡手机卡片，未改变产品，仅以 Task09R2 已知 selector 临时隐藏固定 header/contact/dev toolbar，并逐卡滚动等待 lazy logo `complete/naturalWidth/decode` 后补 clean 390 图：`production-qa-r2/about-390-clean-r2.png`；旧图改存 `about-390-clean-r1.png`、`about-360-clean-r1.png`。clean helper exit 0，guard violations 0。
+
+独立 GET logo 核验 exit 0：四图均 HTTP 200（PNG/ SVG 类型正确），证据 `production-logo-get-r1.json`。独立重算 `protected-before.json` 与 `protected-after.json`：web env、CMS 615 文件/包/dist、规范化 web 文件、web runtime settings、Directus/通知/nginx 非 Web 服务均保持；current/manifest/web PID 仅为上线预期变化，cwd 保持既有 `/`（不采用错误的“必须等于 release”假设），disk free 仅记录环境漂移。证据 `protected-comparison-independent.json`。未执行远端保护脚本、CMS、数据库或其他写操作。

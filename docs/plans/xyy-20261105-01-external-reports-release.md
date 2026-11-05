@@ -32,6 +32,16 @@
 
 ## 当前状态
 
-COMMIT_READY。Luna前置完整verify已通过：827类型文件0错误/0警告、173文件1292单测、audit0、Lint/维护预算/资产/cache检查与build通过；13冻结文件与主目录/隔离候选一致。604项E2E及后续formal/最终build仍在运行，不计作已完成。
+DEPLOYED_ACCEPTED。22个授权路径已普通提交/推送为 `4c38c63959386fc966a81bee786857c5167a8c18`，source tree `d64672fbfa87aacb6b81109b392e77d774866e88`；应用提交后fresh fetch main/origin相同、0/0。正式服务器8.138.148.179/l4已运行 `20261105T012008Z-4c38c63`，Luna生产独立验收及Sol桌面/手机目视通过，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol最终验收。
 
-Nova `APPROVED_FOR_LOCAL_COMMIT`，P0/P1/P2=0；仅为提交阶段判断，生产执行仍待完整发布门禁、精确SHA CI和包/caller审阅。Sol依用户明确授权在本地提交后普通push，以触发精确SHA CI，不提前切换生产。Terra本地10工具冻结、自测通过，实际统一diff和独立验证材料均留档。
+本地完整verify通过：827类型文件0错误/0警告（6既有提示）、173文件1292单测、audit0、Lint/维护预算/资产/cache检查与build通过。完整本地verify:release在E2E318/604被外层session终止（约24分钟、exit143），无正式完成回执，formal/最终build未执行；不计本地全发布PASS。终止取证保留，未认定OOM。
+
+验证执行位置调整后，同一精确SHA的[CI41946827084](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41946827084) completed/success，Luna独立实时日志SHA核对一致：完整npm run verify:release包含1292单测、604 E2E中的586通过/18既有条件skip、formal6、最终build与容量全部通过；不是拼接本地部分结果或删除测试。Lighthouse桌面/手机各8路由×3次完成并上传；18条非阻断warning（首页best-practices0.81、各路由SEO0.69）如实保留，不承诺全指标达标。
+
+精确clean提交在Node22/loopback假CMS构建成功，网络guard12次安装且无连接。制品390252419bytes、SHA `31064a2b5456ae7a767f2a567c9fdbc73f86de5471b70f2ab371b7ea9ea070ba`；Luna和Nova独立核对1077文件清单、1079tar条目、1881源Git blobs、10工具与8caller，源tree/manifest/inventory/hash闭合。Nova先提交审阅、后APPROVED_FOR_PRODUCTION_EXECUTION；用户授权与Sol执行决定独立核对。
+
+Sol唯一执行冻结upload→stage→check→apply，父exit均0；02:07Z正式版本已切换。冻结post-inventory父exit0，运行时npm ci/audit/ls均0，旧c667 release保留。公开version为精确4c38c63、health200且依赖ok；web.env、615CMS静态文件/packages及非Web服务/PID保持。Sol首轮错误假设web.cwd应等于release，前后实际均/；更正为既有runtimeSettings保持，原错误证据留存，未为测试修改服务配置。
+
+Luna生产浏览器R2已PASS：1440/390/360、关于我们四卡/Logo/学院全称/无日期/原文href、两服务绑定与自然动画、首页实际锚点跳转、英文隔离、无横溢；非读取/WS尝试和pageerror均0。四Logo独立GET均200；保护状态独立复算通过。原R1在home390锚点滚动未稳定时即时检查导致exit1，保存限制如实记录；改为等待自然稳定后R2父exit0。72外域统计GET预拦截，补clean图另2；首轮clean图下方懒加载未触发，保留原图，逐卡自然解码后clean390-r2完整可读。Sol已目视桌面/手机，Nova最终生产验收批准。
+
+本轮无CMS/数据库、DNS/TLS/Nginx/PM2/环境配置或非Web服务变更；未清理历史release。本地4321预览保持且/about GET200。最终收尾仅同步发布文档，应用SHA与记录提交SHA明确区分；同步状态以sol/final-git-sync.json为准。

@@ -2,11 +2,13 @@
 
 更新时间：2026-11-05
 
-## 外部报道优化正式发布（2026-11-05，验证中）
+## 外部报道优化正式发布（2026-11-05）
 
-- `XYY-20261105-01`：VERIFY_RUNNING。用户已授权将Task06–09的外部报道、Logo及卡片信息调整提交推送GitHub/main，同步本地后部署现有服务器。基线9901d68，本地与origin/main初始一致；21个原待提交文件已逐字节留档，13个应用/测试/图片冻结，使用隔离候选验证。
-- 本次完整 `npm run verify:release` 已通过前置verify并进入E2E：依赖审计0漏洞、827类型文件0错误/0警告（6既有提示）、173文件1292单测通过及构建完成；完整发布门禁仍在运行，尚未批准部署。
-- 正式环境只读预检通过：8.138.148.179/l4、当前release20261104T082026Z-c6672b5、四服务active；域名解析与公开version一致，web.env、615CMS静态文件及非Web服务状态已保存。证据 `output/release/xyy-20261105-01/`。
+- `XYY-20261105-01`：DEPLOYED_ACCEPTED。Task06–09的外部报道、四个官方Logo、去卡片日期和学院全称调整已归档为应用 `4c38c63959386fc966a81bee786857c5167a8c18` 并推送GitHub/main；正式8.138.148.179/l4已运行 `20261105T012008Z-4c38c63`。Luna生产只读验收PASS，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol已目视桌面/手机并验收。
+- [精确应用CI41946827084](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41946827084) completed/success：173文件1292单测、586 E2E通过/18既有skip、formal6、最终build与容量全部通过；Lighthouse桌面/手机各8路由×3次完成并上传，18项非阻断SEO/best-practices警告保留。本地verify完整通过；本地全发布在E2E318/604后exit143中断，未计PASS，实际完整发布门禁由同一精确SHA CI完成，原证据保留。
+- clean精确提交构建制品390252419bytes；1077清单文件、1079tar条目、1881源Git blobs与冻结工具/caller核对通过。Nova批准生产执行后，Sol唯一upload/stage/check/apply/post-inventory父exit均0；npm ci/audit/ls、canary、新version/health通过，旧c667 release保留。
+- Luna线上1440/390/360验证四卡Logo完整/分类左侧、学院全称、无日期、原文链接、首页真实锚点、两服务引用与英文隔离通过，无横溢；非读取/WS/pageerror均0，72统计GET预拦截。四Logo独立GET200；web.env、615CMS静态文件/packages与非Web服务/PID保持。未写CMS/数据库、配置或其他服务。
+- R1锚点滚动时序误报、首轮补图遗漏懒加载及Sol的cwd错误预期均保留，分别仅修正测试/截图/比较逻辑，不改应用。最终clean390图与桌面图目视通过；本地4321预览保持/about200。收尾只同步本任务状态、合同与角色日志，应用SHA和文档提交区分；Git最终同步以 `output/release/xyy-20261105-01/sol/final-git-sync.json` 为准。
 
 ## 外部报道卡片标识与信息调整（2026-11-04，本地验收）
 
