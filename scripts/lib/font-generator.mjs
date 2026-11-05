@@ -1,43 +1,41 @@
 import { access, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { fontSplit } from 'cn-font-split'
+import { selectCorpusFaces } from './font-ranges.mjs'
+import { sourceFontCodePoints } from './font-cmap.mjs'
 
 async function hasGeneratedFont(directory, weight, corpusHash, manifestVersion) {
   try {
-    await access(join(directory, 'result.css'))
+    const css = await readFile(join(directory, 'result.css'), 'utf8')
     const manifest = JSON.parse(await readFile(join(directory, 'manifest.json'), 'utf8'))
-    const hasWoff = (await readdir(directory)).some((name) => name.endsWith('.woff2'))
-    return (
-      hasWoff &&
-      manifest.version === manifestVersion &&
-      manifest.corpusHash === corpusHash &&
-      manifest.weight === weight
+    if (
+      manifest.version !== manifestVersion ||
+      manifest.corpusHash !== corpusHash ||
+      manifest.weight !== weight
     )
+      return false
+    const unsupported = new Set(manifest.sourceUnsupportedCodePoints)
+    const points = manifest.segments
+      .flatMap((segment) => segment.codePoints)
+      .filter((point) => !unsupported.has(point))
+    const selected = selectCorpusFaces(css, points)
+    if (selected.unsupportedCodePoints.length || selected.faces.length !== manifest.faces.length)
+      return false
+    for (const face of selected.faces) {
+      const expected = manifest.faces.find((entry) => entry.file === face.file)
+      const bytes = await readFile(join(directory, face.file))
+      if (
+        !expected ||
+        JSON.stringify(face.codePoints) !== JSON.stringify(expected.codePoints) ||
+        createHash('sha256').update(bytes).digest('hex') !== expected.sha256
+      )
+        return false
+    }
+    return true
   } catch {
     return false
   }
-}
-
-async function retainSmallestFontFace(directory) {
-  const cssPath = join(directory, 'result.css')
-  const generatedCss = await readFile(cssPath, 'utf8')
-  const fontFaces = [...generatedCss.matchAll(/@font-face\{[^}]+\}/g)].map((match) => ({
-    css: match[0],
-    file: match[0].match(/url\("\.\/(.+?\.woff2)"\)/)?.[1],
-  }))
-  const usableFaces = fontFaces.filter((face) => face.file)
-  if (usableFaces.length <= 1) return
-
-  const facesBySize = await Promise.all(
-    usableFaces.map(async (face) => ({
-      ...face,
-      size: (await stat(join(directory, face.file))).size,
-    }))
-  )
-  facesBySize.sort((a, b) => a.size - b.size)
-  const [siteCorpusFace, ...unusedFaces] = facesBySize
-  await writeFile(cssPath, `${siteCorpusFace.css}\n`)
-  await Promise.all(unusedFaces.map((face) => rm(join(directory, face.file))))
 }
 
 export async function generateFontBundle({
@@ -45,6 +43,7 @@ export async function generateFontBundle({
   outputRoot,
   fontPackageRoot,
   corpusCodePoints,
+  corpusSegments,
   corpusHash,
   manifestVersion,
 }) {
@@ -61,12 +60,20 @@ export async function generateFontBundle({
 
   try {
     const sourceBuffer = await readFile(join(fontPackageRoot, source))
+    const sourcePoints = sourceFontCodePoints(sourceBuffer)
+    const supportedPoints = corpusCodePoints.filter((point) => sourcePoints.has(point))
+    const sourceUnsupportedCodePoints = corpusCodePoints.filter((point) => !sourcePoints.has(point))
     await fontSplit({
       input: new Uint8Array(sourceBuffer.buffer, sourceBuffer.byteOffset, sourceBuffer.byteLength),
       outDir: temporaryDirectory,
-      subsets: [corpusCodePoints],
+      subsets: corpusSegments.map((segment) => segment.codePoints),
       languageAreas: false,
       autoSubset: false,
+      // Avoid expanding shards with every optional feature's alternate glyphs.
+      // The splitter still retains applicable kern/liga tables and source outlines.
+      fontFeature: false,
+      reduceMins: false,
+      maxAllowSubsetsCount: 64,
       css: {
         fontFamily: 'Alibaba PuHuiTi',
         fontWeight: weight,
@@ -79,7 +86,30 @@ export async function generateFontBundle({
       testHtml: false,
     })
 
-    await retainSmallestFontFace(temporaryDirectory)
+    const selected = selectCorpusFaces(
+      await readFile(join(temporaryDirectory, 'result.css'), 'utf8'),
+      supportedPoints
+    )
+    if (selected.unsupportedCodePoints.length)
+      throw new Error(`Font corpus coverage missing: ${selected.unsupportedCodePoints.join(',')}`)
+    await writeFile(
+      join(temporaryDirectory, 'result.css'),
+      selected.faces.map((face) => face.css).join('\n') + '\n'
+    )
+    const retained = new Set(selected.faces.map((face) => face.file))
+    for (const file of await readdir(temporaryDirectory)) {
+      if (file.endsWith('.woff2') && !retained.has(file)) await rm(join(temporaryDirectory, file))
+    }
+    const faces = await Promise.all(
+      selected.faces.map(async (face) => ({
+        file: face.file,
+        codePoints: face.codePoints,
+        bytes: (await stat(join(temporaryDirectory, face.file))).size,
+        sha256: createHash('sha256')
+          .update(await readFile(join(temporaryDirectory, face.file)))
+          .digest('hex'),
+      }))
+    )
     await rm(join(temporaryDirectory, 'index.proto'), { force: true })
 
     const generatedFiles = await readdir(temporaryDirectory)
@@ -96,7 +126,12 @@ export async function generateFontBundle({
           version: manifestVersion,
           corpusHash,
           codePointCount: corpusCodePoints.length,
+          supportedCodePointCount: supportedPoints.length,
+          sourceUnsupportedCodePoints,
           weight,
+          segments: corpusSegments,
+          faces,
+          unsupportedCodePoints: selected.unsupportedCodePoints,
         },
         null,
         2

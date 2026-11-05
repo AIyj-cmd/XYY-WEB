@@ -37,6 +37,8 @@ test.describe('About video controls and accessibility', () => {
       .toBeGreaterThanOrEqual(2)
     const playButton = page.locator('#hero-video-btn')
     const muteButton = page.locator('#hero-mute-btn')
+    await expect.poll(() => video.evaluate((item: HTMLVideoElement) => item.paused)).toBe(false)
+    expect(await page.locator('[data-gallery-grid] img').count()).toBeLessThanOrEqual(24)
 
     await playButton.focus()
     await page.keyboard.press('Enter')
@@ -79,6 +81,11 @@ test.describe('About video controls and accessibility', () => {
     await deepLinkPage.close()
 
     await expect(page.locator('[data-about-gallery]')).toHaveCount(1)
+    await page.locator('[data-about-gallery]').scrollIntoViewIfNeeded()
+    await expect(page.locator('[data-about-gallery]')).toHaveAttribute(
+      'data-gallery-loaded',
+      'true'
+    )
     await expect(page.locator('.about-gallery__figure img')).toHaveCount(157)
     await expect(page.locator('[data-gallery-grid]')).toHaveCount(1)
     await expect(page.locator('.about-gallery__group, [data-about-gallery] h3')).toHaveCount(0)

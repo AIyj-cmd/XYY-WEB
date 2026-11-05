@@ -4,8 +4,8 @@
   }
 
   .about-gallery__figure {
-    grid-column: var(--gallery-column-tablet);
-    grid-row: var(--gallery-row-tablet);
+    grid-column: var(--tc);
+    grid-row: var(--tr);
   }
 }
 
@@ -31,8 +31,8 @@
   }
 
   .about-gallery__figure {
-    grid-column: var(--gallery-column-mobile);
-    grid-row: var(--gallery-row-mobile);
+    grid-column: var(--mc);
+    grid-row: var(--mr);
   }
 
   .about-gallery__thumbnail {

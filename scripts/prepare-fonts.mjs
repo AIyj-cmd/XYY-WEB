@@ -7,16 +7,17 @@ import { generateFontBundle } from './lib/font-generator.mjs'
 const projectRoot = process.cwd()
 const outputRoot = resolve(process.env.FONT_OUTPUT_ROOT ?? join(projectRoot, 'public/fonts'))
 const fontPackageRoot = join(projectRoot, 'node_modules/@fontpkg/alibaba-puhuiti-3-0')
-const manifestVersion = 3
+const manifestVersion = 6
 const fontJobs = [
   { name: 'puhuiti-400', source: 'AlibabaPuHuiTi-3-55-Regular.ttf', weight: '400' },
   { name: 'puhuiti-900', source: 'AlibabaPuHuiTi-3-105-Heavy.ttf', weight: '900' },
 ]
 
-const { codePoints: corpusCodePoints, hash: corpusHash } = await buildFontCorpus(
-  projectRoot,
-  manifestVersion
-)
+const {
+  codePoints: corpusCodePoints,
+  segmentsByWeight,
+  hash: corpusHash,
+} = await buildFontCorpus(projectRoot, manifestVersion)
 
 await mkdir(outputRoot, { recursive: true })
 for (const job of fontJobs) {
@@ -25,6 +26,7 @@ for (const job of fontJobs) {
     outputRoot,
     fontPackageRoot,
     corpusCodePoints,
+    corpusSegments: segmentsByWeight[job.weight],
     corpusHash,
     manifestVersion,
   })

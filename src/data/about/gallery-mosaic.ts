@@ -102,8 +102,7 @@ export function galleryPositionStyle(index: number): string {
   return Object.entries(positions[index])
     .map(
       ([name, { column, row, width, height }]) =>
-        `--gallery-column-${name}: ${column + 1} / span ${width};` +
-        `--gallery-row-${name}: ${row + 1} / span ${height};`
+        `--${name[0]}c:${column + 1}/span ${width};` + `--${name[0]}r:${row + 1}/span ${height};`
     )
-    .join(' ')
+    .join('')
 }
