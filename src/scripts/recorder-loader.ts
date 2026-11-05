@@ -33,6 +33,8 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
 
   const reportError = environment.onError ?? ((message: string) => console.error(message))
   let disposed = false
+  let suspended = false
+  let loaded = page.readyState === 'complete'
   let scheduled = false
   let idleHandle: number | undefined
   let timerHandle: number | undefined
@@ -42,7 +44,7 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
   const append = () => {
     idleHandle = undefined
     timerHandle = undefined
-    if (disposed || page.querySelector(RECORDER_SELECTOR)) return
+    if (disposed || suspended || script || page.querySelector(RECORDER_SELECTOR)) return
     script = page.createElement('script')
     script.src = RECORDER_URL
     script.defer = true
@@ -52,7 +54,9 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
   }
 
   const onLoad = () => {
-    if (disposed || scheduled) return
+    loaded = true
+    if (disposed || suspended || scheduled || script || page.querySelector(RECORDER_SELECTOR))
+      return
     scheduled = true
     if (browser.requestIdleCallback) {
       idleHandle = browser.requestIdleCallback(append, { timeout: 3500 })
@@ -61,22 +65,42 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
     }
   }
 
+  const cancelPending = () => {
+    browser.removeEventListener('load', onLoad)
+    if (idleHandle !== undefined) browser.cancelIdleCallback?.(idleHandle)
+    if (timerHandle !== undefined) browser.clearTimeout(timerHandle)
+    idleHandle = timerHandle = undefined
+    scheduled = false
+  }
+  const start = () => {
+    if (loaded || page.readyState === 'complete') onLoad()
+    else browser.addEventListener('load', onLoad, { once: true })
+  }
+  const onPageHide = (event: PageTransitionEvent) => {
+    if (!event.persisted) return dispose()
+    suspended = true
+    cancelPending()
+  }
+  const onPageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted || disposed || !suspended) return
+    suspended = false
+    start()
+  }
   const dispose = () => {
     if (disposed) return
     disposed = true
-    browser.removeEventListener('load', onLoad)
-    browser.removeEventListener('pagehide', dispose)
+    cancelPending()
+    browser.removeEventListener('pagehide', onPageHide)
+    browser.removeEventListener('pageshow', onPageShow)
     page.removeEventListener('astro:before-swap', dispose)
-    if (idleHandle !== undefined) browser.cancelIdleCallback?.(idleHandle)
-    if (timerHandle !== undefined) browser.clearTimeout(timerHandle)
     script?.removeEventListener('error', onScriptError)
     pending.delete(page)
   }
 
   pending.set(page, dispose)
-  browser.addEventListener('pagehide', dispose, { once: true })
+  browser.addEventListener('pagehide', onPageHide)
+  browser.addEventListener('pageshow', onPageShow)
   page.addEventListener('astro:before-swap', dispose, { once: true })
-  if (page.readyState === 'complete') onLoad()
-  else browser.addEventListener('load', onLoad, { once: true })
+  start()
   return dispose
 }

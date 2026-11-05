@@ -60,7 +60,10 @@ function fixture(complete = false, idleSupported = true) {
     timers,
     onError,
     load: () => windowEvents.dispatchEvent(new Event('load')),
-    hide: () => windowEvents.dispatchEvent(new Event('pagehide')),
+    hide: (persisted = false) =>
+      windowEvents.dispatchEvent(Object.assign(new Event('pagehide'), { persisted })),
+    show: () =>
+      windowEvents.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })),
     swap: () => documentEvents.dispatchEvent(new Event('astro:before-swap')),
     runIdle: () => run(idleTasks),
     runTimers: () => run(timers),
@@ -159,5 +162,45 @@ describe('session recorder scheduling', () => {
     expect(() => f.scripts[0].dispatchEvent(new Event('error'))).not.toThrow()
     f.scripts[0].dispatchEvent(new Event('error'))
     expect(f.onError).toHaveBeenCalledExactlyOnceWith('Session recorder failed to load')
+  })
+  it.each([true, false])(
+    'resumes a persisted pending idle/timer only once (idle: %s)',
+    (idleSupported) => {
+      const f = fixture(true, idleSupported)
+      const dispose = scheduleRecorder(f.dependencies)
+      f.hide(true)
+      expect(f.idleTasks.size + f.timers.size).toBe(0)
+      expect(scheduleRecorder(f.dependencies)).toBe(dispose)
+      f.show()
+      f.show()
+      expect(f.scripts).toHaveLength(0)
+      expect(f.idleTasks.size + f.timers.size).toBe(1)
+      f.runIdle()
+      f.runTimers()
+      expect(f.scripts).toHaveLength(1)
+      f.hide(true)
+      f.show()
+      f.runIdle()
+      f.runTimers()
+      expect(f.scripts).toHaveLength(1)
+    }
+  )
+  it('keeps script failure reporting after a persisted restoration', () => {
+    const f = fixture(true)
+    scheduleRecorder(f.dependencies)
+    f.runIdle()
+    f.hide(true)
+    f.show()
+    f.scripts[0].dispatchEvent(new Event('error'))
+    expect(f.onError).toHaveBeenCalledOnce()
+  })
+  it('does not resume after permanent unload', () => {
+    const f = fixture(true)
+    scheduleRecorder(f.dependencies)
+    f.hide()
+    f.show()
+    f.runIdle()
+    expect(f.idleTasks.size).toBe(0)
+    expect(f.scripts).toHaveLength(0)
   })
 })
