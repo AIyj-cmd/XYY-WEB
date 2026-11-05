@@ -8745,3 +8745,149 @@ Task ID：`XYY-20261105-03`。第一阶段 Result：**PASS_FOR_COMMIT**。独立
 Luna目视六张正文起点图、两张表格末列图及两张手机全文图通过，14张原图全部保留；固定导航/联系UI未妨碍目标核验，按Sol指示不补clean或重复浏览器检查。Sol另已目视4关键原图。独立`compare-protected.py`父exit0：web.env、615个CMS静态文件/packages/dist、runtime、规范化webFiles及非Web服务身份/PID保持；仅current和web PID为预期切换，cwd仍`/`，canary端口释放，容量仍≥20GiB。另核对post-inventory的1077文件PASS、APPLIED/RUNTIME_VERIFIED receipt、旧`20261105T012008Z-4c38c63`保留，manifest与构建/保护后快照/独立公开version四源完全一致。
 
 最终Luna结果 **PASS_PRODUCTION_ACCEPTANCE**，证据`luna/production-qa-final.json`、`production-qa-r1/result.json`、原始PNG/log/exit、`protected-comparison-independent.json`、`post-inventory-independent.json`。仅覆盖指定两篇公开样本的Chromium六矩阵，不外推为全站逐页验收；保护结论基于Sol保存的只读前后快照，未由Luna执行远端脚本。Nova最终审查与Sol整任务验收由各角色完成。
+
+
+### XYY-20261105-05 — 无 CDN 性能基线与 WP0 独立验收
+
+Luna 第一阶段结果 **PASS_WP0_LOCAL_CANDIDATE**。基线 `9677007136c1777d97478ab108d7fdf15957214b`，独立 worktree `/tmp/xyy-perf-05-baseline`，无真实 `.env`，CMS 明确固定不可用 loopback 静态回退；Node 24.18.0 / npm 11.16.0。原依赖 symlink 在本人 worktree 替换为私有 reflink 副本，未改主目录依赖；没有生产访问、Git 提交/推送或部署。
+
+原样基线 `npm run test:lhci:all` 父 exit 0（741.2 秒），桌面/手机各 8 路由 × 3 次，原始报告、命令、summary 保存 `output/xyy-performance-20261105-05/baseline/lighthouse/`。保留 observe 阈值及 SEO 0.69 等警告，未将父 exit 0 声称全部指标达标；浏览器非 loopback 请求由本机拒绝代理阻断，Chrome 背景外联尝试另存。独立生产 build exit 0 后，冻结 WP0 R4 工具测得实际 fallback sitemap 62 页 × 3=186/186 成功（不是生产100页）；首次中位6.14ms、后续中位4.45ms、整体P95 11.40ms、最慢34.72ms。核心三页20次Brotli共60/60成功且编码全br。first仅本轮首次，进程已由ready请求预热，不能冒称冷进程或生产CMS性能。
+
+固定1440×900/390×844、DPR1、新context、无网络限速的首页/中英文关于页6场景及两页手机无JS，共8场景完成，无pageerror、请求失败或横溢。桌面首页已完成资源传输1,045,990B、字体文件体693,500B；手机首页191,130B、字体0。中文关于HTML250,714B/raw img335，英文247,242B/raw img331；首屏图库src0，进入图库后157图完成；无JS两页均157图可见、JS网格隐藏、首图解码。R1 ResourceTiming会漏未完成媒体流，R2补CDP后确认关于页load前视频正文已接收3,145,728B，原R1仍保留。已目视手机首页、桌面关于页基线截图；数据与限制见 `baseline/SUMMARY.md`、`baseline-summary.json`、`resources-r2/resource-audit.json`。
+
+WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路径重解释为外域，零网络请求，FAIL证据 `luna/wp0-r1-boundary-failure.json`。经Sol回派Terra修复R4后，双斜杠/反斜杠反例保持loopback；R4定向15/15。随后Nova发现尾点历史域名及私有路径歧义，Sol切换R5；已开始的R4完整verify仅终止本人隔离进程树（exit -15），保留superseded记录，不计PASS。R5七路径逐一核对Terra manifest并冻结；十个独立历史域名尾点、重复/反斜杠、编码路径反例全拒绝，未发网络。
+
+最终R5隔离候选只含基线HEAD+准确七个WP0文件，不含WP1或后续变更。定向3文件16测试通过；完整 `npm run verify` 父 exit 0（106.8秒）：audit0、836类型文件0错误/0警告/6既有提示、Lint、1003文件维护预算、资产/cache检查、176文件1308单测及最终build全部通过。七文件Prettier及git diff检查通过，执行后七SHA仍逐一匹配R5。证据 `luna/wp0-r5-final-result.json`、`wp0-r5-verify-commands.json`、`wp0-r5-verify.log`、`wp0-r5-frozen/`。本步骤未执行完整verify:release、未验证生产Node22/真实CMS，也未声明后续包或发布通过；Nova及Sol继续各自闸门。
+
+### XYY-20261105-05 — WP1 独立缓存验收
+
+- 范围：隔离副本保留 WP0 R5，精确加入 Terra WP1 R4 的 9 文件；新增 `tests/e2e/performance-cache.spec.ts`、`tests/helpers/performance-cache-fixture.ts`、`tests/helpers/performance-cache-cms.ts`，未混入 WP2/3。来源与最终 12 路径 SHA-256：`output/xyy-performance-20261105-05/luna/wp1/candidate-sha256-r2.json`。
+- R1 完整 verify 通过；HTTP E2E 5/6，中文分类测试因新夹具遗漏 Directus category 筛选而失败。R2 仅修正 Luna 所有 helper，保持应用及断言不变；失败报告保留。
+- R2 实测：HTTP E2E 6/6 PASS；首页/新闻 MISS→HIT、Brotli/gzip 编码与正文一致、Age、分类/all/UTM 键、错误 Host/Origin/凭据/未知参数/联系路径/POST 穿透；CMS 空值保持空、503 可回退、401/403/非法响应 500 且不缓存，过期后错误不返回陈旧页面。
+- 最终 `npm run verify` exit 0，111.72 秒；847 类型文件 0 errors/0 warnings/6 既有 hints，180 单测文件/1334 项通过，审计/lint/可维护性/资源/缓存/构建检查通过。新增三文件格式及 diff check 通过，验证后源码 hash 一致。
+- 同脚本 loopback 62 URL×3：186/186 成功；热轮 TTFB 中位数 4.445→1.824ms，P95 9.245→4.117ms，max 11.746→5.221ms。首轮中位数 6.142→7.488ms，未改善，不声称缓存改善冷渲染；首轮仍非进程冷启动。119 HIT、58 MISS、6 BYPASS（联系页）、3 静态响应；三核心页 Brotli 60/60 HIT 成功。
+- 证据：`luna/wp1/result-r2.json`、`commands-r2.json`、`verify-r2.log`、`e2e-r1/`、`e2e-r2/`、`http/`、`core-br/`。仅本地隔离 CMS fixture/不可用回退，不能替代真实 CMS 或公网性能；无远程操作、提交、推送或部署。WP1 独立测试 PASS，交 Sol/Nova 验收。
+
+### XYY-20261105-05 — WP2 隔离夹具修正与阶段证据（待累计候选）
+
+- R1 浏览器测试环境 FAIL：虚拟生产 Host 请求被本地应用 301 到 HTTPS，浏览器跟随 fulfill 的 Location 未再次经过 route；trace 确认 82 个对 `56xyy.com` 的实际只读 GET（页面/静态资源）。统计和录制脚本均由本地 stub 返回，未见统计 API、回放回传或非 GET。已立即停测并报告 Sol；清单 `luna/wp2/r1-network-isolation-failure.json`，原四项 FAIL 与 trace 保留，不能作为本地候选行为证据。
+- 修正仅在 Luna 新测试：独立 loopback 子进程配置可信本机代理，发送 `Host: 56xyy.com` 与 `X-Forwarded-Proto: https`；所有 APIRequestContext 请求禁止重定向，3xx 立即 abort、不透传 Location。浏览器强制关闭的 loopback 代理、禁 QUIC 与 Service Worker，为 route 之外流量提供拒绝兜底。生产配置与实现未改。
+- 先跑隔离负例：桌面/手机共4项通过；未拦截域名导航报 `ERR_PROXY_CONNECTION_FAILED`，故意本地302被拒绝且未发出 Location 请求。随后四项录制正例通过：桌面/手机 × idle/timer fallback；普通 defer 统计执行一次、load 前不请求 recorder、load 后再 idle/定时加载且仅执行一次。
+- R2 trace 清点：82 次 loopback GET、90 次虚拟 URL 全部 fulfill；没有未 fulfill 的外部响应；实际加载候选 `Layout...3Bj7Wfv3.js`。测试仅放行两个被 stub 的脚本 CSP，不等价于生产 CSP 验收。
+- Sol 随后发现现网 X-Forwarded-Host 导致 WP1 R4 全 BYPASS 的部署兼容性问题；先前 WP1 PASS 仅代表明确列出的本地场景，不代表线上可用。已停止 WP2 的旧累计候选完整 verify，标记 SUPERSEDED_NOT_PASS；待 Sol 下发新 WP1 manifest 后重新验证缓存兼容性及最终 verify。阶段结果 `luna/wp2/behavior-result-r2.json`，当前不作 WP2 最终验收。
+
+### XYY-20261105-05 — WP1 R5 代理兼容返工独立复测
+
+- Sol/Nova 基于现网 nginx 配置指出 R4 对全部 X-Forwarded-Host 穿透，导致真实代理路径无法命中缓存。Luna 用新增第7项纯 loopback E2E 独立复现 R4：可信代理+规范 Host 返回 BYPASS，预期 MISS；`luna/wp1/xfh-repro-r4.log` 与 trace 保留。这是应用部署兼容性 FAIL，区别于前次分类夹具错误。
+- R5 精确9实现/单测路径按 Terra manifest 冻结，加入 Luna 三测试文件；保留 WP0 R5，不包含 WP2/3。最终12路径清单 `luna/wp1/candidate-sha256-r5.json`。
+- `npm run verify` exit 0，107.58秒；847 类型文件 0 errors/0 warnings/6 既有 hints，180 单测文件/1339项通过。HTTP E2E 7/7 PASS：可信 loopback+规范 XFH MISS→br/gzip HIT，安全/缓存/Age/正文保持；非可信、异值、逗号多值与重复 raw XFH 均 BYPASS，原6项缓存/CMS/过期回归保留。格式、diff 与验证后 hash 对照通过。
+- 代理测试以 HTTP loopback 构建与同协议 XFP 模拟可信 nginx 请求形状，无生产连接；真实生产验收由 Sol 负责。先前 R4 62页数据保留原来源，最终累计性能另测，不把旧数据换标为 R5。结果 `luna/wp1/result-r5.json`，WP1 R5 独立测试 PASS，交 Nova/Sol。
+
+### XYY-20261105-05 — WP2 最终累计候选独立验收
+
+- 在 WP0 R5 + 已独立通过的 WP1 R5 上恢复 WP2 精确5文件（3实施/单测 + Luna `tests/e2e/performance-recorder.spec.ts`、`tests/helpers/performance-recorder-harness.ts`），未混入 WP3。单包清单 `luna/wp2/candidate-sha256-r2.json`；累计24路径清单 `luna/wp2/cumulative-sha256-r3.json`。
+- 最终 `npm run verify` exit 0，107.52秒；851 类型文件 0 errors/0 warnings/6 既有 hints，181 单测文件/1350项 PASS，审计/lint/可维护性/资源/缓存/构建检查通过。主目录与隔离副本验证后24路径 hash 均一致，新增两文件格式和 diff 检查通过。
+- 按 Sol 指令复用源码/测试 hash 完全不变的 R2 浏览器证据：4项隔离负例 + 4项桌面/手机 idle/fallback 行为 PASS；只有累计 WP1 代理兼容修正发生变化，录制源码/测试未变。原 R1 隔离错误与82次实际只读 GET 均保留，不覆盖、不作为候选结果；R2没有未 fulfill 的外部响应。
+- 结果 `luna/wp2/result-r3.json`。普通统计保持 defer、录制保持100%抽样但推迟到 load 后空闲；短访问仍可能在加载前离开，不能宣称回放量不变。此为本地独立验证，不等价于真实生产 CSP/TLS 或部署验收。WP2 独立测试 PASS，交 Nova/Sol；Luna 未执行 Git提交/推送/部署。
+
+### XYY-20261105-05 — WP4 本地最终缓存与压缩只读复测
+
+- 精确候选 WP0 R5 + WP1 R5 + WP2（不含 WP3），复用已构建产物，无 build/全量verify重复；24路径 hash 测后保持一致。只向127.0.0.1:4410 GET，CMS不可用回退，Node24.18.0；无真实CMS/公网请求。测量结束已停服务并通知 Sol，未与后续LHCI窗口并行。
+- 与原基线同口径：62 sitemap URL×3=186/186成功，核心 `/`、`/about`、`/en/about` 各20次 Brotli=60/60成功。62页热轮 TTFB 中位4.445→1.801ms，P95 9.245→5.371ms，max 11.746→8.222ms；119次HIT中位1.772ms。首轮中位6.142→7.716ms、P95 13.811→17.282ms，未改善；全部样本P95 11.399→11.996ms，不能概括为每种指标都改善。首轮不是冷进程，首页已被 readiness 预热。
+- 核心 Brotli 60次全部HIT，中位6.043ms、P95 9.501ms、max18.403ms；不冒称冷启动或公网/美国测点结论。
+- HTML/CSS/JS × identity/br/gzip 9项PASS，解压SHA-256各自一致，Vary含Accept-Encoding；HTML HIT且Age随时间递增，静态资源不伪造Age。样本未压缩/Br/gzip字节：HTML 86012/21813/23149；CSS 14965/5698/5839；JS 2168/891/952。现有依赖已支持Brotli，无需为该能力换库。
+- 压缩探针R1选中211B小JS，因低于既有512B阈值而失败；原脚本/日志保留，R2改选实际引用且超过阈值的JS，编码/正文断言不降低，9项通过。最终页面/字体重量由WP3独立证据负责。
+- 证据 `output/xyy-performance-20261105-05/luna/wp4/summary.json`、`http/`、`core-br/`、`text-compression.json`、`resource-commands.json`、`compression-commands-r2.json`；WP4本地缓存/压缩检查PASS，不含发布验收。
+
+### XYY-20261105-05 — 生产只读验收准备（未执行）
+
+- 仅在 `output/xyy-performance-20261105-05/luna-production/` 准备10个脚本/说明/无效绑定示例；不改实现、现有测试或他人证据。当前最终 app SHA/release 尚未提供，没有启动生产验收、浏览器、SSH、caller或真实材料检查。
+- 浏览器准备覆盖8路由GET/HEAD及前后版本/健康；中英文首页/关于 ×1440/390/360，另两种语言390无JS，共14场景。检查缓存HIT/联系BYPASS、初始图库≤24、滚入157、键盘/弹窗/关闭焦点、无JS157、横溢、LCP属性、实际字体请求与截图。字体150KB只记录实际是否达到，字形仍须人工目视；脚本不会自动宣称最终视觉PASS。
+- 网络边界：准确56xyy.com公开GET/HEAD，API仅UUID cms-assets图片；HTTPS客户端固定8.138.148.179、保留域名SNI/证书校验，拒绝重定向/私有路由/凭据/非读取；浏览器请求全部桥接，原CSP保持，普通统计和recorder JS在真实请求前stub，WS与回传阻断，关闭本机代理额外兜底。记录请求失败，不以回退/取消掩盖错误。受控桥接计时不作为公网性能基准。
+- 本地验证：6份JS语法、2份Python AST、43个URL/方法边界、4次mock传输、材料合成1正例/4反例通过；缺少开关与未绑定示例均准确触发网络前拒绝，12项命令/检查完成。无实际网络或浏览器。材料自测R1发现caller路径误用任务短名而非当前目录，已改为resolved当前任务根包含检查，原FAIL日志保留；未检查任何真实CI/制品/caller。
+- 准备状态 `PREPARED_NOT_PRODUCTION_EXECUTED`；`preparation-summary.json`、`static-checks.json`、`source-freeze.json` 与 README提供证据及未来调用。最终准确绑定、适用Review和Sol上线后明确派发到位前不执行生产；详细制品清单/source blob/caller安全核对另等精确材料，当前本地hash绑定脚本不能替代该审查。
+
+### XYY-20261105-05 — 精确提交 CI 独立审计开始（PENDING）
+
+- 当前精确应用 `0a35cdf92bd4f7683f5f2f0c8e1f225c4a25c702`，GitHub push/main run `42013609522`、attempt1、job `127198487972`。本地HEAD独立核对一致；工作区仅既有角色日志及结果文档变更，未改实现。
+- GitHub插件 jobs/steps 与单命令代理下的只读gh run元数据一致，初始为in_progress。格式/身份/依赖审计完成，完整verify:release容量步骤仍进行中；尚不判断CI通过。后续插件状态轮询间隔至少60秒，原始快照逐次保留于 `luna-release-final/`。
+- 已从精确Git提交保存package/workflow，并准备 `audit-method.md`：完整CI日志与实际verify/E2E/formal/build/capacity、桌面/手机各8×3 Lighthouse及skip/warnings逐项核对；最终制品/source blobs/工具/caller和本地upload dry-run等准确材料到达后再审，不读取不存在材料或复用旧caller。
+- 当前仅只读CI与本地证据写入，无caller/SSH/生产浏览器/上传/部署。精确CI最终状态及实际门禁结果待后续独立记录。
+
+### XYY-20261105-05 — 精确发布材料独验与 QA 工具 R2（CI 仍待完成）
+
+- 应用 `0a35cdf92bd4f7683f5f2f0c8e1f225c4a25c702` / release `20261105T110033Z-0a35cdf` 的本地材料独验 PASS：clean source 1925 Git blobs、44候选路径、1124 payload+2 metadata、390335292B归档SHA逐项一致；21冻结材料与10工具hash一致，工具匹配独立R2。没有env/deps、路径穿越、链接或高置信秘密标记；秘密扫描范围有限，不承诺排除任意未识别秘密。构建12 guard安装/0连接记录与成功构建身份一致，未重复构建。
+- 独立重生7份caller/绑定文件逐字节一致；第8计划仅 `/command/5` 本地输出目录及 `generator` JSON `/binding` 差异。按Sol明确口径只规范化这两个已验证字段，其余全等；原diff与两份文件保留，不宣称8份原始字节一致。仅执行上传脚本 `--dry-run` exit0、executed:false；未执行wrapper、SSH、上传或stage/check/apply/rollback。37保护比较/发布后脚本静态绑定检查PASS；本地材料状态MATERIALS_PASS_PENDING_CI。
+- Nova发现QA工具R1并发预算与URL日志脱敏缺陷后，Terra修复R2，本次独立复验PASS：冻结SHA `99e5be9e776d7da913b17041d1a70c5039af244b141533b7d41ddc97f0810286` 的10路径前后相同；43既有URL/方法+7回归组4018 fake全过，另独立8002 fake验证3999+12仅1、4000/4001拒绝、4000并发峰6/队3994、成功与异步错误均排空、六种敏感URL脱敏及原始编码目标保持。两轮底层网络拒绝guard均0尝试；6 JS语法、2 PythonAST、材料synthetic通过。未启动浏览器/生产入口。
+- 证据 `output/xyy-performance-20261105-05/luna-release-final/MATERIALS_REPORT.md`、`material-audit.json`、`caller-audit.json`、`postchecks-and-protection-audit.json` 与 `qa-r2/verification.json`、`qa-r2/REPORT.md`。CI exact run42013609522尚未完成，生产功能与截图仍为未来上线后闸门；本次不宣称CI通过或已部署。
+
+### XYY-20261105-05 — exact CI attempt1 FAIL（发布闸门未通过）
+
+- run42013609522 / attempt1 / job127198487972，push/main，准确SHA `0a35cdf92bd4f7683f5f2f0c8e1f225c4a25c702`，2026-11-05T11:18:39Z completed failure。轮询快照及完整日志留存，停止轮询这个已结束attempt；不重跑、不改测试、不部署。
+- `npm run verify`已通过：866类型文件0err0warn/6hints、187单测文件1385项PASS，verify内部build成功。E2E 664总：640PASS/22SKIP/2FAIL，27.5m。Chromium about-cases.spec.ts:57 未滚图库即断言157 img收到0；language-suggestion-layout.spec.ts:85 的/contact headerUnderStrip为false，原因待隔离复现，不称flaky。已向Sol回报，未自行修复。
+- E2E之后formal-contract与最终再次build未到达；capacity预算及LHCI收集SKIPPED。两个LHCI上传步骤仅因无文件警告完成，artifacts为空，不构成LHCI通过。失败截图/trace仅有日志路径，未上传可下载artifact。22原skip与警告单独保留，不用本地结果拼接CI成功。
+- `luna-release-final/ci-final-attempt1.json`、`CI_REPORT-attempt1.md`、`ci-job-attempt1.log`（SHA256 `91a7e3c4fcba12f1e79336a4f7777ddde234140b322ce96be87abe1c0091f81a`）记录实际结果。先前材料PASS仍有效，但当前总状态FAIL_RELEASE_GATE；未执行生产浏览器或任何发布动作。
+
+### XYY-20261105-05 — CI返工B只读诊断（未定性为偶发）
+
+- 在自有luna-ci-r2/candidate隔离准确0a35cdf源码/私有reflink依赖/Node22.23.4，CI环境纯loopback生产构建通过，无真实.env或CMS。原完整language-suggestion-layout.spec.ts hash不变，chromium重复3次6/6通过；未编辑应用或持久tests。
+- 12次自然/contact访问共84个字体wait/RAF/100ms/500ms样本全部无重叠：strip.bottom76.578125、header.top82.578125、offset76.578125px。人工扣住语言条ResizeObserver时，页面complete且fonts loaded仍offset0/header.top6；放行后首RAF及500ms恢复。已目视自然稳定/人工扣住截图。该实验只证明字体ready不保证offset同步，不证明本次CI真实根因，未称flaky/已解决。
+- 建议有限expect.poll等待原headerUnderStrip条件后读取完整state，保留所有原几何断言和容差；Sol已同意交Terra实施，Luna等待准确候选再独验。源码逻辑无持续布局故障证据，不改应用。
+- 首次诊断build缺少capacity-baseline包装而前置拒绝，保留build-r1；按原capacity wrapper重测exit0。browser禁止非loopback外流、探针禁非GET/HEAD/WS；探针denied/pageerror0。自有4436服务已SIGTERM停止，端口无监听。证据luna-ci-r2/DIAGNOSIS.md、diagnosis.json、layout-probe.json及截图/命令。原CI无trace上传且本地调度不同，准确CI根因仍未证实。
+
+### XYY-20261105-05 — CI返工两测试累计独验 PASS
+
+- 精确0a35cdf基线隔离候选仅about-cases.spec.ts与language-suggestion-layout.spec.ts差异；两冻结SHA分别5dc047ae00e6af922332cefed790219fddb1fdf47b1623e53aae14ed3ece971f、4d2ad88acdc5072a54c515da1b8360d250349ad1b96d716b405e538bf893df50。测前后1925 Git blobs核对仅这两差异，44原冻结路径/CI/依赖/产品字节不变。Node22.23.4、私有依赖、无实际.env；未改应用或持久tests。
+- Diff独验：A初始<=24→scroll→157并decode，顺序/链接/尺寸/背景/重载及后续业务断言保留，加载后属性改为当前eager/src且新增全部thumbnail源映射；B仅两处有限poll原headerUnderStrip，原几何断言/容差/5000ms边界保留，没有固定sleep。Terra受控poll负例只作为实施者补充，不称Luna执行。
+- 完整npm run verify一次，既有capacity wrapper父exit0，130.9s：866类型0err0warn/6hints、187文件1385单测、1033维护及audit0/lint/assets/cache/build通过。6份完整相关spec跨chromium/mobile父exit0，126.8s，38总31PASS/7既有skip/0FAIL；覆盖两个修正、gallery157/noJS/键盘焦点/鼠标触摸和language contact360/390/430/1440稳定性。7条原skip逐条保留。
+- 准备R1复用4436构建启动4437被既有origin守卫拒绝，浏览器未运行；原日志保留，随后先跑必需verify形成4437正确构建后E2E通过，不把夹具错误当候选缺陷。自有4437服务停止且无监听。仅npm audit读取公共registry，其余网站/CMS/browser loopback，未生产/SSH/提交/推送。
+- 机器结果luna-ci-r2/acceptance/result.json=PASS_LOCAL_CI_R2_CANDIDATE；46路径candidate-sha256-final.json SHAceac7dd724d0915b330b97cdc8af496388e00fe2042bfffcaa5e23684213d15d；完整命令/日志/skip见acceptance/REPORT.md。已交Sol供Nova顺序审阅。原CI attempt1真实FAIL及B原因未证实的限制保持；新准确提交仍须完整release CI，不用本地PASS替代。
+
+### XYY-20261105-05 — CI返工新准确提交跟踪开始
+
+- 新应用07853b502a20de59c21ef0ddf446707e9a8e228d，tree0a8a92584f221bb20a5914c228bc6bda3ec0b8c3；独立逐个核对46验收文件Git blobs匹配，仅两测试相较0a变化。新push/main run42021180175 attempt1/job127224048879为in_progress。旧run42013609522 FAIL记录保持。
+- 只读插件jobs与gh run元数据保存于luna-ci-r2/ci；initial-record.json/accepted-source-commit-binding.json绑定准确SHA和验收manifest。按>=60秒轮询，阶段变化与终态及时向Sol报告；当前不判断完整CI通过，不重跑CI或重复本地重型检查。新精确制品核对等Sol准确材料，未生产/SSH/GitHub写入。
+
+### XYY-20261105-05 — 新准确R2发布材料独验 PASS，等待CI
+
+- app07853b502a20de59c21ef0ddf446707e9a8e228d/tree0a8a92584f221bb20a5914c228bc6bda3ec0b8c3/release20261105T114642Z-07853b5；23冻结材料SHAeaff7761fe25134aa493fb213cdd1519019b55d9905ca1f45f1218d8f6503b99核对，1925 clean Git blobs/46验收路径/生产manifest和source proof一致。390337275B归档SHA1b7f5bb6f7d60421e113278f10bff426b89a8e30bc653abaed61cec603047fd5，1124payload+2metadata逐项size/hash/mode安全且与clean构建目录一致，无env/deps/链接/越界或高置信秘密标记；扫描范围限制保持。
+- caller独立重生7文件逐字节一致，第8计划仅/command/5与generator JSON/binding的准确本地输出路径差异，原diff保留，限定字段正规化后相同。仅执行stream-upload --dry-run exit0/executed:false；没有wrapper/SSH/上传/stage/check/apply/rollback。37保护快照比较和后验脚本静态绑定/语法通过，非Luna实时远端检查。
+- 独立postbuild依赖比较首次FAIL保留，全部差异定位唯一1967B node_modules/.vite/deps/_metadata.json：36707其余普通文件hash相同、全部36708身份私有、51链接目标/模式相同；package/lock/native一致，无可执行依赖差异且该cache不入tar。prebuild冻结记录36708相同与postbuild36707+1缓存差异分开报告，不写当前全相等。Vite代码和不同root可解释7个JSON缓存hash字段差异，但未记录精确写入时间线，不将历史因果当直接观察。Sol接受唯一非payload缓存分类，无需改依赖/重构建；原失败和完整差异保留。
+- 10发布工具/10QA源hash与先前独立R2一致，未重做重型自测。luna-ci-r2/materials/result.json=PASS_MATERIALS_WAITING_CI，REPORT.md及各详细审计已交Sol供Nova。run42021180175仍进行中，材料PASS不替代CI或发布授权；未改冻结材料或应用。
+
+### XYY-20261105-05 — 新准确CI完整独立审计 PASS
+
+- 准确app07853b502a20de59c21ef0ddf446707e9a8e228d，push/main run42021180175 attempt1/job127224048879最终success。独立核完整原始job日志：866类型0err0warn/6hints、187文件1385单测、完整E2E642PASS/22原skip/0FAIL（26.8m）、formal6PASS（26.4s）、formal后的末尾build与独立容量预算通过。22skip逐条规范化身份与旧run一致；旧run42013609522 FAIL保留，不拼接结果。
+- GitHub插件实际下载桌面/手机两ZIP，byte size/digest与API一致且ZIP CRC/安全路径检查通过；各24JSON+24HTML+manifest+summary，8路由×3共48报告，formFactor/origin/fetchTime匹配本次CI，全部median由samples重算一致。18非阻断LHCI警告（16SEO+2首页best-practices）、Actions Node20弃用提示与6类型hints均保留。poll11只读API断连记录保留，poll12恢复，没有触发CI重跑。
+- 机器结论luna-ci-r2/ci/result.json=PASS_EXACT_CI_AUDIT；完整日志job-full.log SHA256c3b8f573bef73ee1eb21f875a37648194ab62aba0da89bf2dc8b9b55d116c322；报告REPORT.md、artifact-audit.json、下载ZIP/48报告、原skip/warnings齐备。已第一时间交Sol供Nova最终执行Review。
+- supplied fresh preexecute快照独验28字段相同/current13bd/最低96389029888B可用，23材料/10工具hash保持，证据materials/preexecute-fresh-audit.json。两新本地汇总脚本只读审阅和AST语法通过，未执行无after数据，证据post-summary-static-audit.json。未Luna SSH/生产请求/上传/部署；CI与材料PASS不等同生产验收，真实CMS/公网/上线后UI仍须独立证据。
+
+### XYY-20261105-05 — 正式只读 QA R1 真实 FAIL
+
+- Sol 明确部署后派发，准确 07853b502a20de59c21ef0ddf446707e9a8e228d / 20261105T114642Z-07853b5；binding SHA7538c361a175146d00bf920aaa4686e9c6e94bea8936646421809dcface584d9 与10冻结QA源前后匹配。原入口仅一次，12:46:52Z–12:48:20Z，父exit1/88.444秒；14场景8自动通过、6失败，原result.json及截图保留，未改工具或重跑。
+- 六中英关于JS场景均已通过初始0≤24、滚入157唯一解码、键盘预览/弹窗/关闭焦点/滚动解锁，但各因 gallery-128.webp 一次非teardown net::ERR_ABORTED 而FAIL；相应上游均200/169288B。缺事件时间/DOM触发者证据，不能自动定为正常取消或忽略失败，已立即返Sol。两无JS157/无横溢通过。
+- 前后version/health精确一致；8路由200/br、6二访HIT+2联系BYPASS；中英about HTML147087/140249B。全部home hero高优先级/非lazy/解码通过，实际LCP并非总是主图。1607固定同源上游（1599GET+8HEAD，1601×200+6×206），24统计/录制JS本地stub，12录制均load后；deny/upstream/pageerror为0，浏览器cancel6真实保留，无真实统计回传/非读取/WS/CMS写入。
+- 生产中文桌面首页字体18片/366616B未达150KB；英文首页140380、中文about116720、英文about75532B。手机记录0font requests/0loaded custom faces且CDP系统字体，不推断缓存原因。桌面标题同样记录系统fallback，仍需Sol目视，桥接耗时不作公网性能结论。
+- 仅对Sol保存快照独立重算：21保护项、615CMS文件、1124inventory/runtime/旧release保持，48前+48后同机统计一致；Node中位24.7025→3.398ms、nginxTLS33.6415→10.6155ms。两汇总脚本静审/AST通过但未执行，无额外SSH。证据luna-production/run-01/{REPORT.md,summary.json,saved-postchecks-audit.json,parent-process.json,result.json}；原result SHA3e141304ee37df4b7319e429d0d5316de2b9966c3c33fd2d3c494c21f6d7f1b2，截图准确路径已交Sol。
+
+### XYY-20261105-05 — 生产最小诊断 R2 完成，原 QA FAIL 保留
+
+- Sol 追加仅两个上下文授权，准确078/release绑定保持；diagnosis-r2/probe.mjs一次运行/about1440→/1440，父exit0/18.042秒，226GET≤400、225×200+1视频206，固定8.138.148.179；4统计/录制本地stub、deny/upstream/pageerror0，仅复现1浏览器ERR_ABORTED。10冻结QA工具前后hash保持，未改应用/阈值/工具，未SSH或新增CMS请求。
+- 原focus→Tab链有时间戳直接证据：preview128请求epoch7302ms；Tab后src128→144于7310.4，144请求7312；128取消7402，7403.5失败DOM已指向144/弹窗开；144完成7608，7713.9确认preview/dialog完整decode自然宽1280。前缀epoch1793883360000；128/144上游分别200/169288B、200/206930B，最终Escape关闭/焦点回144/解锁通过。由共享preview src被新焦点替换解释本次旧请求取消；不能泛化所有ERR_ABORTED或逐条追认原另外5事件，R1真实FAIL不覆盖。
+- 首页重复18唯一字体366616B。400=12片255348B、900=6片111268B；公开rendered字形626/399与冻结manifest逐片相交，预测与实际18URL集合精确相同。原offline-home语料仅6片140380B，新增字形触发12片226236B（400 about+remaining1–8，900 remaining1–3）。每片响应字节与manifest一致/localSHA核对；未采远端字体bodySHA，不假称远端逐字节hash。公开glyph inventories排除表单，未采CMS编辑历史，因果止于rendered字形→分片需求，不断言具体CMS编辑；150KB仍未达。
+- diagnosis-r2/REPORT.md、summary.json、font-analysis.json、完整result时间线/DOM/账本、父退出和证据hash已交Sol；没有追加网络或自行分类放宽。原14场景失败与字体未达标仍在run-01，后续验收由Sol决定。
+
+### XYY-20261105-05 — QA 工具 R3 独立本地 PASS
+
+- 精确十工具manifest SHA f91d6d69355676f8b5f0a6064c20fd648548242edfdaff3b783e905fd6d3fba8；page-checks9e2b25aea993aa66480504079c75804c7f03a92f455f76ab7f49f59728598db0、README5b0964d9fa628b093c698d439b021b2f7976328d64b5d7ea928e1551b7378e3d，其余8文件hash保持。独立反向移除新增helper/截止声明/两调用后，原page-checks逐字节相同，157/唯一/解码/键盘/焦点/noJS等不弱化，网络requestFailures严判、HTTP边界和字体阈值不变。两精确src+decode等待共用45秒deadline，无取消豁免。
+- 当前Terra最小fixture逐字节复制至自有qa-r3-validation，只用显式新输出argv，独跑5个真实Chromium机制例父exit0/1.862秒：正常0cancel；首/第二坏图和500均拒绝并停止后续Tab/Enter，500采用与transport一致的HTTP失败abort语义。循环仅loopbackGET/禁WS/closed proxy/SW，生产/外网请求0。测试导出private helper副本验证精确等待，不冒称完整157图库生产复验。
+- 两node语法与Prettier检查PASS；src/tests/CI/依赖/服务/构建源码相对准确078 diff exit0。旧新fixture Node及headless/已知旧profile进程均无残留，只读核对未kill。最初准备期输出行替换断言失败（fixture增加output argv）在浏览器前发生并保留，随后最新fixture无修改运行；原full fixture两deadline退出及生产R1 FAIL仍不计PASS。
+- 证据luna-production/qa-r3-validation/{result.json,REPORT.md,precheck.json,browser-parent.json,browser.log,minimal/result.json,format-syntax.json}，机器PASS已先交Sol送Nova。未跑生产或应用verify/CI；真实首页字体366616B未达150KB保持，下一生产原14场景需Sol另行明确派发。
+
+### XYY-20261105-05 — 正式只读 QA R2 全14自动通过，待目视与Review
+
+- Sol/Nova批准准确R3工具后，只跑一次原入口到新run-02，13:17:09Z–13:18:52Z，父exit0/102.274秒；14/14 AUTOMATED_PASS_PENDING_VISUAL_REVIEW、0fail。准确应用07853b502a20de59c21ef0ddf446707e9a8e228d / release20261105T114642Z-07853b5无再部署；binding7538c3、十工具manifest f91d6d69355676f8b5f0a6064c20fd648548242edfdaff3b783e905fd6d3fba8前后保持。
+- 前后version/health精确一致、依赖ok；8路由200/br、6二访HIT+2contactBYPASS，中英about HTML147087/140249B。6图库初始0≤24→157唯一decode、两预览decode后键盘/弹窗/关闭焦点/滚动解锁全部通过；两无JS157/fallback grid/零横溢通过。中英home/about1440/390/360正常，首页hero高优先级/非lazy/解码通过，真实LCP元素如实保留。
+- 1613固定同源请求（1605GET+8HEAD、1607×200+6video206），24本地统计/录制stub；12录制均load后且complete。deny/upstream/browser requestfailure/pageerror全0，无取消豁免。独立只读账本复核所有URL/peer/4000预算/最多6并发通过，不额外联网。
+- 中文桌面首页字体再次18片366616B，150000B目标明确未达；英文首页140380/中文about116720/英文about75532，手机0请求仍系统字体口径，不称缓存。功能QA通过不等于全部性能目标达成，bridge耗时不作公网测速。原run01 FAIL、diagnosis及本地fixture失败保持，不覆盖。
+- run-02/{REPORT.md,summary.json,result.json,parent-process.json,parent.log,ledger-recheck.json}齐备，原result SHAbbafebfb8989219c022fadba4e4c8b4d6e472ebe10383e5bce85d18c84f98e34；本次7关键截图准确路径已交Sol。当前自动通过，仍待Sol目视/Nova最终生产验收，不提前宣称其批准。

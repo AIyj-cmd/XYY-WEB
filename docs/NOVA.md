@@ -5109,3 +5109,137 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - **Test Coverage Review**：Luna六场景zh/en×1440/390/360全部PASS，部署前后正文语义保持。中文25段/9正文标题/真实图片/表格三视口通过，移动表格末列可达；英文15段排版可读；六场景整页scrollWidth等于视口。Sol与Nova目视中文桌面/移动、表格末列和英文360无明显回归，保留固定导航/咨询按钮未为截图改产品。
 - **Result**：**APPROVED_PRODUCTION_ACCEPTANCE**，P0/P1/P2=0。正式当前运行 `20261105T064756Z-13bd2c3`，无需回退。
 - **Remaining Risks / Handoff**：限Chromium两篇真实样本，未覆盖所有浏览器/全部新闻；第三方统计GET被有意阻断；CI 18个既有非阻断warning与Actions Node20提示保留。Sol可同步DEV_STATE/角色日志与最终Git文档记录，应用SHA和文档SHA分开；不得据此执行额外部署、旧release清理、CMS/DB、配置/权限或非Web服务动作。完整报告：`output/release/xyy-20261105-03/nova/production-acceptance-review.{md,json}`。
+
+
+### XYY-20261105-05 — 性能方案与发布工具实施前 Review
+
+- Scope 为本次性能合同、现有缓存响应头/SSR入口与 Task03 发布工具接口，只读审阅；HEAD 9677007，保留 Sol 合同和 Terra WP0 既有新增脚本。Nova 未改实现、未构建/测试发布工具、未访问或写入远程/CMS/数据库。
+- 设计结果 APPROVED_FOR_IMPLEMENTATION_WITH_REQUIRED_CONDITIONS，不是提交或生产执行批准。实施闸门明确在途响应捕获预算、最终缓存头与未压缩正文捕获、单飞错误/中止/私有响应隔离、新闻查询参数和安全中间件保持；60秒应用TTL不能冒称总新鲜度60秒。录制应表述100%抽样，延迟加载可能漏掉提前离开的短会话。
+- Task03工具没有task参数：本次需在独立目录适配package/stage/installer/upload/generator的Task05身份、stage/临时路径、build guard日志根及selftest准确wrapper绑定；保留原工具与全部守卫。Sol预检保存的正式服务为systemd xyy-web，当前13bd2c3；未自行复验远端。提供准确generator参数与Luna离线自测/再生成/冻结材料要求，不把历史18项PASS作为本轮证据。
+- 完整意见见 output/xyy-performance-20261105-05/nova/design-and-release-tools-review.md。本轮验证仅阅读和diff/Markdown结构检查，无业务变化故未运行全量测试；适配后仍须独立测试和精确候选Review。
+
+
+#### XYY-20261105-05 — WP0 R4 与发布工具静态 Review
+
+- WP0四脚本三单测的7个SHA与source-sha256-r4一致；报告/CLI失败与冷热语义整体合理。纯函数反例确认历史域名尾点绕过禁止名单（P1）以及重复/编码斜杠绕过私有路径判定（P2），结论REJECTED_R4；无HTTP/DNS请求，无实现修改。Sol已收到具体输入、位置与最小修复要求。
+- 发布工具10份SHA及10段实际diff逐项匹配冻结记录；只改Task05 namespace/目录/检查页及自测绑定，现有生产guard未放宽，STATIC_REVIEW_PASS_PENDING_LUNA。真实wrapper静态核对与最终材料仍需Luna独验，Terra两套自测未冒称独立PASS。
+- 证据output/xyy-performance-20261105-05/nova/wp0-r4-code-review.md。本轮仅静态审阅、hash/diff复算和无网络边界调用；完整verify尚待Luna。不是提交或生产执行批准。
+
+
+#### XYY-20261105-05 — WP0 R5 提交阶段 Review
+
+- APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0。准确候选为R5 manifest七个脚本/单测路径及Sol两份计划文档，共九路径；九份现有SHA逐项匹配并冻结于nova/wp0-r5-commit-review.json。角色日志、并行WP1/WP2/WP3、发布工具和证据产物全部排除本提交。
+- R4两项缺陷已关闭：主机尾点统一规范化后拒绝历史目标，歧义/编码分隔符在私有路径检查前拒绝。Nova纯函数六负例与正常带分类参数重映射通过，无网络；原有源码中只有HTTP边界模块及对应测试相对R4变化。未降低既有断言。
+- Luna隔离精确WP0候选完整verify父exit0/106.826秒，176文件1308单测、836类型文件0错误0警告/6既有提示、audit0、Lint/维护预算/资源/cache/build通过；定向16与独立10反例通过。Nova核对最终结果、父命令记录和wp0-r5-verify.log并冻结证据SHA；最初按简写verify.log找不到后定位准确日志，不是证据缺失。
+- 两份计划范围/授权/状态表述通过；运维CPU/内存与24次Node R2全部200对应Sol现有只读证据。ops已明确canary发生在apply内部切换之前，两文档Prettier与diff检查通过。初次ops格式失败已纠正，未改业务。
+- 本批准仅供Sol提交准确九路径，不批准部署。Node24本地/CMS不可用回退限制保留，未冒称生产Node22或真实CMS验证；WP0未跑完整verify:release。后续包及最终制品/生产仍须独立门禁。
+
+
+#### XYY-20261105-05 — WP1 R2 提交阶段 Review
+
+- APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0。准确12路径=server入口/四缓存模块/四单测/三HTTP E2E与helpers，全部SHA匹配luna/wp1/candidate-sha256-r2；冻结于nova/wp1-r2-commit-review.json。角色日志、并行WP2/WP3及发布工具/证据排除。
+- 32MiB原始payload与在途捕获共同计数，条目/分块/键/flight/waiter分别有界；只有最终公开HTML完整finish与声明长度一致才提交。未压缩捕获后每次编码协商；Age累计，过期同步刷新，错误/私有/中止不留缓存。认证/Host/Origin/参数隔离及等待者释放代码与单测/HTTP证据闭合。
+- Luna完整verify父exit0/111.718秒：847类型0错误0警告、180文件1334单测、audit0和build通过；HTTP E2E6/6。Nova审准确代码、日志/父命令/机器结果与12SHA，未重复全量测试。R1分类fixture失败仅修helper，原断言保持。首次中位6.14→7.49ms未改善，warm4.45→1.82ms、HIT1.81ms仅本地回退环境，不冒称生产/冷请求改善。
+- 发布guard R2补充静态审阅及Luna独验接受：13日志边界、7本地/Unix和5外部连接VM反例，10工具SHA匹配，其他9份不变。guard改为规范路径/fd校验，连接策略保持。仍须最终制品/callers与生产授权范围核对，本条不批准发布执行。
+- 详细证据nova/wp1-r2-commit-review.md/json。Nova未改业务/测试、未访问外部/生产，不将并行修改视为本候选漂移。
+
+#### XYY-20261105-05 — WP1 R2 新证据撤回批准
+
+- **REJECTED，P1=1；上一条 APPROVED_FOR_LOCAL_COMMIT 已撤回。** Sol 新增只读现网 Nginx 证据 `sol/web-proxy-headers-r2.json`：官网 upstream 127.0.0.1:50031 正常携带 X-Forwarded-Host $http_host。`server/page-cache-policy.mjs:26/64` 无条件绕过该头，导致正常生产访问全部 BYPASS。
+- Nova 无网络纯函数复现：规范匿名首页无 XFH 时有键；加 XFH=56xyy.com 后键为 null。既有 1334 单测、6/6 E2E 与性能数字有效，但漏测真实代理头形状，不足以批准本候选提交或部署。
+- 最小返工：可信 peer + 单一规范 XFH 等于 Host 可缓存，异值/多值/重复/非可信 peer 继续绕过，保持既有地址/协议验证先于缓存；禁止改 Nginx。增加真实代理头正例与恶意 XFH 反例，Luna 独验/verify 后 Nova 复审。
+- 已更新 `nova/wp1-r2-commit-review.json` 与 `.md`，保留准确 12 路径 SHA、历史验证和发布工具 R2 的独立补充结论。本次只改 Nova 证据/追加日志，未改实现、未运行远程命令。
+
+#### XYY-20261105-05 — WP1 R5 提交阶段 Review
+
+- APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0；准确12路径SHA见nova/wp1-r5-commit-review.json，与Luna候选逐项一致、Terra9路径一致。旧版REJECTED及失败证据保留；角色日志、并行WP2/WP3、工具和产物排除本提交。
+- 原生产XFH永远BYPASS缺陷关闭：从既有socket/CIDR可信判断传trustedPeer，仅可信且单一原始XFH等于规范Host允许；异值/逗号/重复/非可信及Forwarded仍绕过。未启用全局trust proxy。其余7路径SHA保持，TTL60无SWR、32MiBpayload及各界限、finish/编码/Age/权限隔离与等待者释放不变。
+- Luna完整verify父exit0/107.580秒，847类型0错0警告、180文件1339单测、audit0/build通过，HTTP E2E7/7无skip。Nova审最新5路径与不变模块、12SHA、日志/机器报告；8个无网络纯函数反例/正例通过，diff检查0，未重复重型测试或访问远程。
+- 本批准仅供准确12路径本地提交。生产验收须确认现有trusted proxy CIDR覆盖实际Nginx peer及真实HIT；HTTP本地build不冒称生产HTTPS/CMS。原性能数字不重标为R5结果，32MiB非RSS及浏览器60/共享300秒限制保持。详见nova/wp1-r5-commit-review.md/json。
+
+#### XYY-20261105-05 — WP2 R2候选 / R3累计验证 提交Review
+
+- APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0。准确5路径和SHA冻结于nova/wp2-r3-commit-review.json；5候选及24累计源码hash匹配，基线effcce9。WP3、角色日志/产物排除提交。
+- 普通统计标签不变、生产hostname门禁保持；load后idle timeout3500ms/无idle时200ms，100%不抽样。去重、取消、错误可见性通过代码及11新增单测核对。Luna累计完整verify107.519秒/exit0，851类型0错0警告、181文件1350单测、audit0/build通过；桌面手机4行为+4隔离PASS，无skip/flaky。
+- Nova逐个核4份trace，真实本地1328字节编译Layout chunk相同SHA并由虚拟页面执行；172 GET=82loopback+90本地fulfill，未fulfill外域响应0。测试闭环含关闭loopback代理/禁QUIC和SW/拒绝写与WS/固定本机目标/maxRedirects0及3xx拒绝，非单靠route拦截。R1外流82只读GET失败与R2中断verify保留，未计PASS；最终仅R3完整验证通过。
+- 仅本地提交批准，未批准部署；本地stub和调整测试CSP不能冒称生产CSP/TLS/真实录制验证。100%抽样并非100%访问覆盖，短访问可能先离开。Nova只写报告与日志，无实现或外部操作，diff检查0；详情nova/wp2-r3-commit-review.md/json。
+
+- WP1后续只读补证：sol/trusted-proxy-config.json确认既有web.env的1条CIDR覆盖Nginx实际127.0.0.1 peer；/proc启动环境未含该键不代表dotenv加载后的状态。WP1 effcce9提交12路径SHA与批准清单一致，尚未推送/部署，最终HIT仍待上线验收；已在WP1 Review追加证据。
+
+#### XYY-20261105-05 — WP3提交Review与WP2生命周期复核
+
+- REJECTED。WP3 video.ts pagehide永久abort导致persisted恢复后播放/静音/字幕监听失效（P2）；交叉检查发现WP2 recorder-loader.ts同样取消待录制idle而不恢复（另P2，Sol安排独立fix提交）。图库pagehide仅隐藏预览、abort仅before-swap，未发现同类新增销毁回归。
+- Nova最小离线实际候选模块复现：前置play/pause1/1正常，显式persisted hide/show后控件不再响应，录制idle1→0且script0；最终pageerror/外域浏览器请求均0。媒体方法和字幕数据stub，仅证明persisted事件生命周期，非真实历史BFCache激活。初始缺claims构建metadata无效attempt保留，不算PASS。证据nova/lifecycle-repro.mjs/json。
+- 其余图库/字体静态Review完成并接受：157原图/顺序/无JS/交互保持，初始0后24源批次；字体400/900/optional、2368点唯一分片、2365/2363源支持字形独验全同、manifest和CSS范围一致。旧E2E只适配延迟语义，未放松阈值。返工若相关hash保持无需重审这些未改部分。
+- 准确24源码及累计41hash匹配；完整verify124.300秒exit0、863类型0错0警告、186文件1373单测、audit0/build通过，15E2E PASS/9原skip，但未覆盖上述生命周期。报告nova/wp3-r1-commit-review.md/json冻结证据。WP2既有批准保留为历史，并追加REQUIRES_FIX_BEFORE_RELEASE说明。
+- Nova仅写证据/日志，未改实现或访问外部。Lighthouse旧候选被后续生命周期返工取代，完整release/精确提交/部署仍待Sol门禁。本轮不批准24路径提交。
+
+#### XYY-20261105-05 — 生命周期返工复审 / WP2补丁与WP3提交门禁
+
+- 两P2关闭，WP2准确2路径补丁与WP3完整27路径分别APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0。manifest SHA分别eb2999ad7464c5266e9e1367c8db9fb68994c9c657cbaf0eb5c17d6818728404、bf798017a3cf1da2278bc3fa45ffbc6d72b33d7f2fe9b2c38a4c9609bde27d9b；无重叠，先WP2补丁后WP3。精确路径/hash见nova/wp2-lifecycle-r1-commit-review.json、wp3-lifecycle-r1-commit-review.json。
+- persisted挂起/恢复保留UI监听与待任务状态，重复show只安排一次；已激活视频不自动重播、用户暂停保持。录制WeakMap/script/DOM去重和error监听保持，非persisted及astro最终清理完整。字体/图库18未变SHA及前次Luna3测试复用已完成Review，未扩大返工或降阈值。
+- Luna累计完整verify122.694秒exit0：866类型0错0警告、187文件1385单测、audit0/build通过；32相关E2E PASS/2原skip/0fail。Nova核对全部44源码hash、4manifest约定SHA、日志/机器报告和新增编译模块E2E，diffcheck0，无重型复跑/远程动作。
+- 真实history BFCache尝试restored=false保留NOT_EXERCISED；显式persisted事件PASS不冒称真实缓存恢复。最终资源/LHCI与精确SHA CI、制品、生产门禁仍待Sol；仅批准准确本地提交，角色日志/结果草稿/产物排除。旧REJECTED与失败复现保留，综合报告nova/lifecycle-r1-review.md。
+
+#### XYY-20261105-05 — 发布准备补充Review
+
+- PREPARATION_CHANGES_REQUIRED，P2=2，不批准生产执行。Luna准备包10文件SHA准确匹配；唯一域名/IP/SNI证书、GETHEAD/API图片、0redirect、统计stub/CSP保持、人工目视结果门禁与桥接计时限制正确。
+- PROD-QA-01：transport在await前检查ledger长度、之后才预占，mock3999+并发12最终4011超4000。须同步预留含排队预算并补并发测试。PROD-QA-02：被拒绝credential-query原始URL仍写report.denied等诊断，纯假token在JSON保留；须统一URL凭据脱敏并测userinfo/query/error路径。Nova两mock零网络，未使用真实凭据。
+- Sol origin48只读GET及production-build/post-inventory模板静态可准备，bash -n0；仍有准确SHA/release/inventory占位，未来绑定材料/CI成功/制品caller另审，本次未执行。既有release工具无新具体问题，不重审全部。
+- 证据nova/production-preparation-r1-review.md/json、production-preparation-r1-probes.json；只写Nova证据/日志，未改工具/实现、未访问外部或生产。
+
+#### XYY-20261105-05 — 最终本地性能证据补充Review
+
+- AC6_LOCAL_PERFORMANCE_EVIDENCE_ACCEPTED_WITH_RECORDED_REGRESSIONS，无新增代码阻断项，不批准生产执行。基线/最终主要LHR各48份、16组×3，Nova重算中位数无差异、runtimeErrors0；44源码blob匹配0a35cdf，阈值配置与基线逐字节相同。原LHCI exit0/728.07秒及18 observe警告保留。
+- 桌面首页100→99/TBT50.5→84.5，样本33/50.5/60→79/84.5/90无重叠；手机后整93→92/TBT49→94，样本30/49/157→78/94/404含83分尾样本。全表12组TBT、3组LCP、9组窗口资源增加也保留；手机关于完整LHR流量3.509→4.563MB，不等同首屏load节省。
+- 外部最初“全指标无回退”未达成。现合同AC6要求完成原配置LHCI并如实报告；16组性能/LCP/TBT/CLS中位数仍满足原配置界限，未发现新增功能/runtime/可访问性故障，不据此扩张实施。保留首页首屏/HTML/font显著下降可作为明确权衡；源码唯一归因证据不足，不甩锅recorder/font或挑样重跑。
+- 证据nova/final-performance-supplement-review.md/json冻结96原始LHR及报告hash。精确CI、QA工具P2、制品caller和最终生产验收仍独立待办；Nova只读已有数据、无新采样/代码/外部动作，diff检查0。
+
+
+#### XYY-20261105-05 — 精确发布材料与QA R2最终Review
+
+- BLOCKED_BY_CI_FAILURE，不批准当前0a35cdf / 20261105T110033Z-0a35cdf任何上传/stage/切换。精确CI42013609522 attempt1/job127198487972完成failure；verify部分866类型0错警告/1385单测通过，E2E640通过22跳过2失败：about-cases:57未滚入即期待157得0，language-suggestion-layout:85 contact头部位置false。后者未定因，不称flaky；formal/末尾build未到达，capacity/CI LHCI skipped，缺可下载截图trace。完整日志hash验证。
+- 材料静态核验接受：21材料、10发布工具、10QA hash及390335292B归档SHA全部匹配；Luna1925blob/44候选/1124payload+2metadata独验通过。Nova复核7caller逐字节同，第8只有两本地输出位置差异；9语法/AST检查通过。wrapper仅hash/stat，未暴露或读取凭据文本。
+- QA PROD-QA-01/02两P2 CLOSED：await前同步4000预算、6活动3994排队/错误释放；统一日志/URL脱敏但原URL用于校验请求。Luna8002+4018 fake均通过、底层network attempts0。冻结QA SHA99e5be9e776d7da913b17041d1a70c5039af244b141533b7d41ddc97f0810286；准确SNI/IP/只读/CSP/统计stub/人工目视门禁保持。
+- 调用器仅新Web候选，canary50034→current比对切换→xyy-web50031，失败回退旧13bd2c3；环境身份/容量/清单/旧release保留边界完整，无新增工具缺陷。Sol需同Task修复/归类CI失败、精确成功门禁后重新绑定审阅；本地性能已接受权衡不重测。证据nova/production-materials-final-review.md/json与hash/syntax报告。Nova无实现修改、远程动作或重型测试。
+
+
+#### XYY-20261105-05 — CI返工R2两测试提交Review
+
+- APPROVED_FOR_LOCAL_COMMIT，准确两路径about-cases SHA5dc047ae00e6af922332cefed790219fddb1fdf47b1623e53aae14ed3ece971f、language-suggestion-layout SHA4d2ad88acdc5072a54c515da1b8360d250349ad1b96d716b405e538bf893df50；P0/P1/P2=0。46累计hash、44既有commit blobs、两manifest匹配，角色日志/结果草稿/产物排除。
+- 图库只适配初始≤24→滚入后157完整解码，全部原顺序/唯一/原图链接/尺寸/刷新顺序保持，新增全src/href映射；muteButton以后业务代码与基线逐字节同。布局恰好两poll新增，原条件/1px/5000ms及所有几何断言不变，持续重叠仍失败。Terra人工RO正反例仅补充机制证据，真实CI B根因未证明，不称flaky。
+- Luna完整verify130.90秒exit0/866类型0错警告/1385单测/audit0/build；六相关spec31PASS7原skip0FAIL。Nova无重型复跑/外部动作，diff检查0；仅本地提交批准。新SHA完整CI、新制品及发布Review仍独立待办，旧0a材料禁止执行。报告nova/ci-r2/review.md/json。
+
+
+#### XYY-20261105-05 — 07853b5精确发布材料R2 Review
+
+- MATERIALS_APPROVED_PENDING_CI，材料P0/P1/P2=0，不批准任何生产执行。app07853b502a20de59c21ef0ddf446707e9a8e228d/release20261105T114642Z-07853b5；23材料freeze eaff7761fe25134aa493fb213cdd1519019b55d9905ca1f45f1218d8f6503b99，归档390337275B/SHA1b7f5bb6f7d60421e113278f10bff426b89a8e30bc653abaed61cec603047fd5。
+- Nova23材料+10发布+10QA hash、46commit blobs、9语法/AST通过；Luna1925源/1124+2归档/37保护独验通过。7caller逐字节同，第8仅两本地输出字段；目标current13bd2c3、Web/canary/CAS/环境/容量/回退/旧版本保留边界保持。无新外部动作；wrapper仅hash/stat。
+- 唯一Vite元数据缓存差异接受且不入payload：postbuild36707/36708文件相同，51链接/模式/私有inode/lock/native保持；不是全部依赖相等。安装Vite源码支持root参与configHash和派生fileHash，历史写入时间线未观测，原FAIL及两本地setup失败保留，不篡改缓存或证据。
+- QA两P2闭环以10hash不变复用。准确CI42021180175/job127224048879尚未完成，完整成功后另补最终执行判定；旧0a材料继续禁用。报告nova/production-r2/review.md/json与static-checks.json。Nova未改实现/工具、未重型测试或访问外部。
+
+
+#### XYY-20261105-05 — 07853b5最终准确生产执行Review
+
+- APPROVED_FOR_PRODUCTION_EXECUTION：限Sol执行app07853b502a20de59c21ef0ddf446707e9a8e228d/release20261105T114642Z-07853b5，23材料freeze eaff7761fe25134aa493fb213cdd1519019b55d9905ca1f45f1218d8f6503b99、归档390337275B/SHA1b7f5bb6f7d60421e113278f10bff426b89a8e30bc653abaed61cec603047fd5；l4/8.138.148.179 current旧13bd2c3，systemd Web50031/canary50034。不是已部署/最终验收。
+- 精确CI42021180175 attempt1/job127224048879 completed/success：866类型0错警告、1385单测、642E2E+22原skip、formal6、末尾build/容量通过；48LHCI真实报告独验，Nova核两ZIP/48hash/完整log SHAc3b8f573bef73ee1eb21f875a37648194ab62aba0da89bf2dc8b9b55d116c322。18既有observe警告与Node20提示保留。
+- 23+10+10冻结无漂移，12:25Z fresh28保护字段一致，12:28Z Git0/0准确078。原QA工具12项本地实际绑定PASS。新增两本地证据汇总脚本只读输入/写本地，静态AST接受，旧Node308剔除口径明确、保护比较严格；不属于远端23材料。
+- 准确upload→stage→check→apply保留canary/CAS/失败回退/容量/环境/清单门禁；只批准既有Web发布及原只读后验、上线后准确绑定QA，Sol必须目视。CMS/DB/config/其他服务变更、旧版本清理仍排除，旧0a材料禁用。Nova无外部操作/重型复跑；报告nova/production-r2/execution-review.md/json及final-checks.json。部署后版本/health/HIT/保护状态/UI尚待实际验收。
+
+
+#### XYY-20261105-05 — 生产QA工具R3 Review
+
+- APPROVED_FOR_READ_ONLY_PRODUCTION_RETEST，P0/P1/P2=0。限同一已部署07853b5/20261105T114642Z-07853b5、原binding SHA7538c361a175146d00bf920aaa4686e9c6e94bea8936646421809dcface584d9，以R3 manifest f91d6d69355676f8b5f0a6064c20fd648548242edfdaff3b783e905fd6d3fba8重跑原8路由+14只读场景，不重新部署。
+- 仅preview helper和共享45s截止/两调用；首图decode后Tab、次图decode后Enter，src/currentSrc/naturalWidth和超时/错误严格。移除新增后原page-checks逐字节同，8安全工具不变，157/唯一/焦点/无JS/全部请求错误严判保持。无ERR_ABORTED例外、URL豁免或应用/CI变化。
+- Luna实际5本地Chromium例父exit0/1.862s：正常0cancel、首次和第二次坏图/500都失败且不继续按键。机制测试不是生产全量；两旧完整fixture超时及run01真实8PASS/6FAIL保留。diagnosis只证明已观测128→144替换链，不泛化忽略取消。
+- 生产字体366616B>150000B目标未达继续明示，离线140380B不可充当生产。新复验保留原4000/6/只读/SNI/CSP/统计stub边界并须Sol目视，尚非最终验收。Nova无外部动作/重型测试，报告nova/qa-r3/review.md/json与checks.json。
+
+
+#### XYY-20261105-05 — 07853b5最终生产验收Review
+
+- APPROVED_PRODUCTION_ACCEPTANCE，限已部署07853b502a20de59c21ef0ddf446707e9a8e228d / 20261105T114642Z-07853b5发布与功能验收，无新增阻断。upload/stage/check/apply父exit0、1124清单/runtime/版本健康一致、旧13bd2c3保留；不是新增部署批准。
+- run-02准确SHA bbafebfb8989219c022fadba4e4c8b4d6e472ebe10383e5bce85d18c84f98e34，14/14场景通过，父exit0/102.274秒；1613请求=1605GET+8HEAD、1607×200+6视频206，全peer8.138.148.179、最高并发6、零denied/请求/页面错误。6普通HIT+2contactBYPASS/br；6图库0→157唯一/键盘/焦点及2无JS157通过，24统计/录制stub保持。
+- R3十源/binding/前后hash保持，应用无变化或再部署。Sol本轮7张目视PASS，Nova逐图核hash，完成自动PENDING_VISUAL_REVIEW门禁但保留原结果。最终快照12非volatile字段与post逐项全等（含Web PID），前置21部署保护检查保持。
+- 同机原始前后各48个200复算一致：Node TTFB中位24.7025→3.398ms，nginx/TLS33.6415→10.6155ms；排除旧Node308基线，不冒称冷进程/公网。Nova32项本地证据一致性检查通过，无外部动作/实现或工具修改/重型复跑。
+- 明确性能缺口：生产中文桌面首页18片字体366616B>150000B，额外12片由实际字符触发，不能以离线140380B充当生产。英文首页/中文关于/英文关于分别140380/116720/75532B，手机系统字形零woff请求。本地LHCI两评分小退、首轮无改善、视频完整窗口流量上升、美国/多节点未复测继续保留；合同AC4允许如实列因，不宣称全部目标达成。
+- 原CI FAIL、run01 FAIL/诊断与两fixture超时保留；真实统计回传/回放未测，真实history BFCache未激活，静态截图不证明所有瞬态。报告nova/production-r2/final-acceptance.md/json；本轮仅Nova证据和日志，文档diff/空白检查0。最终状态及文档提交由Sol收尾。

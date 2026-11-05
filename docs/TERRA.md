@@ -3181,3 +3181,44 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 英文文章列表由 `md:grid-cols-2` / `xl:grid-cols-3` 卡片网格改为与中文 `NewsGrid` 对齐的单列行式卡片：`sm` 起左图右文、640px 以下上图下文、固定封面宽度 18rem/20rem；受控 `news-card-480/768` 变体、封面 fallback、链接、分类、日期、标题、摘要与“Read article”均保留。图片 `sizes` 同步中文行式布局，摘要统一两行截断；仅在小屏隐藏总数以对齐中文标题行。
 - Terra 自测：三个组件 `npx prettier --check`、`npx eslint`、`git diff --check` 均通过；`npm run typecheck` 通过（804 files，0 errors、0 warnings、6 个既有 hints）。组件行数为 91/115/173，均低于 `.astro` 180 行维护上限。受当前约 3GiB 工作区容量限制，未运行构建或全量门禁；未执行真实 CMS/数据库、远程、提交、推送或部署。
 - 交给 Luna 的重点：在 loopback fixture 验证中英文详情有封面但自动封面节点不存在、正文图片仍在；英文列表在 1440/768 为左图右文、390/360 为上图下文且无横溢，同时保持固定 WebP 变体、无封面及空列表行为。Nova 请复核范围仅限展示层、路由的 OG/JSON-LD 封面字段未变。
+
+### XYY-20261105-05 — WP0 性能基线工具（Terra）
+
+- 按 Sol 的 HIGH 合同，仅新增 `scripts/perf-baseline.mjs`、三个 `scripts/lib/perf-*` 模块与三个对应单测文件。工具默认只访问 loopback、GET-only、无身份/Cookie、无浏览器脚本执行，不跟随重定向；支持 sitemap 索引递归及明确来源重映射、显式路径、每页 first/warm 多次、有限并发/超时和编码选择。禁用历史环境、跨域/私有/统计入口拒绝；未操作生产、CMS、数据库或 Git 提交。
+- JSON/CSV 保存逐次 TTFB、总时长、状态、原始/解压/HTML 字节、压缩类型、缓存头和错误；成功分位数与失败率分开，首轮不冒称冷启动。请求/发现失败仍输出证据并非零退出；残缺或超限响应不误报成功。使用说明与原始日志位于 `output/xyy-performance-20261105-05/terra/wp0/`。
+- 最终定向 3 文件/13 单测通过；类型检查836文件0错误/0警告、6既有提示；七份文件 ESLint、Prettier 与 `git diff --check` 通过，均在既有行数预算内。首轮超限响应 end/error 竞态已修复；新增CLI测试首次清理重复临时目录失败及类型推断8错误已修复，R1失败和R2/R3通过、类型初次/R2日志保留。未执行完整verify/verify:release，未测真实站点性能；独立基线与验收交Luna，Review交Nova。
+- WP0 R4：Luna 独立发现已校验 URL 的 `//` 路径在二次相对解析时可逃出 origin。按 Sol 返工仅改为创建目标 origin URL 后分别赋 pathname/search，并再次核对最终 origin；补双斜杠及反斜杠归一化两个回归。15/15 定向单测、变更文件 ESLint/Prettier、diff 检查通过；新冻结清单 `source-sha256-r4.json`，原清单与失败证据保留。未联网或执行WP1改动。
+- WP0 R5：Nova 发现历史主机尾点与重复/编码分隔符可绕过探测边界。最小增强为主机名小写去尾点后比较禁用集合，拒绝重复斜杠、反斜杠及编码斜杠/反斜杠/百分号的歧义路径；R4的“仍在同源”断言强化为直接拒绝，不放宽外域边界。新增尾点、私有路径及双重编码反例，16/16单测和定向格式/Lint/diff通过；冻结 `source-sha256-r5.json`，此前失败/清单保持。
+
+### XYY-20261105-05 — WP1 匿名公开 HTML 缓存（Terra）
+
+- 按 Sol HIGH Scope新增四个page-cache模块和四个单测文件，server.mjs只增加导入与SSR前接线。默认60秒/32MiB原始payload、1MiB单页、512条LRU/16在途/64全局等待者（每键16）；内存同时计算已存和在途，超限释放并透传，完整finish才提交，无SWR。保留最终public-html-cache策略及CMS错误，不改依赖cache补丁。
+- key只接受规范Host/已校验协议、公开GET；身份、私有/联系路径、Range/条件/未知query、转发来源差异穿透。中英文新闻分类和all入键、审核utm忽略。Set-Cookie/私有/Vary变体/非200/非HTML/预编码/中断不存，waiters独立继续。缓存原始分块，br/gzip/identity逐请求协商，Age反映原表示年龄，现有60/300缓存头保持；总内容新鲜度不冒称仅60秒。
+- 定向新25项与既有缓存/安全头回归共7文件58项通过；类型检查846文件0错误/0警告6既有提示；四模块/server/四测试的Lint、格式、diff通过，均在原行数预算内。初轮Host用例被fetch客户端改写导致误报，已改node:http真实Host反例；两测试类型错误已修复，原日志保留。证据及配置/限制见 `output/xyy-performance-20261105-05/terra/wp1/`，源码冻结见source-sha256.json。未全量verify、未提交或外部操作，等待Luna/Nova。
+- WP1 R4收尾：按Sol补充跳过零长度分块、每条最多512个非空分块，封住极小分块的对象数量增长；超过数量限制仍完整透传，不把32MiB payload预算称为RSS硬上限。新增600空分块与600单字节分块HTTP回归，最终7文件59项通过；最新类型检查848文件0错误/0警告6既有提示，lint/format/diff通过。9份源码/测试最新冻结为 `wp1/source-sha256-r4.json`，旧冻结清单保留。
+- WP1 R5（Nova真实proxy契约返工）：依据Sol的现网只读头证据，在已有地址校验后仅传递trustedPeer布尔结果；X-Forwarded-Host仅当可信代理、单一rawHeaders字段且单值与规范Host一致时可缓存。异值、多值、重复及不可信同值全部BYPASS，Forwarded、协议、Host、凭据、私有响应和编码边界保持。新增真实56xyy Host/https XFP/XFH命中与四负例；7文件64项通过，类型862文件零错误/警告6既有提示，lint/format/diff通过。仅server.mjs、page-cache-policy和security单测三份增量；原9份候选新冻结 `source-sha256-r5.json`，此前FAIL和清单保留，未动Luna E2E、WP2/3或生产配置。
+
+### XYY-20261105-05 — WP2 录制延后与 WP3 前端减重（Terra）
+
+- WP2 保持普通统计标签、生产域名条件、脚本来源和 100% 抽样不变；录制改为 window load 后等待 idle（3500ms 超时，200ms timer 兜底），去重并报告真实加载错误。原冻结自测 11 项通过；记录位于 `output/xyy-performance-20261105-05/terra/wp2/`。未改 CSP 或调用外部统计服务。
+- WP3 保留唯一完整 157 图 noscript 标记，JS 网格接近视口后按原顺序/坐标生成并以 24 张一批加载；短 CSS 变量名减少重复标记，alt/原图链接/预览处理保留。视频先 poster，load+idle 后接 source，手动播放可及时激活，播放状态、静音和字幕保留。字体按实际渲染语料与 400/900 字重分为 Latin/公共/首页/关于/其余互斥分片，其余按频率每片最多 128 码点；完整源码语料仍自动采集。`font-display: optional` 与移动端不加载字体保持；源 TTF 原本不支持的 3/5 个码点明确记录，不冒称全部存在字形。
+- WP3 R4 隔离构建（旧基线加本包，不含其他包）浏览器实测：首页加载阶段传输 1,045,990→501,613B、字体 693,500→140,380B；关于/英文关于 HTML 250,714/247,242→146,947/140,575B，字体 77,908/75,532B；图库首屏 0→滚入 157、no-JS 157，视频 load 前观察字节 3,145,728→0，移动字体仍 0。它们是 localhost 资源预算，不代表美国或公网 TTFB；移动首页因多分片 CSS 增至 198,673B，未称所有指标均下降。
+- WP3 R4 自测 5 文件 23 项单测、定向 lint/format、全 typecheck（零错误/警告，6 个既有提示）和隔离构建/8 场景资源审计通过。400/900 的 2,365/2,363 个源支持字形轮廓与 advance 逐个一致；kern/liga 等表保留。测试专用 display:block 防止 optional 掩盖字体差异，CDP 证实自定义字体；中英四页 ×1440/390/360 共 12 对文本尺寸/换行零差异。完整证据、21 文件冻结和限制见 `terra/wp3/HANDOFF.md`、`comparison-summary.json`、`source-freeze.json`；未提交生成字体。字体提示语料需在文案/样式变化后重测，新增使用字符可能触发其他小分片。
+
+### XYY-20261105-05 — WP2/WP3 生命周期 R1 返工（Terra）
+
+- 根据 Nova 的实际模块 persisted pagehide/pageshow 复现，仅修 recorder 两路径与 video 四路径；字体、图库、原冻结证据、Luna E2E、其他角色文件保持。persisted pagehide 只取消待执行的 load/idle/timer，保留录制去重状态/错误监听及视频控件/字幕监听；pageshow 按异步 idle 恢复未启动工作，不重复加载/注册。已激活视频不自动重新 play，保留用户手动暂停；非 persisted pagehide、astro:before-swap 永久清理。
+- 先以新增反例跑旧源码：3 文件 9 FAIL/21 PASS；修复后同套 30/30 PASS。新增实际 `video.ts` 模块测试覆盖两次缓存返回后的播放/暂停、静音、字幕、未启动任务恢复与永久清理。6 路径定向 ESLint/Prettier、最终全 typecheck 通过（864 文件，0 errors、0 warnings、6 hints）；全部源码/测试均不超过 206 行。RED/GREEN 与实际命令退出码位于 `output/xyy-performance-20261105-05/terra/lifecycle-r1/`。
+- 以上为实施者自测，生命周期后的累计候选仍待 Luna 独立验证与 Nova 复审；未运行新的全 verify/部署、未操作真实 CMS/DB、未提交或推送。WP2/WP3 分包哈希另列在本次 `source-freeze.json`，不覆盖原候选证据。
+
+### XYY-20261105-05 — CI R2 两份旧测试契约返工（Terra）
+
+- 仅调整 `about-cases.spec.ts` 与 `language-suggestion-layout.spec.ts`。图库复用既有只读 helper 验证初始 ≤24，滚入后保留全部157图、完整顺序/原链接/尺寸，实际缩略图 src 与手工加载状态；reload 后再次验证完整顺序，原后续业务流程全部保留。语言布局只在两处初始快照前追加同原 `headerUnderStrip` 条件的有限 poll，原几何断言/容差与 scroll/resize 检查不变。
+- 准确应用 `0a35cdf` 的私有无.env隔离构建通过；旧图库测试先复现157/0失败，修正后完整spec 1/1通过；布局完整spec桌面/手机4/4通过。额外证据工具2/2通过：人工扣住 ResizeObserver 后旧单次快照失败、释放后poll成功；持续扣住仍按原5000ms超时失败。该扰动不能证明真实CI失败根因，保留Luna自然12样本与旧spec6/6通过的诊断限制。
+- 两测试格式/Lint/diff与1033文件维护预算通过，212/207行；未改应用/helper/CI配置，未重复全verify。证据与精确冻结见 `output/xyy-performance-20261105-05/terra/ci-r2-about/HANDOFF.md`、`source-freeze.json`。本轮只作实施者自测，待Luna累计独验/Nova复审和Sol提交后重新CI；没有生产、CMS/DB、SSH、提交或推送动作。
+
+### XYY-20261105-05 — 生产只读 QA 工具 R3 时序修正（Terra）
+
+- 仅修改本任务 `luna-production/page-checks.mjs`、README 和十工具冻结清单；原三文件字节及旧清单已保存，其余八工具完全不变。首图 focus 后先确认精确预览 src/成功 decode 再 Tab，第二图成功后才 Enter，两次共用45秒期限。原157/唯一性/键盘/弹窗/关闭焦点/滚动与全部网络失败断言保持，不添加 ERR_ABORTED 例外或 URL 白名单。
+- 本地最小真实浏览器5/5通过：正常门控响应不产生取消，首/第二坏图及严格 HTTP500 拒绝均在后续按键前失败；语法/格式检查通过。完整旧行为 fixture 的两次控制等待超时，以及最初未模拟 transport 拒绝500的样例超时均保留，不计PASS；按Sol收敛采用原生产R1失败和独立精确事件诊断作为RED依据。完整证据与精确diff见 `terra/production-qa-r3/HANDOFF.md`，manifest SHA-256为 `f91d6d69355676f8b5f0a6064c20fd648548242edfdaff3b783e905fd6d3fba8`。
+- 应用078字节未变、未重部署或重复全应用verify/CI，未发生产请求、SSH或CMS/DB操作。生产字体366616B仍未达150000B目标；原R1 FAIL与诊断保持，工具候选等待Luna独立复验/Nova批准及Sol后续只读验收派发。
