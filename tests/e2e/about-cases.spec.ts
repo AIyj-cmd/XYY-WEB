@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test'
+import { openWall } from './helpers/about-gallery'
 test('refactored about, cases, publications and Yundao modules preserve their contracts', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'Desktop interaction contract runs once')
-  await page.goto('/about')
+  await openWall(page) // Checks initial <=24, then scrolls and decodes all 157 thumbnails.
+  const gallery = page.locator('[data-about-gallery]')
+  const galleryImages = page.locator('[data-gallery-grid] img')
   const navigationGlass = page.locator('.site-header__glass')
   await expect(navigationGlass).toBeVisible()
   await expect
@@ -54,7 +57,7 @@ test('refactored about, cases, publications and Yundao modules preserve their co
     'href',
     '/about'
   )
-  await expect(page.locator('.about-gallery__figure img')).toHaveCount(157)
+  await expect(galleryImages).toHaveCount(157)
   await expect(page.locator('[data-gallery-grid]')).toHaveCount(1)
   await expect(page.locator('[data-gallery-grid] > figure')).toHaveCount(157)
   await expect(page.locator('.about-gallery__group')).toHaveCount(0)
@@ -68,20 +71,9 @@ test('refactored about, cases, publications and Yundao modules preserve their co
         .evaluate((video) => getComputedStyle(video).objectPosition)
     )
     .toBe('50% 0%')
-  await expect
-    .poll(() =>
-      page
-        .locator('[data-about-gallery]')
-        .evaluate((gallery) => getComputedStyle(gallery).backgroundImage)
-    )
-    .toContain('radial-gradient')
-  await expect
-    .poll(() =>
-      page
-        .locator('[data-about-gallery]')
-        .evaluate((gallery) => getComputedStyle(gallery).backgroundImage)
-    )
-    .toContain('linear-gradient')
+  const galleryBackground = () => gallery.evaluate((el) => getComputedStyle(el).backgroundImage)
+  await expect.poll(galleryBackground).toContain('radial-gradient')
+  await expect.poll(galleryBackground).toContain('linear-gradient')
   const fixedGalleryOrder = await page
     .locator('[data-gallery-thumbnail]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
@@ -95,18 +87,18 @@ test('refactored about, cases, publications and Yundao modules preserve their co
     '/about/gallery/gallery-140.webp',
   ])
   expect(fixedGalleryOrder.at(-1)).toBe('/about/gallery/gallery-160.webp')
-  await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute(
-    'loading',
-    'lazy'
-  )
-  await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute('width', '1280')
-  await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute('height', '960')
-  await expect(page.locator('.about-gallery__figure img').first()).toHaveAttribute(
-    'data-src',
-    /\/about\/gallery-thumbnails\/gallery-\d+\.webp$/
-  )
+  expect(
+    await galleryImages.evaluateAll((images) => images.map((img) => img.getAttribute('src')))
+  ).toEqual(fixedGalleryOrder.map((href) => href?.replace('/gallery/', '/gallery-thumbnails/')))
+  await expect(gallery.locator('img:not([loading="eager"]), img[data-src]')).toHaveCount(0)
+  await expect(galleryImages.first()).toHaveAttribute('width', '1280')
+  await expect(galleryImages.first()).toHaveAttribute('height', '960')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await page.reload()
-  await expect(page.locator('.about-gallery__figure img')).toHaveCount(157)
+  expect(await galleryImages.count()).toBeLessThanOrEqual(24)
+  await gallery.scrollIntoViewIfNeeded()
+  await expect(gallery).toHaveAttribute('data-gallery-loaded', 'true')
+  await expect(galleryImages).toHaveCount(157)
   expect(
     await page
       .locator('[data-gallery-thumbnail]')
