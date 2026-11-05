@@ -3663,3 +3663,16 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 本轮完整 verify:release 由后续精确推送 SHA 的 GitHub CI 执行，保持全部用例和门禁，不把局部测试拼接为完整发布通过。当前尚未提交/推送/部署，Nova提交审阅进行中。
 
 - Nova提交阶段APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0；11候选路径与四份冻结源文件核对通过。Sol只按此明确清单提交；本批准不替代后续精确SHA CI、制品及生产执行审阅。
+
+- Sol普通提交精确11路径为13bd2c3e5cb18c3b733eaf61862367fe35d41b4c（tree c3c294ae61f7d5b9b24adb89e9c0c522e755473f），普通push main成功；fresh fetch后HEAD/origin一致、ahead/behind0/0、当时clean。精确CI41982619702已启动；本地记录同步为进行中，未把CI启动写成发布通过。
+
+- clean精确13bd2c3生产构建exit0，12次guard安装、0连接尝试，source tree干净。复用本次已验证npm ci的同package/lock私有依赖副本；制品390253058bytes、SHA58ec75ce78550b43c94c74bf34c6da35c7a86d9c33c06b4e5bbc2e8d7cd39e43，release20261105T064756Z-13bd2c3。Luna独立核对1077清单文件/1079tar条目/1886源Git blobs、10工具/11执行冻结/8再生成caller及post-inventory脚本通过，实际upload dry-run executed:false。尚未生产写入，CI全发布与Nova执行批准待完成。
+
+- 精确应用CI41982619702/job127095961726于07:19Z completed/success，Luna独立最终审计PASS：173文件1292单测、620 E2E=598通过+22条件跳过（18既有、4可选公开HTML样本未提供）、formal6、verify及最终build/容量通过。Lighthouse桌面/手机各8路由×3次完成并上传；18非阻断SEO/best-practices警告及Actions Node20弃用提示如实保留，不新增修复范围。07:14Z fresh预上传保护与原快照全部受保护字段一致；仅磁盘容量浮动，仍高于门槛。
+
+- Nova精确材料APPROVED_FOR_PRODUCTION_EXECUTION后，Sol唯一执行冻结上传：07:23Z开始、07:30Z完成，390253058bytes与SHA精确一致；stage/check/apply父exit均0，07:32Z新release20261105T064756Z-13bd2c3 APPLIED。post-inventory/protected-after父exit0，1077清单文件、runtime安装/审计/依赖树及receipt通过，旧4c38 release保留。
+- 公网version与新manifest精确一致、health依赖ok。Sol保护比较16项全true：web.env、CMS静态文件/packages/dist、Node/npm及Directus/通知/Nginx身份PID保持，webFiles规范化保持；网站current/PID按预期变化，cwd仍为既有/。仅执行已授权Web发布，无CMS/数据库写入、配置改动或其他服务重启；生产浏览器验收进行中。
+
+- Luna生产首轮R1父exit0，zh/en×1440/390/360共6/6 PASS；81同源只读请求、12统计GET预拦，非读取/WS/CMSAPI/pageerror0。中文9H2/25段/12cells/1图与英文15段的全文/标题/链接/图片src/srcset保持；正文18px桌面/16px手机、段间距与行高、图片解码、表格末列可达、无横溢通过。Luna独立保护比较PASS，615CMS文件和非Web身份保持。
+- Sol已目视zh1440/390正文、390表格末列及en360正文四图；原图保留固定UI，关键目标可读，不额外扩展截图检查。visual-review.json PASS，Nova最终APPROVED_PRODUCTION_ACCEPTANCE、P0/P1/P2=0，Sol验收DEPLOYED_ACCEPTED。Nova不存在package/app目录误调用、Luna保护字段口述计数误断言如实保留并更正，均非产品/生产漂移。
+- 本地信息与发布记录收尾仅五份Markdown；四份源码/测试与13bd2c3逐字节一致。复用本轮本地verify及精确CI全发布门禁，普通记录仅审本任务diff/段落格式/diff-check，不重复无关全量验证。文档Git提交与最终fresh同步另记sol/final-git-sync.json，线上应用身份保持13bd2c3，封面问题继续暂缓。

@@ -8723,3 +8723,25 @@ Task ID：`XYY-20261105-03`。第一阶段 Result：**PASS_FOR_COMMIT**。独立
 独立 `npm run format:check` 父 exit 0；候选 `git diff --check` exit 0。证据：`output/release/xyy-20261105-03/luna/verify-stage-pass.json`、`candidate-baseline-check.json`、`verify.log`（SHA `f6c4cdd64c0b6efab5e75f518cf9cf98aeb02fc44204fc2e66da6d27f9537ea7`）、各 exit/capacity/context 文件。当前仅完成提交前门禁；未本地运行完整verify:release、未连接生产或真实CMS、未提交推送部署。精确推送SHA的CI发布门禁、工具/制品独验及生产GET-only验收按Sol后续调度完成。
 
 同一 Task ID 本地工具独验：`run-tool-self-test.py` 父 exit 0，18 项动态提交/current/canary/容量/运行时/web.env/不可覆盖输出/固定wrapper与upload dry-run检查通过，临时fixture仅写Luna目录；`run-rebound-self-test.py` 父 exit 0，原生caller生成、manifest反例与env link身份检查通过。`tool-freeze-check.json` 校验10个工具SHA与preflight/protected-before/wrapper三份固定输入，Python语法与Shell语法通过；与Task01归一比较仅任务路径、新闻candidate routes及rollback路由隔离变化，未执行远端脚本。结论 **PASS_LOCAL_TOOL_FREEZE**，`remoteActions: 0`；尚不包含后续精确提交制品与真实callers审计。
+
+同一Task03精确制品/调用者独验：`audit-package.py` 父 exit 0，应用SHA `13bd2c3e5cb18c3b733eaf61862367fe35d41b4c`、tree `c3c294ae61f7d5b9b24adb89e9c0c522e755473f`、release `20261105T064756Z-13bd2c3`；390253058 bytes归档SHA `58ec75ce78550b43c94c74bf34c6da35c7a86d9c33c06b4e5bbc2e8d7cd39e43`，1077清单文件、1079tar条目、1886个clean source Git blobs逐项匹配，manifest/source proof与全部构建输出一致。
+
+`audit-callers.py` 父 exit 0：10工具/11执行冻结文件SHA正确；独立本地再生成8份caller，7核心文件逐字节相同，第8份计划仅本地输出目录路径归一后相同；5候选新闻路由与5旧版rollback路由明确分离。实际`stream-upload.py --dry-run`父exit0、`executed:false`，未执行wrapper或SSH。生产build证据文件SHA匹配，父exit0，12个guard安装记录、0网络尝试。`audit-post-inventory.py`父exit0，仅静态核验l4/root/current→精确新release、inventory、runtime工具、receipt/env link、保留旧`20261105T012008Z-4c38c63`；未执行生产脚本。结论**PASS_PACKAGE_SOURCE_AUDIT / PASS_EXACT_CALLERS_AND_BUILD_PROOF**，证据为本任务luna下同名JSON/log/exit。
+
+精确SHA CI `41982619702`观察r1/r2均仍在完整verify:release步骤，尚未判CI通过。已准备`luna/production-qa.mjs`并通过Node语法检查和缺失授权env时的预期拒绝测试（exit1、未创建浏览器/生产输出）；脚本限定56xyy.com GET/HEAD、预拦非读取/外域/CMS API/WS，比较公开中文/英文基线正文、链接、表格及图片来源，并覆盖1440/390/360。英文基线15段、无正文heading/table/image，中文9个H2/25段/12表格cell/1图，按实际结构验收。当前仍未执行生产QA。
+
+生产QA脚本准备阶段补正（尚未联网）：按Sol静审增加主标题自然轮询，待非空、可见、opacity≥0.99且尺寸非零后才采样，保留严格可读性断言；避免fonts.ready早于入场动画结束造成时序误报。`node --check` exit0，脚本SHA `d0dc021a258192d3f7b9076ca2ab69c8d1e0f1a3270042d1c476eba94a2193ae`。原图保留，若需clean补图另存。
+
+同一Task03精确SHA CI最终独立审计：`gh run watch 41982619702 --interval 60 --exit-status`、`gh run view ... --json`及`--log`父exit均0。Run `41982619702`/job `127095961726`所有步骤completed/success，head精确`13bd2c3e5cb18c3b733eaf61862367fe35d41b4c`。完整日志SHA `176f2b9d3a973eb32957fb472f524726d0f7af80caf481aa27937dbe22b76e0a`，无`##[error]`；完整`npm run verify:release`包含173文件1292单测、620 E2E中598通过/22跳过、formal6及两次完整build（verify内及发布末尾），容量复核成功。22跳过由18既有条件项与4个缺少`NEWS_ARTICLE_SAMPLE_HTML`的可选公开样本项构成；12个中英文语义排版project cases实际通过。未将skip冒称通过。
+
+桌面/手机Lighthouse各8路由×3次完成且报告上传成功；保留18条非阻断阈值warning（首页best-practices0.81、SEO0.69，目标0.9），另保留Actions Node20弃用/被强制Node24运行提示，不宣称所有Lighthouse指标达标。结论 **PASS_EXACT_SHA_CI_RELEASE_GATE**。证据`luna/ci-final-audit.json`、`ci-final-run.json`、`ci-final.log`及对应exit；生产GET-only验收尚未执行。
+
+发布前fresh快照独立复算：`luna/preupload-protection-independent.json`为PASS，16个非容量preflight字段、排除diskFree后的12个保护字段与初始快照全等，空间仍≥20GiB。R1 helper按口述误将保护项期望为13而发生本地数量断言；实际13顶层含diskFree，修正为12受保护项后原逐项等值断言全部保留并通过。原误报记录`preupload-protection-r1-failure.json`，不属于产品或快照漂移；未执行远端脚本。精确build中的4业务/测试文件仍匹配Task02冻结SHA，见`application-source-freeze-check.json`。
+
+同一Task03生产只读验收（Sol明确调度后）：运行固定SHA脚本`production-qa.mjs`，`QA_RUN_PRODUCTION=1 TARGET_ORIGIN=https://56xyy.com QA_RELEASE_ID=20261105T064756Z-13bd2c3 QA_ARTIFACT_DIR=.../luna/production-qa-r1`，父exit0，首轮6/6 **PASS_PRODUCTION_READONLY**。独立GET `/version`精确`13bd2c3e5cb18c3b733eaf61862367fe35d41b4c`/新版release，`/healthz`为ok且两个dependency为ok；中英文指定文章各1440/390/360全文、标题、heading/paragraph、表格cell、图片src/srcset/alt及链接href/text与发布前公开HTML基线一致。
+
+中文9个H2、25段、12表格cell、1张正文图在三宽度均保留/自然解码；英文15段，原本无正文heading/table/image且保持。桌面正文18px/33.3px行高/22.5px段距，手机16px/29.6px行高/20px段距；heading加粗层级清晰。390/360表格内部scrollLeft分别187/217，末列可见；六场景整页scrollWidth等于viewport，无横溢。共81个放行GET，外域统计GET预拦12次；非读取请求、WS、CMS API违规和pageerror均0，浏览器已关闭，未提交表单、写CMS/数据库或执行SSH。
+
+Luna目视六张正文起点图、两张表格末列图及两张手机全文图通过，14张原图全部保留；固定导航/联系UI未妨碍目标核验，按Sol指示不补clean或重复浏览器检查。Sol另已目视4关键原图。独立`compare-protected.py`父exit0：web.env、615个CMS静态文件/packages/dist、runtime、规范化webFiles及非Web服务身份/PID保持；仅current和web PID为预期切换，cwd仍`/`，canary端口释放，容量仍≥20GiB。另核对post-inventory的1077文件PASS、APPLIED/RUNTIME_VERIFIED receipt、旧`20261105T012008Z-4c38c63`保留，manifest与构建/保护后快照/独立公开version四源完全一致。
+
+最终Luna结果 **PASS_PRODUCTION_ACCEPTANCE**，证据`luna/production-qa-final.json`、`production-qa-r1/result.json`、原始PNG/log/exit、`protected-comparison-independent.json`、`post-inventory-independent.json`。仅覆盖指定两篇公开样本的Chromium六矩阵，不外推为全站逐页验收；保护结论基于Sol保存的只读前后快照，未由Luna执行远端脚本。Nova最终审查与Sol整任务验收由各角色完成。

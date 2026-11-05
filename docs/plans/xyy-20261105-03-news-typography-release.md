@@ -28,3 +28,11 @@
 3. fresh生产身份与预检绑定吻合，canary通过后新release正常运行；公开version/health返回新版本，原release保留，CMS静态资产、配置身份及非Web服务保持。
 4. 用户指定中文文章和代表英文文章在1440/390/360有清晰标题/段落、无整页横溢；表格仍可滚动、正文图可解码。发布前后公开正文/表格/图片来源语义保持。生产只用GET/HEAD，预拦截非读取请求/外域统计及WS。
 5. Luna生产验收PASS、Nova最终批准、Sol目视并同步DEV_STATE与角色记录。明确应用SHA、文档SHA和部署release身份，未完成步骤不得宣称已完成。
+
+## 完成记录
+
+- 状态：DEPLOYED_ACCEPTED。应用13bd2c3e5cb18c3b733eaf61862367fe35d41b4c、tree c3c294ae61f7d5b9b24adb89e9c0c522e755473f已普通push并fresh同步；正式运行20261105T064756Z-13bd2c3，旧4c38 release保留。
+- AC1–2：本地完整verify/format父exit0、Nova提交批准；精确CI41982619702 completed/success，1292单测、598 E2E通过/22明确skip、formal6及最终build/容量通过。制品390253058bytes、1077清单文件/1886源blobs和8caller独验通过；Nova精确执行批准后由Sol发布。
+- AC3–5：upload/stage/check/apply/post-inventory父exit0，公开version/health精确新版/ok；Luna生产中英文×1440/390/360共6场景PASS，正文语义和图片来源保持、标题段落排版正确、图片可解码、手机表格末列可达、无整页横溢。Sol及Nova目视4图通过，Nova APPROVED_PRODUCTION_ACCEPTANCE；CMS静态文件/env/runtime/非Web身份保持，无CMS/数据库/配置变更。
+- 限制与记录：CI的4个可选公开HTML样本用例因未提供样本明确skip，其余18为既有条件skip；真实用户文章由本轮线上6矩阵覆盖。Lighthouse18个非阻断警告和Actions Node20弃用提示保留。Nova误对不存在展开目录调用导致inventory_drift、Luna按口述误写保护字段数量断言的本地验证误报均已纠正并留档，无真实制品/状态漂移，不改产品。
+- 收尾为纯记录提交，四份应用/测试文件与13bd2c3保持相同；复用本轮已通过完整门禁，记录仅审本任务diff/Markdown格式和git diff --check，不重复无关全量测试。Git文档SHA及最终同步见sol/final-git-sync.json；第二项封面问题不在本任务范围。

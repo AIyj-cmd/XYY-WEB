@@ -2,11 +2,13 @@
 
 更新时间：2026-11-05
 
-## 新闻正文排版正式发布（2026-11-05，执行中）
+## 新闻正文排版正式发布（2026-11-05）
 
-- `XYY-20261105-03`：用户明确授权推送 GitHub main、同步本地后部署正式服务器 `8.138.148.179`。候选仅 Task02 已验收的两份 CSS、两份测试与相关记录；第二项封面保存错误仍暂缓。
-- 本次隔离工作区完整 `npm run verify` 父 exit 0：829 文件类型检查零错误/零警告、6 既有提示，173 文件 1292 单测、Lint、996 文件维护预算、资产/cache 与最终构建通过；独立 `format:check` exit 0。Node 22.23.4/npm 10.9.8，安装 audit 0。
-- fresh Git fetch 确认本地/main/origin 基线均 `470a1d6d9af287ae900a056a232656947b2ae0e1`。发布工具已离线自测 18/18 通过；尚未提交、推送或变更生产。部署前仍须精确提交 CI 完整 `verify:release`、制品独验与 Nova 发布批准。合同 `docs/plans/xyy-20261105-03-news-typography-release.md`，证据 `output/release/xyy-20261105-03/`。
+- `XYY-20261105-03`：DEPLOYED_ACCEPTED。应用 `13bd2c3e5cb18c3b733eaf61862367fe35d41b4c` 已推送 GitHub main，正式 `8.138.148.179` / l4 已运行 `20261105T064756Z-13bd2c3`。新闻正文标题层级、段落、列表、引用和代码样式修复已上线；Luna 生产验收 PASS、Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol 已目视并验收，无需回退。
+- 本次完整本地 `verify` 父 exit 0：829 文件类型零错误/零警告、6 既有提示，173 文件 1292 单测、Lint、996 文件维护预算、资产/cache 和构建通过。[精确应用 CI41982619702](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/41982619702) completed/success：完整 `verify:release`、598 E2E 通过/22 条明确条件跳过、formal 6、最终 build 与容量通过；Lighthouse 桌面/手机各 8 路由×3 次完成并上传。18 项非阻断 SEO/best-practices 警告及 Actions Node20 弃用提示保留，不新增修复范围。
+- clean 精确提交构建制品 390253058 bytes；1077 清单文件、1079 tar 条目、1886 源 Git blobs 与冻结工具/caller 独立核对通过。Sol 唯一 upload/stage/check/apply/post-inventory 父 exit 均 0；runtime npm ci/audit/ls、canary、新 version/health 通过，旧 `20261105T012008Z-4c38c63` 保留。
+- 线上中英文文章 × 1440/390/360 共 6 场景 PASS；中文 9 个 H2、25 段、12 表格单元格、1 正文图及英文 15 段的全文、标题、链接和图片来源保持。正文桌面 18px、手机 16px，标题/段落间距正常、图片解码、手机表格末列可达、无整页横溢。81 同源只读请求，12 外域统计 GET 预拦，非读取/WS/CMS API/pageerror 均 0；web.env、615 CMS 静态文件/packages、运行环境和非 Web 服务身份保持。
+- 收尾仅同步状态、合同和角色记录，四份应用/测试文件保持部署版本。应用 SHA 与后续文档提交区分；最终 Git 同步见 `output/release/xyy-20261105-03/sol/final-git-sync.json`。本轮未改 CMS 原文、数据库或生产配置；第二项封面保存报错继续按用户要求暂缓。合同 `docs/plans/xyy-20261105-03-news-typography-release.md`；完整证据 `output/release/xyy-20261105-03/`。
 
 ## 新闻正文排版修复（2026-11-05，本地验收）
 
