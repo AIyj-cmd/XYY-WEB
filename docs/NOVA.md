@@ -5257,3 +5257,33 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Luna完整`npm run verify`父exit0/135.025秒：审计0、866文件0error/0warning/6hint、ESLint、1033文件维护预算、73引用/103部署资产、cache patch、187文件1385单测和最终Astro build Complete全部通过；`format:check` exit0/18.067秒。源码验证前后哈希记录相同，Git diff空白检查通过。
 - stderr唯一`Terminated`原样保留且来源未证实；前台`&&`链继续完成单测和build、父进程exit0，因此不把该行冒称为失败或已定位清理。新增候选行秘密模式扫描无命中，CMS/claims/API/依赖/构建配置均未改。
 - 本批准不覆盖精确提交后的`verify:release`、GitHub CI、release-tools、归档/manifest/caller、远端上传或生产执行。提交清单或源码变化须重审；完整报告 `output/release/xyy-20261106-02/nova/git-review.md`。
+
+### XYY-20261106-02 — 发布工具与生产首页 QA 工具 R1 Review
+
+- 总体 `REJECTED_PRODUCTION_QA_TOOL_R1`：release-tools 子集 `APPROVED_LOCAL_TOOL_BASE`，仅允许继续生成/核对本地精确材料；生产 QA 入口 REJECTED，P0=1、P1=5、P2=1，禁止访问生产。10份发布工具SHA复算10/10、两套离线self-test exit0/611ms/remoteActions0；相对Task05状态机仅Task02 namespace、临时目录和证据路径差异，未改installer/archive/容量/env元数据/回退边界。
+- P0：主循环把`browser`传给期望`page`的`inspectHome()`，函数首个`page.goto()`真实运行必然失败；八个JS场景也未经过`guardedContext`。现有新self-test只测binding/纯helper，未执行主编排，不能用PASS掩盖。
+- P1：英文无JS错误要求`/cases/`而非`/en/cases/`；README声称的modal/Escape实际无click/dialog/Escape；未断言真实六名称，移动/平板取隐藏label元素框且未做可见文字Range；390px未真实hover/Tab确认隐藏规则；health仅查status、前后identity未精确相等。P2：截图前覆盖摘要为长文夹具，未保留真实生产摘要截图。
+- 最小返工：每场景用guarded context创建真实page并finally关闭；中英链接前缀、六名称与可见Range、移动hover/Tab、桌面展开详情、390中英modal/Escape/URL/焦点/滚动、真实内容截图与独立长文证据、version/health完整字段及前后相等全部严断言；新增zero-network主流程浏览器self-test后由Luna独验。完整报告 `output/release/xyy-20261106-02/nova/tool-review-r1.md`。
+
+### XYY-20261106-02 — 精确发布材料 Review R1
+
+- `MATERIALS_APPROVED_PENDING_CI_AND_QA`，材料 P0/P1/P2=0，仅批准精确冻结材料继续等待门禁，不批准生产执行。app `9bec478ffe97bcc66041b29744197f3399403e0b`、tree `9b1faa24fdb664141ca5244bbe7923ea2e653cf1`、release `20261106T075347Z-9bec478`；29材料freeze SHA `eaf78a2d16489721a9253b75ab1780fb31a667d0dd3a0a093adabbaa4e658c46`，29/29 bytes/hash当前匹配。
+- 归档390335826B/SHA `f1894af3ef373c60270b7c1333758f02bc9bb05a34823a7fe183055342859afd`；1124个app成员+2个metadata，清单/哈希/路径逐项一致且无env/node_modules/绝对路径/上跳。错误前缀口径的首轮1126 vs1124 FAIL保留，修正审计按真实app/metadata契约PASS。
+- upload→stage→check→apply及APPLIED-receipt rollback绑定准确旧current `20261105T114642Z-07853b5`、新Web release、web.env身份、Node/npm、容量、canary/CAS和只重启xyy-web；失败回退旧release。CMS/API/claims/数据库/Nginx/PM2/配置写入均不在路径内。
+- Luna caller重生7文件逐字节同，唯一plan差异仅两个本地输出路径；dry-run exit0/executed false/remoteActions0。Nova复算干净source、归档全量hash、29冻结及新增两个只读后验脚本hash/语法；后验只读生产状态并在本地比较快照。
+- CI `42183721076`仍未完成；生产QA R1仍为REJECTED且返工未完成独验/复审。任一冻结输入变化需重审。完整报告 `output/release/xyy-20261106-02/nova/materials-review-r1.md`；Nova未执行wrapper、SSH或任何远程/生产动作。
+
+### XYY-20261106-02 — 首页生产 QA 工具 R2 Review
+
+- `REJECTED_QA_R2`，P0=0/P1=2/P2=0。R1主流程browser/page错误、英文no-JS前缀、真实六名称/可见Range、390 hover/Tab隐藏规则、modal/Escape URL/焦点/滚动、1025六卡hover、真实文案截图与错误严判均已从最终源码及Luna完整loopback run确认关闭；不重复生产DOM长文注入符合Sol澄清。
+- 阻断1：入口的`identitySnapshot()`只比较version四字段和health三字段，未对完整before/after payload精确相等；schemaVersion/buildTime/cmsSchemaVersion或其他health字段漂移仍可自动PASS。Luna本地ledger对本次结果完整相等不修复生产入口判定。
+- 阻断2：modal两条分支均吞掉`image.decode()`拒绝，当前只能证明load/naturalWidth路径，不能宣称严格decode PASS。需有界等待、decode错误冒泡及最终complete/naturalWidth断言，并增加decode reject负例。
+- Luna独立run本身为8 JS+2 no-JS/357 GET/0错误，三源hash与freeze一致，复用policy/transport/browser-guard原字节保持。ledger的`perPageGuardedContext=false`源于错误文本次数统计且未纳入总PASS；代码实际每个场景创建/关闭context，但复测证据应修正该字段并纳入required聚合。
+- 应用CI `42183721076`字体预算失败继续禁止部署；本Review未访问生产。完整报告 `output/release/xyy-20261106-02/nova/qa-r2-review.md`。
+
+### XYY-20261106-02 — 首页案例字体预算 CSS R2 Review
+
+- `APPROVED_SOURCE_PENDING_FULL_VERIFY`，源码P0/P1/P2=0，仅批准当前两份精确CSS候选继续完整门禁，不批准提交/打包/推送/部署。相对9bec仅`gallery-detail.css`和`responsive.css`变化，SHA分别为`f6819a30f6954791efa4e8b291008a78e6ba9fd23fe54669b62efe3c102f7a00`、`db13cab21df448703f7e2222607cccd7750c4ed252029049f4b9f9c39c3f9c60`。
+- 摘要现有line-height1.6配max-height6.4em/4.8em，桌面/≤900px分别形成4/3行行盒上限；overflow hidden保持。≤768px后置同特异性display:none继续覆盖，名称/类别/入口、panel交互、modal、CMS/API/claims均未改；字体文件/生成逻辑和150KB断言未动。
+- Luna相关Chromium/mobile 22/22 E2E PASS，含未降低的桌面字体≤150000B、mobile0、横溢/横滑/hover/modal回归。自定义cold probe两次readiness失败，不计3/4行直接浏览器PASS；该运行时证据留待QA R3完整主流程补足。
+- 首轮完整verify仍为exit1：4个单测各5000ms超时，1381/1385通过且build未完成；受限并行复跑尚未收口，不能称完整门禁或发布批准。应用变化也使原9bec制品/29材料失效，未来新SHA须整套重建复审。完整报告`output/release/xyy-20261106-02/nova/font-r2-review.md`。

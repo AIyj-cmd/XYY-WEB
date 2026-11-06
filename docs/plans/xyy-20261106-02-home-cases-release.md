@@ -24,7 +24,7 @@
 
 ## Acceptance Criteria
 
-1. 四份展示源码与 Task01 已验收哈希一致；当前 verify 通过，所有新增发布材料有独立验证和审阅。失败原证据保留，必要修复返回 Sol 收敛范围。
+1. 四份展示源码以 Task01 已验收结果为基线；本轮 CI 字体失败允许仅在 `gallery-detail.css` / `responsive.css` 将摘要 line-clamp 改为等价按行高裁切，桌面四行、平板三行、手机隐藏和名称交互保持。另两份展示源码保持原哈希；150000B 字体预算和既有测试门槛保持。当前 verify 及相关回归通过，所有新增发布材料有独立验证和审阅，原失败证据保留。
 2. Git 普通推送成功，fresh fetch 后 HEAD/origin/main 一致、ahead/behind 为0/0；工作区无本任务遗漏，应用提交与后续记录提交明确区分。
 3. 精确应用提交完整 verify:release 通过；干净源码构建，release manifest 的 SHA/tree/release/environment 与清单、归档和执行调用者绑定一致。Luna PASS、Nova 批准准确候选后才执行远端写入。
 4. 生产 version/health 返回正确 SHA/release/production 与正常健康；保留旧 release，CMS文件/环境文件/非Web服务身份前后保持，无独立配置或数据库动作。
@@ -38,4 +38,9 @@
 - Git fresh fetch 确认 HEAD/origin590a726 一致、ahead/behind0/0。
 - Luna 本轮完整 verify 父exit0（135.025秒）：187文件1385单测、866类型文件0错误/0警告/6提示、审计0、Lint/维护预算/资产/cache/构建通过；format:check exit0。源码验证前后保持。stderr单行Terminated原样保留，父命令已继续完成全部阶段，未推断具体子进程来源。
 - Sol 只读预检父exit0：host l4、current `20261105T114642Z-07853b5`、四服务active，canary端口可用；环境/CMS静态文件与服务保护快照已保存。
-- 当前等待提交审阅；尚未提交、推送或部署。
+- 应用 `9bec478ffe97bcc66041b29744197f3399403e0b` 已提交并推送，fresh fetch 一致/0差异。准确 CI `42183721076` 失败：641 E2E通过/22跳过/1字体预算失败（161156B>150000B），尚未部署；已准备9bec制品禁止执行，失败证据保留。必要最小修复沿用本Task，经Terra/Luna/Nova后重新提交和绑定。
+
+### CI 返工与 QA R3 最小范围
+
+- Terra 可修改上述两份 CSS；先通过严格本地响应实验验证生成省略号触发20776B额外字体分片，再实现等价行高裁切。Luna 独立完整 verify、字体/交互回归及桌面手机验证，Nova 审阅后才提交新候选。旧9bec材料保持不可执行。
+- Terra 仅对临时生产QA入口/自测修正完整version/health前后相等、图片decode失败传播与有界超时，保留安全transport；Luna独立正反例和loopback复测，Nova复审。必要断言按实际摘要高度核对三/四行，不要求废弃CSS属性。临时工具不提交为应用源。

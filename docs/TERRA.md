@@ -3238,3 +3238,22 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 10 份工具由 `tool-freeze.json` 冻结：package/immutable inventory、生成 upload/stage/check/apply/rollback caller、host-local installer、stage、upload template、只读 preflight 与 loopback-only build guard。无旧 Task namespace 残留；caller 对 package SHA、精确应用 SHA/tree、manifest、inventory、fresh preflight/current、canary、runtime、环境文件元数据及任务私有 wrapper SHA/mode 做绑定与拒绝。工具不读取或输出环境文件内容、凭据、CMS/DB 数据；不含 PM2/Nginx/DNS/TLS/其他服务写入路径。
 - 两套离线 self-test 实际 PASS：`rebound/self-test.py` 与 `self-test-release02.py`（18 checks、`remoteActions: 0`）；后者仅消费 Sol 已保存的只读 preflight contract 形状，使用 fixture archive/wrapper，未执行真实 wrapper。10份 Python、shell、Node 静态语法和 freeze hash 复算通过，`git diff --check` 通过。证据、冻结与可执行的精确 package/caller/preflight 命令在 `output/release/xyy-20261106-02/release-tools/`；未运行应用 build/verify、未打包真实候选、未访问生产、提交、推送或部署。
 - 交接：Sol 使用本任务 `sol/private-remote.py` 作为唯一 private credential reference；它的 SHA/mode 必须在 caller 生成时动态计算，不打印/传递 Secret。Sol 在准确应用提交、clean source build、manifest/包及 Luna/Nova 闸门后，才按 `release-tools/USAGE.md` 生成 material、执行 `stream-upload.py --dry-run` 并决定后续远端动作。
+
+### XYY-20261106-02 — 首页案例生产 QA 入口 R2（Terra）
+
+- 仅修改本任务 `luna/production-home-cases/production-home-cases.mjs` 与新增的本地编排 `local-production-home-cases.mjs`；`policy.mjs`、`transport.mjs`、`browser-guard.mjs` 字节未改。每个八个 JS 场景都经既有 `guardedContext` 新建和关闭独立 context/page；中英文 390/800/1025/1440 的六个真实品牌名和真实非空摘要均先经可见文字 Range/卡片边界断言，再保存真实截图。英文 no-JS 精确使用 `/en/cases/`。
+- 390 中英文实际执行 hover/Tab、点击案例、等待弹窗图片加载/`decode` 后 Escape，断言精确详情 URL、原 URL、焦点与滚动恢复；桌面覆盖 hover 展开及键盘展开，1025 收起名称使用 Range 边界。`/version` 的 SHA/short SHA/release/environment 和 `/healthz` 双依赖前后稳定字段均精确比较。未再注入长文或生成 fixture 截图。
+- 自测命令：`node --check production-home-cases.mjs`、`node --check local-production-home-cases.mjs`、`node self-test-home-cases.mjs` 与 `node local-production-home-cases.mjs`。最后一项使用精确 clean SSR build、4507/4508 loopback 自有生命周期、只读 fetcher 映射公开 origin；最终对应冻结哈希和 `local-loopback-546162/result.json` 见 `terra/qa-r2/source-freeze.json`，结果为 8 JS + 2 no-JS PASS、357 条记录均为 `127.0.0.1`、0 denied/request/page error。最终运行未调用 production transport/wrapper 或 SSH。
+- 原 R1 错误报告和 SHA 仍由 `nova/tool-review-r1.md` 保存；R1 原入口字节没有副本，不能重造或冒称归档。早期 `local-loopback-542508` 消费了旧身份响应，但其记录的 `peerIp` 是测试结构写入、无 response URL/redirect chain/socket 证据，故不能判定响应来源、不能证明早期全隔离，也不能把 HTTP→HTTPS 跟随写成已确认的生产连接。最终 loopback 的 `redirect: 'error'` 和受信本地 `x-forwarded-proto` 仅适用于最终运行。完整结论、失败和通过哈希见 `terra/qa-r2/redirect-investigation.md` 与 `source-freeze.json`；等待 Luna 独立同主流程验证与 Nova 复审。
+
+### XYY-20261106-02 — 首页字体预算最小修复候选（Terra）
+
+- 在 Sol 明确新增的 HIGH Scope 内，只修改 `gallery-detail.css` 与 `responsive.css`：案例摘要桌面由 `-webkit-line-clamp:4` 改为等价的 `display:block`、`overflow:hidden`、`max-height:6.4em`（4 × 1.6 行高）；`<=900px` 改为 `max-height:4.8em`（3 × 1.6）。`<=768px` 原有 `display:none` 及名称、入口、交互均未改；没有修改字体、150KB 门槛、测试断言、应用其他文件或任何远端。
+- 已有隔离冷上下文诊断实测首页字体为161156B，旧基线为140380B；差值20776B与新增 `fd7730055b91aed0d790bdc9a0d76bda.woff2` 分片精确相等，且该分片包含 U+2026。响应级覆写实验首轮误把无关 Hero CSS 未命中当作失败，未形成有效反证，不将它表述为根因确认；脚本及失败结果保留于 `terra/ci-font-r1/`，随后按 Sol 指示停止扩展诊断。
+- 实施者检查 PASS：两文件 Prettier 与 scoped `git diff --check`。冻结 SHA-256：`gallery-detail.css` `f6819a30f6954791efa4e8b291008a78e6ba9fd23fe54669b62efe3c102f7a00`，`responsive.css` `db13cab21df448703f7e2222607cccd7750c4ed252029049f4b9f9c39c3f9c60`。未自行运行完整 verify、CI、生产访问、提交、推送或部署；Luna 须验证冷加载首页字体 <=150000B、3/4行可见上限、移动隐藏与既有交互。
+
+### XYY-20261106-02 — 首页案例生产 QA 入口 R3（Terra）
+
+- 在 R2 被 Nova 拒绝后，先按字节归档 R2 的主入口、自测和本地编排到 `terra/qa-r3/r2-source/`；R3 只修改 `luna/production-home-cases/production-home-cases.mjs` 与 `self-test-home-cases.mjs`。`policy.mjs`、`transport.mjs`、`browser-guard.mjs`、本地 harness、应用源码和 Luna ledger 均未改。
+- 保留既有 app/release/production/双依赖的精确预期断言，并将前后完整 `/version` 与完整 `/healthz` payload 分别 `deepEqual`，不再投影字段。摘要检查改为实际 `introHeight <= lineHeight × 3/4`，不再依赖已移除的 CSS line-clamp 字段。390 弹窗图像先在 10 秒内等待 load/error，随后复用可序列化 helper 严格检查 `complete && naturalWidth > 0`、等待 `decode()`；decode rejection 不再吞掉且会进入主流程失败。
+- 自测实际 PASS：两个源码 `node --check`，`node self-test-home-cases.mjs`；其中含未投影 version `buildTime` 与 health `cmsSchemaVersion` 漂移的两个 FAIL 负例，及 Node/browser callback 两条 decode rejection FAIL 负例。R3 没有启动或使用 4507/4508，故未重跑完整 loopback 编排；该独立完整复验交 Luna。冻结、R2 归档哈希和 stdout 位于 `output/release/xyy-20261106-02/terra/qa-r3/source-freeze.json`、`self-test-r3.stdout.log`。

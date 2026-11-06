@@ -3738,3 +3738,8 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - 用户明确要求推送GitHub、同步本地Git、部署服务器。HIGH合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；准确目标 `AIyj-cmd/XYY-WEB/main`、`8.138.148.179` / `/data/xyy` 原生systemd Web release；CMS/DB/配置/权限/其他服务变更排除。初始10条脏路径均来自Task01，四份业务源保持已验收SHA。
 - 本次普通fetch（仅该命令使用既有本机10809代理）成功，HEAD/origin590a726、ahead/behind0/0。Sol复用原字节只读wrapper/preflight/protected工具，父exit分别0/1.094秒和0/6.15秒，目标l4/current07853b5、四服务active、canary50034可用；只保存环境哈希、CMS静态文件清单和服务身份，不输出凭据或查询数据库。
 - Luna完整verify父exit0/135.025秒：187文件1385单测、866类型文件0错误/0警告/6提示、审计0、Lint/维护预算/资产/cache/构建通过；formatcheck父exit0/18.067秒。stderr单行Terminated原样保留，后续阶段正常完成，未断言未证实来源。准备最小提交与原生发布材料，尚未执行提交/推送/部署。
+
+- 应用9bec478已普通推送GitHub，fresh fetch一致/0差异；其准确CI42183721076失败：1385单测通过，641 E2E通过/22跳过/1字体预算失败（首页161156B>150000B），formal/最终build/LHCI未执行。已冻结的9bec制品与调用者禁止执行，原始失败和已通过本地材料证据分别保留。生产尚未写入，原078版本保持。
+- QA R2独立loopback主流程10场景通过，但Nova审阅发现完整version/health漂移检测和modal decode拒绝传播两个缺口，结果REJECTED_QA_R2；返Terra仅修工具，随后Luna负例复测和Nova复审。应用CI字体只读诊断独立推进，不把本地QA通过等同发布批准。
+
+- CI最小返工仅两CSS：用4×/3×行高的max-height替换line-clamp，手机隐藏保持；其他两Task01源哈希、字体及150KB阈值未改。Luna相关desktop/mobile 22E2E全通过，Nova APPROVED_SOURCE_PENDING_FULL_VERIFY。首轮完整verify的4项5000ms超时保留；受限2CPU亲和完整复跑父exit0/204.598秒、187文件1385单测及最终build全部通过。字体精确额外分片20776B与U+2026映射为强线索，响应反证脚本失败，尚不冒称实验因果确认；冷页面明细与QA R3复验独立继续。

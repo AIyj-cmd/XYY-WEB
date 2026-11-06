@@ -6,7 +6,7 @@
 
 - `XYY-20261106-02`：用户已授权将 Task01 修复推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，并部署正式 `8.138.148.179`。初始 HEAD/origin 均为 `590a7266f4a65e1151b69839fd65960545bdb961`，fresh fetch 后 ahead/behind 0/0；原10条未提交路径均属于 Task01。
 - 本轮 Luna 完整 verify 父 exit0/135.025秒：依赖审计0、866类型文件0错误/0警告/6提示、187文件1385单测、Lint/维护预算/资产/cache/构建通过；format:check exit0。四份源码验证前后哈希保持；stderr 的单行 Terminated 原样保留，父命令继续完成全部阶段，不能据此冒称已定位其来源。
-- Sol 新生产只读预检确认 l4 当前仍为 `20261105T114642Z-07853b5`，四服务active、canary端口可用，CMS静态文件及环境身份快照已保存。尚未提交、推送或部署。合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；证据 `output/release/xyy-20261106-02/`。
+- Sol 新生产只读预检确认 l4 当前仍为 `20261105T114642Z-07853b5`，四服务active、canary端口可用，CMS静态文件及环境身份快照已保存。已提交并推送应用 `9bec478ffe97bcc66041b29744197f3399403e0b`，fresh fetch 后 HEAD/origin 一致、ahead/behind 0/0。精确 CI `42183721076` 因桌面首页字体 161156B 超出 150000B 预算失败：1385 单测通过，641 E2E 通过、22 跳过、1 失败；后续发布检查未执行。尚未部署，生产仍为原 07853b5；旧候选制品禁止执行。两CSS最小返工改用按行高裁切，22项相关E2E通过；首轮完整verify四项超时保留，限制CPU并行后的完整复跑通过（1385单测、最终构建）。Nova源码批准，准备新提交与重新绑定制品。合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；证据 `output/release/xyy-20261106-02/`。
 
 ## 首页合作案例响应式修复（2026-11-06，本地验收）
 

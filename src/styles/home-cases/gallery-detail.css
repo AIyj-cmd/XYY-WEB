@@ -49,10 +49,9 @@
   color: #e1ebf8;
   font-size: 0.72rem;
   line-height: 1.6;
-  display: -webkit-box;
+  display: block;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  max-height: 6.4em;
 }
 
 .cg-tags {
