@@ -44,3 +44,9 @@
 
 - Terra 可修改上述两份 CSS；先通过严格本地响应实验验证生成省略号触发20776B额外字体分片，再实现等价行高裁切。Luna 独立完整 verify、字体/交互回归及桌面手机验证，Nova 审阅后才提交新候选。旧9bec材料保持不可执行。
 - Terra 仅对临时生产QA入口/自测修正完整version/health前后相等、图片decode失败传播与有界超时，保留安全transport；Luna独立正反例和loopback复测，Nova复审。必要断言按实际摘要高度核对三/四行，不要求废弃CSS属性。临时工具不提交为应用源。
+
+### About 动画测试等待条件返工
+
+- c1a5492 精确CI字体检查通过，但未改的 `about-hero-reveal.spec.ts:183` 恢复宽度即时采样失败2.5625px；Luna原spec三轮再现1次失败2.03125px、2次通过。原失败/trace保留，不以重跑覆盖。
+- Sol允许Terra仅修改该既有spec的恢复段：保留radius=0等待、width误差≤1px阈值及所有原矩阵/截图/timeout，改为轮询宽度真正恢复；不改About业务、其他测试或CI配置。Luna独立三轮与永久错误宽度负例、完整verify，Nova审阅后新提交/绑定/完整CI。
+- c1a5492 attempt2已请求取消以准备已复现测试的最小修复，取消不计PASS；旧c1和9bec材料不可执行，待新候选全部闸门。

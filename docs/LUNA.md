@@ -8945,3 +8945,59 @@ WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路
 - 当前四份保护基线已记录：`gallery-detail.css` `64d4151fa28dab68ea3cbfff4d692458ea35efb56a25531dec4e17748b1319aa`、`responsive.css` `3be94b9534199aad6451a7b596ed176eecf3ef4ef163df4e46580ed8f716b1c2`、`HomeCases.astro` `04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`、`gallery-panel.css` `de26e0b7c03d37212085cff729c800f0d4f4120343dbb6c766661c95fe88110f`。等待 Sol 确认 Terra 最终两源 freeze/hash 后再执行，不提前验证实验版本。
 - 已准备隔离命令与端口计划于 `output/release/xyy-20261106-02/luna/font-r2/README.md`、`preparation-summary.json`：完整 loopback/dummy-CMS `npm run verify`、`format:check`、仅 desktop/mobile 的 `performance-page-budget.spec.ts` + `home-cases-pointer-scroll.spec.ts` + `home-product.spec.ts`，以及后续 cold-context 实际字体/line-height/max-height/Range/截图探针。使用 Playwright 4539，避开 Terra 4511/4512/4513。
 - 本阶段 `executed:false`：未运行 verify、E2E、font probe，未启动/停止 Terra 诊断端口，未访问真实外部 origin/CMS/DB，未改实现或既有测试。
+
+### XYY-20261106-02 — CI 字体预算 R2 独立验证（最终两 CSS freeze）
+
+- 以 Terra 最终 freeze 核对四个展示源，并在完整复跑后再次核对得到相同 SHA：`HomeCases.astro` `04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`、`gallery-detail.css` `f6819a30f6954791efa4e8b291008a78e6ba9fd23fe54669b62efe3c102f7a00`、`gallery-panel.css` `de26e0b7c03d37212085cff729c800f0d4f4120343dbb6c766661c95fe88110f`、`responsive.css` `db13cab21df448703f7e2222607cccd7750c4ed252029049f4b9f9c39c3f9c60`；after 证据 `font-r2/source-hashes-after-taskset.txt`，freeze 对照见 `source-hashes-after-verify.txt`。Luna 未修改应用代码或既有测试。
+- 首次完整 `npm run verify` 在高负载下父 exit 1、218219ms：4 个单测因各自 5000ms 超时（非业务断言不一致），187 文件中 183 通过、1385 中 1381 通过；完整失败原始 stdout/stderr 保留于 `font-r2/verify.stdout.log`、`verify.stderr.log`。按 Sol 要求同一 loopback/dummy-CMS 环境以 `taskset -c 0,1` 复跑完整命令，父 exit 0、204598ms：187/187 文件、1385/1385 单测通过，类型/ESLint/维护性/资产/cache/capacity/字体准备与 Astro build 均到 `Complete!`；`verify-taskset.stdout.log`、`verify-taskset.stderr.log`、`verify-taskset-summary.json` 为本次证据。stderr 中真实 `Terminated` 行保留；父进程 exit 0 且构建完成，不将该行推断为业务失败。
+- 相关桌面/移动回归一次串行运行父 exit 0、126046ms，22/22 通过：`performance-page-budget.spec.ts`、`home-cases-pointer-scroll.spec.ts`、`home-product.spec.ts`，覆盖现有桌面/移动字体预算及案例横滑/产品案例交互；证据 `font-r2/targeted-e2e.{stdout,stderr}.log`、`targeted-e2e-summary.json`。此前 CI `42183721076` 的真实 161156B 超预算失败仍保留，本地结果不覆盖 CI 终态。
+- 独立 cold loopback 字体探针父 exit 0、8616ms，6 路由（中英文 × 390/800/1440）及截图全部完成，`result.json` 具备实际 DOM Range/卡片边界/横溢/移动隐藏/摘要高度断言：390px 字体请求 0 且摘要 `display:none`；800px 字体 `140380B`、摘要 `55.28125px <= 3×18.432px`；1440px 字体 `140380B`、摘要 `73.71875px <= 4×18.432px`，均无横溢、六卡名称 Range 在卡内。桌面预算 `140380B <= 150000B`，未改变原阈值。证据 `font-r2/probe-output/result.json`、`probe-r3-summary.json`；截图为 `probe-output/{zh,en}-{390,800,1440}.png`。探针只使用 `127.0.0.1:4539`、dummy CMS、`redirect:error`/外部代理阻断，不访问生产。
+- 本轮范围结论：`PASS_LOCAL_FONT_R2`（完整 verify 受限 CPU 复跑、相关 E2E、冷页面字体/摘要几何均通过）；format:check 由 Sol 当前同一阶段独立运行，待其摘要为最终格式门禁依据。真实 CI `42183721076` 仍因性能字体预算失败，formal/finalbuild/LHCI 未执行；因此不得把本地 PASS 写成 CI/release/deploy ready。未运行 QA R3、生产入口、wrapper、SSH、CMS/DB 或任何外部写入。
+
+### XYY-20261106-02 — QA R3 c1a5492 独立 loopback 复验：冻结工具兼容性 FAIL
+
+- 独立复制 Terra R3 三源与安全模块，冻结 production/self-test/security hash 均逐项一致；local harness 只替换新 clean build 的 `appRoot=/home/yj/data/xyy-build-20261106-02-r2` 与 `sol/r2/release-manifest.json` 两个绑定常量，完整 unified diff 见 `output/release/xyy-20261106-02/luna/qa-r3-validation/local-harness-two-constant.diff`。未修改原工具、应用或既有测试。
+- `node runner/local-production-home-cases.mjs` 父 exit 1、8157ms；准确 c1a5492/release `20261106T085913Z-c1a5492` 的 `/version` 与 `/healthz` before 已通过，zh/en 390 两页通过，至 zh-800 停止。真实失败为冻结 `assertClamp()` 强制 `webkitLineClamp === "3"`，而新 CSS 合同允许按实际高度裁切，应用实际 `webkitLineClamp=none`；应改为断言摘要高度 ≤ 3×lineHeight（桌面 ≤4×），不是应用实现失败。详见 `qa-r3-validation/R3-REPORT.md` 与 `runner/local-loopback-788830/result.json`。部分截图保留。
+- 独立 `node identity-probe.mjs` 父 exit 0：4547 loopback 上 before/after version-health 完全稳定，app SHA `c1a5492920cbb8fb0578f4d9be8aaa2b36320517`、release `20261106T085913Z-c1a5492`、production、health `ok`、CMS/contact 依赖均 `ok`，无外部请求。`node negative-cases.mjs` 父 exit 0：4 个身份漂移负例均拒绝；浏览器坏图 error/decode rejection/naturalWidth=0 负例通过，原工具 modal error-rejection hook 静态存在。两者完整命令与父 exit 见对应 `*-summary.json`。
+- 当前结果是 `FAIL_QA_TOOL_COMPATIBILITY_PENDING_R4`，不得把主编排称 PASS，也不据此定性应用缺陷。Terra 需按 Sol 调度更新临时工具的实际高度断言及有界 decode 等待；R4 新 freeze 后由 Luna 重新独验。全程未访问生产、wrapper、SSH、CMS/DB 或外网；4507/4508/4547 均为本地自有端口并已关闭。
+
+### XYY-20261106-02 — R3 记录更正
+
+- 上一节 R3 失败记录使用了 `qa-r3-validation` 中误复制的 R2 源（`7cda...` / `1e104...`），并非 R3 freeze 的 `4b830...` / `835792...`；因此其“R3 工具兼容性 FAIL”结论已撤回，原始运行与文件仅作审计保留，不得作为 R3 或应用失败证据。R3 freeze 未在该次错误副本上完成独立验证。
+
+### XYY-20261106-02 — QA R4 c1a5492 独立 loopback PASS
+
+- 从 `luna/production-home-cases/` 按 R4 freeze 逐字节复制真正 R4 主脚本、自测和三个安全模块至 `luna/qa-r4-validation/runner/`：主 `69853ab1d5e92ca1c1cca10690d8c79f042e7bb6aff5ea07746246e374fff0bd`、自测 `dd6eb6ce509a9552d77296c15195e0eef7e4ab0f61c66d1fa0dbeb2b87008798`、policy `71678e...`、transport `4bcd0a...`、browser-guard `f5ce47...`；local harness 保持 `8da43f...` 仅作两常量替换，diff 已保存。最终 hash 见 `qa-r4-validation/source-hashes-after-patch.txt`。
+- R4 syntax/self-test 父 exit 0、1917ms：6 个 Node syntax 检查通过；`PASS_LOCAL_MOCK_SELF_TEST`，含身份负例、Node/browser decode rejection、incomplete image rejection、decode 永不 resolve 的 20ms 超时负例；无运行开关入口按预期 exit 1。完整日志 `qa-r4-validation/syntax-selftest.*`。
+- 新 c1a5492 clean build 的完整 loopback 主流程父 exit 0、38618ms：8 个 JS 页面（中英文 × 390/800/1025/1440）+ 2 个 no-JS，351 个 GET，0 denied/request error/request failure/page error/failure；before/after version-health identity 完全稳定，c1a5492/release `20261106T085913Z-c1a5492`、production、health/CMS/contact 均 `ok`。实际摘要高度：390 为隐藏；800 为 `55.28125 <= 3×18.432`；1025/1440 为 `73.71875 <= 4×18.432`。六卡真实名称 Range、横滑可达、移动 hover/focus 隐藏约束、桌面 hover/Tab、弹窗 decode/Escape/URL/focus/scroll、no-JS 链接均由主流程断言通过。
+- 结果与截图：`qa-r4-validation/runner/local-loopback-790491/result.json`、`{zh,en}-{390,800,1025,1440}-real.png`、`{zh,en}-390-nojs.png`。本轮仅 loopback 4507/4508，代理/redirect guard 保持，未访问生产、wrapper、SSH、CMS/DB 或外网。结论 `PASS_LOCAL_QA_R4`，仍不等于生产已部署或 CI 完成。
+
+### XYY-20261106-02 — 精确 c1a5492 生产材料 R2 独立复核
+
+- 以 `sol/r2/production-execution-freeze.json` 的 32 项新 freeze 为准，`materials-audit.py` 最终父 exit 0：c1a5492/tree8157ddb/release20261106T085913Z-c1a5492、包 `390335997` bytes / SHA `61b90b...f6d6a`、inventory 1124 条 / SHA `782d7e...8564`，全部冻结文件 size/SHA、manifest/archive/source-proof/preflight/binding/wrapper/tool/capacity/port/current-previous 交叉绑定通过。归档精确为1124 `app/`条目+2 metadata，逐条 size/SHA 与 inventory 对应；无 `.env`、node_modules、绝对或 `..` 路径。四展示源码 hash 也通过。结果 `materials-audit-r2-pass.json`、命令/父 exit `materials-audit-r2-pass.summary.json`。
+- 独立 Git 源审计：`/home/yj/data/xyy-build-20261106-02-r2` HEAD `c1a5492920cbb8fb0578f4d9be8aaa2b36320517`、tree `8157ddb727109d81d65906f112645ca2f526ad48`、status clean、`git ls-tree` 1928 paths，证据 `git-source-audit.json`。
+- 使用新 package binding/preflight/wrapper 精确重新生成 caller 到 `regenerated-callers-final/`，命令父 exit 0；7 caller 文件逐字节一致，`release02-caller-plan.json` 仅本地输出/绑定目录差异，归一化后完全一致，证据 `caller-regeneration-compare.json`。`stream-upload.py --dry-run` 父 exit 0、`executed:false`，证据 `dry-run-r2.*`；未执行 wrapper/SSH/远端 caller/上传。
+- 新 postchecks 绑定静审及隔离正负快照父 exit 0：仅预期绑定差异、bash/python syntax 通过、正例 exit0、保护字段变更负例 exit1，证据 `postchecks-audit.json` / `postchecks-audit-summary.json` / `virtual/`。材料状态严格为 `PASS_MATERIALS_WAITING_CI`，CI `42191519585` 尚未完成，不能称 ready/deploy。
+- R1 材料审计原始 stdout/JSON 曾在未归档前被修正版覆盖，未伪造恢复；`materials-r2/r1/README.md` 记录缺失和三个首轮误报的精确原因。修正版保留严格 archive allowlist 与 caller 安全约束，未放宽规则。全程 `remoteActions: 0`，无生产、CMS/DB、SSH 或外部网络动作。
+
+### XYY-20261106-02 — 精确 CI R2 独立审计准备
+
+- 当前只读准备绑定准确 GitHub run `42191519585`、job `127804443151`、push/main attempt 1、app SHA `c1a5492920cbb8fb0578f4d9be8aaa2b36320517`；旧失败 run `42183721076` 明确排除，不混入任何结果。
+- 复用前轮完整 CI/LHCI 审计方法到 `output/release/xyy-20261106-02/luna/ci-r2/audit-method-reference.md`，README 明确终态后需核对完整 `verify:release`、1385 单测基线、全 E2E、formal 6 项、final build、capacity，以及本 run 产生的两 LHCI artifact/48 报告和原始 skip/warning 分类。尚未独立高频 poll、下载日志或制品，当前不能写 CI PASS。
+- 本阶段无 workflow rerun/cancel、代码/阈值修改、wrapper/SSH/upload/deploy、CMS/DB 或外部写入；等待 Sol 通知终态后再执行一次性精确审计。
+
+### XYY-20261106-02 — About hero restore-width CI attempt1 独立复现（FAIL）
+
+- 按 Sol 派发，仅运行未修改的 `tests/e2e/about-hero-reveal.spec.ts` Chromium 单规格重复3次：`PLAYWRIGHT_PORT=4559 PLAYWRIGHT_ARTIFACTS_DIR=output/release/xyy-20261106-02/luna/ci-about-r1/playwright CI=1 npx playwright test tests/e2e/about-hero-reveal.spec.ts --project=chromium --workers=1 --repeat-each=3 --reporter=line`。父 exit `1`、耗时 `131159ms`；结果 `1 failed / 2 passed`。
+- 本地失败真实落在原断言 `about-hero-reveal.spec.ts:183`，Expected `<=1`、Actual `2.03125`；失败 trace 从首个源码顺序矩阵项 `/about`（1440px）开始，后两次重复完成。CI attempt1 原始失败 `2.5625px>1px` 保留，未被本地结果覆盖，不能称 CI 通过。
+- 证据根 `output/release/xyy-20261106-02/luna/ci-about-r1/`：`REPORT.md`、`repro-summary.json`、完整 `repro.stdout.log`/`repro.stderr.log`、Playwright `error-context.md`/`trace.zip`/failure screenshot 及中英文 1440/768/390/360 截图。直接日志保留 Directus loopback fallback；本次仅 `127.0.0.1:4559`、dummy CMS，未访问生产/CMS/DB/SSH/外网。
+- 本次运行输入字节保持：`tests/e2e/about-hero-reveal.spec.ts` SHA `bb86c1e921790fd2d508383823b242c652a82cfc71b9a5afae05234e986c367a`、`playwright.config.ts` SHA `60e73a001bc1a8de535cd67869afb07562426ac4e89064993f955390263e1d87`、`src/pages/about.astro` SHA `aeb1657fbd2734da5e5d306fb8ed6ba23ea46ffd09078a42f2dbcfe5d2c0ddf0`；复现时未改断言、阈值、等待或应用实现。复现结束后 Terra 按 Sol 新授权提交恢复等待候选，当前 spec SHA 为 `d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0`，该候选尚未由 Luna 复测；app/config 保持不变。局限与单测试内矩阵首失败短路见 `ci-about-r1/REPORT.md`。
+
+### XYY-20261106-02 — About hero restore-width 候选 R2 独立门禁
+
+- 完整 `taskset -c 0,1 npm run verify` 在自有 4561 loopback/dummy CMS 环境父 exit `0`、`201567ms`：187/187 测试文件、1385/1385 Vitest、类型/lint/assets/cache/capacity 与 Astro build 均完成；完整 stdout/stderr 与 `verify-summary.json` 在 `output/release/xyy-20261106-02/luna/ci-about-r2/`。格式检查父 exit `0`、`19629ms`。
+- 候选 spec SHA `d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0`，正确 dummy 变量 `DIRECTUS_CONTENT_TOKEN`/`DIRECTUS_CONTACT_TOKEN`，原 Chromium 矩阵 `--repeat-each=3 --workers=1` 父 exit `0`、`177232ms`、3/3 PASS。中文/英文 × 1440/768/390/360 的恢复宽度、radius、视频源、介绍布局和无横溢断言全部完成；证据 `ci-about-r2/spec-summary.json`、完整日志与截图。
+- 完整 verify 的摘要显式传入了旧变量名 `DUMMY_CMS_TOKEN`/`DIRECTUS_TOKEN`，但 PUBLIC/Directus URL 均明确为 loopback；未读/输出 `.env`，不重跑已通过的完整 verify。定向 spec 与负例改用当前正确 dummy 变量，Directus fallback 日志保留。
+- 自有 config 的永久宽度负例父 exit `1`，1 test 被正确发现并因固定 `+4px` 合成测量残差收到 `4`、Expected `<=1` 而失败；它验证断言敏感性，不冒称真实 DOM 被改宽。证据 `negative-r2-summary.json`、`negative-r2.stdout.log`/stderr、trace/screenshot；此前 evidence-dir `No tests found` 的 `negative-summary.json` 原样保留，未覆盖。
+- 四首页案例源与 About/config hash 未漂移：HomeCases `04d5cf63...1039c34`、gallery-detail `f6819a30...f7a00`、gallery-panel `de26e0b7...81110f`、responsive `db13cab2...3f9c60`、About spec `d5ade71b...73037c0`、Playwright config `60e73a00...1d87`、about page `aeb1657f...ddf0`。Terra 的 spec 候选和本日志是相关脏路径，Luna 未改应用实现、正式 config、正式断言或门槛。
+- 结果 `PASS_LOCAL_WITH_CI_PENDING`：原 R1 本地 1/3 FAIL 与 CI attempt1 `2.5625px>1px` 保留在 `ci-about-r1/`；attempt2 已取消，候选新 push 的精确 CI 尚未取得，不能宣称 CI/release/deploy ready。全程仅 loopback 4561、无生产/CMS DB/SSH/外网写入。

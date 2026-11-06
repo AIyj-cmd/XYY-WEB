@@ -3743,3 +3743,15 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - QA R2独立loopback主流程10场景通过，但Nova审阅发现完整version/health漂移检测和modal decode拒绝传播两个缺口，结果REJECTED_QA_R2；返Terra仅修工具，随后Luna负例复测和Nova复审。应用CI字体只读诊断独立推进，不把本地QA通过等同发布批准。
 
 - CI最小返工仅两CSS：用4×/3×行高的max-height替换line-clamp，手机隐藏保持；其他两Task01源哈希、字体及150KB阈值未改。Luna相关desktop/mobile 22E2E全通过，Nova APPROVED_SOURCE_PENDING_FULL_VERIFY。首轮完整verify的4项5000ms超时保留；受限2CPU亲和完整复跑父exit0/204.598秒、187文件1385单测及最终build全部通过。字体精确额外分片20776B与U+2026映射为强线索，响应反证脚本失败，尚不冒称实验因果确认；冷页面明细与QA R3复验独立继续。
+
+- Sol确认受限CPU完整verify、22E2E、四源afterhash与本轮format:check均通过，提交c1a5492920cbb8fb0578f4d9be8aaa2b36320517（tree8157ddb727109d81d65906f112645ca2f526ad48）并普通push/fresh fetch，HEAD/origin一致0差异。精确CI42191519585进行中。Luna冷页面补测140380B、800三行/1440四行/390隐藏及Range通过；其截图仅hero，案例视觉交QA R3，不将hero图作案例验收。
+- 新clean工作树生产构建exit0/37.617秒，11次guard安装且0连接；release20261106T085913Z-c1a5492、包390335997B/SHA61b90b9616f433c971f57fc054e4fd177daf489ddf03b70107fb9ab04d0f6d6a。首打包前本地编排误读guard事件字段而拒绝，尚未打包或远端动作；校正为实际event=installed后打包成功。新fresh保护仅diskFree变化，current078保持；32项材料freeze aef912aea312fe7ade6a551f5b9c459ea15451cb247a0a86678aa5bd516e9df2待Luna独验/Nova审阅，未生产写入。
+
+- QA R4主69853ab1/selfdd6eb6ce已补完整身份比较及load/decode有界失败传播，Luna准确R4副本对新c1a5492 clean build独验10场景/351GET/0错误，Sol目视中文390/800与英文1025案例图通过，Nova APPROVED_QA_R4_FOR_BOUND_POSTDEPLOY_USE。Luna前一R3误复制R2造成clamp误报，原结论已撤回并更正，未作为应用故障或R4证据。
+- Luna新32材料独验PASS_MATERIALS_WAITING_CI，1928 Git条目/clean状态、1124+2归档逐文件、7caller复生成和postchecks正负例通过；其首轮审计误报被覆盖的源码/结果限制明确记于r1/README，不伪造恢复。Nova MATERIALS_APPROVED_PENDING_CI（P0/P1/P2=0），只剩准确CI42191519585成功及fresh预执行快照才可批准生产执行。所有9bec旧候选保持不可执行，当前未生产写入。
+
+- c1a5492 CI42191519585 attempt1于09:35Z失败：1385单测通过、641E2E通过/22skip/唯一about-hero-reveal恢复宽度差2.5625px>1px失败；本次字体desktop/mobile均通过。formal/最终build/LHCI未执行，无可用LHCI归档。全日志448436字符已保存，首次用过长命令写入被OS拒绝后改为分块保存成功，无内容丢失；原watch退出1保留。Sol启动相同SHA失败job的attempt2，未改源或阈值，同时Terra只读分析动画、Luna原spec三轮独验。当前材料虽已审阅仍禁止执行，生产未改。
+
+- Terra只读确认About与两首页CSS无导入/selector/变量重叠，frame的width/radius各有120ms transition；spec只等radius0后即时读width，存在采样缺口但CI无同帧trace不能完全归因。Luna原spec3轮得到1FAIL（同位置2.03125px>1）/2PASS，真实失败保留。Sol据复现将Scope仅扩为既有spec恢复段的width轮询、原阈值/timeout/矩阵保持；不修改About业务。CI同SHA attempt2/job127821553284已请求取消，不计通过，待单测试最小修复独验Review后新提交。
+
+- About测试仅恢复段3+/2-改为width实际值轮询，spec SHA d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0。Luna完整verify父0/201.567秒、1385/187全通过及build完成，format0，原spec三轮3PASS；持续+4px合成测量负例实际运行后在原<=1阈值poll处5000ms失败，证明失败传播，未声称真实DOM故障。首次No tests found保留不计PASS。完整verify的token变量名使用旧名，URL明确loopback；后续定向/负例正确dummy覆盖，未输出.env/Secret。Nova APPROVED_FOR_LOCAL_COMMIT，四应用源保持，准备新精确提交。

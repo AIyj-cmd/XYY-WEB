@@ -3257,3 +3257,21 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 在 R2 被 Nova 拒绝后，先按字节归档 R2 的主入口、自测和本地编排到 `terra/qa-r3/r2-source/`；R3 只修改 `luna/production-home-cases/production-home-cases.mjs` 与 `self-test-home-cases.mjs`。`policy.mjs`、`transport.mjs`、`browser-guard.mjs`、本地 harness、应用源码和 Luna ledger 均未改。
 - 保留既有 app/release/production/双依赖的精确预期断言，并将前后完整 `/version` 与完整 `/healthz` payload 分别 `deepEqual`，不再投影字段。摘要检查改为实际 `introHeight <= lineHeight × 3/4`，不再依赖已移除的 CSS line-clamp 字段。390 弹窗图像先在 10 秒内等待 load/error，随后复用可序列化 helper 严格检查 `complete && naturalWidth > 0`、等待 `decode()`；decode rejection 不再吞掉且会进入主流程失败。
 - 自测实际 PASS：两个源码 `node --check`，`node self-test-home-cases.mjs`；其中含未投影 version `buildTime` 与 health `cmsSchemaVersion` 漂移的两个 FAIL 负例，及 Node/browser callback 两条 decode rejection FAIL 负例。R3 没有启动或使用 4507/4508，故未重跑完整 loopback 编排；该独立完整复验交 Luna。冻结、R2 归档哈希和 stdout 位于 `output/release/xyy-20261106-02/terra/qa-r3/source-freeze.json`、`self-test-r3.stdout.log`。
+
+### XYY-20261106-02 — 首页案例生产 QA 入口 R4（Terra）
+
+- 按 Sol 的最小 HIGH 返工，仅归档 R3 两源并修改 QA 主入口与自测。`assertDecodedModalImage(image, timeoutMs = 10000)` 保持 decode 前后 `complete && naturalWidth > 0` 断言和 decode rejection 冒泡；对 decode Promise 增加有界 `Promise.race`，在 `finally` 清理 timer，超时明确失败。policy、transport、browser guard、本地 harness、应用和 Luna ledger 未改。
+- 实测 `node --check` 两源与 `node self-test-home-cases.mjs` 均 PASS。自测保留正常、reject、图片不完整与完整身份漂移负例，并新增 Node 及实际 browser `locator.evaluate` 两个 never-resolving decode（20ms）超时 FAIL 负例；没有外联或生产访问。R3 未启动 loopback，完整独立主编排仍交 Luna。
+- R3 归档、R4 冻结哈希和 stdout 见 `output/release/xyy-20261106-02/terra/qa-r4/`。R4 SHA-256：主入口 `69853ab1d5e92ca1c1cca10690d8c79f042e7bb6aff5ea07746246e374fff0bd`，自测 `dd6eb6ce509a9552d77296c15195e0eef7e4ab0f61c66d1fa0dbeb2b87008798`。
+
+### XYY-20261106-02 — CI About reveal 只读诊断 R1（Terra）
+
+- 仅分析 `42191519585` attempt1/job `127804443151` 的唯一 E2E FAIL：1,385 单测通过、641 E2E 通过、22 skip；About 恢复到顶部时在半径轮询为 `0px` 后立即采样 frame width，得到差值 2.5625px（阈值<=1）。首页桌面/移动字体本轮均已通过。
+- 已确认 About CSS 让 width 与 border-radius 各自独立线性 transition 120ms；reveal 脚本在 scroll rAF 中把两个变量写回零。失败断言只等待 radius，不等待 width 稳定，而同一 spec 的其他进度点已有两帧宽度稳定 helper。因此数值与未完成 width transition 强一致，但 CI 没有保存同帧变量/transition/viewport trace，不能冒称已实证根因。
+- `c1a5492` 应用改动仅为 HomeCases 引入的 `.cg-detail > p` 及 `<=900px` 选择器；AboutHero 仅导入自身 about-stage 样式，无共享选择器、变量或 import，因此本轮两 CSS 不会直接影响 About frame/reveal。未改应用、测试、阈值或外部状态；完整区分证实/推断和不实施建议见 `output/release/xyy-20261106-02/terra/ci-about-r1/diagnosis.md`，等待 Sol 同 SHA rerun 与 Luna 原 spec 重复验证。
+
+### XYY-20261106-02 — CI About reveal 测试时序修复 R2（Terra）
+
+- 按新增 HIGH 测试授权，仅将恢复段在现有 radius=`0px` poll 后的即时 width 读取替换为 `expect.poll(() => frameState(page))`；宽度阈值仍为 `<=1px`，没有固定 sleep、额外超时、放宽阈值、矩阵/截图/其他断言或 About 业务 CSS/JS 改动。该变更等待真实 geometry 恢复，永久错误仍持续失败而非被掩盖。
+- 实施者检查：目标 Prettier、ESLint 与 diff check 通过；自有 4541 loopback 的 Chromium 原 spec 单次 PASS，Playwright `.last-run.json` 为 passed/无 failedTests。该单次不替代独立验证，原 1/3 历史 FAIL 与时序推断仍保留；Luna 须按合同独立 3 repeat、永久 width 错误负例和完整 verify，随后 Nova 复审。
+- 冻结 SHA-256 `tests/e2e/about-hero-reveal.spec.ts`：`d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0`；命令、限制与独立运行记录见 `output/release/xyy-20261106-02/terra/ci-about-r2/self-test.md`。未访问远程/生产、CMS/数据库或部署。

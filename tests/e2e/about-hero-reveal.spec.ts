@@ -179,8 +179,9 @@ test.describe('About video edge reveal', () => {
         await expect
           .poll(() => frameState(page).then((state: { radius: string }) => state.radius))
           .toBe('0px')
-        const restored = await frameState(page)
-        expect(Math.abs(restored.width - viewport.width)).toBeLessThanOrEqual(1)
+        await expect
+          .poll(() => frameState(page).then((state) => Math.abs(state.width - viewport.width)))
+          .toBeLessThanOrEqual(1)
         await page.screenshot({
           path: `${evidenceDir}/luna-${locale.key}-${viewport.name}-restored.png`,
         })

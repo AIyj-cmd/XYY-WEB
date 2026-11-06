@@ -5287,3 +5287,25 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 摘要现有line-height1.6配max-height6.4em/4.8em，桌面/≤900px分别形成4/3行行盒上限；overflow hidden保持。≤768px后置同特异性display:none继续覆盖，名称/类别/入口、panel交互、modal、CMS/API/claims均未改；字体文件/生成逻辑和150KB断言未动。
 - Luna相关Chromium/mobile 22/22 E2E PASS，含未降低的桌面字体≤150000B、mobile0、横溢/横滑/hover/modal回归。自定义cold probe两次readiness失败，不计3/4行直接浏览器PASS；该运行时证据留待QA R3完整主流程补足。
 - 首轮完整verify仍为exit1：4个单测各5000ms超时，1381/1385通过且build未完成；受限并行复跑尚未收口，不能称完整门禁或发布批准。应用变化也使原9bec制品/29材料失效，未来新SHA须整套重建复审。完整报告`output/release/xyy-20261106-02/nova/font-r2-review.md`。
+
+### XYY-20261106-02 — 首页生产 QA 工具 R4 Review
+
+- `APPROVED_QA_R4_FOR_BOUND_POSTDEPLOY_USE`，QA工具P0/P1/P2=0。仅批准当前精确R4工具在未来已部署且准确绑定的Task02 release上执行只读post-deploy QA，不表示已部署或批准发布材料。
+- 主入口SHA`69853ab1d5e92ca1c1cca10690d8c79f042e7bb6aff5ea07746246e374fff0bd`、自测`dd6eb6ce509a9552d77296c15195e0eef7e4ab0f61c66d1fa0dbeb2b87008798`与Terra freeze/Luna runner一致；policy/transport/browser-guard及原harness保持冻结字节。R4相对R3仅给decode helper增加有界timeout并补Node/browser never-resolve负例。
+- R2两阻断关闭：version与health完整before/after payload分别deepEqual；modal load和decode各有10秒上限，decode reject/永不resolve均传播失败，前后严格complete/naturalWidth。实际摘要高度断言替代旧line-clamp属性依赖。
+- Luna用正确R4 freeze对新c1a5492 clean build完整loopback父exit0/38618ms：8JS+2noJS、351GET、0denied/error/failure；390隐藏、800三行、1025/1440四行、六名称Range/横滑/hover/Tab/modal/Escape/noJS均通过。Sol已目视中文390/800和英文1025图。
+- R3此前误复制R2 `7cda/1e104`的失败已保留并撤回错误结论，本Review不采信。真实执行须清除`QA_RUN_LOCAL_LOOPBACK`/`QA_LOCAL_ORIGIN`并使用准确deployed binding；CI、制品、材料和部署仍为独立门禁。完整报告`output/release/xyy-20261106-02/nova/qa-r4-review.md`。
+
+### XYY-20261106-02 — 精确生产材料 R2 Review
+
+- `MATERIALS_APPROVED_PENDING_CI`，材料 P0/P1/P2=0；仅批准精确冻结材料继续等待 CI，不批准任何生产执行。app `c1a5492920cbb8fb0578f4d9be8aaa2b36320517`、tree `8157ddb727109d81d65906f112645ca2f526ad48`、release `20261106T085913Z-c1a5492`；32 项 freeze SHA `aef912aea312fe7ade6a551f5b9c459ea15451cb247a0a86678aa5bd516e9df2`，32/32 bytes/hash 当前匹配。
+- 归档 `390335997` bytes / SHA `61b90b9616f433c971f57fc054e4fd177daf489ddf03b70107fb9ab04d0f6d6a`，1124 app + 2 metadata 均为唯一普通文件，清单/clean source/manifest/caller/旧 current/env/runtime/tool 绑定一致；7 caller 再生成逐字节一致，plan 仅 Luna 输出路径差异，dry-run `executed:false`。
+- 发布状态机仅切换 Web current 与重启 `xyy-web`，回退保留旧 `07853b5`；后验脚本归一化、语法、正例及篡改负例通过。无 CMS/数据库/DNS/配置/权限/其他服务变更入口。R1 原始输出覆盖限制如实保留，最终修正未放宽安全约束。
+- CI `42191519585` 仍运行中；生产 after 尚不存在。最终执行前必须确认精确 CI 成功并取得新鲜 current/env/runtime/service/capacity 快照；任一 app/tree/release/material/生产身份变化均使本批准失效。完整报告 `output/release/xyy-20261106-02/nova/materials-r2-review.md`。
+
+### XYY-20261106-02 — About restore-width 测试修复 Review
+
+- `APPROVED_FOR_LOCAL_COMMIT`，P0/P1/P2=0；仅批准精确测试候选进入本地提交与新 CI，不批准部署或复用旧材料。唯一实现差异为 `tests/e2e/about-hero-reveal.spec.ts` 恢复段 3+/2−，SHA `d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0`。
+- 单次恢复宽度采样改为 `expect.poll`，仍先等 radius `0px`，宽度阈值保持 `abs(width - viewport.width) <= 1`；两语言×四视口、截图、120秒测试 timeout、About业务与四份首页应用源码均未改变。
+- Luna 完整 verify parent exit0/201567ms（187 files/1385 tests、866 type files 0 error/0 warning/6 hints、最终build完成），format exit0；原 spec Chromium repeat3 为3/3 PASS。首个负例因 `No tests found` 无效并保留；修正负例真实运行1项，仅注入合成持续4px测量残差，在同一 width poll 处等待5000ms后按原阈值失败，证明错误不被吞掉，但不表述为真实DOM故障复现。
+- 原 CI attempt1 2.5625px、Luna未修spec三轮中的2.03125px失败及取消的attempt2均保留。Sol提交后须以新app SHA重跑完整CI，并重新生成/独验/Review全部制品与发布材料；任一测试SHA、阈值、timeout、矩阵或应用变化均使本批准失效。完整报告 `output/release/xyy-20261106-02/nova/ci-about-r2-review.md`。
