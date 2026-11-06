@@ -5309,3 +5309,11 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 单次恢复宽度采样改为 `expect.poll`，仍先等 radius `0px`，宽度阈值保持 `abs(width - viewport.width) <= 1`；两语言×四视口、截图、120秒测试 timeout、About业务与四份首页应用源码均未改变。
 - Luna 完整 verify parent exit0/201567ms（187 files/1385 tests、866 type files 0 error/0 warning/6 hints、最终build完成），format exit0；原 spec Chromium repeat3 为3/3 PASS。首个负例因 `No tests found` 无效并保留；修正负例真实运行1项，仅注入合成持续4px测量残差，在同一 width poll 处等待5000ms后按原阈值失败，证明错误不被吞掉，但不表述为真实DOM故障复现。
 - 原 CI attempt1 2.5625px、Luna未修spec三轮中的2.03125px失败及取消的attempt2均保留。Sol提交后须以新app SHA重跑完整CI，并重新生成/独验/Review全部制品与发布材料；任一测试SHA、阈值、timeout、矩阵或应用变化均使本批准失效。完整报告 `output/release/xyy-20261106-02/nova/ci-about-r2-review.md`。
+
+### XYY-20261106-02 — CI local-dev-port R4 Review
+
+- `APPROVED_FOR_LOCAL_COMMIT`，P0/P1/P2=0；仅批准精确测试候选提交并进入新CI，不批准部署或复用旧材料。基线`b7f5158`，唯一代码差异为`tests/unit/local-dev-port.test.ts` 16+/3−，SHA `88c389ad860e5a7a993373adcab7ef4ad152d09374b56c1defc2612461359e51`。
+- occupied/free场景均使用测试自有`127.0.0.1:0` listener并读取实际数字端口；前者保持监听检查`occupied/command`，后者在`finally`关闭后检查`free`。三个原测试及全部行为断言保持，被测helper、首页四源、About与Playwright配置未改。
+- Luna定向3/3、四独立进程各3/3、完整verify 187 files/1385 tests及最终build、format均parent exit0；独立fixture证明同类`finally`模式在断言失败后可重绑准确同一端口，但不是对正式spec注入失败。首个不支持`--minWorkers`的命令不计测试结果。
+- 原CI `42199281507` 固定45138 `EADDRINUSE`、1384/1385及日志SHA保留，后续阶段未跑；verify stderr的`Terminated`和fallback保留且不瞎断因。CMS/Directus URL为loopback、dummy token相互独立；不作全网络零访问声明。
+- Sol提交后必须以新app SHA完成精确CI，并重新生成/独验/Review新32项材料；旧b7/c1/9bec材料不可执行。完整报告 `output/release/xyy-20261106-02/nova/ci-port-r4-review.md`。

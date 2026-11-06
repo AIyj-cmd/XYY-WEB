@@ -3275,3 +3275,8 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 按新增 HIGH 测试授权，仅将恢复段在现有 radius=`0px` poll 后的即时 width 读取替换为 `expect.poll(() => frameState(page))`；宽度阈值仍为 `<=1px`，没有固定 sleep、额外超时、放宽阈值、矩阵/截图/其他断言或 About 业务 CSS/JS 改动。该变更等待真实 geometry 恢复，永久错误仍持续失败而非被掩盖。
 - 实施者检查：目标 Prettier、ESLint 与 diff check 通过；自有 4541 loopback 的 Chromium 原 spec 单次 PASS，Playwright `.last-run.json` 为 passed/无 failedTests。该单次不替代独立验证，原 1/3 历史 FAIL 与时序推断仍保留；Luna 须按合同独立 3 repeat、永久 width 错误负例和完整 verify，随后 Nova 复审。
 - 冻结 SHA-256 `tests/e2e/about-hero-reveal.spec.ts`：`d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0`；命令、限制与独立运行记录见 `output/release/xyy-20261106-02/terra/ci-about-r2/self-test.md`。未访问远程/生产、CMS/数据库或部署。
+
+### XYY-20261106-02 — CI 本地开发端口单测修复 R4（Terra）
+
+- 按 HIGH 发布门禁授权，仅修改 `tests/unit/local-dev-port.test.ts`。占用分支改为本测试监听 `127.0.0.1:0`，待 listening 后从 `server.address()` 获取数字实际端口并在自有监听仍打开时检查；空闲分支同样先取得自有 ephemeral 端口、在 `finally` 关闭后才检查已释放的实际端口。原 occupied/`command` 和 free 断言、三个测试、命令语义均保持；45137/45138 固定端口已消除。
+- 两个自有 listener 都由 `finally` 关闭，包含受保护块内断言失败路径；未触碰生产 helper、其他进程、重试/skip/timeout/阈值、应用、配置或外部状态。实施者 Prettier、ESLint、目标 Vitest 与 diff check 均 PASS（原3测试，902ms）。冻结 SHA-256 `88c389ad860e5a7a993373adcab7ef4ad152d09374b56c1defc2612461359e51`；证据见 `output/release/xyy-20261106-02/terra/ci-port-r4/self-test.md`。待 Luna 独立重复与完整 verify、Nova Review。

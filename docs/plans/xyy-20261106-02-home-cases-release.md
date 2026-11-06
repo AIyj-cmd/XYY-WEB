@@ -50,3 +50,9 @@
 - c1a5492 精确CI字体检查通过，但未改的 `about-hero-reveal.spec.ts:183` 恢复宽度即时采样失败2.5625px；Luna原spec三轮再现1次失败2.03125px、2次通过。原失败/trace保留，不以重跑覆盖。
 - Sol允许Terra仅修改该既有spec的恢复段：保留radius=0等待、width误差≤1px阈值及所有原矩阵/截图/timeout，改为轮询宽度真正恢复；不改About业务、其他测试或CI配置。Luna独立三轮与永久错误宽度负例、完整verify，Nova审阅后新提交/绑定/完整CI。
 - c1a5492 attempt2已请求取消以准备已复现测试的最小修复，取消不计PASS；旧c1和9bec材料不可执行，待新候选全部闸门。
+
+### 本地端口测试隔离返工
+
+- b7f5158 精确 CI `42199281507` / job `127830278177` 在单测夹具绑定固定 `127.0.0.1:45138` 时出现 `EADDRINUSE`，1384项通过、1项失败；后续发布阶段未执行，原日志保留。用户已批准按计划修复后继续推送、同步和部署。
+- Terra 仅拥有 `tests/unit/local-dev-port.test.ts` 的实现：占用场景使用自有 `listen(0)` 分配的实际端口；空闲场景先分配自有临时端口，关闭后检查释放状态。原 `occupied/reason:command` 与 `free` 断言保持，仅关闭自有 listener，不改生产 helper、About 测试、首页源码或发布门槛。
+- Luna 独立定向、并发重复与资源释放验证，并运行完整 verify/格式检查；Nova 审阅后 Sol 才提交/推送。新精确 CI、clean 构建/材料冻结/独验/Review 及 fresh 生产预检全部通过后执行既有发布流程；旧 b7/c1/9bec 制品继续禁止执行。

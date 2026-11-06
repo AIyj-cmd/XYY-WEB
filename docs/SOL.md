@@ -3755,3 +3755,9 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Terra只读确认About与两首页CSS无导入/selector/变量重叠，frame的width/radius各有120ms transition；spec只等radius0后即时读width，存在采样缺口但CI无同帧trace不能完全归因。Luna原spec3轮得到1FAIL（同位置2.03125px>1）/2PASS，真实失败保留。Sol据复现将Scope仅扩为既有spec恢复段的width轮询、原阈值/timeout/矩阵保持；不修改About业务。CI同SHA attempt2/job127821553284已请求取消，不计通过，待单测试最小修复独验Review后新提交。
 
 - About测试仅恢复段3+/2-改为width实际值轮询，spec SHA d5ade71bfd4e7820cbcaa0cfc19e2f791422c9896120e0a9f682e39bc73037c0。Luna完整verify父0/201.567秒、1385/187全通过及build完成，format0，原spec三轮3PASS；持续+4px合成测量负例实际运行后在原<=1阈值poll处5000ms失败，证明失败传播，未声称真实DOM故障。首次No tests found保留不计PASS。完整verify的token变量名使用旧名，URL明确loopback；后续定向/负例正确dummy覆盖，未输出.env/Secret。Nova APPROVED_FOR_LOCAL_COMMIT，四应用源保持，准备新精确提交。
+
+- b7f5158已推送/fresh同步0差异，新clean构建及包完成但未执行。其精确CI42199281507/job127830278177失败于本地端口测试夹具EADDRINUSE45138：1384PASS/1FAIL，后续阶段未执行。完整日志250413字符/SHA6b204f47437e0a1c247c0a27c406fd121241d1d68a23963c4943cda9cb5e7588已保留。用户批准测试临时端口隔离计划并要求实施；Sol沿用Task02派Terra仅修改local-dev-port.test.ts，随后Luna独验/完整verify和Nova审阅。旧候选禁止执行，生产保持078。
+
+- 端口测试R4仅16+/3-，改为两个自有listen(0)且原occupied/command和free断言保持，SHA88c389ad860e5a7a993373adcab7ef4ad152d09374b56c1defc2612461359e51。Luna定向3PASS、四进程各3PASS、独立finally失败清理夹具原端口可重绑定；正确distinct CONTENT/CONTACT dummy与双loopback URL的完整verify父0/214.301秒、1385单测/187文件及构建通过，format父0/22.606秒。原无效CLI参数及清理夹具旧版本证据保留，stderr单行Terminated未推断来源；四应用及About源码保持。送Nova准确候选审阅，仍未生产写入。
+
+- Nova端口R4 APPROVED_FOR_LOCAL_COMMIT，P0/P1/P2=0；Sol复核准确测试SHA及所有相关diff/空白，准备仅测试与归属记录提交。资源失败证据限独立finally模式夹具，网络声明限显式CMS URL隔离，不扩大为全网络零访问。新精确CI/新材料独验仍为部署前置，旧候选不可执行。

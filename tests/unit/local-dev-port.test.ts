@@ -32,13 +32,16 @@ describe('local development port ownership', () => {
       })
     ).resolves.toBe(false)
 
-    const server = createServer().listen(45138, '127.0.0.1')
+    const server = createServer().listen(0, '127.0.0.1')
     try {
       await once(server, 'listening')
+      const address = server.address()
+      if (!address || typeof address === 'string')
+        throw new Error('loopback listener has no numeric port')
       await expect(
         inspectLocalDevPort({
           projectRoot: await realpath(root),
-          port: 45138,
+          port: address.port,
           expectedPid: undefined,
         })
       ).resolves.toEqual({
@@ -51,7 +54,17 @@ describe('local development port ownership', () => {
   })
 
   it('reports an unused loopback port as free without touching the shared preview', async () => {
-    const port = 45137
+    const server = createServer().listen(0, '127.0.0.1')
+    let port: number
+    try {
+      await once(server, 'listening')
+      const address = server.address()
+      if (!address || typeof address === 'string')
+        throw new Error('loopback listener has no numeric port')
+      port = address.port
+    } finally {
+      await new Promise<void>((resolveClose) => server.close(() => resolveClose()))
+    }
     await expect(
       inspectLocalDevPort({ projectRoot: await realpath(root), port, expectedPid: undefined })
     ).resolves.toEqual({

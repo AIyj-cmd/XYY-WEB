@@ -9001,3 +9001,17 @@ WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路
 - 自有 config 的永久宽度负例父 exit `1`，1 test 被正确发现并因固定 `+4px` 合成测量残差收到 `4`、Expected `<=1` 而失败；它验证断言敏感性，不冒称真实 DOM 被改宽。证据 `negative-r2-summary.json`、`negative-r2.stdout.log`/stderr、trace/screenshot；此前 evidence-dir `No tests found` 的 `negative-summary.json` 原样保留，未覆盖。
 - 四首页案例源与 About/config hash 未漂移：HomeCases `04d5cf63...1039c34`、gallery-detail `f6819a30...f7a00`、gallery-panel `de26e0b7...81110f`、responsive `db13cab2...3f9c60`、About spec `d5ade71b...73037c0`、Playwright config `60e73a00...1d87`、about page `aeb1657f...ddf0`。Terra 的 spec 候选和本日志是相关脏路径，Luna 未改应用实现、正式 config、正式断言或门槛。
 - 结果 `PASS_LOCAL_WITH_CI_PENDING`：原 R1 本地 1/3 FAIL 与 CI attempt1 `2.5625px>1px` 保留在 `ci-about-r1/`；attempt2 已取消，候选新 push 的精确 CI 尚未取得，不能宣称 CI/release/deploy ready。全程仅 loopback 4561、无生产/CMS DB/SSH/外网写入。
+
+### XYY-20261106-02 — 新候选 materials-r3 审计准备
+
+- 只读绑定新候选 `b7f51581c18e540ca4b87e6efcb57590e46a5092` / tree `8b673e937a1a6c8dbc2419e3f709e86412272f16`，source `/home/yj/data/xyy-build-20261106-02-r3`、release `20261106T100059Z-b7f5158`、manifest `sol/r3/release-manifest.json`，精确 CI `42199281507`（job 待提供）。源 root HEAD/tree 一致且 `git status --short` 为空。
+- 复用已成功 materials-r2 的独立 Git/source、32-file freeze、archive/inventory、caller regenerate/byte compare、dry-run `executed:false`、postcheck 正负虚拟快照方法；R2 audit scripts/hash 已在 `materials-r3/PREPARED.md` 记录。未复制/改写旧材料，未执行任何 caller、wrapper、SSH、上传、CMS/DB 或远端动作。
+- 等 Sol 提供最终 R3 32-file freeze 后才绑定 archive bytes/SHA、inventory/installer/expected-current 参数并执行新目录审计；当前状态 `PREPARED_WAITING_FOR_32_FILE_FREEZE`，不混用 R2 失败或 PASS，也不宣称材料/CI/部署 ready。证据 `output/release/xyy-20261106-02/luna/materials-r3/PREPARED.md`。
+
+### XYY-20261106-02 — CI local-dev-port R4 独立验证
+
+- Terra 候选仅改 `tests/unit/local-dev-port.test.ts` 夹具：两场景使用 `listen(0)` 获取自有端口，occupied/free 原三断言保持，finally 关闭自有 listener。候选 SHA 测前后均为 `88c389ad860e5a7a993373adcab7ef4ad152d09374b56c1defc2612461359e51`；四首页源、About spec、config 与 about page hash 均未漂移。
+- 定向 Vitest 修正命令父 exit `0`、2244ms，1文件/3测试全通过；首次误传不支持的 `--minWorkers` 的 CLI exit1 原始日志另保留，不计测试结果。4个独立 Vitest 进程并发重复，均父 exit0、各3/3通过，总2499ms，stderr均空，无固定45138冲突。
+- 证据-only fixture 触发断言失败后由 finally 关闭 listener，再绑定同一端口成功：`assertionFailureObserved:true, portReused:true`、父 exit0；旧错误探针版本原样保留，不计结论。
+- 正确 distinct dummy `DIRECTUS_CONTENT_TOKEN=ci-content-r4` / `DIRECTUS_CONTACT_TOKEN=ci-contact-r4`、Directus `127.0.0.1:1`、本地 4571 环境下 `taskset -c 0,1 npm run verify` 父 exit0、214301ms：187/187文件、1385/1385单测、审计/type/lint/维护性/assets/cache/capacity及构建 Complete。`npm run format:check` 父 exit0、22606ms。原 CI b7 固定45138 EADDRINUSE 日志及 SHA `6b204f47437e0a1c247c0a27c406fd121241d1d68a23963c4943cda9cb5e7588` 保留。
+- 结果 `PASS_LOCAL_VERIFY_PENDING_CI`，完整报告及原始 stdout/stderr、父摘要、并发日志、释放 fixture 均在 `output/release/xyy-20261106-02/luna/ci-port-r4/REPORT.md`。stderr 中单行 `Terminated` 与 Directus fallback 原样保留；4571/45138 无残留监听，未访问生产/CMS DB/SSH、未提交/推送/部署。
