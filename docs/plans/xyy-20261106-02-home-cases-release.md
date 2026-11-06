@@ -56,3 +56,11 @@
 - b7f5158 精确 CI `42199281507` / job `127830278177` 在单测夹具绑定固定 `127.0.0.1:45138` 时出现 `EADDRINUSE`，1384项通过、1项失败；后续发布阶段未执行，原日志保留。用户已批准按计划修复后继续推送、同步和部署。
 - Terra 仅拥有 `tests/unit/local-dev-port.test.ts` 的实现：占用场景使用自有 `listen(0)` 分配的实际端口；空闲场景先分配自有临时端口，关闭后检查释放状态。原 `occupied/reason:command` 与 `free` 断言保持，仅关闭自有 listener，不改生产 helper、About 测试、首页源码或发布门槛。
 - Luna 独立定向、并发重复与资源释放验证，并运行完整 verify/格式检查；Nova 审阅后 Sol 才提交/推送。新精确 CI、clean 构建/材料冻结/独验/Review 及 fresh 生产预检全部通过后执行既有发布流程；旧 b7/c1/9bec 制品继续禁止执行。
+
+## 发布结果（DEPLOYED_ACCEPTED）
+
+- 应用 `cc4e730dba81b0c8ae51d96cdf39f4e1676db755` / tree `dd3f05e98b52ed00ea15770481f34084b57c62e5` 已普通推送并fresh同步0差异；正式release `20261106T113428Z-cc4e730` 于12:33:59Z应用成功，旧078保留。
+- 精确CI `42211180017` / attempt1 / job `127869908748` 完整成功，Luna独审1385单测、642 E2E通过/22原条件跳过、formal6、最终构建/容量与两个LHCI归档48报告。18非阻断警告与旧失败记录保留。
+- 390335925B包、32冻结材料、1928 Git路径、1124应用清单及两元数据条目独验通过，Nova批准准确材料执行。Sol upload/stage/check/apply和后验全部父0，21保护检查通过；CMS615文件、web.env与非Web服务身份保持，最终稳定性检查通过。
+- Luna正式只读QA 8 JS+2 no-JS全部自动通过，387 GET全200、16统计stub、所有网络/页面错误0；完整version/health前后一致且精确匹配应用/依赖。Sol目视中文390/800/1440、英文1025/390五图通过；Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol最终验收，原合同AC达成。
+- 限制：headless视口模拟、固定源站传输，未做真机或公网性能测试；18 LHCI警告不代表全部性能/SEO指标达标。应用、CMS事实、配置和其他服务范围保持；收尾只同步普通文档记录，最终Git身份见 `output/release/xyy-20261106-02/sol/r4/final-git-sync.json`。

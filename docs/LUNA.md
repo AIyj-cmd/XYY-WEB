@@ -9015,3 +9015,34 @@ WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路
 - 证据-only fixture 触发断言失败后由 finally 关闭 listener，再绑定同一端口成功：`assertionFailureObserved:true, portReused:true`、父 exit0；旧错误探针版本原样保留，不计结论。
 - 正确 distinct dummy `DIRECTUS_CONTENT_TOKEN=ci-content-r4` / `DIRECTUS_CONTACT_TOKEN=ci-contact-r4`、Directus `127.0.0.1:1`、本地 4571 环境下 `taskset -c 0,1 npm run verify` 父 exit0、214301ms：187/187文件、1385/1385单测、审计/type/lint/维护性/assets/cache/capacity及构建 Complete。`npm run format:check` 父 exit0、22606ms。原 CI b7 固定45138 EADDRINUSE 日志及 SHA `6b204f47437e0a1c247c0a27c406fd121241d1d68a23963c4943cda9cb5e7588` 保留。
 - 结果 `PASS_LOCAL_VERIFY_PENDING_CI`，完整报告及原始 stdout/stderr、父摘要、并发日志、释放 fixture 均在 `output/release/xyy-20261106-02/luna/ci-port-r4/REPORT.md`。stderr 中单行 `Terminated` 与 Directus fallback 原样保留；4571/45138 无残留监听，未访问生产/CMS DB/SSH、未提交/推送/部署。
+
+### XYY-20261106-02 — R4 生产材料独立复核（PASS_MATERIALS_WAITING_CI）
+
+- 精确绑定 app `cc4e730dba81b0c8ae51d96cdf39f4e1676db755` / tree `dd3f05e98b52ed00ea15770481f34084b57c62e5` / release `20261106T113428Z-cc4e730`，source `/home/yj/data/xyy-build-20261106-02-r4`；freeze `e8df5d66044e4bd62d88ed84c189e6500ae5d96c88ef24bb5596c660858cee38` 的32文件全部逐项 size/SHA 通过。Git HEAD/tree/status/`ls-tree` 独验父 exit0、152ms，clean、1928 paths。
+- 独立 materials audit 父 exit0、4468ms：18 checks PASS，archive `390335925` bytes / SHA `36464de9...06b3bc`、inventory 1124 SHA `40356ec4...5d8b4e`，精确 `1124 app + 2 metadata`、path safety/no env/node_modules、四应用源、preflight、dry-run、caller safety/binding 均通过，`remoteActions:0`。
+- 复用 R2 最终 generator 仅重绑定 R4 输入，重新生成7 caller后逐字节全等；plan 仅 `/command/5` 与 generator binding 本地输出路径差异。生成父 exit0；`stream-upload.py --dry-run` 父 exit0、478ms、`executed:false`，未使用 `--execute`。
+- postchecks 首轮父 exit0、435ms、16 checks PASS，但 limitations 首句继承过时模板措辞；原输出保留。复制脚本仅修正该文案和独立输出路径后重跑 `postchecks-audit-r2.py` 父 exit0、387ms、16 checks PASS，明确 R4 sourcePaths 是本 Task02 `sol/r2` 文件；正例 exit0/负例 exit1、无 remoteActions。
+- 证据根 `output/release/xyy-20261106-02/luna/materials-r4/MATERIALS-R4-REPORT.md`；状态严格 `PASS_MATERIALS_WAITING_CI`，CI `42211180017` / job `127869908748` 仍未作为通过，未执行 wrapper/SSH/upload/生产 caller/CMS/DB/部署。
+
+### XYY-20261106-02 — 精确 CI R4 审计准备（等待 Sol 通知终态）
+
+- 只读准备已绑定准确候选 `cc4e730dba81b0c8ae51d96cdf39f4e1676db755`、GitHub `push/main`、run `42211180017`、attempt 1、job `127869908748`；证据目录为 `output/release/xyy-20261106-02/luna/ci-r4/`。
+- Sol 正独占监视该次 `npm run verify:release`；Luna 本阶段未轮询、重跑、取消、下载或混入旧结果。`42199281507`、`42191519585`、`42183721076` 等旧候选均明确排除。
+- `ci-r4/README.md` 固定终态审计清单：实际 run/head/event/ref/attempt/job/completion/conclusion、verify:release 各阶段与真实 1385 单测/E2E skip-pass-fail、formal 6、final build/capacity、当前两个 LHCI artifact 的 48 报告及摘要/警告核验。旧 642 pass/22 skip 基线只作对照，不可代替当前证据；完整结果到达前不写 CI PASS。
+- 已记录复用方法与旧基线文件 SHA；本阶段未改应用、测试、CI 门槛或发布工具，未执行 wrapper/SSH/upload/deploy/CMS/DB。
+
+### XYY-20261106-02 — 精确 CI R4 独立审计（PASS_EXACT_CI_AUDIT）
+
+- 精确 GitHub run 42211180017 / attempt1 / job 127869908748 已 completed/success，head cc4e730dba81b0c8ae51d96cdf39f4e1676db755、push/main 严格匹配；job 时间 2026-11-06T11:33:52Z–12:16:28Z。当前完整日志 490,829 bytes，SHA 1767c4bf375291b705d4f4e8bf7472eb2aad26ef5e4e07d699c9d095b2dd5a7d，保存于 luna/ci-r4/job-full.log。
+- 当前 npm run verify:release 实际完成：format/identity/dependency 与 production dependency audit 通过；866 typecheck files 为0 errors/0 warnings/6 hints；lint、1033文件 maintainability、assets/cache、187/187 unit files 与1385/1385 tests、主 build、capacity 均通过。完整 E2E 为642 PASS/22 SKIP/0 FAIL，22项实际skip身份保存并与旧基线归一化 diff exit0；formal contract 6/6、formal后最终build与capacity均通过。
+- 两个本次 run 的 LHCI artifact 均由当前 artifact ID 下载并复核：desktop 13501841171 9,610,473B/SHA 7f39005c...e3098fb4，mobile 13500938058 7,651,772B/SHA d707865f...1224dd；各含24 JSON+24 HTML+manifest+summary，合计48报告，8 routes×3 samples，median重算无差异。独立 checker 32/32 checks、父 exit0；详细证据 luna/ci-r4/REPORT.md、artifact-audit.json。
+- 当前日志实际保留18个非阻断 Lighthouse warnings（SEO16、best-practices2）、6 type hints、Node20 action deprecation及既有 Node punycode/url.parse deprecation；未将 warning 冒称失败或达标。CI显式使用 loopback Directus/public URL 与 ENABLE_DOMAIN_REDIRECTS=false，不作“全网络零访问”断言。
+- 结果仅为 PASS_EXACT_CI_AUDIT，不是生产部署/生产验收；Luna未执行 wrapper、SSH、upload、CMS/DB写入或部署。旧失败/cancelled runs不混入，仍由 Nova/Sol 进行后续发布决策。
+
+### XYY-20261106-02 — 部署后首页案例生产只读 QA R4（PASS_AUTOMATED_PENDING_VISUAL_REVIEW）
+
+- 先核对 sol/r4/qa-production-binding.json：origin https://56xyy.com、固定 8.138.148.179、app cc4e730dba81b0c8ae51d96cdf39f4e1676db755、release 20261106T113428Z-cc4e730，binding SHA bfcf5ad72782dd2ca790027b5ab2dca1a829f27a0322fb9e0d477bd97ed367f6。六个冻结 QA 工具 hash 全部匹配，未改工具、断言或生产文件。
+- 按合同以 env -u QA_RUN_LOCAL_LOOPBACK -u QA_LOCAL_ORIGIN QA_RUN_PRODUCTION=1 node ... --run-production ... production-r4 执行原入口，父 exit0、38,906ms，stderr 0 bytes。结果 AUTOMATED_PASS_PENDING_VISUAL_REVIEW，证据 luna/production-home-cases/production-r4/result.json、stdout/stderr 与 luna/production-r4-report.md。
+- 自动覆盖中英文 × 390/800/1025/1440 的8个 JS场景与中英文390的2个 no-JS场景；六卡全部可横向到达，真实中英文名称 DOM Range 在卡内，390摘要隐藏且名称/类别/CTA保留，800摘要 55.28125 <= 3×18.432，1025/1440摘要 73.71875 <= 4×18.432。hover、keyboard focus-visible、modal decode/Escape、URL/focus/scroll restore、no-JS链接前缀均通过。
+- 真实请求账本：387次、全部GET/200，peer IP全为 8.138.148.179、origin全为 56xyy.com；analytics/recorder仅16次本地stub；denied/requestErrors/requestFailures/pageErrors/failures均0。before/after version-health身份稳定且匹配部署SHA/release，CMS/contact依赖均ok。
+- 生成10张场景截图（8 real + 2 no-JS）；Sol负责单独目视复核，故本记录不把自动化结果升级为最终 PASS_PRODUCTION_ACCEPTANCE。全程未写CMS/DB、提交表单、SSH、wrapper或执行其他生产变更。

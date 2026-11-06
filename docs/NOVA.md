@@ -5317,3 +5317,27 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Luna定向3/3、四独立进程各3/3、完整verify 187 files/1385 tests及最终build、format均parent exit0；独立fixture证明同类`finally`模式在断言失败后可重绑准确同一端口，但不是对正式spec注入失败。首个不支持`--minWorkers`的命令不计测试结果。
 - 原CI `42199281507` 固定45138 `EADDRINUSE`、1384/1385及日志SHA保留，后续阶段未跑；verify stderr的`Terminated`和fallback保留且不瞎断因。CMS/Directus URL为loopback、dummy token相互独立；不作全网络零访问声明。
 - Sol提交后必须以新app SHA完成精确CI，并重新生成/独验/Review新32项材料；旧b7/c1/9bec材料不可执行。完整报告 `output/release/xyy-20261106-02/nova/ci-port-r4-review.md`。
+
+### XYY-20261106-02 — 精确生产材料 R4 Review
+
+- `MATERIALS_APPROVED_PENDING_CI`，材料P0/P1/P2=0；仅批准精确冻结材料继续等待CI，不批准任何生产执行。app `cc4e730dba81b0c8ae51d96cdf39f4e1676db755`、tree `dd3f05e98b52ed00ea15770481f34084b57c62e5`、release `20261106T113428Z-cc4e730`；32项freeze SHA `e8df5d66044e4bd62d88ed84c189e6500ae5d96c88ef24bb5596c660858cee38`，32/32 bytes/hash当前匹配。
+- clean source精确HEAD/tree、status空、1928 paths；归档`390335925` bytes/SHA `36464de9b86b1aebe82a9963d830bc6d5b85d917061e42619224d39a2806b3bc`，1124 app + 2 metadata均为唯一普通文件，inventory SHA `40356ec465e6e28276caefc21180938f1d98afd07a0fbaedb25941a6245d8b4e`。
+- 13共用发布工具/wrapper与已审R2字节不变；7 caller再生成逐字节一致，plan仅两处Luna本地输出路径差异；upload dry-run `executed:false`。最终postcheck审计16项及隔离正负例通过，首轮陈旧limitation文案原样保留。
+- 状态机只切换Web current/release并重启`xyy-web`，回退旧`07853b5`；无CMS/数据库/DNS/配置/权限/其他服务变更入口。QA R4六工具哈希保持，真实执行必须清除本地注入变量并绑定部署后的准确身份。
+- CI `42211180017` / job `127869908748`仍进行中；执行前还须准确CI成功和新鲜current/env/runtime/service/capacity保护快照。任一身份或材料变化均使本批准失效。完整报告 `output/release/xyy-20261106-02/nova/materials-r4-review.md`。
+
+### XYY-20261106-02 — R4 最终生产执行 Review
+
+- `APPROVED_FOR_PRODUCTION_EXECUTION`，P0/P1/P2=0；仅批准Sol在唯一正式`8.138.148.179`/l4/`/data/xyy`使用当前精确32项冻结材料执行upload→stage→check→apply，必要时使用同一receipt绑定rollback，并完成冻结postchecks与绑定后的只读QA。不是已部署或生产验收通过。
+- 精确GitHub run `42211180017` attempt1/job `127869908748` completed/success，head `cc4e730dba81b0c8ae51d96cdf39f4e1676db755`；完整日志SHA `1767c4bf375291b705d4f4e8bf7472eb2aad26ef5e4e07d699c9d095b2dd5a7d`。187/1385 unit、642 E2E + 22同身份skip、formal6、final build/capacity全部通过。
+- desktop/mobile两个当前run artifact各24 JSON+24 HTML，48 reports/median与API metadata独验32/32通过；18条非阻断Lighthouse warning（16 SEO、2 best-practices）保留，不宣称全部指标达标。
+- 12:21Z fresh pre-execute两个只读命令exit0；Git HEAD/origin均cc4且0/0，32项freeze再核全匹配。生产仍为旧`07853b5`，current/env/runtime/canary/四服务保持，快照仅磁盘余量变化且高于门槛。
+- 执行范围只允许Web current/release与`xyy-web`重启；无CMS/数据库/DNS/配置/权限/其他服务写入。QA R4必须清除本地注入变量并绑定部署后的准确身份。upload前任何freeze/current/env/runtime/service/capacity/Git漂移或执行守卫失败均使批准失效，禁止改脚本或手工绕过。完整报告 `output/release/xyy-20261106-02/nova/r4-production-execution-review.md`。
+
+### XYY-20261106-02 — R4 最终生产验收 Review
+
+- `APPROVED_PRODUCTION_ACCEPTANCE`，P0/P1/P2=0。验收精确生产 app `cc4e730dba81b0c8ae51d96cdf39f4e1676db755` / release `20261106T113428Z-cc4e730`；Nova本轮只读本地证据，没有执行remote/caller/wrapper或新增生产动作。
+- upload/stage/check/apply父均exit0，apply返回`APPLIED`；post inventory为1124文件、`RUNTIME_VERIFIED`且旧`07853b5`保留。21项保护比较PASS，预期仅current/manifest、xyy-web PID和disk free变化；最终13字段稳定比较仅disk free变化且Web PID稳定。
+- 生产QA准确binding SHA `bfcf5ad72782dd2ca790027b5ab2dca1a829f27a0322fb9e0d477bd97ed367f6`，清除两个local变量后父exit0/38.906秒。8 JS + 2 no-JS、387 GET/200、固定peer、16 inert stub，denied/request/page/final failure全0；version/health前后完整相等且CMS/contact依赖ok。
+- 真实六名称Range、390摘要隐藏、800三行、1025/1440四行、六卡横滑、hover/键盘、modal decode/Escape、URL/焦点/滚动及no-JS前缀全部通过。Sol目视五张代表图PASS；Nova独立查看并核对哈希，未见移动长摘要、名称越界或整页横溢。
+- 保留18条非阻断LHCI warning、模拟视口/固定源站非公网性能限制、真实telemetry未测及代表截图不覆盖全部瞬态。最终文档提交HEAD须与已部署应用SHA分开记录；无需继续部署/回退/清理旧release。完整报告 `output/release/xyy-20261106-02/nova/r4-production-acceptance-review.md`。

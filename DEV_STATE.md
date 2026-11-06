@@ -2,15 +2,14 @@
 
 更新时间：2026-11-06
 
-## 首页案例修复正式发布（2026-11-06，进行中）
+## 首页案例修复正式发布（2026-11-06）
 
-- `XYY-20261106-02`：用户已授权将 Task01 修复推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，并部署正式 `8.138.148.179`。初始 HEAD/origin 均为 `590a7266f4a65e1151b69839fd65960545bdb961`，fresh fetch 后 ahead/behind 0/0；原10条未提交路径均属于 Task01。
-- 本轮 Luna 完整 verify 父 exit0/135.025秒：依赖审计0、866类型文件0错误/0警告/6提示、187文件1385单测、Lint/维护预算/资产/cache/构建通过；format:check exit0。四份源码验证前后哈希保持；stderr 的单行 Terminated 原样保留，父命令继续完成全部阶段，不能据此冒称已定位其来源。
-- Sol 新生产只读预检确认 l4 当前仍为 `20261105T114642Z-07853b5`，四服务active、canary端口可用，CMS静态文件及环境身份快照已保存。已提交并推送应用 `9bec478ffe97bcc66041b29744197f3399403e0b`，fresh fetch 后 HEAD/origin 一致、ahead/behind 0/0。精确 CI `42183721076` 因桌面首页字体 161156B 超出 150000B 预算失败：1385 单测通过，641 E2E 通过、22 跳过、1 失败；后续发布检查未执行。尚未部署，生产仍为原 07853b5；旧候选制品禁止执行。两CSS最小返工改用按行高裁切，22项相关E2E通过；首轮完整verify四项超时保留，限制CPU并行后的完整复跑通过（1385单测、最终构建）。Nova源码批准，Sol提交/推送新应用 `c1a5492920cbb8fb0578f4d9be8aaa2b36320517`，HEAD/origin一致0差异；新CI `42191519585` attempt1因未改about动画恢复宽度采样失败（2.5625px>1px）；1385单测、641浏览器用例通过/22跳过，字体预算通过。原失败保留；本地原测试三轮1失败/2通过，同SHA attempt2已取消。仅修该测试恢复宽度轮询，原1px阈值保持；完整verify、三轮复验和合成负例通过，Nova批准新提交。独立冷页面字体140380B、3/4行及手机隐藏通过。新clean生产构建和32项材料冻结完成，待独验/Review及准确CI；尚未部署。合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；证据 `output/release/xyy-20261106-02/`。
-
-- 后续候选 `b7f51581c18e540ca4b87e6efcb57590e46a5092` 已推送且同步；精确 CI `42199281507` / job `127830278177` 在固定端口单测夹具报 `EADDRINUSE 127.0.0.1:45138`，1384项通过/1项失败，浏览器及后续发布检查未执行。原始日志 SHA `6b204f47437e0a1c247c0a27c406fd121241d1d68a23963c4943cda9cb5e7588` 已保存。用户批准仅将该测试改为自有临时端口，继续独验、Review、新提交及完整发布；b7/c1/9bec旧制品均不可执行，生产尚未变更。
-
-- 临时端口测试 R4 已通过 Terra/Luna/Nova：唯一测试16+/3-；定向3项、四进程各3项通过，finally模式失败夹具可重绑定原端口。正确dummy/loopback完整verify父0/214.301秒（187文件1385项及构建），format父0/22.606秒；Nova `APPROVED_FOR_LOCAL_COMMIT`。首页及About哈希保持，准备新提交与精确CI/制品；尚未部署。
+- `XYY-20261106-02`：`DEPLOYED_ACCEPTED`。应用 `cc4e730dba81b0c8ae51d96cdf39f4e1676db755` 已推送 GitHub main 并 fresh 同步0差异；正式 `8.138.148.179` / l4 已于12:33:59Z切换至 `20261106T113428Z-cc4e730`，旧 `20261105T114642Z-07853b5` 保留。
+- 首页合作案例≤768px显示真实品牌名、类别和查看入口，隐藏长介绍、数字及标签；769–900px摘要最多三行，桌面展开最多四行，收起态名称可完整换行。修改 `HomeCases.astro` 及三份案例样式；CI发现的动画宽度采样与固定端口夹具分别作最小测试修正，原业务断言/阈值保持。
+- 本次本地完整verify父0/214.301秒、187文件1385项及构建通过，format父0；[精确CI42211180017](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42211180017) completed/success：1385单测、642浏览器回归/22既有条件跳过、formal6、最终build/容量通过。两个LHCI归档48报告独验通过，18非阻断警告保留。原9bec/c1/b7失败与取消尝试均保留，不混入成功证据。
+- clean精确源码构建390335925B制品、32冻结材料独验及Nova执行批准通过。Sol唯一upload/stage/check/apply及1124清单/runtime后验全部父0；21保护检查全真，615 CMS静态文件、web.env及非Web服务身份保持。最终13字段稳定性检查仅磁盘剩余变化，Web PID与正确新版本保持。
+- Luna生产8个JS+2个no-JS场景自动通过：中英文390/800/1025/1440真实名称、摘要密度、横滑、hover/键盘、弹窗/Escape及焦点/滚动恢复正常；387次GET全200、16统计stub，网络/页面错误0，version/health前后一致且依赖ok。Sol已目视5张代表截图通过，Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol最终验收。
+- 生产QA为headless Chromium视口模拟与固定源站TLS传输，不代表真机或公网性能测量；CI警告未称全部指标达标。未改CMS/数据库、DNS/TLS/Nginx/PM2、生产环境文件或其他服务。证据 `output/release/xyy-20261106-02/`，合同 `docs/plans/xyy-20261106-02-home-cases-release.md`。收尾仅普通文档，生产应用SHA与记录提交区分，最终Git状态见 `sol/r4/final-git-sync.json`。
 
 ## 首页合作案例响应式修复（2026-11-06，本地验收）
 
