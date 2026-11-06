@@ -1,6 +1,19 @@
 # DEV_STATE
 
-更新时间：2026-11-05
+更新时间：2026-11-06
+
+## 首页案例修复正式发布（2026-11-06，进行中）
+
+- `XYY-20261106-02`：用户已授权将 Task01 修复推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，并部署正式 `8.138.148.179`。初始 HEAD/origin 均为 `590a7266f4a65e1151b69839fd65960545bdb961`，fresh fetch 后 ahead/behind 0/0；原10条未提交路径均属于 Task01。
+- 本轮 Luna 完整 verify 父 exit0/135.025秒：依赖审计0、866类型文件0错误/0警告/6提示、187文件1385单测、Lint/维护预算/资产/cache/构建通过；format:check exit0。四份源码验证前后哈希保持；stderr 的单行 Terminated 原样保留，父命令继续完成全部阶段，不能据此冒称已定位其来源。
+- Sol 新生产只读预检确认 l4 当前仍为 `20261105T114642Z-07853b5`，四服务active、canary端口可用，CMS静态文件及环境身份快照已保存。尚未提交、推送或部署。合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；证据 `output/release/xyy-20261106-02/`。
+
+## 首页合作案例响应式修复（2026-11-06，本地验收）
+
+- `XYY-20261106-01`：LOCAL_ACCEPTED。≤768px 的案例卡片显示品牌名、类别和查看入口；769–900px 摘要最多三行，桌面展开最多四行。详情内容限制在卡片内，桌面收起态长品牌名可换行完整显示；中英文共用展示修复，案例原文、链接、弹窗、CMS 和公开数字来源保持。
+- Luna 最终中英文 × 12 个宽度共 24 场景 PASS，1025px 中英文共 12 个 hover 状态和真实 Tab 聚焦补测 PASS；既有案例交互/首页回归串行 8/8 PASS。首轮 1025px 名称右溢 11.53125px 已修复，原失败证据保留；并发首跑横滑等待超时也保留，未放宽断言。Nova APPROVED_LOCAL_CANDIDATE，Sol 已目视最终代表截图并核对四份源码哈希。
+- 修改 `HomeCases.astro` 及 `gallery-detail.css`、`gallery-panel.css`、`responsive.css`。定向格式、ESLint、维护预算和 diff 空白检查通过。仅本地 headless Chromium 视口模拟，长文本为 DOM 注入验证；未运行完整 verify/verify:release，未提交、推送、部署或操作真实 CMS/数据库。
+- 隔离本地预览 `http://127.0.0.1:4321/` 保持运行。合同 `docs/plans/xyy-20261106-01-home-cases-responsive.md`；证据 `output/playwright/xyy-20261106-01/`。
 
 ## 无 CDN 性能优化正式发布（2026-11-05）
 

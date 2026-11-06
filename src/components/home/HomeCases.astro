@@ -90,6 +90,7 @@ const displayGallery = locale === 'en' ? displayCases.length > 0 : true
                 <small>{item.category}</small>
               </div>
               <div class="cg-detail">
+                <b class="cg-detail-name">{card?.shortName ?? item.label}</b>
                 <span>{item.category}</span>
                 {card.metric && <strong>{card.metric.value}</strong>}
                 {card.metricContext && <small>{card.metricContext}</small>}

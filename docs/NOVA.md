@@ -5243,3 +5243,17 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 同机原始前后各48个200复算一致：Node TTFB中位24.7025→3.398ms，nginx/TLS33.6415→10.6155ms；排除旧Node308基线，不冒称冷进程/公网。Nova32项本地证据一致性检查通过，无外部动作/实现或工具修改/重型复跑。
 - 明确性能缺口：生产中文桌面首页18片字体366616B>150000B，额外12片由实际字符触发，不能以离线140380B充当生产。英文首页/中文关于/英文关于分别140380/116720/75532B，手机系统字形零woff请求。本地LHCI两评分小退、首轮无改善、视频完整窗口流量上升、美国/多节点未复测继续保留；合同AC4允许如实列因，不宣称全部目标达成。
 - 原CI FAIL、run01 FAIL/诊断与两fixture超时保留；真实统计回传/回放未测，真实history BFCache未激活，静态截图不证明所有瞬态。报告nova/production-r2/final-acceptance.md/json；本轮仅Nova证据和日志，文档diff/空白检查0。最终状态及文档提交由Sol收尾。
+
+### XYY-20261106-01 — 首页合作案例响应式修复 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。审阅仅覆盖 `HomeCases.astro` 与三份首页案例样式的最终本地 diff；新增名称继续取既有 `card.shortName ?? item.label`，未改案例事实、公开数字、CMS 查询/回退、链接、modal 数据或交互脚本。四文件 SHA 与 Terra/Luna 冻结值一致。
+- R1 真实保留 1025×844 hover 后 ROMI STUDIO 右溢 11.53125px。最终默认桌面标签增加左右约束并允许完整名称换行，删除局部断点特例；Luna R2 中英文 × 12 宽度共24场景 PASS，长文 3/4 行 clamp、≤768 名称/类别/入口及隐藏规则、六卡可达、无整页横溢、modal/Escape、无 JS 链接通过。
+- 1025补测覆盖中英文各六个 hover 状态，逐卡 Range/面板边界全部在内；真实Tab后 `:focus-visible`、详情opacity和品牌名可见通过。既有案例交互/首页产品串行8/8通过；并发首跑唯一横滑等待超时保留，未弱化断言。
+- Nova目视390/800/1024/1440代表长文截图，复核源码格式、diff空白、测试脚本语法及结果hash。剩余限制：仅headless Chromium视口模拟；长文为DOM注入而非真实CMS内容；窄桌面英文名可能按字符换行；未跑完整`npm run verify`/`verify:release`，因此不批准提交、推送、部署或任何外部写入。完整报告 `output/playwright/xyy-20261106-01/nova/review.md`。
+
+### XYY-20261106-02 — 首页案例修复 Git 候选 Review
+
+- `APPROVED_GIT_ONLY`，P0/P1/P2=0。批准范围仅为 Sol 提交并普通推送当前精确 11 路径：Task01 四份最终展示源码、DEV_STATE、四角色日志及 Task01/Task02 两份合同；不含 `output/`、release-tools、构建产物、环境文件或其他差异。HEAD/origin均为590a726、ahead/behind0/0，四源码SHA与Task01最终冻结一致。
+- Luna完整`npm run verify`父exit0/135.025秒：审计0、866文件0error/0warning/6hint、ESLint、1033文件维护预算、73引用/103部署资产、cache patch、187文件1385单测和最终Astro build Complete全部通过；`format:check` exit0/18.067秒。源码验证前后哈希记录相同，Git diff空白检查通过。
+- stderr唯一`Terminated`原样保留且来源未证实；前台`&&`链继续完成单测和build、父进程exit0，因此不把该行冒称为失败或已定位清理。新增候选行秘密模式扫描无命中，CMS/claims/API/依赖/构建配置均未改。
+- 本批准不覆盖精确提交后的`verify:release`、GitHub CI、release-tools、归档/manifest/caller、远端上传或生产执行。提交清单或源码变化须重审；完整报告 `output/release/xyy-20261106-02/nova/git-review.md`。

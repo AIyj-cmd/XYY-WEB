@@ -3222,3 +3222,19 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 仅修改本任务 `luna-production/page-checks.mjs`、README 和十工具冻结清单；原三文件字节及旧清单已保存，其余八工具完全不变。首图 focus 后先确认精确预览 src/成功 decode 再 Tab，第二图成功后才 Enter，两次共用45秒期限。原157/唯一性/键盘/弹窗/关闭焦点/滚动与全部网络失败断言保持，不添加 ERR_ABORTED 例外或 URL 白名单。
 - 本地最小真实浏览器5/5通过：正常门控响应不产生取消，首/第二坏图及严格 HTTP500 拒绝均在后续按键前失败；语法/格式检查通过。完整旧行为 fixture 的两次控制等待超时，以及最初未模拟 transport 拒绝500的样例超时均保留，不计PASS；按Sol收敛采用原生产R1失败和独立精确事件诊断作为RED依据。完整证据与精确diff见 `terra/production-qa-r3/HANDOFF.md`，manifest SHA-256为 `f91d6d69355676f8b5f0a6064c20fd648548242edfdaff3b783e905fd6d3fba8`。
 - 应用078字节未变、未重部署或重复全应用verify/CI，未发生产请求、SSH或CMS/DB操作。生产字体366616B仍未达150000B目标；原R1 FAIL与诊断保持，工具候选等待Luna独立复验/Nova批准及Sol后续只读验收派发。
+
+### XYY-20261106-01 — 首页合作案例响应式修复（Terra）
+
+- 仅修改共享首页案例卡片的 `HomeCases.astro`、案例详情层样式与响应式样式。详情层新增真实品牌名；桌面摘要最多四行、769–900px 最多三行。≤768px 只显示品牌名、类别和现有“查看案例”入口，隐藏指标、说明和标签，避免长说明占满整张移动卡片；hover/focus 不会恢复这些内容。
+- 详情层显式限制左右内边距和最大可用宽度，避免平板 38% 卡片的摘要或标签越界；901–1024px 收起态的长品牌名可在标签内换行。案例事实、CMS 读取/回退、链接、图片、横滑脚本、弹窗和键盘行为均未改。
+- 实施者定向 Prettier、ESLint、维护预算（1033文件）与 `git diff --check` 通过。通过 Sol 已启动的隔离 `127.0.0.1:4321` 无头浏览器目视截图：390px 首卡为“UR／头部快时尚女装／查看案例”，1440px 六张收起卡均显示品牌名；截图在 `output/playwright/xyy-20261106-01/terra/`。有界面浏览器因环境缺少 X Server 无法启动，已改用无头截图；未把它作为独立验收。
+- 冻结 SHA-256：`HomeCases.astro` `04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`；`gallery-detail.css` `64d4151fa28dab68ea3cbfff4d692458ea35efb56a25531dec4e17748b1319aa`；`responsive.css` `463d952dddd9bc15117e04eb44826936198dafc7f348af8bafd5d66dfa7ea5c9`。未运行完整 `verify`/`verify:release`、未提交/推送/部署，等待 Luna 做多视口、长中英文内容、无障碍与既有交互独立验证，Nova Review 后由 Sol 验收。
+
+- R1：Luna 在 1025px 悬停第一卡时发现 ROMI STUDIO 收起名称右溢 11.53px；此前仅 901–1024px 解除 `nowrap`，1025px 重新落到默认规则。按原 Scope 最小修复为将名称标签的右边界与可换行规则提升到默认样式，删除只覆盖该局部断点的重复规则；不省略、不隐藏真实名称，不改卡片 flex、交互或数据。受影响文件 Prettier、ESLint、维护预算（1033文件）与 `git diff --check` 均通过。R1 SHA-256：`HomeCases.astro` `04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`；`gallery-detail.css` `64d4151fa28dab68ea3cbfff4d692458ea35efb56a25531dec4e17748b1319aa`；`gallery-panel.css` `de26e0b7c03d37212085cff729c800f0d4f4120343dbb6c766661c95fe88110f`；`responsive.css` `3be94b9534199aad6451a7b596ed176eecf3ef4ef163df4e46580ed8f716b1c2`。请 Luna 精确复测 1025px 悬停所有收起卡名称边界并保留原矩阵；未运行全量验证或外部动作。
+
+### XYY-20261106-02 — 首页案例修复发布材料（Terra）
+
+- 只在 `output/release/xyy-20261106-02/{release-tools,terra}` 创建本地发布材料；复用上一轮已验收的原生 `/data/xyy`、systemd `xyy-web` full-release 工具，重绑定为本 Task 的 namespace、stage、临时目录、上传目标与网络 guard 证据根。仓库 PM2/deploy 模板未读取为执行入口，未修改四份应用源码、依赖或 Sol/Luna/Nova 文件。
+- 10 份工具由 `tool-freeze.json` 冻结：package/immutable inventory、生成 upload/stage/check/apply/rollback caller、host-local installer、stage、upload template、只读 preflight 与 loopback-only build guard。无旧 Task namespace 残留；caller 对 package SHA、精确应用 SHA/tree、manifest、inventory、fresh preflight/current、canary、runtime、环境文件元数据及任务私有 wrapper SHA/mode 做绑定与拒绝。工具不读取或输出环境文件内容、凭据、CMS/DB 数据；不含 PM2/Nginx/DNS/TLS/其他服务写入路径。
+- 两套离线 self-test 实际 PASS：`rebound/self-test.py` 与 `self-test-release02.py`（18 checks、`remoteActions: 0`）；后者仅消费 Sol 已保存的只读 preflight contract 形状，使用 fixture archive/wrapper，未执行真实 wrapper。10份 Python、shell、Node 静态语法和 freeze hash 复算通过，`git diff --check` 通过。证据、冻结与可执行的精确 package/caller/preflight 命令在 `output/release/xyy-20261106-02/release-tools/`；未运行应用 build/verify、未打包真实候选、未访问生产、提交、推送或部署。
+- 交接：Sol 使用本任务 `sol/private-remote.py` 作为唯一 private credential reference；它的 SHA/mode 必须在 caller 生成时动态计算，不打印/传递 Secret。Sol 在准确应用提交、clean source build、manifest/包及 Luna/Nova 闸门后，才按 `release-tools/USAGE.md` 生成 material、执行 `stream-upload.py --dry-run` 并决定后续远端动作。

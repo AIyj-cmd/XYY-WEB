@@ -8891,3 +8891,17 @@ WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路
 - 1613固定同源请求（1605GET+8HEAD、1607×200+6video206），24本地统计/录制stub；12录制均load后且complete。deny/upstream/browser requestfailure/pageerror全0，无取消豁免。独立只读账本复核所有URL/peer/4000预算/最多6并发通过，不额外联网。
 - 中文桌面首页字体再次18片366616B，150000B目标明确未达；英文首页140380/中文about116720/英文about75532，手机0请求仍系统字体口径，不称缓存。功能QA通过不等于全部性能目标达成，bridge耗时不作公网测速。原run01 FAIL、diagnosis及本地fixture失败保持，不覆盖。
 - run-02/{REPORT.md,summary.json,result.json,parent-process.json,parent.log,ledger-recheck.json}齐备，原result SHAbbafebfb8989219c022fadba4e4c8b4d6e472ebe10383e5bce85d18c84f98e34；本次7关键截图准确路径已交Sol。当前自动通过，仍待Sol目视/Nova最终生产验收，不提前宣称其批准。
+### XYY-20261106-01 — 首页合作案例响应式修复 R2 独立复测
+
+- R1 真实失败已保留：1025×844 中文首页 hover 首卡后，ROMI STUDIO 收起标签右边界超出卡片 11.53125px，证据 `output/playwright/xyy-20261106-01/luna/1025-overflow-fail.txt`。Terra 随后补充共享标签的左右边界和可换行规则，未改案例事实或交互脚本。
+- R2 真实浏览器矩阵命令 `node output/playwright/xyy-20261106-01/luna/r2/responsive-r2.mjs` exit 0：中英文首页 × 320/360/390/582/768/769/800/900/901/1024/1025/1440 共24场景 PASS；每场景真实断言六卡、文档无横溢、所有卡可横向到达、长中文/英文说明的3/4行 clamp、卡片/名称几何边界、≤768名称/类别/查看入口且 hover/focus 不恢复正文/指标/标签、桌面展开。截图在 `output/playwright/xyy-20261106-01/luna/r2/{zh,en}-{390,800,1024,1440}-long.png`，R2机器结果 `r2/result.json`。
+- 补充关键边界命令 `node output/playwright/xyy-20261106-01/luna/r2/hover-1025-supplement.mjs` exit 0：中英文 1025px 对六个 hover 状态逐一检查其余五张卡的真实 DOM Range 是否在卡片内，共12状态；实际 Tab 后 `:focus-visible`、详情 opacity 和品牌名可见均 PASS。详细逐卡几何 `r2/hover-1025-supplement.json`。
+- 既有回归命令 `PLAYWRIGHT_PORT=4321 npx playwright test tests/e2e/home-cases-pointer-scroll.spec.ts tests/e2e/home-product.spec.ts --project=chromium --workers=1 --reporter=line` exit 0，8/8 PASS。并发4 workers首跑为7/8，唯一超时为既有鼠标横滑等待；同一用例随后单独workers=1通过，最终串行8/8通过，未放宽断言。无 JS 390px 案例链接、点击弹窗/Escape、页面错误和外域请求均在R2脚本中分别阻断/检查通过。
+- 最终源码SHA：`HomeCases.astro` `04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`；`gallery-detail.css` `64d4151fa28dab68ea3cbfff4d692458ea35efb56a25531dec4e17748b1319aa`；`gallery-panel.css` `de26e0b7c03d37212085cff729c800f0d4f4120343dbb6c766661c95fe88110f`；`responsive.css` `3be94b9534199aad6451a7b596ed176eecf3ef4ef163df4e46580ed8f716b1c2`。仅 loopback 4321、未写CMS/数据库、未提交/推送/部署、未运行完整verify/verify:release。
+
+### XYY-20261106-02 — 发布前独立完整 verify
+
+- 按合同仅执行本地发布前门禁，准确环境为 loopback Directus `127.0.0.1:1`、dummy tokens、CI origin `http://127.0.0.1:4399`；未读取真实 env、未访问远端/CMS/数据库、未提交/推送/部署。命令及原始证据：`output/release/xyy-20261106-02/luna/verify.stdout.log`、`verify.stderr.log`、`verify-summary.json`。
+- `npm run verify` 父进程 exit 0，耗时 135025ms：`npm audit` 0 vulnerabilities；Astro check 866 files、0 errors、0 warnings、6 hints；ESLint 通过；maintainability 通过；73 referenced + 103 deployment assets across 584 source files；cache patch `status=ok`；Vitest 187 files / 1385 tests passed；Astro server build完整到 `Complete!`。stderr 保留真实一行 `Terminated`，但父进程仍 exit 0、build日志完整，未将该行隐藏或改写为失败。
+- 额外 `npm run format:check` exit 0、耗时 18067ms，Prettier 输出 `All matched files use Prettier code style!`；证据 `format-check.stdout.log`、`format-check.stderr.log`、`format-check-summary.json`。
+- 验证前后四份 Task01 展示源码 SHA 一致：`source-hashes-before.txt` 与 `source-hashes-after.txt` 均为 `HomeCases.astro 04d5cf630976b48ff00914c58cc70ae6721e2386d6ed7635a91e24cf11039c34`、`gallery-detail.css 64d4151fa28dab68ea3cbfff4d692458ea35efb56a25531dec4e17748b1319aa`、`gallery-panel.css de26e0b7c03d37212085cff729c800f0d4f4120343dbb6c766661c95fe88110f`、`responsive.css 3be94b9534199aad6451a7b596ed176eecf3ef4ef163df4e46580ed8f716b1c2`。

@@ -23,12 +23,16 @@
   }
 
   .cg-label {
-    opacity: 0;
+    display: none;
   }
 
   .cg-detail {
     opacity: 1;
     transform: none;
+  }
+
+  .cg-detail > p {
+    -webkit-line-clamp: 3;
   }
 }
 
@@ -58,9 +62,25 @@
     max-width: none;
   }
 
-  .cg-detail > p {
-    font-size: 0.8rem;
-    line-height: 1.6;
+  .cg-detail-name {
+    max-width: min(18rem, 100%);
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .cg-detail > span {
+    margin-top: 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .cg-detail > strong,
+  .cg-detail > small,
+  .cg-detail > p,
+  .cg-tags {
+    display: none;
+  }
+
+  .cg-detail > i {
+    margin-top: 1rem;
   }
 }
 

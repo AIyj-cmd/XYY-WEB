@@ -3724,3 +3724,17 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Nova准确R3工具APPROVED_FOR_READ_ONLY_PRODUCTION_RETEST后，Luna执行原run-02，父exit0/102.274秒，14/14自动通过。1613只读请求全目标peer，24统计stub，所有网络/页面错误0；版本/健康、6HIT+2BYPASS/br、6图库0→157/键盘焦点、2无JS均通过，10工具hash保持。原R1FAIL及两fixture超时保留；生产字体366616仍未达150KB目标，不以通过功能测试掩盖。
 - Sol实际目视run-02七幅关键截图，visual-review-r2.json PASS；再取protected-final，12个非volatile字段与首次post逐项一致（含Web PID），current078保持。Nova最终APPROVED_PRODUCTION_ACCEPTANCE，仅发布/功能范围，明确字体差距、两LHCI小退、首次无改善和美国未复测；Sol验收DEPLOYED_ACCEPTED，性能目标未全达。
 - 收尾只更新本任务状态/合同/结果和角色记录，历史日志前缀逐字节保持，46已验应用/测试文件与078一致。文档审本任务diff及Markdown格式、git diff --check；复用本轮完整verify和准确CI，不为普通文档新增测试或重跑无关应用检查。最终普通文档提交/push/fresh同步身份见sol/final-git-sync.json，生产应用与文档提交明确区分。
+
+### XYY-20261106-01 — 首页合作案例响应式本地修复
+
+- 用户指出平板/手机合作案例文字过多，最窄尺寸应突出名称。MEDIUM 最小合同见 `docs/plans/xyy-20261106-01-home-cases-responsive.md`；基线 HEAD `590a7266f4a65e1151b69839fd65960545bdb961`，初始工作树 clean。Sol 使用 graphify 定位后以当前源码确认 ≤900px 隐藏名称、强制完整介绍且无行数限制的原因；调度 Terra 实施、Luna 独验、Nova Review。
+- 四份展示文件新增详情态真实品牌名，≤768px 只显示名称/类别/入口，平板/桌面摘要限三/四行，并限制内容宽度。Luna 首轮指出 1025px hover 后 ROMI STUDIO 名称越界 11.53125px；同 ID 返工将名称约束/换行应用于全部桌面宽度，原 FAIL 保留，未改正文、CMS、claims、链接或交互脚本。
+- 最终 Luna 中英文 × 12 视口的长文与布局24场景 PASS，1025px 中英文12个hover状态的真实Range边界与实际Tab聚焦补测 PASS，既有案例/首页串行8/8 PASS。并发首轮横滑等待超时保留，未放宽断言；不宣称解决该并发波动。Terra 定向格式、ESLint、1033文件维护预算通过，Sol 最终格式/diff检查通过。
+- Nova `APPROVED_LOCAL_CANDIDATE`，无阻断项。Sol 核对最终四源码SHA与交接一致，并目视 R2 中文390/800/1440和英文1024长文本截图，验收 `LOCAL_ACCEPTED`。完整报告和原失败证据在 `output/playwright/xyy-20261106-01/`，最终源码哈希见 Terra/Luna 任务日志。
+- 本地 `npm run dev:local -- --port 4321` 返回 identityVerified 的 LOCAL_DEV_READY，PID518729；隔离预览保持运行。仅 headless Chromium 模拟视口，长文为DOM注入，未测试真机或写真实CMS。未运行完整verify/verify:release，未提交/推送/部署。更新DEV_STATE/合同/角色记录后仅审增量和Markdown结构/空白，不为文档重复应用测试。
+
+### XYY-20261106-02 — 首页案例修复 Git 同步与正式发布（进行中）
+
+- 用户明确要求推送GitHub、同步本地Git、部署服务器。HIGH合同 `docs/plans/xyy-20261106-02-home-cases-release.md`；准确目标 `AIyj-cmd/XYY-WEB/main`、`8.138.148.179` / `/data/xyy` 原生systemd Web release；CMS/DB/配置/权限/其他服务变更排除。初始10条脏路径均来自Task01，四份业务源保持已验收SHA。
+- 本次普通fetch（仅该命令使用既有本机10809代理）成功，HEAD/origin590a726、ahead/behind0/0。Sol复用原字节只读wrapper/preflight/protected工具，父exit分别0/1.094秒和0/6.15秒，目标l4/current07853b5、四服务active、canary50034可用；只保存环境哈希、CMS静态文件清单和服务身份，不输出凭据或查询数据库。
+- Luna完整verify父exit0/135.025秒：187文件1385单测、866类型文件0错误/0警告/6提示、审计0、Lint/维护预算/资产/cache/构建通过；formatcheck父exit0/18.067秒。stderr单行Terminated原样保留，后续阶段正常完成，未断言未证实来源。准备最小提交与原生发布材料，尚未执行提交/推送/部署。
