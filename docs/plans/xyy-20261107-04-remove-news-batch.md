@@ -21,3 +21,5 @@
 - `npm run verify` exit 0，183文件1318单测及构建通过，类型无错误/警告但保留6既有提示。业务差异绑定见 Nova review；证据在 `output/qa/xyy-20261107-04/`。
 - 权威接口证据为 Luna `route-probe.mjs` / `route-probe.raw.json`，显式无认证/伪Bearer均404；首次curl转录header不完整不再作为权威证据。完整verify raw未落盘，仅有当次捕获摘要。Sol隔离CMS fixture补测请求计数0仅覆盖这两次POST。
 - 未提交/推送/部署或操作真实CMS/数据库/Secret/权限/远端配置；本地删除不代表线上已移除。
+
+上述为Task04本地实施阶段的完成状态。用户后续授权Git同步与正式发布，接口移除已随应用 `9701ffa`、release `20261107T074126Z-9701ffa` 部署到 `8.138.148.179` 并验收；线上旧路径无认证/伪Bearer POST均404。后续准确门禁、限制和Git状态见 [Task05发布记录](xyy-20261107-05-news-batch-release.md)。

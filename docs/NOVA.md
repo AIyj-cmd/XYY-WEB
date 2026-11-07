@@ -5480,3 +5480,36 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - `APPROVED_GIT_ONLY`，P0/P1/P2=0。Task04业务/测试/当前说明diff仍为已批准 `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`；当前23路径只含Task04已验收删除、Task04/05合同与状态/角色记录，`output/`工具和证据被Git忽略。无新增业务、Secret、真实env或越权路径。
 - Luna本次完整verify原始输出落盘，父0：audit0、868类型文件0错0警告6hint、183文件1318单测、build完成；format-check父0，diff-check通过。stderr的`Terminated`与loopback `site_settings` network fallback原样保留，同次父命令和后续摘要完整，不擅自归因或隐藏。
 - 仅批准Sol形成当前精确Git提交、普通推送`AIyj-cmd/XYY-WEB/main`并fresh同步本地；不批准生产执行。准确提交CI/verify:release、干净制品、调用者/current/wrapper绑定、Luna独验与Nova材料Review仍是后续闸门。完整报告 `output/release/xyy-20261107-05/nova/precommit-review.md`；本段写后冻结，等待Sol下一阶段派发。
+
+### XYY-20261107-05 — 精确发布材料 Review
+
+- `APPROVED_EXACT_MATERIALS`，P0/P1/P2=0；只批准精确本地冻结材料继续等待CI，不批准生产执行。app `9701ffa36ab40d1ce801f3511fe07f3da3da813e`、tree `cdea9f1ac4fb32dc17035a0513d87983be50d631`、release `20261107T074126Z-9701ffa`；归档390337199B/SHA `562219137b18151c3b59eff349d03ce4f89e26f8b80ee6ead907cdc0fe9561dc`，33项freeze SHA `9189d210a3174f8c712723079fe3421dc85f730aea8665ca1eed3d0d9d6586fb`。
+- Luna精确材料独验PASS：clean source绑定正确，1152清单/1154归档普通文件项0 mismatch/0 unexpected，删除路由/专用模块成员为空；8 caller独立再生成仅临时输出路径归一化后逐字节匹配。Nova重算全部非私有freeze文件匹配；私有wrapper仅stat，未读未执行。
+- build runner、stage、installer、保护比较器及post-inventory保持fail-closed：切换前完成依赖/runtime/canary，CAS只切Web current并只重启`xyy-web`；rollback receipt/current精确绑定并保留旧release。无CMS/数据库/env/权限/Nginx/PM2/其他服务写入或release删除入口；upload dry-run未执行、remote writes 0。
+- 构建期loopback PUBLIC_DIRECTUS_URL与Task03已发布归档一致，不是本次新增差异，但不据此声称公网CMS富文本全面实测。CI `42352305448`仍运行中；须待准确CI success独验和fresh生产保护快照后另做执行批准。完整报告 `output/release/xyy-20261107-05/nova/exact-materials-review.md`。
+
+### XYY-20261107-05 — 生产 QA 工具初审
+
+- `REJECTED_PRODUCTION_QA_TOOL`，P0=0/P1=1/P2=1；只拒绝QA工具初版，不代表应用制品、callers、CI或生产失败，也不撤销精确材料批准。五文件初版排序清单SHA `6ce18a49594608a1d0aa8580ead32bbf54e8f18f7d7a5d91e1f75eae55101cdb`。
+- P1：`binding.example.json`自身为`state=deployed`且满足脚本全部binding字段，工具无法区分它与Sol部署后签发证据，误传示例会在生产开关开启后直接进入请求；不符合“示例不可作生产证据/部署后签发”门槛。P2：脚本把完整静态`Bearer fake-removal-probe`写入输出，与PREPARED“不记录authorization values”不符，虽非Secret仍须改为类别标记。
+- 其余固定Host/SNI/IP、Node24 lookup数组/scalar、response入口IP、redirect/IP reject、六页面GET、version/health前后及删除路径两POST严格404未见问题。Nova离线selftest父0/network0、无开关guard父1；未运行生产或读取Secret。待同Task最小返工、Luna离线复测及Nova复审。完整报告 `output/release/xyy-20261107-05/nova/production-qa-tool-review.md`。
+
+### XYY-20261107-05 — 生产 QA 工具 R1 复审
+
+- `APPROVED_PRODUCTION_QA_TOOL`，P0/P1/P2=0；初版REJECT记录保留。R1五文件排序清单SHA `9dc305bad8f232db531605ebf03512df77b8cfd374f96748a59bbae0affab083`；release-tools freeze SHA `1335dbeb8e438e90a12e9bd6516c0bbaff4d884df93655777d89fa2a44609e8c`不含QA五文件，故以前者绑定本次工具准确身份。应用制品/callers/freeze未改。
+- 初审P1关闭：示例state为`prepared-example`，Nova在production switch开启下独立验证精确`binding_not_deployed`/父1/stdout空；守卫在首个request前，Luna strace网络syscall记录0。P2关闭：实际假Bearer POST header仍传入，但证据只输出`authorizationScenario=absent|fake-bearer`，不输出header value。
+- 固定Host/SNI/IP、Node24 lookup数组/scalar、redirect/IP reject、六页面GET、version/health前后及删除路径两POST严格404保持；Luna离线R1复测PASS，syntax/prettier/transport均父0。仅批准准确生产只读QA工具候选，不等于部署/生产执行/QA通过；仍待CI成功独验、fresh state和最终执行批准。完整报告 `output/release/xyy-20261107-05/nova/production-qa-tool-r1-review.md`。
+
+### XYY-20261107-05 — 最终生产执行批准
+
+- `APPROVED_FOR_EXECUTION`，P0/P1/P2=0；限Sol在唯一正式`8.138.148.179`/`/data/xyy`按冻结upload→stage→check→apply执行Web release。准确app `9701ffa36ab40d1ce801f3511fe07f3da3da813e`、tree `cdea9f1ac4fb32dc17035a0513d87983be50d631`、release `20261107T074126Z-9701ffa`、归档390337199B/SHA `562219137b18151c3b59eff349d03ce4f89e26f8b80ee6ead907cdc0fe9561dc`、33项freeze SHA `9189d210a3174f8c712723079fe3421dc85f730aea8665ca1eed3d0d9d6586fb`。
+- 准确CI run `42352305448` attempt1/job `128342852190`/head准确SHA整体success；183文件1318unit、642E2E+22skip、formal6、build/容量通过。两设备48 JSON+48 HTML、16 median组独验0错；19条非阻断warning和既有限制保留。原始log SHA `4fc97ee6438ddb8e11779ec188f137060c7b426d56da167902299d862bc8d75b`。
+- CI后fresh proof `88ffb8a14eb499e300acaeccd5553bcd1e2f713ccfc52d02fbbbf0764c303ed4`：相对基线仅磁盘余量变化；旧current/PID/env/runtime/615 CMS静态/四服务身份保持，candidate/stage/upload均不存在，空间与canary通过。Nova本轮重算33/33 freeze匹配；HEAD=origin且0/0。
+- 执行前须再核freeze/archive/wrapper/Git/target；任一失败停止，禁止改绑或绕过。只允许Web current与`xyy-web`重启，旧release保留；不得写CMS/数据库/env/权限/其他服务。部署后才签发QA binding并由Luna执行，当前批准不是已部署/QA通过/最终验收。完整报告及机器绑定 `output/release/xyy-20261107-05/nova/execution-approval.md/.json`。
+
+### XYY-20261107-05 — 最终生产验收
+
+- `APPROVED_PRODUCTION_ACCEPTANCE`，本次应用/发布范围新增P0/P1/P2=0。准确app `9701ffa36ab40d1ce801f3511fe07f3da3da813e` / release `20261107T074126Z-9701ffa` 已成为`8.138.148.179`的Web current；旧`20261107T043839Z-7d9dffb`保留。
+- upload/stage/check/apply四个实际命令分别exit0，apply 89.44s并输出`APPLIED`。root inline controller随后误读receipt不存在的顶层`releaseId`而KeyError/controller exit1；未冒称0、未重跑部署。post-inventory 1152项、manifest、APPLIED/RUNTIME_VERIFIED receipt PASS；21项保护比较全PASS，CMS615/env/runtime/非Web服务保持。
+- 最终稳定性仅diskFree变化，Web PID269019、四服务active、canary free。Luna固定IP HTTPS QA父0/stderr0：version/health前后准确且依赖ok，六代表页200并有title/H1/core，无认证/假Bearer两个删除路径POST均404。实际12请求但只序列化前10条；无CMS写计数器，不宣称计数0。
+- 19条LHCI warning、22个E2E skip、6条既有hint及浏览器/多点性能限制保留，不称全站全部指标全绿。不授权再次部署、旧release清理或CMS/数据库/env/权限/其他服务变更。完整报告及机器绑定 `output/release/xyy-20261107-05/nova/production-acceptance.md/.json`。

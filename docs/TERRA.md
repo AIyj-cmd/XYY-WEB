@@ -3389,3 +3389,10 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 全部任务标识改为 `XYY-20261107-05`，caller、stage、upload、runtime temporary/npm-cache 命名各自使用Task05 namespace；唯一固定 current 为 Sol 已只读核实的 `/data/xyy/releases/20261107T043839Z-7d9dffb`。原生 systemd pipeline、20 GiB容量门槛、wrapper 0600/hash binding、环境身份/保护检查、回滚规则和 smoke 路由保持。候选SHA刻意保持 `null`，等待 Sol 从精确应用提交提供，未从工作树推断。
 - 本地 `rebound/self-test.py` PASS、`self-test-release05.py` 20项 caller binding PASS、remoteActions 0；Python 8文件 `py_compile`、production preflight `bash -n`、network guard `node --check` 通过。冻结11个源文件 SHA 已由 `tool-freeze.json` 与 `terra/tool-freeze-check.json` 复核 PASS；解释器产生的 ignored `__pycache__` 不在clone/freeze内。
 - USAGE 精确限定 Sol 在独立Luna/Nova门禁后使用私有wrapper完成生产序列，并明确 fixture绝不可部署。Terra未读取私有wrapper、访问远端、运行生产预检、构建/打包或执行上传/stage/check/apply/rollback；离线材料不能替代Luna/Nova独验或Sol最终目标复核。
+
+### XYY-20261107-05 / production-QA R1 — 工具最小返工（Terra）
+
+- 按 Nova `REJECTED_PRODUCTION_QA_TOOL` 和 Sol 的精确HIGH返工，只改 `luna/production-qa/binding.example.json` 与 `production-qa.mjs`。示例 state 改为 `prepared-example`，不再能满足 production driver 的 `deployed` gate。
+- 删除报告记录中的 `authorization` 值，两个删除路由 probe 只输出 `authorizationScenario: absent|fake-bearer`；HTTP请求仍保留实际 absent/fake Bearer 覆盖，输出不含认证值。应用归档、caller、传输、生产配置和其余Luna文件均未修改。
+- 本地 `node --check` 通过；`QA_RUN_PRODUCTION=1` 加载示例精确以 `production_qa:binding_not_deployed`、exit 1 拒绝。静态顺序断言确认该guard位于首个 `await request` 前；场景输出和 whitespace check 通过。没有连接网络、读取真实env或执行生产QA，证据 `output/release/xyy-20261107-05/terra/production-qa-r1/terra-selftest.json`。
+- 交 Luna 进行独立离线复测，再由 Nova复审；真正Sol提供的 `state=deployed` post-deploy binding 流程未在本轮执行或改写。

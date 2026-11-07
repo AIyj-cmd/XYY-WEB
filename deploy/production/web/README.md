@@ -2,7 +2,7 @@
 
 > 本文记录旧 `/var/www`、50031、Xray 与 Nginx 拓扑，不适用于已验收的 `/data/xyy` 原生 release 流程。不得替换 IP、域名或环境变量后执行；它不构成活动远程环境的部署、回退、Nginx、证书或 CMS 操作授权。当前环境边界见 [README](../../../README.md)。
 
-2026-11-07应用 `7d9dffb` 的实际发布与验收见 [Task03记录](../../../docs/plans/xyy-20261107-03-motion-release.md)；[父目录索引](../README.md) 已同步原生systemd服务身份。以下正文和命令均属于历史模板。
+2026-11-07应用 `9701ffa` 的实际发布与验收见 [Task05记录](../../../docs/plans/xyy-20261107-05-news-batch-release.md)；[父目录索引](../README.md) 已同步原生systemd服务身份。以下正文和命令均属于历史模板。
 
 Web前端为 Astro SSR 应用，运行在应用服务器 `0.0.0.0:50031`，由 Nginx 提供静态资源并反向代理动态请求。
 

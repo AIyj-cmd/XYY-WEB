@@ -2,17 +2,21 @@
 
 更新时间：2026-11-07
 
-## 批量发布接口移除正式发布（2026-11-07，进行中）
+## 批量发布接口移除正式发布（2026-11-07，已部署并验收）
 
-- `XYY-20261107-05`：用户已授权将 Task04 删除接口提交并推送 `AIyj-cmd/XYY-WEB/main`，同步本地 Git，随后部署唯一活动服务器 `8.138.148.179` 的既有 Web release。合同 `docs/plans/xyy-20261107-05-news-batch-release.md`。本轮尚未提交/推送/部署。
-- fresh fetch 确认初始 HEAD/origin main 为 `653af2454314ccc5c3be616993dcf10f755b7d94`、ahead/behind 0/0。只读生产预检确认 l4/current 为 `20261107T043839Z-7d9dffb`，四服务 active，保护快照已保存。本地门禁与离线发布工具准备中；不涉及真实 CMS/数据库、权限、生产配置或 Secret 清理。
+- `XYY-20261107-05`：`DEPLOYED_ACCEPTED_WITH_RECORDED_WARNINGS`。应用 `9701ffa36ab40d1ce801f3511fe07f3da3da813e` 已按用户授权普通推送并 fresh fetch 同步0/0；准确 [CI42352305448](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42352305448) 整体 success。正式 `8.138.148.179` 已于08:35:26Z完成切换到 `20261107T074126Z-9701ffa`；Luna生产独验PASS、Nova `APPROVED_PRODUCTION_ACCEPTANCE` 后，Sol验收本次接口移除与发布范围。合同 `docs/plans/xyy-20261107-05-news-batch-release.md`。
+- fresh fetch 确认初始 HEAD/origin main 为 `653af2454314ccc5c3be616993dcf10f755b7d94`、ahead/behind 0/0。发布前只读预检确认 l4/current 为 `20261107T043839Z-7d9dffb`，四服务 active，保护快照已保存；该版本现为保留的上一版本。本轮不涉及真实 CMS/数据库、权限、生产配置或 Secret 清理。
+- 本次完整verify/format父0，1318单测/构建通过；准确干净源码生产构建网络尝试0，390337199B制品与33份材料经Luna独验及Nova准确执行批准。CI 642 E2E/22原有skip、formal6、容量和48份Lighthouse报告通过，19项非阻断LHCI警告保留。应用提交与后续进度/收尾文档提交区分。
+- upload/stage/check/apply四命令均exit0，新版本APPLIED，旧7d9dffb保留。Sol本地controller最后误取receipt顶层releaseId导致KeyError/父1，原错误已记录，未重跑部署；按receipt的current/gitSha和后验manifest核对完成。1152清单/runtime后验及21保护检查通过，615 CMS静态文件、web.env与非Web服务保持。
+- Luna固定源站HTTPS独验父0：中英文首页/新闻/联系六页全部200且标题/H1/核心内容正常，版本/健康前后准确、依赖ok；旧接口无认证/伪Bearer两POST均404。真实12请求，输出10条记录，末两次版本/健康已执行校验但未序列化，限制如实保留；没有CMS写入计数器，不冒称计数0。QA工具初版REJECT/R1最小修正、独测和复审记录保留。
+- 最终稳定性仅磁盘余量变化，Web PID269019与准确版本保持。证据 `output/release/xyy-20261107-05/`。收尾完整verify父0/131.77秒、1318单测与构建通过；10文档diff/格式及9新增相对链接检查通过。收尾仅同步文档，不重部署；最终Git同步见 `sol/final-git-sync.json`，生产应用SHA与后续文档提交区分。原性能/视觉限制、22条件skip及本次19项LHCI非阻断警告保留，不宣称全站全指标全绿。
 
 ## 删除新闻批量发布接口（2026-11-07，本地验收）
 
 - `XYY-20261107-04`：`LOCAL_ACCEPTED`。删除 `POST /api/integrations/news/batch`、四份专用发布模块和 writer getter/导出，清理两份环境模板与当前说明、对应过时路由单测；中英文新闻读取、发布时间规则、Directus 后台编辑及联系表单令牌隔离保持。历史权限诊断脚本和旧任务记录保留，不属于当前运行入口。
 - Terra 定向 lint/格式通过；Luna 完整 `npm run verify` exit 0：audit 0、868 类型文件无错误/警告、6 既有 hints、183 文件 1318 单测及构建通过。独立动态 loopback 两次 POST（无认证/伪 Bearer）均 404，服务已关闭；初次 curl 请求头转录缺口保留，后续 Node headers 对象探测为权威证据。完整 verify 原始输出未落盘，仅有本次捕获摘要，此限制已披露。
 - Nova `APPROVED_LOCAL_CANDIDATE`，Sol 已核对 diff、实现 hash、构建路由与独立探测。Sol 另用自有 loopback CMS fixture 补测两个 POST 均 404、收到 CMS 请求 0（仅该补测范围）。合同 `docs/plans/xyy-20261107-04-remove-news-batch.md`；证据 `output/qa/xyy-20261107-04/`。
-- 仅本地修改；未提交、推送、部署，未读取或修改真实 Secret、CMS/数据库、权限或远端配置。线上运行版本仍见下方发布记录，接口移除尚未上线。
+- 以上为Task04本地实施验收阶段：当时未提交、推送、部署或修改真实 Secret、CMS/数据库、权限及远端配置。后续接口移除已随上方Task05正式发布，原本地证据与限制保留。
 
 ## 动画补齐发布（2026-11-07，已部署并完成范围验收）
 

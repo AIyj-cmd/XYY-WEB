@@ -1,11 +1,16 @@
 # Sol
 
-### XYY-20261107-05 — 批量发布接口移除 Git 同步与正式发布（进行中）
+### XYY-20261107-05 — 批量发布接口移除 Git 同步与正式发布
 
-- 用户本轮授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，随后部署 `8.138.148.179` 现有 Web。HIGH 合同见 `docs/plans/xyy-20261107-05-news-batch-release.md`；本阶段尚未提交/推送/部署，不包含 CMS/数据库/权限/生产环境文件或其他服务修改。
+- Sol验收 `DEPLOYED_ACCEPTED_WITH_RECORDED_WARNINGS`。用户本轮授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，随后部署 `8.138.148.179` 现有 Web。HIGH 合同见 `docs/plans/xyy-20261107-05-news-batch-release.md`；不包含 CMS/数据库/权限/生产环境文件或其他服务修改。
 - fresh fetch 初始 HEAD/origin 为653af245、0/0；直连无响应的自有 fetch 已停止，后用单命令既有 loopback 代理完成，不改持久配置。只读生产预检确认 l4、current20261107T043839Z-7d9dffb、四服务active，保护快照已保存。
 - Luna 当前完整 verify/format 父0，183文件1318单测/build通过；868类型文件0错误/0警告/6既有提示。stderr 的 Terminated/loopback fallback 原样保留，后续构建完整完成与父0已核实，原始日志本次已落盘。Task04业务diff8941a91c…45b保持已批准版本。
-- Terra工具准备及Luna独立工具复核通过：11文件仅Task03→05命名/current替换，20GiB及runtime/wrapper保护保持，offline fixture与20项绑定检查通过、远程动作0。证据 `output/release/xyy-20261107-05/`；精确Git提交、CI、候选和生产执行仍待后续门禁。
+- Terra工具准备及Luna独立工具复核通过：11文件仅Task03→05命名/current替换，20GiB及runtime/wrapper保护保持，offline fixture与20项绑定检查通过、准备阶段远程动作0。精确候选和后续执行证据在 `output/release/xyy-20261107-05/`。
+- 23路径应用9701ffa/treecdea9f1经Nova Git-only批准后普通推送，fresh同步0/0。准确CI42352305448/attempt1整体success：1318单测、642 E2E/22原skip、formal6、容量与48份LHCI报告独审通过；16中位数组无偏差。本次19项非阻断LHCI警告（含移动产品LCP）和action/runner提示保留，不扩修旧问题。
+- 干净精确源码生产构建网络尝试0，390337199B制品/33材料冻结9189d210…86fb，Luna独验1152清单/1154归档项并经Nova准确执行批准。CI后fresh状态仅磁盘余量变化，target/candidate/stage/upload身份与空闲状态保持；Sol唯一执行upload54.94s/stage4.83s/check1.22s/apply89.44s，四实际命令均exit0，08:35:26Z APPLIED。
+- Sol inline controller最后误读receipt顶层releaseId而KeyError/exit1，原错误保留，不能宣称controller父0；未重跑部署。后按receipt current/gitSha与冻结post-inventory准确manifest/runtime复核通过，1152清单及21保护检查通过，旧7d9dffb保留，CMS615静态、web.env和非Web服务保持。
+- 生产QA工具初版REJECT两项（示例binding可执行、伪token日志与说明不一致）经Terra最小修正→Luna独测→Nova复审批准；示例guard网络syscalls0，工具和原失败证据均保留。Sol仅在后验通过后签发真实deployed binding，Luna冻结R1工具父0/stderr0：固定IP HTTPS六代表页200，两个删除接口POST404，version/health前后准确、依赖ok。实际12请求但输出10条，末两身份校验未序列化的限制明确记录；无CMS写入计数0声明。
+- 最终稳定性Web PID269019及准确版本保持，after→final仅diskFree变化；Nova `APPROVED_PRODUCTION_ACCEPTANCE` 后Sol验收本次接口移除和发布范围。无UI/全站视觉/多点性能验收声明，旧性能/视觉限制继续OPEN。收尾完整verify父0/131.77秒、183文件1318单测和build通过，Terminated/loopback fallback原样保留；10文档diff/格式和9新增相对链接检查通过，应用/测试/配置diff为空。仅普通文档提交同步，不再部署，最终Git同步见sol/final-git-sync.json。
 
 ### XYY-20261107-04 — 删除新闻批量发布接口
 

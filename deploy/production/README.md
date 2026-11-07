@@ -1,6 +1,6 @@
 # 生产部署记录与历史模板索引
 
-最近已验收发布为2026-11-07的动画补齐：活动环境 `8.138.148.179`，应用 `7d9dffb`，release `20261107T043839Z-7d9dffb`，旧 `20261106T113428Z-cc4e730` 保留。详细验证、限定验收和遗留问题见 [发布记录](../../docs/plans/xyy-20261107-03-motion-release.md)，实时状态入口为 [DEV_STATE](../../DEV_STATE.md)。
+最近已验收发布为2026-11-07的新闻批量发布接口移除：活动环境 `8.138.148.179`，应用 `9701ffa`，release `20261107T074126Z-9701ffa`，上一版本 `20261107T043839Z-7d9dffb` 保留。详细验证、限定验收和遗留问题见 [发布记录](../../docs/plans/xyy-20261107-05-news-batch-release.md)，实时状态入口为 [DEV_STATE](../../DEV_STATE.md)。
 
 已验收的Web发布使用 `/data/xyy/releases`、`/data/xyy/current` 与systemd `xyy-web`，本次upload → stage → check → apply及发布后版本/健康/保护核对均有记录。check阶段核验文件与绑定；依赖、运行时和临时实例检查在apply内切换之前执行。准确任务材料不作为其他版本可直接复用的命令。
 

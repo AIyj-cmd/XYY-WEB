@@ -9309,3 +9309,27 @@ PASS_LOCAL_GATES_WITH_RECORDED_STDERR。按发布合同使用 `PUBLIC_SITE_URL=h
 本次将 stdout/stderr 原样落盘：`output/release/xyy-20261107-05/luna/verify.stdout`（6215 bytes）、`verify.stderr`（96 bytes）、`format-check.stdout`（483 bytes）和 `format-check.stderr`（0 bytes）。verify stderr 实际包含 `Terminated` 与 `[directus:fallback] collection=site_settings operation=read_singleton reason=network`；父 exit 0，且测试/构建摘要完整通过，未将该现象隐藏或改判为失败。证据汇总 `output/release/xyy-20261107-05/luna/local-gates-result.json`。
 
 Task04 业务 diff 精确 SHA256 为 `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`，与 Nova 已批准 SHA 一致；`git diff --check` exit 0，当前源码/说明/env 模板无已删除批量接口或专用令牌残留。Luna 未修改实现，无外部访问；本证据仅覆盖本地提交前门禁，后续精确提交 CI、制品和生产 QA 仍按合同顺序执行。
+
+## XYY-20261107-05 生产 QA R1 独立复测
+
+PASS_RETEST_PRODUCTION_QA_R1。Terra R1 修正后的示例绑定为 `prepared-example`；命令 `QA_RUN_PRODUCTION=1 node output/release/xyy-20261107-05/luna/production-qa/production-qa.mjs output/release/xyy-20261107-05/luna/production-qa/binding.example.json` 父 exit 1，stdout 为空，stderr 精确为 `production_qa:binding_not_deployed`。同命令经 `strace -f -e trace=network` 观察，仅有进程退出行、0 条网络系统调用记录，未访问生产。
+
+独立 `node --check`（production-qa 与 transport-self-test）均 exit 0；transport self-test exit 0，覆盖 `lookup({all:true})` 数组契约、单地址契约及错误主机拒绝；三文件 Prettier 检查 exit 0。源序检查确认 guard 在首个 request 调用前，原 absent/fake-bearer 两个 POST 探针仍保留；报告静态输出只保留 `authorizationScenario` 标记，不输出 Authorization 值。响应入口采集 remoteAddress 与固定 IP 校验仍在。冻结工具 SHA：`release-tools/tool-freeze.json` `1335dbeb8e438e90a12e9bd6516c0bbaff4d884df93655777d89fa2a44609e8c`；R1 证据 `output/release/xyy-20261107-05/luna/production-qa-r1-retest.json`。
+
+本次仅验证未部署示例的网络前置拒绝和离线工具契约；两条实际 POST 的 404 行为因 guard 正确阻断而未对生产执行，待 Sol 明确部署并经 Nova 复审后才可进行。未改 Terra 所有文件，未执行生产请求、CMS/数据库操作、部署或提交。
+
+## XYY-20261107-05 精确 CI 独立审计
+
+PASS_EXACT_CI_AUDIT。准确 run `42352305448`、attempt 1、job `128342852190`、head `9701ffa36ab40d1ce801f3511fe07f3da3da813e` 已 `completed/success`。原始完整日志已保存为 `output/release/xyy-20261107-05/luna/ci-42352305448.log`（779477 bytes，SHA `4fc97ee6438ddb8e11779ec188f137060c7b426d56da167902299d862bc8d75b`）。`verify:release` 命令链实际完成：183 个 Vitest 文件/1318 tests PASS，E2E 642 PASS、22 个既有 skip、0 fail，formal contract 6 PASS，build `Complete`；容量 `capacity_check_ok`，完整阶段峰值 1801703424 bytes / 17644 inodes。
+
+独立下载并核对双 Lighthouse 归档：desktop/mobile 各 24 个 JSON + 24 个 HTML + summary（各50文件），共48报告（8路由×3次×双设备）。从48个原始报告重算 LCP/TBT/CLS及四类分数中位数，与两份 summary 完全一致（16路由组、0 median mismatch、0非法指标、0非同源最终URL、报告内 warnings 0）。原始LHCI非阻断警告准确保留为19项：SEO minScore 16、首页 best-practices 2、移动 `/product` LCP 1。证据 `output/release/xyy-20261107-05/luna/ci-42352305448-audit.json`，归档目录同级保存。
+
+22 个 E2E skip 与19个LHCI warning均未转换为全绿声明；这是 CI loopback/模拟节流审计，不等价于生产性能或部署验收。Luna 未执行生产请求、部署、CMS/数据库操作或提交，交 Nova/Sol 后续批准。
+
+## XYY-20261107-05 生产只读 QA 独立验收
+
+PASS_PRODUCTION_READ_ONLY。仅使用 Sol 签发的 `state=deployed` binding（app `9701ffa36ab40d1ce801f3511fe07f3da3da813e`、release `20261107T074126Z-9701ffa`、SHA `7d1f866a733a6b8e28191da11b02ca62aab4323bef6d61374f021baa84599a42`）运行已批准工具；`production-qa.mjs` SHA `17e1074630fb1e5ae59621312376a050054b23d027e5260c8f4cd6a4b925b932` 保持不变。固定 HTTPS/SNI/Host `56xyy.com`，实际目标 IP 始终为 `8.138.148.179`，无重定向。
+
+父 exit 0，stderr 0 bytes。`/version` 与 `/healthz` 均 200，版本返回准确 app/release/production，健康依赖 `cmsContent=ok`、`contactStorage=ok`；中英首页、新闻列表、联系页六个代表 GET 均 200，标题/H1/核心内容断言通过。旧 `/api/integrations/news/batch` 两次 POST（`absent`、`fake-bearer`）均来自固定 IP 返回 404。未提交真实联系表单、未执行其他方法或 CMS/数据库操作。
+
+原始证据：`output/release/xyy-20261107-05/luna/production-qa-result.stdout`、`production-qa-result.stderr`、`production-qa-result.exit`；汇总 `production-qa-result.json`。工具没有 CMS 写入计数器或网络拦截，404 只能证明旧路由不存在，不能冒称 CMS 写入计数为零。工具实际执行前后 version/health 校验，但输出数组只序列化前两次与页面/POST记录（10条），两次 after identity 请求未写入输出记录，限制已保留，未为补记录增加生产请求。
