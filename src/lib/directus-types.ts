@@ -1,8 +1,9 @@
 import type { ContactLeadRecord } from './contact/record'
 export type { ContactLeadRecord } from './contact/record'
 import type { BrandClaimKey } from './claims'
-import type { CmsHomepageStatReference } from './claims/cms'
 import type { EnglishNewsRecord } from './news-english-types'
+import type { HomepageContentRecord } from './directus-homepage-copy-types'
+export type { HomepageContentRecord } from './directus-homepage-copy-types'
 
 export interface HomepageStat {
   id: number
@@ -13,13 +14,6 @@ export interface HomepageStat {
   label: string
   unit: string
   detail: string
-}
-
-export interface HomepageContentRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  key: string
-  stats: CmsHomepageStatReference[]
 }
 
 export interface Service {

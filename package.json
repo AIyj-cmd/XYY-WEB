@@ -61,7 +61,10 @@
     "predev:local": "npm run prepare:gallery-thumbnails",
     "dev:local": "node scripts/local-dev.mjs --mode development",
     "cms:migrate-contact-notifications": "node scripts/migrate-contact-notifications.mjs",
-    "contact:notifications": "bash scripts/run-contact-notifications.sh"
+    "contact:notifications": "bash scripts/run-contact-notifications.sh",
+    "cms:word-import:build": "npm --prefix cms/extensions/word-import run build",
+    "cms:word-import:verify": "npm --prefix cms/extensions/word-import run verify",
+    "cms:word-import:mock": "npm --prefix cms/extensions/word-import run mock"
   },
   "engines": {
     "node": ">=22.19.0",

@@ -3869,3 +3869,9 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Task03 R1文档返工：用户指出遗漏后，Sol按LOW普通文档范围补齐README的旧发布身份/运行方式/Node要求，本日五份动画方案与执行结果的发布链接和时态、维护性新增运行时边界/旧矩阵历史标识、准确CI性能记录与生产模板索引。纠正DEV_STATE预检旧release被写作“当前”的歧义；历史失败与原授权范围保留。审阅12份文档diff、相对文件链接及UTF-8/末尾换行/空白检查，36应用和42保护哈希保持；无行为变化，不新增浏览器测试或重新部署。提交前按规则另跑完整verify，结果与最终同步见sol/docs-r1/。
 
 - R1验证收尾：57个相对文件链接无缺失，12文档diff/格式检查通过；完整verify父0/121.343秒，877类型0错0警告6提示、187文件1385单测和构建通过，原Terminated行与真实父0均保留。只将12份文档纳入提交，按原发布收尾授权推送并fresh同步；最终准确Git身份见sol/docs-r1/final-git-sync.json，生产应用仍7d9dffb，未再次部署。
+
+- XYY-20261107-07：用户要求加入「常改文案后台化、Word 导入为草稿」。HIGH 本地范围由 Terra-copy/word 实施、Luna 独验、Nova Review。首页交付中英文 18 文本字段/4 表单组与保护编辑值的迁移计划；Word 交付独立 Directus 模块，确认后以现有权限创建中文草稿，包含本地图片预览、净化/限额/取消、未知结果锁定及部分上传明细。原迁移 3P1、Word 标题/首段和预览问题、类型/维护预算及 Mock 路径错误均保留记录并修复，不以早期 PASS 代替最终证据。
+- Task07 最终：Luna PASS_LOCAL_MOCK，根 verify R3 父0（883 类型零错零警告/6既有提示、1050维护预算、187文件1343单测与构建），扩展 verify 父0（14文件39测试、类型与构建）；Nova APPROVED_LOCAL_CANDIDATE，新增P0/P1/P2=0，50实现源哈希保持。Sol已目视首页长文案/Word及补充中英CTA，390/1440无新横溢且链接正确；自有4511/4512服务和xyy07-sol-cta浏览器关闭。文档收尾仅同步状态/说明，检查diff、目标格式与新增链接，不重复无行为变化的全量测试。
+- Task07 接受 LOCAL_ACCEPTED_WITH_RECORDED_LIMITATIONS：扩展完整audit仍3个构建链low无fix（production audit0），真实CMS安装、权限/CSP、编辑页、首页字段迁移、写入与部署均未验证或执行。Mock正确编辑目标后404仅代表未提供编辑器。HEAD仍57e117f4e857b9d96d09f798c6de9294ad982bd3，本轮未提交/推送/部署。使用说明docs/CONTENT_MAINTENANCE.md，合同docs/plans/xyy-20261107-07-content-maintenance.md，证据output/qa/xyy-20261107-07/与output/playwright/xyy-20261107-07-sol/。
+
+- XYY-20261107-08：用户要求GitHub推送→本地Git同步→正式Web部署，HIGH合同已建立。fresh fetch经本机既有10809代理成功，HEAD/origin57e117f、0/0；原直连超时和系统17890 TLS失败保留，没有改Git配置或关闭TLS验证。Luna当前verify/format/扩展全通过，1343/39测试、50实现hash保持。Sol仅只读预检确认8.138.148.179/l4 current9701ffa、四服务active及canary可用；实际Web token旧首页投影200、新18字段投影403，Nova确认WEB_SWITCH_BLOCKED_CONFIRMED_403。不将403误判为确定缺schema，也不直接改权限；扩展目录空。继续已授权Git工作并准备最小CMS前置计划，未生产写入。

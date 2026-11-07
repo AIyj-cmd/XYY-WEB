@@ -31,6 +31,7 @@ export {
   getServicePageContent,
   getSiteSettings,
 } from './directus-content-queries'
+export { getHomepageCopy } from './directus-homepage-copy'
 export type {
   Case,
   CaseDetailRecord,
@@ -43,6 +44,7 @@ export type {
   AboutHistoryRecord,
   AboutHonorRecord,
   HomepageStat,
+  HomepageContentRecord,
   NewsArticle,
   PublicationRecord,
   Service,

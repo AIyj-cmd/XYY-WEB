@@ -17,6 +17,7 @@
 
 ## 最近代码更新
 
+- 新增并通过本地验收：中英文首页首屏和底部咨询文案可在 CMS 表单维护；独立 Word 导入模块支持 `.docx` 正文/图片预览及中文新闻草稿创建。字段迁移、扩展启用与网站部署尚未执行，操作方式和限制见 [内容维护说明](docs/CONTENT_MAINTENANCE.md)。
 - 删除新闻批量发布 API、专用发布模块和令牌配置示例；旧接口无认证/伪Bearer请求均返回404。中英文新闻读取、发布时间和CMS后台人工编辑保持，见 [实施记录](docs/plans/xyy-20261107-04-remove-news-batch.md)。
 - 九类双语页面补齐静态展示动效，首页及既有动画保持。新增效果在阅读区域约60%处触发，650ms淡入并从桌面24px/手机16px归位；支持减少动画和状态清理。页面清单见 [动画结果](docs/plans/xyy-20261107-02-motion-results.md)，观感修复见 [R2记录](docs/plans/xyy-20261107-02-motion-r2.md)。
 - 修复公开 HTTPS origin、构建与运行配置一致性，以及本机发布探针和 E2E/formal 验证兼容性。
@@ -106,6 +107,7 @@ deploy/
   postgresql/          PostgreSQL 备份与恢复验证脚本
   uploads/             Directus 附件备份与恢复验证脚本
 docs/
+  CONTENT_MAINTENANCE.md  首页文案维护与 Word 导入草稿的使用和启用边界
   CMS_CONTENT_MODEL.md  Directus 内容、权限与迁移维护规则
   RELEASE_CAPACITY_MAINTENANCE.md  容量基线、测试产物与版本清理
   MAINTAINABILITY.md    页面、组件、数据、脚本和后端维护边界

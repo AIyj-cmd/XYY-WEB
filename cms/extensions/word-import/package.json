@@ -1,0 +1,46 @@
+{
+  "name": "directus-extension-xyy-word-import",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Import a local DOCX into a reviewable Directus news draft.",
+  "scripts": {
+    "prepare-worker": "node scripts/embed-worker.mjs",
+    "build": "npm run prepare-worker && rm -rf dist && directus-extension build",
+    "check": "npm run prepare-worker && vue-tsc --noEmit",
+    "test": "npm run prepare-worker && vitest run",
+    "verify": "npm run check && npm test && npm run build",
+    "mock": "npm run prepare-worker && vite --host 127.0.0.1 --port 4397",
+    "mock:dist": "npm run build && WORD_IMPORT_DIST_MOCK=1 vite --host 127.0.0.1 --port 4398"
+  },
+  "directus:extension": {
+    "type": "module",
+    "path": "dist/index.js",
+    "source": "src/index.ts",
+    "host": "^12.5.0"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "mammoth": "1.13.0"
+  },
+  "peerDependencies": {
+    "@directus/extensions-sdk": "^18.1.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "18.1.1",
+    "@types/node": "24.10.1",
+    "@vitejs/plugin-vue": "6.0.1",
+    "@vue/tsconfig": "0.9.0",
+    "esbuild": "0.28.1",
+    "jsdom": "28.1.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "4.1.12",
+    "vue": "3.5.45",
+    "vue-tsc": "3.2.2"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  }
+}

@@ -4,6 +4,7 @@ import '@/styles/home-conversion-cta.css'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import { homeUi } from '@/i18n/home-ui'
 import type { SiteLocale } from '@/i18n/routes'
+import type { HomepageCopy } from '@/lib/homepage-copy'
 
 interface FaqItem {
   contentKey?: string
@@ -18,6 +19,7 @@ interface Props {
   heading?: string
   headingId?: string
   showConversionCta?: boolean
+  homepageCopy?: HomepageCopy
 }
 
 const {
@@ -26,8 +28,17 @@ const {
   heading,
   headingId = 'faq-heading',
   showConversionCta = true,
+  homepageCopy,
 } = Astro.props
 const copy = homeUi(locale).faq
+const ctaCopy = homepageCopy
+  ? {
+      ...copy.cta,
+      heading: homepageCopy.cta.headingLines,
+      description: homepageCopy.cta.description,
+      action: homepageCopy.cta.actionLabel,
+    }
+  : copy.cta
 ---
 
 <section id="s-faq" class="s-faq" aria-labelledby={headingId} data-locale={locale}>
@@ -72,17 +83,17 @@ const copy = homeUi(locale).faq
 </section>
 
 {
-  showConversionCta && (
+  showConversionCta && ctaCopy.action && (
     <ConversionCTA
       headingId="home-conversion-cta-heading"
-      eyebrow={copy.cta.eyebrow}
-      headingLines={[...copy.cta.heading]}
-      description={copy.cta.description}
-      actionLabel={copy.cta.action}
+      eyebrow={ctaCopy.eyebrow}
+      headingLines={[...ctaCopy.heading]}
+      description={ctaCopy.description}
+      actionLabel={ctaCopy.action}
       actionHref={locale === 'en' ? '/en/contact' : '/contact'}
-      preparationTitle={copy.cta.preparationTitle}
-      preparationItems={copy.cta.preparation.map(([label, detail]) => ({ label, detail }))}
-      condition={copy.cta.condition}
+      preparationTitle={ctaCopy.preparationTitle}
+      preparationItems={ctaCopy.preparation.map(([label, detail]) => ({ label, detail }))}
+      condition={ctaCopy.condition}
       reveal="product"
       className="home-conversion-cta"
     />

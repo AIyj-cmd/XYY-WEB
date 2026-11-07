@@ -11,15 +11,24 @@ import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { CASE_FALLBACKS, createHomeCaseDetails } from '@/data/cases'
 import { BRAND, CASE_DETAILS } from '@/lib/brand'
 import { getClaimText } from '@/lib/claims'
-import { getHomepageStats, getServices, getCases, getFaqs, getSiteSettings } from '@/lib/directus'
+import {
+  getHomepageStats,
+  getServices,
+  getCases,
+  getFaqs,
+  getSiteSettings,
+  getHomepageCopy,
+} from '@/lib/directus'
+import { homepageCopyFallback } from '@/lib/homepage-copy'
 import { createBreadcrumbSchema, createFaqSchema, createOrganizationSchema } from '@/lib/seo'
 
-const [STATS, SERVICES, allCases, FAQS, siteSettings] = await Promise.all([
+const [STATS, SERVICES, allCases, FAQS, siteSettings, homepageCopy] = await Promise.all([
   getHomepageStats(HOME_STATS_FALLBACKS),
   getServices(HOME_SERVICE_FALLBACKS),
   getCases(CASE_FALLBACKS),
   getFaqs('home', HOME_FAQS),
   getSiteSettings(DEFAULT_SITE_SETTINGS),
+  getHomepageCopy('zh-CN', homepageCopyFallback('zh-CN')),
 ])
 const CASES = allCases.slice(0, 6)
 const homeClaims = {
@@ -78,6 +87,7 @@ const faqSchema = createFaqSchema(FAQS)
     partnerBrands={homeClaims.partnerBrands}
     servedStores={homeClaims.servedStores}
     coveredCities={homeClaims.coveredCities}
+    {homepageCopy}
   />
   <HomeCapabilityStats stats={STATS} />
   <HomeCoreSolutions services={SERVICES} />
@@ -90,7 +100,7 @@ const faqSchema = createFaqSchema(FAQS)
 
   <HomeFulfillment />
 
-  <HomeFAQ items={FAQS} phone={BRAND.phone.toll} />
+  <HomeFAQ items={FAQS} phone={BRAND.phone.toll} {homepageCopy} />
 </Layout>
 
 <style>

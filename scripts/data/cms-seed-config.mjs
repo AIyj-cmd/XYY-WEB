@@ -15,6 +15,7 @@ import {
 } from './approved-cms-page-seeds.mjs'
 import { FAQ_PAGE_SEEDS } from './content-management-collection-definitions.mjs'
 import { CMS_COLLECTION_CONTRACTS } from './cms-contract-definitions.mjs'
+import { HOMEPAGE_COPY_SEED } from './homepage-copy-seed.mjs'
 
 const omit = (item, excluded) =>
   Object.fromEntries(Object.entries(item).filter(([field]) => !excluded.includes(field)))
@@ -29,6 +30,7 @@ export const CMS_SEEDS = {
         label,
         detail,
       })),
+      ...HOMEPAGE_COPY_SEED,
     },
   ],
   services: APPROVED_SERVICES.map((item) => omit(item, ['id'])),

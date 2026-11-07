@@ -3396,3 +3396,29 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 删除报告记录中的 `authorization` 值，两个删除路由 probe 只输出 `authorizationScenario: absent|fake-bearer`；HTTP请求仍保留实际 absent/fake Bearer 覆盖，输出不含认证值。应用归档、caller、传输、生产配置和其余Luna文件均未修改。
 - 本地 `node --check` 通过；`QA_RUN_PRODUCTION=1` 加载示例精确以 `production_qa:binding_not_deployed`、exit 1 拒绝。静态顺序断言确认该guard位于首个 `await request` 前；场景输出和 whitespace check 通过。没有连接网络、读取真实env或执行生产QA，证据 `output/release/xyy-20261107-05/terra/production-qa-r1/terra-selftest.json`。
 - 交 Luna 进行独立离线复测，再由 Nova复审；真正Sol提供的 `state=deployed` post-deploy binding 流程未在本轮执行或改写。
+
+### XYY-20261107-07 — 首页常改文案后台化（Terra-copy）
+
+- 按 Sol 的 HIGH Scope，将中英文首页 Hero 两行标题/副标题/两个按钮和底部 CTA 两行标题/说明/按钮接入 `homepage_content` 18 个扁平文本字段。Hero、FAQ/CTA、首页双路由仅替换可编辑文本；既有样式、动效、链接和 claims 公开数字来源未改。空 singleton/草稿/归档均为空，只有 unavailable 走静态回退，401/403、非法响应和缺字段保持明确失败。
+- Directus 定义以四个中文 group alias 呈现中英文 Hero/CTA；字段采用 native input/input-multiline，metadata validation/message 与运行时长度、无 HTML/换行和数字约束同步，保留 `B2B` 业务词。迁移默认 dry-run，apply 需精确 target/environment 确认；先读 field inventory、只投影已存在字段，并读取 singleton object。它创建四个 group 和18字段；发现半迁移 schema 时显式阻断，不覆盖编辑内容或猜测留空内容。
+- 实施者定向 Vitest 4 files/32 tests、迁移语法、格式与 diff check 均 PASS；`astro check` 无本任务 error（只见既有 vendor declaration/CommonJS warnings）；Chromium+mobile Playwright 首页回退/非空按钮/既有链接 smoke PASS。未执行真实 CMS/数据库写入、迁移 apply、部署、提交或推送。Luna 应独立验证 mock CMS 成功空/鉴权/非法/字段异常、迁移部分状态、Directus 原生表单 metadata 及双端 SSR。
+
+### XYY-20261107-07 — 首页常改文案后台化 R1（Terra-copy）
+
+- 按 Nova 三项 P1 返工：schema/alias 创建后，字段齐全但 18 项全空会进入 `homepage_copy_migration_seed_recovery_required` 歧义状态；这既可能是 seed PATCH 失败，也可能是编辑者主动清空，默认不写。只有人工确认首次 seed 失败后，原有 apply target/environment 确认、`--recover-reviewed-defaults` 与额外精确 recovery 确认同时满足才写回审核默认内容。模拟首次 PATCH 失败、重跑阻断、显式恢复和再读的单测已加入。
+- 专用迁移的每个 group/field POST 现在复用 `fieldTranslations()`，将中文 `meta.translations` 放入实际 payload。新增共享 `config/homepage-copy-validation.mjs` 作为 CMS `_regex` 与运行时的唯一受控文本契约，不依赖 `u` flag，统一UTF-16长度、B2B/B2C/O2O、HTML/换行/NUL等控制字符与 ASCII/全角/①/⑴/阿拉伯数字；默认文案不变。单测直接以 `new RegExp(meta.validation[field]._regex)` 覆盖中英文、控制字符、NFKC兼容符号、Unicode decimal与长度边界。
+- 定向 Vitest 4 files/35 tests、两迁移脚本 `node --check` 与 diff check PASS；仍未执行真实 CMS/数据库写入、迁移 apply、部署、提交或推送。Luna 应按 Nova 复现路径独立验证三项 P1，再测既有SSR/双端回归。
+
+### XYY-20261107-07 — 首页常改文案后台化 R1-b（Terra-copy）
+
+- Sol 复现 NUL、①和阿拉伯数字绕过后，新增共享 `config/homepage-copy-validation.mjs`（及其声明）作为 CMS `_regex` 和运行时唯一受控文本来源；不依赖 regex `u` flag。规则直接拒绝HTML、CR/LF、NUL/C0/C1/Unicode行分隔控制字符及ASCII、全角、阿拉伯、常见NFKC兼容数字符号，保留 B2B/B2C/O2O；UTF-16长度同一规则生成。单测以不带 flag 的 `new RegExp(meta.validation[field]._regex)` 覆盖正常中英文、160/161、B2B边界、NUL/换行、ASCII/全角/①/⑴/阿拉伯数字，并逐项与运行时结果对照。
+- 定向 Vitest 4 files/36 tests、共享配置/schema/migration `node --check`、目标 Prettier 和 diff check PASS。共享 MJS boolean 未被 TypeScript 窄化导致的本任务类型错误已以验证后显式字符串返回修正；最新 `astro check` 诊断无本任务 error、仅三个既有 warning，但工具 30 秒提前回传未提供最终 exit code，不能记 PASS。独立 `tsc --noEmit` 以既有 tsconfig `baseUrl` TS5101 弃用错误退出，未改根配置。未真实写入、部署、提交或推送。
+
+### XYY-20261107-07 — 首页常改文案后台化 R1-c（Terra-copy）
+
+- Luna root verify 报告的两个本任务测试类型错误已最小修复：Vitest 未标注 mock call 元组用只读 `unknown` 元组读取，MJS field metadata validation 用显式字符串 map 读取；所有原断言与运行行为不变。定向 Vitest 4 files/36 tests PASS；`npm run typecheck` 实际 exit 0（879 files、0 errors/0 warnings/6 existing hints）。未重跑完整 verify，未改 Word、根依赖、真实 CMS/数据库或外部环境。
+
+### XYY-20261107-07 — 首页常改文案后台化 R2（Terra-copy）
+
+- 按 Luna R2 maintainability FAIL 最小拆分本任务新增代码：`getHomepageCopy` 与其 record 类型移到两份 copy 专用 module，`directus.ts`/`directus-types.ts` 的公开接口保持；迁移测试分为 schema/validation 与 apply/recovery 两份，fixture 抽到专用 test helper，断言没有删除。预算检查器报告 `directus-content-queries.ts` 257、`directus-types.ts` 242、主 migration test 145，全部低于 260/260/220 阈值。
+- 定向 copy Vitest 5 files/36 tests PASS；`npm run typecheck` exit 0（883 files、0 errors/0 warnings/6 hints）；精确 ESLint、`npm run check:maintainability`（1050 files）与 diff check PASS。未重跑完整 verify、未改 Word/Luna文件、根依赖或外部状态；原 root verify FAIL 仍由 Luna 最终复跑闭环。

@@ -2,6 +2,21 @@
 
 更新时间：2026-11-07
 
+## 内容维护功能发布准备（2026-11-07，Web 切换受 CMS 前置条件阻断）
+
+- `XYY-20261107-08`：用户授权推送 GitHub、同步本地 Git、部署既有正式 Web。当前 HEAD/origin/main 经 fresh fetch 同为 `57e117f4e857b9d96d09f798c6de9294ad982bd3`，0/0；Task07 实现待提交。本轮 Luna `PASS_PRECOMMIT`：完整 verify、format、扩展 verify 均 exit 0，1343 主站测试、39 扩展测试及构建通过，50 份实现源保持。
+- 正式 `8.138.148.179` 只读预检确认 current 仍为 `20261107T074126Z-9701ffa`，Web/CMS/通知/Nginx 均 active。实际 Web token 读取首页旧 `id,status` 投影为 200，新增 18 字段投影为 403/FORBIDDEN；不能仅凭 403 判断缺字段还是字段权限。新版本在该状态下会使首页 SSR 失败，因此禁止切换。Word 扩展目录 `/data/xyy/extensions` 为空。
+- 先推进已授权 Git 工作与本地材料；CMS 字段/初始内容、扩展安装启用、权限或数据库动作不由 Web 发布授权自动覆盖。尚未执行真实 CMS 写入或部署。合同与后续结果见 [Task08](docs/plans/xyy-20261107-08-content-maintenance-release.md)，证据 `output/release/xyy-20261107-08/`。
+
+## 内容维护功能（2026-11-07，本地验收，尚未上线）
+
+- `XYY-20261107-07`：`LOCAL_ACCEPTED_WITH_RECORDED_LIMITATIONS`。中英文首页首屏及底部咨询文案接入 `homepage_content` 的 18 个纯文本字段和 4 个中文表单分组；链接、布局与 claims 来源保持。Word 独立后台模块支持 `.docx` 标题/正文/图片预览，确认后使用当前账号权限创建中文新闻草稿，不自动发布。
+- 首页迁移提供默认只读计划，保护已编辑或主动留空内容，初始化中断须明确核对后恢复；Word 补齐实际展开及图片限额、取消、净化、Blob 预览清理、未知保存结果锁定与部分上传文件明细。首次标题/正文损失、预览缺图、测试类型/维护预算失败及 Mock 基础路径错误均已修复或纠正，原证据保留。
+- Luna `PASS_LOCAL_MOCK`：最终根 `npm run verify` exit 0，883 类型文件 0 错误/0 警告、6 既有提示，1050 文件维护预算、187 文件/1343 单测及构建通过；扩展独立 verify exit 0，14 文件/39 测试、类型及构建通过。真实构造 DOCX 的实际 dist 在 1440/390 验证，正确编辑目标为 `/cms/admin/content/news/100`；Mock 未提供编辑器，其 404 不代表真实 CMS 编辑页已验收。
+- Nova `APPROVED_LOCAL_CANDIDATE`，新增 P0/P1/P2 为 0；最终 50 份实现文件哈希保持。Sol 已目视首页长文案、Word 表单，以及中文手机/英文桌面底部 CTA；本地截图无新增横向溢出，按钮链接保持。
+- 限制：扩展完整 audit exit 1 仍有构建工具链 3 项 low（当前无 fix），生产依赖 audit 为 0；真实 Directus 安装、编辑权限、实际 CSP、CMS 字段迁移、草稿写入及部署均未执行或验证。HEAD 仍为 `57e117f4e857b9d96d09f798c6de9294ad982bd3`，本轮未提交、推送或部署。
+- 使用与启用边界见 [内容维护说明](docs/CONTENT_MAINTENANCE.md)，合同 [Task07](docs/plans/xyy-20261107-07-content-maintenance.md)；独验/审查见 `docs/LUNA-xyy-20261107-07-final.md`、`docs/NOVA-xyy-20261107-07.md`。证据 `output/qa/xyy-20261107-07/` 与 `output/playwright/xyy-20261107-07-sol/`。
+
 ## 批量发布接口移除正式发布（2026-11-07，已部署并验收）
 
 - `XYY-20261107-05`：`DEPLOYED_ACCEPTED_WITH_RECORDED_WARNINGS`。应用 `9701ffa36ab40d1ce801f3511fe07f3da3da813e` 已按用户授权普通推送并 fresh fetch 同步0/0；准确 [CI42352305448](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42352305448) 整体 success。正式 `8.138.148.179` 已于08:35:26Z完成切换到 `20261107T074126Z-9701ffa`；Luna生产独验PASS、Nova `APPROVED_PRODUCTION_ACCEPTANCE` 后，Sol验收本次接口移除与发布范围。合同 `docs/plans/xyy-20261107-05-news-batch-release.md`。

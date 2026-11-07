@@ -9,7 +9,8 @@ import HomeHero from '@/components/home/HomeHero.astro'
 import { CASE_FALLBACKS } from '@/data/cases'
 import { HOME_FAQS, HOME_IMAGES, HOME_SERVICE_FALLBACKS, HOME_STATS_FALLBACKS } from '@/data/home'
 import { BRAND } from '@/lib/brand'
-import { getCases, getFaqs, getHomepageStats, getServices } from '@/lib/directus'
+import { getCases, getFaqs, getHomepageCopy, getHomepageStats, getServices } from '@/lib/directus'
+import { homepageCopyFallback } from '@/lib/homepage-copy'
 import { englishClaim } from '@/i18n/claims'
 import { createEnglishHomeCaseDetails, translateCases } from '@/i18n/cases'
 import { translateHomeFaqs, translateHomeServices, translateHomeStats } from '@/i18n/home-content'
@@ -17,13 +18,15 @@ import { getEnglishSiteSettings } from '@/i18n/site-settings'
 import { createFaqSchema, createOrganizationSchema } from '@/lib/seo'
 import '@/styles/english-cases.css'
 
-const [statsSource, servicesSource, casesSource, faqsSource, siteSettings] = await Promise.all([
-  getHomepageStats(HOME_STATS_FALLBACKS),
-  getServices(HOME_SERVICE_FALLBACKS),
-  getCases(CASE_FALLBACKS),
-  getFaqs('home', HOME_FAQS),
-  getEnglishSiteSettings(),
-])
+const [statsSource, servicesSource, casesSource, faqsSource, siteSettings, homepageCopy] =
+  await Promise.all([
+    getHomepageStats(HOME_STATS_FALLBACKS),
+    getServices(HOME_SERVICE_FALLBACKS),
+    getCases(CASE_FALLBACKS),
+    getFaqs('home', HOME_FAQS),
+    getEnglishSiteSettings(),
+    getHomepageCopy('en', homepageCopyFallback('en')),
+  ])
 const stats = translateHomeStats(statsSource)
 const services = translateHomeServices(servicesSource)
 const cases = translateCases(casesSource, 'home')
@@ -49,7 +52,7 @@ const orgSchema = createOrganizationSchema()
   jsonLd={[orgSchema, createFaqSchema(faqs)]}
   {siteSettings}
 >
-  <HomeHero image={HOME_IMAGES.hero} {...homeClaims} locale="en" />
+  <HomeHero image={HOME_IMAGES.hero} {...homeClaims} locale="en" {homepageCopy} />
   <HomeCapabilityStats stats={stats} locale="en" />
   <HomeCoreSolutions services={services} locale="en" />
   <HomeCases
@@ -60,7 +63,7 @@ const orgSchema = createOrganizationSchema()
     locale="en"
   />
   <HomeFulfillment locale="en" />
-  <HomeFAQ items={faqs} phone={BRAND.phone.toll} locale="en" />
+  <HomeFAQ items={faqs} phone={BRAND.phone.toll} locale="en" {homepageCopy} />
 </EnglishLayout>
 
 <style>

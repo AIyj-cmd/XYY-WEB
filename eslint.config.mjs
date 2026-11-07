@@ -13,6 +13,8 @@ export default [
       'coverage/**',
       'output/**',
       'test-results/**',
+      'cms/extensions/word-import/dist/**',
+      'cms/extensions/word-import/src/generated/docx-worker-source.ts',
       'public/fonts/**',
       'scripts/vendor/http-cache-semantics/index.js',
     ],

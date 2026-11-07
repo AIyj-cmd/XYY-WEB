@@ -5513,3 +5513,15 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - upload/stage/check/apply四个实际命令分别exit0，apply 89.44s并输出`APPLIED`。root inline controller随后误读receipt不存在的顶层`releaseId`而KeyError/controller exit1；未冒称0、未重跑部署。post-inventory 1152项、manifest、APPLIED/RUNTIME_VERIFIED receipt PASS；21项保护比较全PASS，CMS615/env/runtime/非Web服务保持。
 - 最终稳定性仅diskFree变化，Web PID269019、四服务active、canary free。Luna固定IP HTTPS QA父0/stderr0：version/health前后准确且依赖ok，六代表页200并有title/H1/core，无认证/假Bearer两个删除路径POST均404。实际12请求但只序列化前10条；无CMS写计数器，不宣称计数0。
 - 19条LHCI warning、22个E2E skip、6条既有hint及浏览器/多点性能限制保留，不称全站全部指标全绿。不授权再次部署、旧release清理或CMS/数据库/env/权限/其他服务变更。完整报告及机器绑定 `output/release/xyy-20261107-05/nova/production-acceptance.md/.json`。
+
+### XYY-20261107-08 — 内容维护发布前置诊断
+
+- `GIT_PREPARATION_CONTINUE / WEB_SWITCH_BLOCKED_PENDING_CMS_READINESS`，P0/P1/P2=`0/1/0`。写日志前的审查输入中，Task07 冻结50实现文件重算0 mismatch；84路径含34测试/说明/记录且staged=0，须待Luna verify/format和精确staged Review后才批准Git-only提交。
+- 双语首页request-time SSR严格读取18字段；缺字段、字段不可读、401/403/其他4xx及非法契约均使整页失败，仅网络/超时/5xx回退。成功空内容保持为空并隐藏按钮，因此生产需新鲜证明运行Token精确18字段投影、published singleton及预期非空关键文案，再用准确制品canary验证`/`、`/en`。
+- Git同步与Web切换分闸：CMS证据缺失不阻止后续Git-only候选，但当前明确阻断Web切换。真实schema/seed、权限写入、Word扩展安装/注册/模块栏/CSP/真实草稿验证均需独立授权；既有Web包不含`cms/`，源码入Git不等于扩展上线。未访问远端/CMS、未读Secret/private transport、未重测。完整报告 `output/release/xyy-20261107-08/nova/precondition-diagnostic.md`。
+
+### XYY-20261107-08 — 生产只读前置证据接纳
+
+- Result更新为`GIT_PREPARATION_CONTINUE / WEB_SWITCH_BLOCKED_CONFIRMED_403`。Sol脱敏证据显示实际Web只读Token仅GET时，旧`id,status`投影200，新`id,status,<18 fields>`精确投影403/FORBIDDEN，mutation0；按源码新双语首页SSR会失败，当前确证未ready。
+- 403只证明当前运行查询不满足契约，不能单独断言字段不存在、字段级权限缺失或直接建议改权限。生产`/data/xyy/extensions`为空、`/data/xyy/cms`指向`cms-12.5.0`，仅确认Word扩展未安装，不扩大为安装/模块栏动作。
+- 保持现有Web current且不批准切换；Git-only仍待Luna verify/format和精确staged Review。Nova未自行访问生产、未重测或读取Secret/private transport。完整报告已更新。

@@ -1,5 +1,6 @@
 import { dateUpdatedField, statusField } from './cms-field-builders.mjs'
 import { FAQ_PAGE_OPTIONS } from './faq-page-options.mjs'
+import { HOMEPAGE_COPY_ALIASES, HOMEPAGE_COPY_FIELDS } from './homepage-copy-fields.mjs'
 
 export const CMS_NAVIGATION_GROUP_DEFINITIONS = [
   { name: 'website_content', icon: 'web', schema: null },
@@ -65,8 +66,10 @@ export const CONTENT_MANAGEMENT_COLLECTION_DEFINITIONS = [
           note: '首页8项业务数据集中维护，公开数字以审核事实注册表为准。',
         },
       },
+      ...HOMEPAGE_COPY_FIELDS,
       dateUpdatedField(),
     ],
+    aliases: HOMEPAGE_COPY_ALIASES,
   },
   {
     name: 'faq_pages',
