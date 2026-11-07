@@ -9046,3 +9046,221 @@ WP0 R1独立纯函数探测发现二次URL构造将合法loopback下双斜杠路
 - 自动覆盖中英文 × 390/800/1025/1440 的8个 JS场景与中英文390的2个 no-JS场景；六卡全部可横向到达，真实中英文名称 DOM Range 在卡内，390摘要隐藏且名称/类别/CTA保留，800摘要 55.28125 <= 3×18.432，1025/1440摘要 73.71875 <= 4×18.432。hover、keyboard focus-visible、modal decode/Escape、URL/focus/scroll restore、no-JS链接前缀均通过。
 - 真实请求账本：387次、全部GET/200，peer IP全为 8.138.148.179、origin全为 56xyy.com；analytics/recorder仅16次本地stub；denied/requestErrors/requestFailures/pageErrors/failures均0。before/after version-health身份稳定且匹配部署SHA/release，CMS/contact依赖均ok。
 - 生成10张场景截图（8 real + 2 no-JS）；Sol负责单独目视复核，故本记录不把自动化结果升级为最终 PASS_PRODUCTION_ACCEPTANCE。全程未写CMS/DB、提交表单、SSH、wrapper或执行其他生产变更。
+
+
+### XYY-20261107-02 — 案例页动效修改前基线
+
+- 已在隔离预览 http://127.0.0.1:4321（identityVerified=true，pid14969，loopback CMS回退）采集中英文案例与首页×390/768/1024/1440，32张截图及交互trace；新动画尚未实施。外域请求本地空响应，未操作生产。
+- 案例卡片hover、品牌展开、FAQ键盘操作有trace；无pageerror，各场景overflow记录见 baseline/measurements.json。两案例路由×390/1440×3次性能前测已保存 performance.json，dev环境有热缓存波动与既有CLS，不代表公网性能。
+- 证据 output/playwright/xyy-20261107-02/baseline/。CLI脚本console输出未回传，使用trace中的实际evaluate返回提取测量；未伪造丢失值。待实施后独立复验。
+
+
+### XYY-20261107-02 / 02-01 — 案例列表独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS：案例中英文×4宽度及首页两语言×390/1440，共12场景无横溢/pageerror；实际opacity曲线4场景、播放中清理8场景、降级8场景、按需加载/失败4场景通过。既有cases-overview/home-motion-loading定向8/8 PASS（54.6秒）。
+- 记录本地功能通过，性能不冒称全达标：同context英文1440 LCP180→360ms超排查线；fresh诊断160ms但context不同。重复QA observer造成CLS翻倍的原无效测量保留，fresh单observer CLS与基线完全一致；81–102ms偶发长任务与dev噪声限制保留。
+- 仅output测试工具/证据及本日志；无应用/生产改动。完整报告 output/playwright/xyy-20261107-02/luna-report.md；准确最终行为数据见post/*-final.json。Sol最终视觉验收及Nova Review待执行。
+
+
+### XYY-20261107-02 / 02-02 — 案例详情修改前基线
+
+- 本地fresh context/单observer采集UR中英文×390/768/1024/1440，romi-studio中英文×390/1440，共12场景全部200、无横溢/pageerror，24截图及trace。主/次样本正文长度中文113/96，英文307/272字符；CTA键盘进入对应联系页case参数与contact-form，再返回概况可见。
+- 两语言非法slug404，空正文/数字为明确DOM模拟，标题和CTA可用；不冒称真实CMS空内容测试。主样本双语×390/1440×3性能前测保存detail/baseline/result.json。基线完成已通知Sol，未修改应用；等待实现后独立验证。
+
+
+### XYY-20261107-02 / 02-02 — 案例详情独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS。详情12场景全200、无overflow/pageerror，正文/运营数字/CTA与baseline逐值一致；8降级模式确认CTA真实淡入而hero/正文/数字保持opacity1。列表提取后双语曲线及8播放中清理回归通过；既有详情/列表定向5/5 PASS（54.8秒）。
+- 同trace12采样zh390 LCP648→724ms(+11.7%)保留为排查限制，其余中位下降；CLS处于原基线范围，存在偶发53/92ms长任务。trace-off首轮仅诊断，未冒充同条件改善。初始GSAP请求为0，仍不宣称生产性能达标。
+- noJS测试工具rAF等待失败已保留并修工具，未改应用。报告 output/playwright/xyy-20261107-02/detail/luna-report.md；Sol/Nova验收待执行。
+
+
+### XYY-20261107-02 / 02-03 — 物流数字化基线
+
+- 两语言×390/768/1024/1440共8场景全200、无横溢/pageerror；32张首屏/模块/链路/CTA截图、390两语言代表trace。6能力卡、3步链路、咨询/报道链接属性记录，CTA键盘进入本地联系页再返回可用。
+- 性能两语言×390/1440×3，freshcontext单observer且性能阶段无trace，后验将保持相同条件。证据 digital/baseline/result.json；未修改应用，基线已完成待Sol放行实施。
+
+
+### XYY-20261107-02 / 02-03 — 物流数字化独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS。两语言×4宽度8场景全200/无横溢pageerror，内容/6模块/3链路/链接/CTA结果与baseline完全相同；8动画与降级模式通过，中文23/英文20静态目标实际播放，hero/图/链接保持opacity1，结束无残留且不重播。语言切换既有回归1/1 PASS（7.9秒）。
+- 相同无trace12采样桌面LCP+6.5%/+16.3%保留，均无长任务。中文1440一条CLS增量经3次source归因：未加载GSAP前hero几何变化0.04513，另有语言条main/header49px移动；不是新opacity播放时移位，首屏波动限制仍保留。
+- 完整证据与报告 output/playwright/xyy-20261107-02/digital/luna-report.md；仅QA工具/证据及本日志，无应用改动。待Nova/Sol验收。
+
+
+### XYY-20261107-02 / 02-04 — 智能寄件零修改验证
+
+- 建议ZERO_CHANGE_ACCEPTED。两语言×4宽度普通场景及两语言390reduce/noJS，共12场景全部200/无横溢/无隐藏检查项/pageerror。每个普通场景实际观测hero媒体/文案、signature、operations外层、detail、FAQ、CTA七组opacity变化；reduce/noJS可读。
+- 6流程、3场景、5静态问答完整，4图片加载，CTA真实键盘进入正确联系页；没有新增helper请求。17受保护源码前后SHA一致，未改应用。
+- 原4321进程消失导致首次连接拒绝已保留，安全重启后identityVerified=true/pid31992完成验证；非页面故障。报告smart-shipping/luna-report.md，32截图及两代表trace。无性能重复测试或外部操作，待Sol最终验收。
+
+
+### XYY-20261107-02 / 02-05 — 联系页基线
+
+- 两语言×390/768/1024/1440八场景，32截图和两代表trace；电话/隐私/国际咨询/表单字段、空表校验及焦点已记录，query鞋服云仓来源预选双语核验，12无tracefreshcontext单observer性能样本。所有api/contact有本地stub保护，基线没有有效提交。
+- 原Luna子任务服务回收导致首次连接拒绝保留为环境失败；Sol主会话重新启动pid33481 identityVerified=true后完成采集。未修改应用；证据contact/baseline/result.json，待Sol放行实施。
+
+
+### XYY-20261107-02 / 02-05 — 联系页独立后验
+
+- PASS_LOCAL。双语4宽度8场景与baseline字段/链接/空表校验/focus/query逐值一致，无横溢/pageerror；代表390×650八模式证明离屏地址纯文案实际动画，表单/控件/链接及祖先全程未被淡入，noJS/reduce/失败可读。常见高视口已见文案按策略静态，不强行回闪。
+- 四次模拟POST全部context route截获：双语503保留输入再200成功清空；没有后端提交。既有表单关键3/3PASS（15秒）。12同条件无trace性能LCP最大增加1.8%，CLS逐值一致、前后无长任务；仅本地测量。
+- 报告contact/luna-report.md；仅QA证据与本日志，无应用/生产改动，待Nova/Sol验收。
+
+### XYY-20261107-02 / 02-06 — 新闻列表基线
+
+- 4321真实空态双语×4视口8场景：200、无横溢/pageerror；分类/研究入口、中文FAQ与CTA可用。12性能采样各freshcontext/单observer/无trace，供同条件后验；本地CMS无文章，不冒充线上内容。
+- 经Sol明确批准，loopback环境本地build成功，复用既有SSR fixture，仅内存注入双语各12条发布样本/第二条缺封面。真实SSR双语4视口8场景全200/无横溢pageerror，查看全部10→12卡、分类与阅读链接可用；双语390/1440实际hover为translate 0px -2px、cover scale1.03。初次工具只读transform=none保留，补采独立CSS属性；未改应用。
+- 证据news-list/baseline：空态和SSR结果、60截图、4代表trace及12性能；DOM模拟仅辅助原始记录，不作为SSR验收。基线完成，待Sol放行Terra。
+
+### XYY-20261107-02 / 02-06 — 新闻列表独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS。空态8+真实SSR有内容8视口全部200/无横溢pageerror，内容/链接/交互前后逐值一致；真实有图/缺图、分类/all10→12/阅读可用，原hover仍translate -2px与scale1.03。
+- 空态/SSR双语16动画与降级模式通过，中文8/10、英文4目标实际淡入、无transform或inline残留；hero/卡片/控件/链接保护失败0，初始GSAP0。既有图片与英文响应式2/2PASS（8.4秒），原测试未改。
+- 同freshcontext单observer无trace性能12样本LCP中位+2.63%至15.94%（绝对12–48ms）如实保留；CLS未超原范围、后验无长任务，不宣称生产性能达标。SSR FAQ空数据导致一次工具等待超时，原日志保留、只修工具，不改应用/fixture。
+- 报告news-list/luna-report.md；共享helper哈希未变，loopback前后build成功。仅QA证据/工具与本日志，待Nova/Sol验收。
+
+### XYY-20261107-02 / 02-07 — 新闻详情基线
+
+- 复用02-06精确post构建，未重复build。原loopback新闻fixture主样本双语/news/qa-long：8节长正文、正文未设尺寸图片、3条related；双语4宽度8场景全部200，无横溢/pageerror，正文/图片/署名/脚本状态、related hover、语言/返回/阅读入口已记录。
+- 双语390无图单篇qa-no-related及未知slug404共4分支：中文related区不存在、英文相关标题与空提示保留，返回可用。36截图、2代表trace；性能双语390/1440×3各freshcontext单observer无trace，后验按同构建SSR条件比较。
+- 主/单篇fixture均仅loopback内存样本，不修改CMS、应用或fixture源码；图片已加载且既有news-images移除unsized类。证据news-detail/baseline/result.json，基线完成待Sol放行实施。
+
+### XYY-20261107-02 / 02-07 — 新闻详情独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS。8主视口与4无图/related空/404分支状态正确，无横溢pageerror；全文HTML/文本/图片/署名/链接/hreflang/旧hover与交互前后逐值一致。两标题分别38个opacity采样，645/661ms清理、transform none；正文与图片/链接/卡片保护链0。
+- 8动画降级模式+4guard分支通过：zh无目标与双语404滚动后GSAP0，en空related保留标题在离屏时实际淡入。6受保护源码哈希不变；既有semantic body6/6PASS（14.0秒）。后验当前源码loopback build通过，原应用/测试/fixture源码未改。
+- 同freshcontext单observer无trace12采样LCP中位下降1.22%–8.42%，但中文CLS中位升高至既有高值，最大值未超baseline；原有长任务仍在（最大269ms，baseline270）。两次额外来源诊断发现语言条移动、GSAP0，390高值未复现不外推；保留真实性能限制，不刷绿。
+- 报告news-detail/luna-report.md；36×2截图、两阶段各2trace、完整原样本与诊断。待Nova/Sol验收。
+
+### XYY-20261107-02 / 02-08 — 白皮书目录基线
+
+- 4321双语真实14期回退内容×4宽度8场景全200、无横溢pageerror；卡片原hover/封面状态、#issues锚点、FAQ/CTA、英文指向中文HTML阅读、所有PDF href/target/rel记录。无斜线目录与senlinqikan均301并保留query；本地14.pdf HEAD200/application/pdf、Range206/%PDF-1.5可读。
+- 12性能各freshcontext单observer无trace已完成；复用02-07精确dist与原whitepapers fixture再做双语390成功空数组目录/FAQ：0卡/0FAQ、CTA可用，无隐藏/横溢错误，不用DOM模拟替代CMS契约。
+- 42截图、2代表trace，证据whitepapers-directory/baseline。只修改QA工具/证据与本日志；临时fixture关闭，基线完成待Sol放行实施。
+
+### XYY-20261107-02 / 02-08 — 白皮书目录独立后验
+
+- PASS_LOCAL_FUNCTIONAL_WITH_PERFORMANCE_LIMITATIONS。双语4宽度8场景14卡/14封面/全文/链接属性/hover/FAQ/CTA/HTML阅读前后逐值保持；#issues落点差≤1px，两个301保query与本地PDF HEAD200/Range206一致，无横溢pageerror。
+- 双语8模式通过，各10纯文案目标真实淡入、transform none、完成清理；hero/统计/卡片/封面/下载阅读链接及祖先保护失败0，noJS/reduce/依赖失败可用。4保护源码哈希不变。
+- post当前源码loopback build通过，原fixture双语成功空数组分支前后逐值相同；既有目录/空数组2/2PASS（7.8秒），未改应用/测试/fixture源码。
+- 同freshcontext单observer无trace12样本英文1440 LCP416→448ms(+7.69%)；中文CLS逐值相同、英文未超基线范围，后验新观察54/63/101ms单次长任务如实保留，不称纯噪声或生产性能达标。报告whitepapers-directory/luna-report.md，待Nova/Sol验收。
+
+### XYY-20261107-02 / 02-09 — 白皮书详情零修改验证
+
+- 建议ZERO_CHANGE_ACCEPTED，保留快速程序化focus/Enter时序限制。第12期长文4宽度、第1期短文2宽度及12期390noJS/reduce，共8阅读场景200/无横溢隐藏pageerror，正文一致/图片已载；真实404、PDF与图表大图HEAD200/Range206通过。23源码前后SHA完全一致，无补齐script/helper请求或正文opacity变化。
+- 全14期均10–18节且table block0，没有真实无目录或HTML横滑表格分支；未伪造数据。第12期真实六行图表以图片及大图入口验证。44截图、1代表trace，报告whitepapers-detail/luna-report.md。
+- 原900ms锚点记录存在未到达；有界4s诊断排除图片位移/页尾上限，390快速focus+Enter可能仅更新hash。5代表真实点击均可达，最后真实Tab到末链接并焦点可见后Enter亦可达；原证据全部保留，不宣称所有触发方式通过、不改旧逻辑。
+- 仅QA工具/证据与本日志；按零修改合同未做前后性能/build/全站回归。待Sol验收。
+
+
+### XYY-20261107-02 / 02-10 — 关于页基线
+
+- 本地4321双语四视口40截图/双语1440代表trace，旧视频舞台实际缩放圆角、视频键盘按钮、4 explorer、history/honors/FAQ、图库hover/dialog和焦点返回已记录。intro与stage独立；中文品牌在h1内排除，英文独立品牌可候选。
+- 图库保留24一批、等待图片后120ms；冷图原15s完成等待超时证据保留，后来157/157成功无失败，续测未重跑中文矩阵。中文早期结构化汇总因原异常未返回，恢复trace数值且保留截图，不补造丢失布尔值。30s只为有界ready等待。
+- 12freshcontext单observer、load+700ms无trace性能基线完成；中文CLS原值0.122362/0.035941保留，性能仅dev比较。源码保护hash、完整边界与原始证据见about/baseline/baseline-summary.md。未改应用/数据/原测试，等实现后验。
+
+
+### XYY-20261107-02 / 02-10 — 关于页独立后验
+
+- 功能/保护约束PASS_LOCAL，性能尚不能判通过。双语4宽全8数值、40截图/2trace；新8模式15真实opacity曲线，h1/数字长p保持opacity1，禁区0、无溢出/非预期pageerror；31受保护旧文件hash一致。双语原video/explorer/history/honors/FAQ/gallery/focus正常，157图全成功/0失败、24增量/120ms机制不变。原3定向tests通过22.3s。
+- 同条件12性能LCP中位+91.7%至+133.9%，post20个52–131ms长任务，CLS完全相同；原始退化保留。仅独立1次诊断LCP556ms、longtask0、首屏GSAP0，不替代原12；资源压力只是线索，未证明原采样原因，不称噪声/性能通过。等Sol/Nova判断。
+- 基线中文聚合缺失/原15s冷图库等待失败与截图trace证据边界持续明示；未改应用/原测试/数据，未外部写入。所有QA临时context及专属CLI浏览器已关闭，未动其它进程。报告about/luna-report.md、post/acceptance.json。
+
+
+### XYY-20261107-02 / 02-10 — 有界同环境 A/B 诊断
+
+- 完成指定12样本（中文390/英文1440各3对，A/B、B/A、A/B），freshcontext单observer、load+700ms无trace/输入。B仅精确about-copy-motion.ts返回空合法module；旧9个模块URL保持、GSAP0、h1/hero可读、pageerror/overflow0。未改应用。
+- 中文A/B中位1136/980ms，配对差-624/+72/+328；英文1020/1004ms，配对差+120/-16/+192。B仍832–1064ms与54–162ms长任务，不能把全部退化归因新入口，但4/6 A较慢、样本少且差值不稳定，不能排除部分开销或判原性能通过。
+- 原首A356ms后因“同URL只能请求1次”工具断言中止（实际2次），原记录保留；仅修精确URL计数并复用首A续11。首对中间浏览器关闭重开/时间中断是限制，未替换样本或额外采样。原+92–134%和单556ms全保留。专属新session已关闭；报告about/performance-ab/report.md。
+
+
+### XYY-20261107-02 / 02-10 — 中文390图库最终视觉补证
+
+- 原gallery-intro图为滚入180ms加载过程，390数值30loaded；157/157仅原双语1440完成场景，不以汇总覆盖截图状态。原图保留。
+- 单独同390×900补1张gallery-ready.png，拍前157张全部complete/naturalWidth>0且galleryLoaded=true；ready.json记录失败0/overflow false/pageerror0。已目视完整56XYY马赛克无broken-image占位。未重采性能/矩阵，QA专属浏览器已关闭。
+
+
+### XYY-20261107-02 / 02-11 — 产品总览基线
+
+- BASELINE_READY：双语4宽8场景、52截图/2trace；390真实click、1440真实Enter独立新页01→09，返回08/Footer隐藏正常；候选9/nested rect裁剪与数字卡/视频/links禁区0，16旧源hash保持。原data-reveal无本页消费。
+- 12性能先于矩阵完成，freshcontext单observer/load+700ms/no trace/input；LCP中位zh390288/1440412、en390408/1440472ms，CLS及6个50–72ms长任务原值保留。
+- 旧保障顶部180ms观察08仍attached，Footer全8场景均已释放；如实保留，不声称顶部已释放、不改旧媒体。应用/数据/原tests零改，专属浏览器已关闭；证据product/baseline/report.md。
+
+
+### XYY-20261107-02 / 02-11 — 产品总览独立后验
+
+- 新功能/保护AC满足，Review候选而非全部测试/性能PASS。8矩阵、12模式、双语click/Enter36真实曲线，nested首次交集>0、一次播放/opacity清理/数字卡视频links保护正常；16旧源hash同、helper去3处新增与accepted基线逐字等价。8旧消费者双语16真实目标回归全通过，case/news本次精确SSR fixture有实际内容，非404。
+- 原tests3PASS/1FAIL：1440数字卡Range四strong顶端超article10px（原容差5px）。只一对准确空新entry A/B，fonts即时loaded及ready后都相同失败，旧源同；保留既有/环境Range结果，不改CSS/原断言、不循环跑绿。
+- 同条件12性能LCP变化−11.1/+9.7/+6.9/−12.7%，后longtask0/首屏GSAP0；en1440 CLS0.006151由功能场景source定位旧首屏h1/p/link尺寸位移，LCP+40/+28ms未精确归因，不称性能全过。
+- fixture来源env、详情内容选择器、CLS Text-node采集器3项工具错误原证据保留，仅补缺项。fixture/browser已关闭，精确dist及4app hash在product/post/build-manifest.json可复用。报告product/luna-report.md、post/acceptance.json，等待Sol/Nova判断。
+
+
+## XYY-20261107-02 / 02-12 鞋服页零修改独验
+
+结论建议 ZERO_CHANGE_ACCEPTED。双语四宽与双语 390 reduce/noJS 共 12 场景，288 条旧动画实际曲线；阶段点击/方向键/Home/End/焦点、FAQ、双语 CTA 真点击与返回通过，原 2 项 footwear spec 通过。34 保护文件 hash 不变。证据：`output/playwright/xyy-20261107-02/service-detail-audit/02-12-footwear/luna-report.md` 与 `final-result.json`。原 dev 504、中断与工具语法失败保留；Sol 重启自有 4321 后仅补英文降级两项，模块均 200、无新错误。只覆盖标准 fallback；不宣称成功空/替代 CMS 分支覆盖，不追加性能/build。专属 browser 已关闭，等待 Sol 验收后推进下一页。
+
+
+## XYY-20261107-02 / 02-13 退货质检零修改独验
+
+12场景、93条双语代表旧动画实际曲线，27源hash不变；字段/等级/检查/证据/统计、FAQ/CTA及双语修复入口通过。原测试dev工具栏h1严格匹配失败保留，最终built4399同原断言1/1通过。**英文1440统计长数字与标签重叠既有问题OPEN**：fonts.ready后仍侵入49.64px；没有修改应用/CSS/原测试。建议保持零修改并交Sol带限制判断，不能宣称视觉全通过。报告与证据 `output/playwright/xyy-20261107-02/service-detail-audit/02-13-returns/luna-report.md`、`result.json`、`local-diagnostic.json`。仅标准fallback，成功空/替代CMS未测；无新性能/build，自有browser关闭。
+
+
+## XYY-20261107-02 / 02-14 后整修复零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED_WITH_EXISTING_VISUAL_ISSUE。built4399双语12场景、82条代表真实旧曲线，32源hash不变；工坊3tab点击/6键/焦点/面板opacity、noJS三图、9专区/流程/统计和FAQ/CTA通过。2原spec通过，含增强模块不可用分支。英文1440年度统计长数字与相邻标签重叠既有问题保留，未修CSS；只标准fallback，不宣称全部CMS条件分支覆盖。报告 `output/playwright/xyy-20261107-02/service-detail-audit/02-14-repair/luna-report.md`，raw `result.json`，64PNG。自有browser关闭，无build/性能轮次，等待Sol验收。
+
+
+## XYY-20261107-02 / 02-15 跨境云仓零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED。built4399双语12场景、78条代表旧动画真实曲线，25源hash不变；3边界/3单据/6功能/4统计/Urbanic及仓内时效排除范围完整，FAQ/双语来源CTA通过。1原spec通过；无错误、残留或整体横溢。证据 `output/playwright/xyy-20261107-02/service-detail-audit/02-15-crossborder/luna-report.md` 与 `result.json`，64图。仅标准fallback，成功空/替代CMS未测；自有browser关闭，无build/性能。
+
+
+## XYY-20261107-02 / 02-16 华南云仓零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED_WITH_EXISTING_VISUAL_ISSUE。built4399双语12场景、104条旧代表曲线、29源hash不变；4城9仓/未公开地址/时效合同限定/FAQ/CTA通过，原1spec通过。英文1440仓库分布区介绍列过窄近逐词换行既有排版问题保留，地址卡自身正常，未修CSS。报告及raw `output/playwright/xyy-20261107-02/service-detail-audit/02-16-south/luna-report.md`、`result.json`，64图。仅标准fallback，无虚构地图交互，成功空未测；自有browser关闭，无build/性能。
+
+
+## XYY-20261107-02 / 02-17 华东云仓零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED。built4399双语12场景/70代表旧曲线、33源hash不变。三仓长地址与协作内容完整，原hover变色/-2px及移出恢复、FAQ/双语CTA通过；原1spec通过（含三宽媒体播放/地址/schema），无错误/残留/整体overflow。证据 `output/playwright/xyy-20261107-02/service-detail-audit/02-17-east/luna-report.md`、`result.json`，66图。仅标准fallback，成功空/替代CMS未测；browser关闭，无build/性能。
+
+
+## XYY-20261107-02 / 02-18 直播仓配零修改独验
+
+建议保持零修改并交Sol带EXISTING_INTERACTION_ISSUE判断：英文390第三tab被clip、正常click30s失败、横向滚轮仍不可达；End可选中面板但焦点按钮不可见，不称全功能通过。12场景（原6+续6）、77代表曲线、33源hash不变，其他fade清理/方向760断点/reduce/noJS/FAQ/CTA与条件内容通过，原1中文spec通过。证据 `output/playwright/xyy-20261107-02/service-detail-audit/02-18-live/luna-report.md`、`final-result.json`、diagnostic；66图。未改应用/原测试，无build/性能，自有browser关闭，仅标准fallback。
+
+
+## XYY-20261107-02 / 02-19 B2B零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED。built4399双语12场景、87代表曲线、32源hash不变；货品纸箱收货/补货运输/3库存静态标签/正文及实际英文supplement/费用/FAQ/CTA通过，无错误残留整体overflow。原B2B主spec mobile项目通过，原3宽循环与断言保持；避免chromium分支写旧截图目录。证据 `output/playwright/xyy-20261107-02/service-detail-audit/02-19-b2b/luna-report.md`、`result.json`，64图。仅当前fallback，成功空未测；自有browser关闭，无build/性能。
+
+
+## XYY-20261107-02 / 02-20 隐私/真实404零修改独验
+
+建议 ZERO_CHANGE_ACCEPTED。built4399四类×6=24场景，200/200/404/404；隐私全文5节日期/lang配对、错误noindex、中文7/英文2恢复链接键盘往返/原hover及focus、隐私语言切换通过。2原spec通过。11本页+42首页+finalverify35源及entry保持，记录100项构建文件前后无差异。证据 `output/playwright/xyy-20261107-02/static-pages/luna-report.md`、`result.json`、`hashes-after.json`，24图。预期404console保留，pageerror0；非导航样本无新补齐/GSAP脚本。无build/应用变更/外部动作，自有browser关闭，等待Sol验收。
+
+
+## XYY-20261107-02 / 02-21 最终回归
+
+建议 PASS_LOCAL_FINAL_REGRESSION_WITH_PRIOR_LIMITATIONS。built4399双语首页12场景/54图，原服务曲线、案例横滑/展开/弹窗Escape焦点恢复与代表导航/页脚/浮动咨询往返通过；原home-motion-loading和home-cases-pointer-scroll共8/8通过。首次GSAP/新补齐请求0；42首页、finalverify35、零修改服务并集166源及100构建文件保持，git diff check通过。报告 `output/playwright/xyy-20261107-02/final-regression/luna-report.md`、`acceptance.json`，完整旧性能/Range失败/视觉/直播交互OPEN与工具失败索引保留，不称全站全部指标通过。自有browser关闭，root预览保留，无build/性能重测/应用变更/外部动作，交Nova/Sol最终Review。
+
+
+## XYY-20261107-02 / R2观感独验准备
+
+仅准备，尚未启动browser或build。读取R2合同与前版top780提前播放证据；准备案例双语390/1440、900高的底部pending/60%区真实位移与opacity曲线、五关键帧采集工具，node语法检查通过；复用前期loopback真实SSR fixture启动脚本并重定向本目录证据，未运行。计划与工具在 `output/playwright/xyy-20261107-02/perception-r2/qa-plan.md`、`pilot.js`；42首页、排除获准helper后的34应用源、166零修改服务源当前保持。等待Terra交付信号后先样板，Sol统一build后再18消费者；不重复旧性能/布局诊断，不改应用/原tests，不再委派。
+
+
+## XYY-20261107-02 / R2样板与边界
+
+PASS_LOCAL_PILOT：4321案例双语390/1440共4样板，top780等待900ms不播放，进入约530后16/24px上移与opacity真实曲线、终态原inline恢复；20关键帧。12必要边界与产品click/Enter嵌套2场景通过（9/9新目标播放清理），42+34+166保护保持。证据 `output/playwright/xyy-20261107-02/perception-r2/pilot-report.md`、pilot/boundary/nested.json。导入失败预期console与合成pagehide/QA focus/实际页底分支边界明确；没有build或复查旧问题。专属browser关闭，待Sol统一构建后18消费者。
+
+
+## XYY-20261107-02 / R2首轮built消费者与工具修正
+
+Sol第一轮R2构建36源上执行16消费者，真实SSR case/news同dist夹具。10原PASS，白皮书2例真实曲线/恢复正常，因style末尾分号被QA严格字符串误判，原数据CSS属性值/priority语义复核通过，不重跑；案例详情2例旧不存在class探针、About2例误将获准overview h2包含在长p保护祖先中提前停止，保留原6结果。工具仅修正确DOM/长p范围。当前12有效证据与4待续分清，`consumers.json`、`whitepapers-semantic-review.json`、`consumers-phase1-summary.json`、第一轮`consumers-build-manifest.json`保留。自有fixture/browser均关闭；wrapper npx关闭停在包解析，终止仅自有npm后用同版缓存CLI成功关闭。等Sol高度resize最小修正最终build，只补4+product2/home2/height增量，不重复原12或性能/旧问题。
+
+
+## XYY-20261107-02 / R2最终独验
+
+建议 PASS_LOCAL_R2_SCOPE_WITH_RECORDED_LIMITATIONS。4案例观感样板/20关键帧、必要12边界+产品真实nested通过；9类型双语18消费者完整证据（首R2构建12、最终height构建6，明确分版本），最终首页2首屏和height/width增量通过。height保持/新60%阈值再播放与width恢复分开验证，不沿用旧任意resize停止结论。最终36源/entry、42首页、166零修改源保持，两个构建仅resize回调差异、另35源不变。原工具失败、白皮书CSSOM语义复核、About静态保护补证、height错误几何假设均保留，未改app/原tests或重跑18。报告 `output/playwright/xyy-20261107-02/perception-r2/luna-report.md`、`acceptance.json`。自有browser/fixture全部关闭，root两预览保留；无build/性能/旧问题扩查，交Nova/Sol。

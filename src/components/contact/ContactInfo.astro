@@ -11,11 +11,16 @@ const english = locale === 'en'
 ---
 
 <div class="lg:col-span-2 mb-12 lg:mb-0">
-  <h2 class="text-2xl font-black text-navy-800 mb-8">{english ? 'Contact details' : '联系方式'}</h2>
+  <h2 data-contact-copy="info-heading" class="text-2xl font-black text-navy-800 mb-8">
+    {english ? 'Contact details' : '联系方式'}
+  </h2>
   {
     settings.phone && (
       <div class="mb-8">
-        <h3 class="text-xs font-bold text-navy-500 uppercase tracking-wider mb-4">
+        <h3
+          data-contact-copy="phone-heading"
+          class="text-xs font-bold text-navy-500 uppercase tracking-wider mb-4"
+        >
           {english ? 'Domestic service line' : '电话咨询'}
         </h3>
         <a
@@ -54,7 +59,10 @@ const english = locale === 'en'
   {
     english && (
       <div class="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-navy-500">
+        <h3
+          data-contact-copy="international-heading"
+          class="text-xs font-bold uppercase tracking-wider text-navy-500"
+        >
           International enquiries
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-gray-600">
@@ -71,7 +79,10 @@ const english = locale === 'en'
   {
     (settings.headquarters_label || settings.headquarters_address) && (
       <div>
-        <h3 class="text-xs font-bold text-navy-500 uppercase tracking-wider mb-4">
+        <h3
+          data-contact-copy="address-heading"
+          class="text-xs font-bold text-navy-500 uppercase tracking-wider mb-4"
+        >
           {english ? 'Headquarters address' : '仓库地址'}
         </h3>
         <div class="space-y-4">
@@ -97,10 +108,13 @@ const english = locale === 'en'
               />
             </svg>
             <div>
-              <div class="text-xs font-bold text-navy-700 mb-0.5">
+              <div data-contact-copy="address-label" class="text-xs font-bold text-navy-700 mb-0.5">
                 {settings.headquarters_label}
               </div>
-              <address class="text-sm text-gray-600 not-italic leading-relaxed">
+              <address
+                data-contact-copy="address"
+                class="text-sm text-gray-600 not-italic leading-relaxed"
+              >
                 {settings.headquarters_address}
               </address>
             </div>

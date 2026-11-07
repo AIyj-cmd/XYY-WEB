@@ -15,7 +15,12 @@ const { articles, totalCount = articles.length, viewAllHref } = Astro.props
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mb-8 flex items-end justify-between gap-4">
       <div>
-        <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-orange">最新内容</p>
+        <p
+          data-news-list-copy="eyebrow"
+          class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-orange"
+        >
+          最新内容
+        </p>
         <h2 id="news-list-heading" class="text-2xl font-black text-navy-800 sm:text-3xl">
           行业洞察与运营实践
         </h2>

@@ -74,7 +74,10 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mb-8 flex items-end justify-between gap-4">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">
+        <p
+          data-news-list-copy="eyebrow"
+          class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange"
+        >
           Selected articles
         </p>
         <h2 id="news-list-heading" class="mt-2 text-2xl font-black text-navy-800 sm:text-3xl">

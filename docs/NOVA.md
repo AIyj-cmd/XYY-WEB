@@ -5341,3 +5341,89 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - 生产QA准确binding SHA `bfcf5ad72782dd2ca790027b5ab2dca1a829f27a0322fb9e0d477bd97ed367f6`，清除两个local变量后父exit0/38.906秒。8 JS + 2 no-JS、387 GET/200、固定peer、16 inert stub，denied/request/page/final failure全0；version/health前后完整相等且CMS/contact依赖ok。
 - 真实六名称Range、390摘要隐藏、800三行、1025/1440四行、六卡横滑、hover/键盘、modal decode/Escape、URL/焦点/滚动及no-JS前缀全部通过。Sol目视五张代表图PASS；Nova独立查看并核对哈希，未见移动长摘要、名称越界或整页横溢。
 - 保留18条非阻断LHCI warning、模拟视口/固定源站非公网性能限制、真实telemetry未测及代表截图不覆盖全部瞬态。最终文档提交HEAD须与已部署应用SHA分开记录；无需继续部署/回退/清理旧release。完整报告 `output/release/xyy-20261106-02/nova/r4-production-acceptance-review.md`。
+
+
+### XYY-20261107-02 / 02-01 — 案例列表动画 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。审阅两案例页入口、新脚本及对应组件/CSS；白名单仅静态缺口、650ms/power3.out/错峰上限正确，已有动画链、首页和数据保持。独立重算42保护文件全匹配。
+- 核对Luna原始加载/故障、真实opacity曲线、播放中清理JSON及8/8回归日志；Nova目视中英文390/1440价值区共8张前后图，未见新增排版问题。只读本地证据，未修改应用或测试。
+- 保留英文1440原始同context LCP180→360ms、fresh诊断不同缓存状态、重复observer无效CLS及既有非零CLS、模拟视口和合成BFCache事件限制；不宣称生产性能达标。未提交推送部署。报告 `output/playwright/xyy-20261107-02/nova-review.md` 含准确候选源码哈希。
+
+
+### XYY-20261107-02 / 02-02 — 案例详情与运行时提取 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。独立机械比对accepted02-01：运行时仅外层函数/日志label参数化，列表选择器原文保持；新helper只供本轮列表/详情使用。六应用文件范围正确，四静态data标记及详情入口不改变正文/数字/链接或旧动画系统。42保护哈希全匹配。
+- 核对Luna12场景/24后验图、5/5既有回归、详情双语8正常/降级及真实曲线、列表双语曲线与8播放中清理原始证据；目视主/次样本跨语言390/1440共8张前后图，无新增排版问题。
+- 中文390同trace LCP648→724ms(+11.7%)排查线超标保留，未确定动画归因，不宣称生产性能达标；trace-off前次仅诊断、既有CLS与模拟视口/BFCache限制保持。报告 `output/playwright/xyy-20261107-02/detail/nova-review.md`；未修改应用/测试或进行外部动作。
+
+
+### XYY-20261107-02 / 02-03 — 物流数字化 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。三文件范围准确，静态白名单避开Hero/架构图/链接与旧交互；组件/CSS不变，helper与accepted02-02逐字一致，42保护哈希保持。
+- 核对8矩阵/8正常降级、实际23/20目标opacity变化及1/1原语言回归；目视中文390模块与英文1440链路各前后共4图，未见新增变化。中文手机标题既有紧密排版保持，不扩大修复。
+- 保留桌面LCP+6.5%/+16.3%及既有首次布局位移限制；诊断新增0.04512748位移来自未动画Hero几何、约0.0359409来自语言条推动main/header，采样GSAP0，不称生产达标。报告 `output/playwright/xyy-20261107-02/digital/nova-review.md`。未修改应用/测试或进行外部操作。
+
+
+### XYY-20261107-02 / 02-05 — 联系页纯文本动画 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。四文件范围准确，六data标记纯文本；去标记/规范空白后ContactInfo与HEAD一致，表单/control/链接及祖先排除。helper与accepted02-02相同，42保护哈希保持。
+- 核对8矩阵/query、8模式实际离屏播放与protectedFailures为空，4次POST浏览器503→200拦截不达后端、3/3原有表单回归；目视中390信息/英1440表单前后共4图一致。高视口已见目标跳过符合策略。
+- 同协议性能LCP最大+1.8%，CLS一致无长任务；仅本地模拟视口与mock提交，不称生产或真实线索处理达标。报告 `output/playwright/xyy-20261107-02/contact/nova-review.md`。未改应用/测试或执行外部动作。
+
+
+### XYY-20261107-02 / 02-06 — 新闻列表 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。六文件范围准确，三个组件去新增标记/规范空白后与HEAD一致，卡片/缺图/hover/链接未改；helper及42保护哈希保持，post七文件source清单无漂移。
+- 核对16视口真实空态/SSR、16模式真实曲线/禁区/降级、原hover独立translate/scale和2/2原回归；目视真实SSR中文390缺图/英文1440hover前后4图一致。DOM模拟不当SSR证据。
+- 保留LCP+2.63%至+15.94%(12–48ms)、开发/SSR不同验证用途及FAQ夹具工具修正限制；初始GSAP0、CLS未超基线/post无长任务不等于生产达标。报告 `output/playwright/xyy-20261107-02/news-list/nova-review.md`。未改应用/测试或外部操作。
+
+
+### XYY-20261107-02 / 02-07 — 新闻详情 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。三文件范围准确，新7行入口只选两个相关阅读h2且exists才初始化；正文/图片/署名/卡片/旧hover不变。42保护与helper保持，详情6受保护源码前后一致，post9文件source无漂移。
+- 核对8主视口+4SSR分支、8降级+4guard、实际645/661ms标题曲线及保护0，原semantic6/6通过；目视中文390/英文1440相关阅读前后4图一致。中文无related/双语404输入后GSAP0，英文空related原标题允许正常淡入。
+- 保留中文CLS分布升至基线高值、既有长任务和诊断390高值未复现限制，不外推来源或称生产性能改善。报告 `output/playwright/xyy-20261107-02/news-detail/nova-review.md`；未改应用/测试或进行外部动作。
+
+
+### XYY-20261107-02 / 02-08 — 白皮书目录 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。五文件范围准确，两Directory去标记/规范空白与HEAD一致；白名单仅静态标题及CTA文案，卡片/封面/统计/链接与祖先不变。42保护、helper及post9文件source哈希全部保持。
+- 核对8视口14期目录、2真实SSR空数组分支、8模式20真实曲线/保护0及2/2原回归；本地PDF HEAD200/Range206与两301 query、英文读中文原文路径保持。目视中文390卡片及英文1440 CTA前后4图一致。
+- 保留en1440 LCP+32ms/+7.69%与post54/63/101ms单次长任务；初始GSAP0/CLS未超基线不排除入口开销，不称纯噪声或生产达标。报告 `output/playwright/xyy-20261107-02/whitepapers-directory/nova-review.md`；未改应用/测试或执行外部操作。
+
+
+### XYY-20261107-02 / 02-10 — 关于页 Review
+
+- `APPROVED_LOCAL_CANDIDATE`仅功能候选，P0/P1/P2=0；性能验收未通过，不能作为整体无条件验收或生产达标。三文件范围准确，直接子元素选择排除中文h1品牌/数字长p，旧动画/图库/交互祖先链保持；独验42原保护与31 About保护、helper哈希一致。
+- 核对8视口、8模式15真实曲线、禁区0与3原测试；英文4组前后结构/文案/链接一致，中文基线聚合缺失如实保留。目视zh390/en1440简介前后4图一致；早期图库图仅180ms，不能称ready。新增zh390单张ready截图与数据157/157、无失败/横溢已独立核对。
+- 原12 LCP中位+91.7%至+133.9%、post20个52–131ms长任务保留；单556ms不覆盖原数据。bounded12 A/B中B仍832–1064ms，4/6 A更慢，增量开销仍不确定；首对浏览器中断限制保留。没有充分证据定位具体增量代码缺陷，不把未归因风险捏造为P2。报告 `output/playwright/xyy-20261107-02/about/nova-review.md`。未改实现/测试、未再跑浏览器或性能、无外部操作。
+
+
+### XYY-20261107-02 / 02-11 — 产品保障文案与容器钩子 Review
+
+- `APPROVED_LOCAL_CANDIDATE`仅新增功能候选，P0/P1/P2=0。四文件范围准确；9纯文案排除视频/数字卡/链接。helper移除第三参数及一对容器监听后与accepted02-02逐字等价，旧监听不受影响；42原保护和16产品保护哈希独验一致。
+- 核对8矩阵/12模式/36真实曲线、16真实内容旧消费者回归及14VM辅助证据；初始GSAP0、click/Enter容器首次滚动加载/监听清理、嵌套交集/一次播放成立。目视中文390保障末段/英文1440保障前后4图一致。原EN工具Text节点异常和单场景修正证据保留。
+- 原回归3PASS/1FAIL，1440数字Range超卡片10px超过原5px容差，精确入口关闭B及fonts.ready后仍同值；证明新入口非必要触发原因，不证明历史全绿或字体根因。保留失败，不改CSS/断言。LCP+9.7%/+6.9%和原hero CLS位置证据保留，不称全面性能通过。报告 `output/playwright/xyy-20261107-02/product/nova-review.md`；无重测/实现改动/外部操作，历史build-manifest不声称匹配Sol后续verify重建产物。
+
+
+### XYY-20261107-02 / 02-21 — 最终汇总 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，本轮动画补齐与既有动画保护范围可完成，新增代码P0/P1/P2=0。实际35应用=18入口+7组件+9script+1helper，与冻结清单无多漏；独验35应用、42原保护、166服务源、11静态源及98+2构建哈希全部一致。
+- 完整verify父0/876type0错误0警告6hint/187文件1385单测/build，与最终首页12场景/8原E2E分别核对，不覆盖产品Range 1FAIL。About PERF_OPEN、产品及其他页性能差距、英文returns/repair重叠、south窄列、live390鼠标/焦点FAIL/OPEN全部保留。
+- 汇总补录建议：服务标准fallback与未测成功空/替代分支、后整九编号/B2B三标签静态例外及产品LCP+9.7%/+6.9%明确列出。范围完成不等于旧问题修复、全站全部通过或发布批准。报告 `output/playwright/xyy-20261107-02/final-regression/nova-review.md`；未改应用/重测/再委派或执行外部操作。
+
+- 汇总回读补录：Sol已在results第38、39、43行落实上述三点；Nova只读核对一致，最终汇总无待补事实。
+
+
+### XYY-20261107-02 R2 — 新增动效观感修复 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。审查helper/state完整实现：seen防加载回闪、60%真实可见区触发、16/24px与opacity进度、pending/active恢复原inline/priority、快速越过/页底及中断清理无具体缺陷。height-only继续scan不抢GSAP，width变化restore+stop，产品真实容器触发保持。
+- 独验最终36应用/42首页/166服务与entry哈希匹配；仅获准helper重做+新state，其余34原应用保持。两构建仅resize差异，前版snapshot hash匹配；12首build+6最终消费者明确分界，最终height/width替代旧任意resize断言。白皮书CSSOM/About动态内容误判补证及旧false保留。
+- 独看中390 entry/final与英1440 early/final，实际可辨且终态恢复。Luna18消费者/首页2/必要边界、Terra23VM、最终877type0/0/6hint与build证据支持本地R2范围；未重测完整verify或性能，原About PERF_OPEN/product Range及英文旧问题不变。报告 `output/playwright/xyy-20261107-02/perception-r2/nova-review.md`；无实现改动/重测/再委派或外部动作。
+
+
+### XYY-20261107-03 — 发布前置范围审查
+
+- `PRELIMINARY_SCOPE_PASS`，不构成生产执行批准。读发布HIGH合同，当前HEAD615a00d/应用未提交；36应用与R2清单一致，42首页/166服务保护哈希无漂移，实际应用集合无多漏。记录 `output/release/xyy-20261107-03/nova/preliminary-review.md` 与 `preliminary-scope.json`。
+- 本次verify进行中，准确应用SHA/CI/干净制品与绑定材料尚待。verify:release包含完整E2E，产品原Range 1FAIL不得因entry-off复现而豁免新门禁；失败须按合同归因/必要返工复验，不改断言。About PERF_OPEN、产品/其他性能及英文既有问题继续开放。
+- 未改应用、重测、再委派或访问生产；待Luna准确材料独验后再做正式执行Review，未提前记录任何新门禁成功。

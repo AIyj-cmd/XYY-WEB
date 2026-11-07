@@ -3280,3 +3280,98 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 
 - 按 HIGH 发布门禁授权，仅修改 `tests/unit/local-dev-port.test.ts`。占用分支改为本测试监听 `127.0.0.1:0`，待 listening 后从 `server.address()` 获取数字实际端口并在自有监听仍打开时检查；空闲分支同样先取得自有 ephemeral 端口、在 `finally` 关闭后才检查已释放的实际端口。原 occupied/`command` 和 free 断言、三个测试、命令语义均保持；45137/45138 固定端口已消除。
 - 两个自有 listener 都由 `finally` 关闭，包含受保护块内断言失败路径；未触碰生产 helper、其他进程、重试/skip/timeout/阈值、应用、配置或外部状态。实施者 Prettier、ESLint、目标 Vitest 与 diff check 均 PASS（原3测试，902ms）。冻结 SHA-256 `88c389ad860e5a7a993373adcab7ef4ad152d09374b56c1defc2612461359e51`；证据见 `output/release/xyy-20261106-02/terra/ci-port-r4/self-test.md`。待 Luna 独立重复与完整 verify、Nova Review。
+
+### XYY-20261107-02 / 02-01 — 案例列表页动画补齐（Terra）
+
+- 按 Sol 的 MEDIUM 合同，仅修改中英文 cases 页面脚本入口、新增 `src/scripts/cases-overview-motion.ts` 及本日志。现有 hero CTA hover、案例图片缩放、Logo details、FAQ 和咨询链接均不修改；首屏主图、标题、说明保持直接可见，避免 LCP 延迟与入场回闪。案例卡片及祖先不接入动画。
+- 静态列表标题、数据说明、Logo 标题与首批 Logo、价值标题与三张静态价值卡、FAQ 标题、CTA 静态文案与准备事项接入 opacity-only 0.65 秒 / power3.out；同批同组间隔 0.1 秒，上限 0.3 秒。首次滚动/触摸/导航键才导入既有 GSAP，不注册 ScrollTrigger 或 Lenis。导入完成后已见目标跳过，新目标首次进入视口时播放；此触发点适配已获 Sol 认可，避免 top60% 导致先见后隐。
+- 内容默认可见；运行时减少动态效果、pagehide、hashchange 及焦点路径清理仅本任务动画与 opacity；异常恢复样式并明确 console.error。既有样式、共享组件、首页、CMS/数据/依赖均未改。
+- 自测：首轮 ESLint prefer-const 报错已修；最终目标 Prettier、ESLint、维护预算（1034 文件）、`npm run typecheck`（867 文件，0 errors / 0 warnings / 6 既有 hints）及 diff check 通过。独立 Playwright CLI `terra-cases` 会话在已验证 loopback 4321 对中英文 390px 滚动及 reduced-motion 各执行一次；记录到 opacity 变化 1213/1142 次（不是动画数量），最终残留 opacity=0、整页溢出=false、pageerror=0；reduce 场景 opacity=0。未复用 Luna 浏览器会话。
+- 自测不替代 Luna 的全矩阵、生命周期、既有交互、无 JS 和性能后验及 Nova Review。未运行完整 verify、提交、推送或部署。
+
+### XYY-20261107-02 / 02-02 — 案例详情补齐与新运行时复用（Terra）
+
+- 按 Sol 在详情基线完成后的 MEDIUM 放行，提取 `src/scripts/motion/supplemental-reveal.ts`，列表脚本保持原9组选择器并调用新初始化器；新增详情脚本，两语言动态详情页各接入入口；`CaseDetailOverview.astro` 只加4个精确data标记。首屏、正文段落、全部项目数字、样式和咨询链接不改。
+- 使用 Sol 保存的 `accepted-02-01/src/scripts/cases-overview-motion.ts` 做机械比较：去除初始化器包装缩进、将错误label参数恢复为列表固定文案后，运行时正文逐字一致。旧 motion helper 与首页均未改；新运行时仅列表与详情两类消费者。
+- 详情白名单为概况眉题/标题、服务范围标题、运营数据标签、来源说明、CTA眉题/标题/说明/准备事项。已在首屏或导入期间可见的内容保持静态，不强补播放；不新增数字滚动或正文逐段隐藏。
+- 实施者验证：定向Prettier、ESLint、维护预算（1036文件）、类型检查（869文件，0 errors / 0 warnings / 6 hints）、diff check通过。独立Playwright CLI `terra-details` 在4321隔离预览检查中文/英文UR详情及两语言列表共4个390px场景：实际观察到白名单opacity变化、最终残留opacity=0、横溢=false、pageerror=0。详情实际播放项含运营标签/来源与CTA；首屏已见标题保持可读。既有列表仍播放原白名单。
+- 以上为实施者自测；Luna仍需完整详情矩阵、不同slug/数据形态、性能与列表回归，Nova独立Review。未提交推送部署，无真实CMS或外部写入。
+
+### XYY-20261107-02 / 02-03 — 物流数字化静态模块补齐（Terra）
+
+- 按 Sol 在双语基线完成后的 MEDIUM 放行，仅新增 `src/scripts/digital-operations-motion.ts` 并在中文 `wuliu-shuzihua`、英文 `digital-operations` 页面各接入脚本。复用已验收 supplemental runtime，不改运行时、已有页面、组件或任何CSS。
+- 七组显式选择器覆盖系统模块标题/说明、6张静态能力卡、链路标题及3步、中文报道的非链接文案、CTA静态文案和准备事项。Hero与密集文字架构图保持静态，所有链接及其祖先不参与动画；英文不新增中文报道模块，href/target/rel与内容数据均保持。
+- 实施者定向Prettier、ESLint、维护预算（1037文件）、diff check通过；类型检查870文件，0 errors / 0 warnings / 6既有hints。独立Playwright CLI `terra-digital` 在4321对两语言390px各滚动一次，实际观察到白名单opacity变化，终态无残留opacity、无横溢、pageerror=0。中文报道标题实际播放，英文没有该目标。已关闭自有浏览器。
+- 以上不替代Luna全矩阵、减少动画/无JS/生命周期/性能与Nova Review；未提交、推送、部署或访问真实CMS/外部报道。
+
+### XYY-20261107-02 / 02-05 — 联系信息静态文字补齐（Terra）
+
+- 按 Sol 在联系页基线完成后的 MEDIUM 放行，仅新增 `contact-copy-motion.ts`、中英文联系页独立脚本入口及 `ContactInfo.astro` 六类纯文本data标记。白名单为联系方式h2、电话/国际咨询/地址h3、总部名和address；表单、输入、校验、提交、电话与国际引导链接及其祖先完全排除，新helper保持不变。
+- 所有联系数据、来源query、预选、表单代码和旧样式保持。按需淡入与默认可见策略沿用已验收运行时：初次已见目标跳过，不强行播放。
+- 定向Prettier、ESLint、维护预算1038文件、diff check通过；typecheck871文件0 errors / 0 warnings / 6既有hints。独立terra-contact浏览器对两语言390×844和390×650共4场景烟测，终态opacity残留0、横溢false、pageerror0、白名单命中表单/链接/其祖先数量0，空表单姓名校验与焦点正确；全部非GET/API预拦且实际请求0。
+- 390×844中文目标均已见而零动画，英文地址三项播放；390×650中文地址三项及英文国际咨询标题/地址三项实际播放。没有把预期跳过冒称已播放。自测不替代Luna完整矩阵/性能/桩提交/生命周期与Nova Review，未提交推送部署或发送真实线索。
+
+### XYY-20261107-02 / 02-06 — 新闻列表静态文字补齐（Terra）
+
+- 在 Sol 确认空态与有内容 SSR 基线完成后，按 MEDIUM 六文件范围新增 `news-list-motion.ts`、中英文新闻列表脚本入口，给 NewsGrid / EnglishNewsLanding 的列表眉题各加一个data属性，EnglishNewsResearchLibrary两段纯文本各加属性。只补列表眉题/标题、英文资料库纯文本、中文FAQ标题和CTA静态文案/准备事项，新helper保持。
+- 新闻卡片的300ms位移/阴影、封面500ms缩放、标题/箭头hover、分类、查看全部、研究资料链接及祖先链全部保持；动态查询、计数、空状态与内容数据不改。
+- 实施者格式、ESLint、维护预算1039文件、diff check通过；typecheck872文件，0 errors / 0 warnings / 6既有hints。独立terra-news会话仅使用4321热更新空态两语言390px烟测：中文FAQ/CTA、英文资料库/列表标题实际播放；终态opacity残留0、横溢false、pageerror0。已关闭自有浏览器。
+- 实施者没有build或访问旧fixture基线dist，未将它当作新增动画生效证据。有文章/缺图/分类/all与原hover保留由Luna post构建后的真实SSR独立验证，另待Nova Review。未提交推送部署或接触真实CMS。
+
+### XYY-20261107-02 / 02-07 — 新闻详情相关文章标题补齐（Terra）
+
+- Sol确认真实SSR详情基线后，按MEDIUM三文件范围新增 `news-detail-motion.ts` 与中英文动态新闻详情入口；脚本先检查 `#related-heading, #related-insights-heading` 至少存在一个，再调用已验收supplemental runtime。仅两个h2参与淡入，helper零改。
+- 文章首屏、全文、图片加载处理、署名审核、返回入口、相关文章卡片hover和数据源全部保持；没有新增CTA、修改正文或404内容。中文无相关文章时目标缺失而不初始化；英文既有空相关区标题依原结构处理。
+- 定向Prettier、ESLint、维护预算1040文件、diff check通过；typecheck873文件0 errors / 0 warnings / 6既有hints。独立terra-news-detail在4321检查两语言不存在slug：均真实404、目标数0、滚轮/End后GSAP请求0、h1 opacity=1、无横溢、pageerror0。浏览器console仅记录主文档预期404，未冒称所有console消息为0。
+- 未build、未访问旧SSRfixture基线；真实文章新增效果须由Luna post新构建验证，实施者未以主dev无内容页面假验动画。等待Luna/Nova，未提交推送部署或真实CMS操作。
+
+### XYY-20261107-02 / 02-08 — 白皮书目录静态文字补齐（Terra）
+
+- Sol确认实内容/空目录与下载链接基线后，按MEDIUM五文件范围新增 `whitepapers-directory-motion.ts`、两语言目录入口，各语言Directory仅目录眉题p加一个data属性。白名单覆盖眉题/#issues-heading、FAQ标题、通过两种明确CTA aria-labelledby限定的静态文案与准备事项。
+- 新helper、所有期次卡片/封面/hover、HTML/PDF入口及href/target/rel、出版统计、首屏与内容数据均保持；中文无尾斜杠301及森林期刊跳转、英文指中文原文路径不变。
+- 定向Prettier、ESLint、维护预算1041文件、diff check通过；typecheck874文件0 errors / 0 warnings / 6既有hints。独立terra-whitepapers在4321实内容双语390px滚动，目录眉题/标题、FAQ及各自CTA白名单实际播放，终态残留opacity0、横溢false、pageerror0；无外访或下载触发。
+- 未build或使用旧fixture产物作为新效果证据；Luna仍须全矩阵、空目录成功返回、PDF/锚点/hover/性能及生命周期后验，另待Nova Review。未提交推送部署、真实CMS或数据修改。
+
+### XYY-20261107-02 / 02-10 — 关于页独立静态文案补齐（Terra）
+
+- Sol确认about基线后，按MEDIUM三文件范围新增 `about-copy-motion.ts` 与双语about独立入口。四组白名单严格采用保守版：介绍区直接眉题/英文独立品牌span/副标题、overview h2、图库眉题/h2/纯介绍、中文外部报道标题文案。中文h1内部品牌、所有h1、含数字overview长p和图库操作hint均排除。
+- helper、所有About组件、旧script/CSS、视频揭示/字幕、explorer/history/honors/dialog、图库grid/预览/渐进加载与链接链保持。未重写24张一批/120ms加载机制，也未把整区或旧动画祖先加入目标。
+- 定向Prettier、ESLint、维护预算1042文件、diff check通过；typecheck875文件0 errors / 0 warnings / 6既有hints。独立terra-about在4321双语390px观察到白名单实际播放，中文8目标/英文7目标、禁区匹配0、终态opacity残留0、h1 opacity1、横溢false、pageerror0；同名P的日志去重不代表漏项。旧About组件与脚本目录相关git diff为空。
+- 实施者烟测不替代Luna旧hero、157图库、explorer/history/honors焦点、性能与生命周期全量后验；中文基线聚合超时及trace部分提取限制由原证据保留，不在本日志扩称基线全部数值成功。未提交推送部署或外部操作。
+
+### XYY-20261107-02 / 02-12～02-19 — 八组服务详情只读盘点（Terra）
+
+- 按 Sol 的 LOW 只读派发，逐一检查鞋服、退货、后整、跨境、华南、华东、直播、B2B 共16个路由入口、各自 presentation、页面专属模块和条件分支。仅写 `output/playwright/xyy-20261107-02/service-detail-audit/terra-inventory.md` 与本日志，没有应用变更。
+- 确认各页进入 footwear/redesign 而非 classic 分支，16入口没有额外 unique slot。旧 detail runtime 覆盖 main 内实际候选，排除 details/tabpanel/hidden及结构目标子节点；不能只凭接入共享组件推定所有文字均已播放，也不能把 classic CTA 属性当作该套GSAP已运行。
+- 八组建议按清单明确例外进行零修改验证；02-14工坊九专区标签与02-19统一库存关系图是真实独立静态区域，但所在模块已有标题/说明引导，推荐保持编号目录/关系图直接可读。修复目录若补需新增纯文本包装避免隐藏兄弟b序号，最小4应用文件且须验证后代span样式影响；B2B若补可只3个独立标签、最小3应用文件，但错峰会拆开关系阅读。两处均只报告、由Sol决定，未实施。FAQ、tab内容、公开数字和链接保持；华东hover及鞋服/直播tab fade不叠加。
+- 完整清单包含逐页源码证据、双语路由、数据条件、静态例外及可观察AC。后整工坊动态赋予tabpanel角色与旧脚本收集的执行顺序需Luna实测，未从源码推定无风险。相关16路由/服务组件/脚本/样式定向git diff为空；本轮未运行浏览器、build或应用测试，不占用About A/B环境，未提交发布或访问真实CMS/外部。
+- 文档检查：inventory及本次日志新增段落Prettier通过，git diff --check通过。整份历史TERRA日志Prettier提示既有3094行附近多余空行，本次未改历史前缀，也未将整份格式检查报成通过。
+
+### XYY-20261107-02 / 02-20 — 隐私与404只读盘点（Terra）
+
+- 按Sol的LOW只读派发，仅写 `output/playwright/xyy-20261107-02/static-pages/terra-inventory.md` 和本日志。确认中文privacy为prerender静态页、英文privacy为EnglishLayout+EnglishPrivacy；中文错误模板为404.astro并由server.mjs兜底设置404，英文真正错误来源为en/[...path].astro显式设置404，没有独立英文404.astro。
+- 建议零应用修改：隐私全文/日期/标题与错误反馈立即可读；中文404返回/联系/五快捷入口已有颜色反馈，英文两个首页恢复链接保持。不以缺少动画属性认定隐私正文或错误提示漏做，不追加错误页动画或入口。
+- 清单列明200/200/404/404源码契约与待验证探针、双语原文差异、noindex、真实返回href、四视口/noJS/reduce/键盘AC及本地服务器验证限制。相关应用定向git diff为空；未运行浏览器、build或应用测试，不干扰Luna产品基线；未访问外部/真实CMS、提交或发布。
+
+### XYY-20261107-02 / 02-11 — 产品总览保障文案补齐（Terra）
+
+- 收到Sol明确BASELINE_READY后，仅新增 `src/scripts/product-assurance-motion.ts`、双语product/services独立入口，并为 `supplemental-reveal.ts` 增加第三可选HTMLElement参数及该容器scroll监听注册/移除。root精确限定 `#product-video-scroll[data-product-video-scroll]`，包含#assurance才初始化；三组9个纯文案目标，四数字卡、视频文案/链接、导航/Footer保持。
+- helper撤销本次签名和两监听行后，与Sol保存的accepted-02-02逐字相同；旧IO根/阈值/动画节奏/生命周期不改，默认8消费者仍只传两参数。Luna基线16个保护源码SHA全部一致；没有改任何产品组件、旧video/navigation脚本、CSS、数据或i18n。
+- 格式/ESLint通过；typecheck876文件0 errors/0 warnings/6既有hints，维护预算1043文件通过。临时Node VM控制DOM/GSAP自测14场景通过：8个默认路径对照和6个容器加载/停止/失败场景，验证只加载一次、移除自身监听但保留旧监听、减少动画/加载中pagehide/导入失败可读。首轮临时脚本缺少闭合花括号导致SyntaxError，修正测试脚本后通过；应用实现未因该测试错误改动。证据在 `output/playwright/xyy-20261107-02/product/terra/`，VM不是浏览器证明。
+- 独立terra-product浏览器两fresh context、390×900：中文仅click、英文仅focus+Enter分别01→09，首屏GSAP请求0，真实容器滚动后请求1且无需wheel已出现白名单opacity变化，windowScroll=0。随后内部滚动9/9均实际播放，终态opacity残留0、禁区匹配0、无横溢/pageerror，Footer导航隐藏。保障顶部第08视频仍attached与基线一致，不宣称提前全释放。自有浏览器已关闭。
+- 未build/全verify/提交推送发布；Luna仍需完整双语四宽度、独立鼠标与Enter、性能先行、媒体全部状态、降级/生命周期及8个旧消费者真实内容回归，后由Nova Review。实施者烟测不代替独立后验，About性能开放限制不因本单元改变。
+
+### XYY-20261107-02 / R2 — 新动画触发位置与上移观感修复（Terra）
+
+- 按用户观感修复要求及Sol的MEDIUM合同，仅修改本轮新共享 `supplemental-reveal.ts`、新增 `supplemental-reveal-state.ts`，不改九消费者白名单、页面/CSS、首页或旧动画。由首次入视口即播放改为：GSAP就绪后仅预备仍离屏且未曾见过的目标，到有效可视区域60%开始16px手机/24px桌面上移淡入；650ms、power3.out、100ms错峰cap300ms保持。
+- 原opacity/transform inline值及priority与computed transform基底保留，individual translate不动；pending与active统一清理。快速跳过恢复、页底可见兜底、位置扣除预备位移及底部位移余量；resize全部恢复并停止，focus/hash/pagehide/reduce/导入或播放失败/加载中stop均可读。只用真实window或产品容器scroll与IO安排有界rAF，不加永久循环/ScrollTrigger/依赖。
+- 临时Node VM行为与生命周期19场景通过。实际案例1440/390×900：value标题原layout top约780仍opacity0，约520才出现16/24px上移与淡入曲线，终态样式恢复；双语产品390click/Enter独立01→09可真实触发，之后9/9全部播放，末态无残留、无横溢/pageerror；第08视频原attached行为保持。证据与限制见 `output/playwright/xyy-20261107-02/perception-r2/terra/report.md`。
+- 定向格式/Lint通过，typecheck877文件0 errors/0 warnings/6既有hints，预算1044、diff-check通过；42原始保护源/16产品保护源/30About旧源哈希不变。聚合保护首轮误将本次授权runtime当不变项而失败，明确排除该项后复验通过，未修改任何保护源。自有浏览器已关闭；未build/刷新4399/提交发布，等待Luna九类型双语定向后验与Nova Review，最终4399由Sol统一更新。
+- R2高度边界补正：按Sol指出的手机地址栏高度resize问题，仅runtime新增initialWidth与onResize区分。宽度变化仍恢复并停止；同宽高度变化在加载前markSeen、就绪后排scan，pending继续按新60%与页底规则播放。临时修正后23场景通过，新增高度变化的触发/页底/加载前/加载中4项，原宽度变化停止亦保持；定向格式/Lint/diff-check通过。本次未重复typecheck/browser/build，Luna负责实际补验。证据 `runtime-check-height.json` / `.log`。
+
+### XYY-20261107-03 — 原生发布材料本地准备（Terra）
+
+- 按 HIGH 发布合同，仅在本任务 `release-tools/`、`terra/` 和本日志写入；复用 `xyy-20261106-02/release-tools` 已审核原生 systemd 流程，应用源码、依赖及生产环境未改，没有构建或远程操作，也未读取真实私有 wrapper。
+- 八份核心工具/基础测试除 Task03 命名绑定外逐字等价，网络 guard 仅更新本地日志边界。外层生成器额外固定 expected-current 为 `/data/xyy/releases/20261106T113428Z-cc4e730`，拒绝匹配漂移快照后擅自重绑定；保留准确候选 SHA、归档、预检内容哈希、环境元数据、wrapper SHA/0600 和工具哈希验证。
+- 原生离线 fixture 自测通过，调用绑定自包含测试 20 项通过，远程动作 0；Python AST/bash -n/node --check 共 10 个文件语法验证通过。diff、复用等价清单、自测及工具冻结证据位于本任务 terra/ 与 release-tools/。USAGE 明确仅 Sol 执行 upload/stage/check/apply/rollback，候选 SHA 尚待 Sol 提供，离线 fixture 绝不可发布。
+- 已提示 Sol 保持原 wrapper 0600 约束；未放宽为 0700。此交付只代表本地工具自测通过，不能替代 Luna/Nova 独验、精确提交 verify:release、真实制品与最终调用者冻结审批或线上验收。
