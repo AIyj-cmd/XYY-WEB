@@ -3883,3 +3883,10 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - CI-fix 独验结果：Luna 6/6 双项目 E2E、verify/format exit0，1343 单测、883 类型零错误警告，50 实现源仅预期 HomeHero 变化；E2E HTML/last-run 通过，verify/format 原始 stdout 未落盘，工具结果摘要已明确标注，不能称完整 raw log。独立 CMS 工具 R1 与 QA 工具仍各有 FAIL/REJECTED，分别返工实际 health 响应解析、启动等待/故障回退，以及单图资源 URL guard/未知结果持久记录；这些工具未执行任何真实动作，不与前台 CI-fix PASS 混淆。
 
 - Task08 CMS 实施：0829 精确 CI 全部成功并独验，18 项 Lighthouse 警告保留。CMS R6/流式传输经过 Luna/Nova 后，Sol 上传、stage、审批绑定成功；首次大脚本因本地 ARG_MAX 在 SSH 启动前失败，改为精确流式传输，原失败保留。schema 阶段已创建 18 文案字段、4 分组并初始化 18 值，但分组列表回读失败；停止后只读确认四分组元数据存在而 special 只有 group，缺 Directus alias 标记。18 值全部匹配，stats SHA 和 id/status/key 保持；不重跑 schema、不重复写种子。仅修四个本次新增分组元数据和迁移定义，沿用原授权与 Task08，须独验/复审后继续 module。现有文章 27-ID 基线已保存，一篇未改未删；Word/测试草稿/图片/Web 发布均未执行。0829 包暂停，分组源码修复将独立验证、推送并重新绑定新发布候选。
+
+- Task08 收口：用户指出排查偏离后，Sol 收回范围，仅完成已有功能/发布闸门。R7 一次真实导入确认 1 PNG/1 未发布草稿（ID32），正文/图片回读通过；原编辑截图过早为空，另以只读等待表单就绪补证，标题可编辑但正文显示 Directus 格式兼容只读提示，作为真实限制保留，未扩修编辑器。两个测试对象已由准确 ID 一次清理，过滤读取200空数组，原27 IDs保持，所有测试会话退出。
+- Task08 Web：准确66b CI整体成功（1343单测/646 E2E、22既有skip/formal6、48 LH报告，18警告保留）并通过独验/Review；上传390343445B包及stage/check/apply均父0，current切至20261107T142037Z-66b739a。1158清单与23保护全部通过，Web PID589897，615 CMS文件/环境/非Web服务保持，旧9701ffa保留。Luna线上6路线/4首页上下文/18文案及版本健康PASS，Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol验收DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS。源代码未再修改，收尾仅同步使用说明、状态和发布记录。
+
+- Task08 证据限制如实收口：CTA 命名视口图实际为页脚，CTA 依据为全页图和 DOM 断言；Word 正文只读格式提示、非管理员权限未验证、18 LHCI 警告和3项扩展构建链low保留。最后服务器保护状态除磁盘余量外与发布后保持，版本与健康回读正确；不为这些既有/记录限制扩展新任务。
+
+- Task08 文档收尾验证：7 份普通 Markdown 差异与9条新增相对链接有效；SOL 原历史前缀与 DEV_STATE 其他任务段落逐字节保持，应用文件改动为0。提交前完整 npm run verify 父0/118.117秒，187文件1343单测及构建通过；5份非历史日志文档通过Prettier，状态/角色日志按新增差异与git diff --check核对。最终Git同步见本任务sol/final-docs/final-git-sync.json；仅普通文档提交，不重部署。

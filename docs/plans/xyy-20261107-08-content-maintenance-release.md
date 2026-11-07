@@ -60,3 +60,17 @@ Task07 合同与 Luna/Nova 最终记录、最终实现清单；Task05 已审核�
 本次返工仅修 `scripts/data/homepage-copy-fields.mjs` 的四分组标记及对应回归测试，并准备只 PATCH 这四个本次新增分组 `meta.special` 的恢复工具；不重复 POST 字段、写文案、改权限或触及文章。该操作完成用户原先明确授权的四分组创建，未扩大目标或内容范围。恢复工具独验/复审后方可执行，随后继续原 R6 module 阶段。已保存原有 27 篇文章的 ID 基线；目前一篇未改未删，尚未创建测试草稿或图片。
 
 0829 Web 包暂停使用；包含修正分组定义的新提交需先完成 verify、Git 推送/同步、新准确 CI 和制品独验，再部署。
+
+## 正式实施与部署结果
+
+- 应用 `66b739a8124740eb141fb971c6ca0c5966de55c0` 已普通推送 main，fresh fetch 确认 0/0 且当时工作区干净。四分组 `alias,no-data,group` 定义修复已包含在此提交；此前 a216/0829 包未发布。
+- 准确 CI42381115561/job128428739911 整体 success：1343 单测、646 E2E/22 既有跳过、formal6、构建与容量通过。Luna 独立核对两个 ZIP 的 CRC/大小/SHA、48 份 Lighthouse 报告，保留 18 项 minScore 警告。此前失败不被新结果覆盖。
+- CMS 首次 schema 部分成功后的四分组恢复只修改新分组的 special；18 初始文案不重复写入。Word 扩展安装、启用、模块栏追加与 CMS 重启成功；已有内容、权限和首页 id/status/key/stats 保持。原 schema 回读失败与传输 ARG_MAX 失败保留。
+- R4/R6 真实尝试均在内容写入前因初始化提示停止；R7 经精确 Cookie 提示关闭后，一次创建草稿 32 与图片 22ade35e-0ef7-4799-8101-4beb17c92069，两个请求均先记 UNKNOWN、合法 ID 回来后持久 CONFIRMED，无不确定写入或重试。草稿未发布，正文/图片/标题回读正确。只读补查确认编辑页就绪、标题可编辑；正文存在 Directus 格式兼容的只读提示，未转换或保存正文，不宣称 WYSIWYG 正文编辑通过。
+- 准确 ID 清理经 Luna 22 项绑定核对和 Nova 批准后执行一次：先删除新闻 32，再删除上述唯一图片；两次过滤回读均 HTTP200 空数组。原有 27 篇文章的 ID 清单完全一致；测试会话均退出。没有批量删除、权限变更、项目负责人/许可证设置或直接数据库操作。
+- Web 生产包 390343445 bytes，SHA `4d7d0fc1930b49cd1eb001627723b144cc75ba724ed21fcea63a9c07b898b47e`。upload/stage/check/apply 均 exit0，应用已切换至 `20261107T142037Z-66b739a`；1158 文件后验和 23 项保护检查通过，CMS 615 静态文件、环境与非 Web 服务保持，旧 9701ffa 保留。Luna 最终线上验收 PASS：6 路线、4 首页桌面/移动上下文、18 文案/顺序/无横溢与版本/健康通过；无意外外域、非读、WS、页面错误或 Cookie，16 次既有统计脚本仅本地 stub。Nova APPROVED_PRODUCTION_ACCEPTANCE，Sol 验收 DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS。
+- 验收工具早期存在不完整断言、截图过早和 Playwright API transport 未继承浏览器解析规则等问题，均保留具体失败。Word 受保护写入最终使用固定 IP/TLS/SNI 的 Node HTTPS；公开页面最终使用浏览器固定解析，两个已知统计脚本只在本地替换为空脚本。一次隔离 fixture 的错误映射实际访问了生产只读页面，已明确记为失败，未发生凭据使用、内容写入或部署。
+
+证据位于 `output/release/xyy-20261107-08/`：精确 CI/制品/部署在 `sol/r3/`，CMS 在 `sol/cms-execution/`，真实 Word 在 `sol/real-cms-qa-r7/`，加载完成的编辑页在 `sol/editor-ready/`，清理及原文章核对在 `sol/cleanup-r7/`。扩展构建链 3 项 low、非管理员权限未验证及正文编辑器格式限制保留；无新授权或扩大范围。
+
+最终截图限制：标为 `*-cta` 的视口截图实际拍到页脚，不作为专用 CTA 视口证明；CTA 证据来自全页截图及文案 DOM 断言。首次线上 runner 在目录保护检查时退出，未发生产请求，纠正后一次实际验收通过。应用与随后普通文档提交分开记录，无须为文档重新部署。
