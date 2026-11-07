@@ -29,7 +29,7 @@ const heroCopy = homepageCopy
   ? {
       ...copy.hero,
       title: homepageCopy.hero.titleLines,
-      titleAria: homepageCopy.hero.titleLines.filter(Boolean).join(locale === 'en' ? ' ' : ''),
+      titleAria: homepageCopy.hero.titleLines.filter(Boolean).join(locale === 'en' ? ' ' : '，'),
       subtitle: homepageCopy.hero.subtitle,
       contact: homepageCopy.hero.contactLabel,
       services: homepageCopy.hero.servicesLabel,

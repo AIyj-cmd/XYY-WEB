@@ -3877,3 +3877,7 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - XYY-20261107-08：用户要求GitHub推送→本地Git同步→正式Web部署，HIGH合同已建立。fresh fetch经本机既有10809代理成功，HEAD/origin57e117f、0/0；原直连超时和系统17890 TLS失败保留，没有改Git配置或关闭TLS验证。Luna当前verify/format/扩展全通过，1343/39测试、50实现hash保持。Sol仅只读预检确认8.138.148.179/l4 current9701ffa、四服务active及canary可用；实际Web token旧首页投影200、新18字段投影403，Nova确认WEB_SWITCH_BLOCKED_CONFIRMED_403。不将403误判为确定缺schema，也不直接改权限；扩展目录空。继续已授权Git工作并准备最小CMS前置计划，未生产写入。
 
 - Task08 Git：Nova APPROVED_GIT_ONLY 绑定88文件/tree3b26d32，Sol提交应用a2162c5799dc13b497d653cf35b4303b7848a736并普通推送main；fresh fetch确认0/0且工作区当时clean。后续仅状态文档独立提交。准确CI42370656316已触发，完整结果待确认；干净detached源码生产构建及打包exit0，release20261107T120221Z-a2162c5，网络guard11次加载/0连接尝试。服务器保持旧9701ffa；未因Git成功绕过CMS403阻断，也未执行CMS写入、扩展安装或部署。
+
+- Task08追加授权与核查：用户明确同意18文案字段/4分组首次初始化、Word模块安装启用/CMS重启及仅新模块回退、1新测试草稿+1图验收后准确ID清理，现有内容/权限保持。新模块启用包含保留Directus默认模块栏并追加入口的最小settings更新。只读确认全部新字段缺失、首页published、runtime已有read*、extensions空、module_bar=null；实际后台/admin而非/cms/admin，CSP已允许Blob。用户担心“18篇文章”时已明确18为字段，现有文章不删；此时真实写入仍0。
+- Task08 CI返工：a216准确CI42370656316失败，644 E2E通过/22既有skip/2失败，原因是新CMS标题aria-label中文分隔逗号丢失。原Web包/调用者禁止执行，原日志保留；独立Terra只修复HomeHero一行，不改断言、可见文案、布局或CMS源。Luna定向双项目及完整verify/format随后独验，Nova审核后再提交新候选。CMS操作工具仍在本地修正回读/分阶段/回退检查，未执行远程写入。
+- CI-fix 独验结果：Luna 6/6 双项目 E2E、verify/format exit0，1343 单测、883 类型零错误警告，50 实现源仅预期 HomeHero 变化；E2E HTML/last-run 通过，verify/format 原始 stdout 未落盘，工具结果摘要已明确标注，不能称完整 raw log。独立 CMS 工具 R1 与 QA 工具仍各有 FAIL/REJECTED，分别返工实际 health 响应解析、启动等待/故障回退，以及单图资源 URL guard/未知结果持久记录；这些工具未执行任何真实动作，不与前台 CI-fix PASS 混淆。

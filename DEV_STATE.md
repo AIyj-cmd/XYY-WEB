@@ -6,7 +6,8 @@
 
 - `XYY-20261107-08`：Task07 实现及配套记录共 88 文件已提交并推送至 GitHub main，应用提交 `a2162c5799dc13b497d653cf35b4303b7848a736`。推送后 fresh fetch 确认 HEAD/origin/main 一致、0/0，工作区当时干净；后续状态文档提交与应用 SHA 区分。本轮 Luna `PASS_PRECOMMIT`：完整 verify、format、扩展 verify 均 exit 0，1343 主站测试、39 扩展测试及构建通过，50 份实现源保持；Nova `APPROVED_GIT_ONLY` 绑定准确 88 文件树。
 - 正式 `8.138.148.179` 只读预检确认 current 仍为 `20261107T074126Z-9701ffa`，Web/CMS/通知/Nginx 均 active。实际 Web token 读取首页旧 `id,status` 投影为 200，新增 18 字段投影为 403/FORBIDDEN；不能仅凭 403 判断缺字段还是字段权限。新版本在该状态下会使首页 SSR 失败，因此禁止切换。Word 扩展目录 `/data/xyy/extensions` 为空。
-- 准确应用 SHA 的干净独立工作区已完成生产构建及打包，release `20261107T120221Z-a2162c5`，构建网络连接尝试 0；[CI42370656316](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42370656316) 已触发，完整结果待确认，不能宣称 release gate 通过。CMS 字段/初始内容、扩展安装启用、权限或数据库动作不由 Web 发布授权自动覆盖。尚未执行真实 CMS 写入或部署。合同与后续结果见 [Task08](docs/plans/xyy-20261107-08-content-maintenance-release.md)，证据 `output/release/xyy-20261107-08/`。
+- 原应用包 `20261107T120221Z-a2162c5` 构建与本地制品独验通过，但 [CI42370656316](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42370656316) 已失败：644 E2E 通过、22 既有跳过、2 项桌面/手机首页测试失败，原因是 CMS 标题的无障碍文本拼接遗漏中文逗号。原包和调用者禁止执行。Terra 已仅修复 `HomeHero.astro` 拼接分隔符，保持原测试断言；Luna 6/6 定向 E2E、完整 verify（1343 测试）及格式均通过，其余 49 份实现源保持。新准确提交 CI 尚待验证；该轮 verify/format 只有本次工具输出摘要，未保存完整 stdout。
+- 用户随后明确授权本服务器的 18 文案字段/4 分组及首次审核文案初始化、Word 安装启用与 CMS 重启/新模块回退、最多 1 篇新测试草稿和 1 张图片验证后按 ID 清理；现有文章、内容和权限不改。18 指首页文本字段，不是文章数量。后续只读核查证实目标字段全缺失、首页 singleton 已 published、网站已有所需读取权限，无须权限变更。真实后台入口为 `/admin/`（API 根路径），`/cms/admin/` 返回 404。尚未执行真实 CMS 写入或部署。合同与后续结果见 [Task08](docs/plans/xyy-20261107-08-content-maintenance-release.md)，证据 `output/release/xyy-20261107-08/`。
 
 ## 内容维护功能（2026-11-07，本地验收，尚未上线）
 

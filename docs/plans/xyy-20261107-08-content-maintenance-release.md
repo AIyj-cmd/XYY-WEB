@@ -11,6 +11,12 @@
 
 ## 所有权和顺序
 
+### 本轮追加明确授权
+
+用户随后选择“允许上述 CMS 配套变更并继续部署”，授权准确目标 `8.138.148.179`：确认 18 个文案字段全部缺失后，新增字段及 4 个分组、初始化审核原文案；安装启用已审核 Word 模块，重启 CMS，失败时仅回退该新模块；使用最多 1 篇测试 draft 和 1 张图片验证后按准确 ID 清理，再继续网站部署。现有内容和权限不改。执行仍须确认 published singleton、无 partial state，遵循 Terra 工具实施 → Luna 独验 → Nova Review → Sol 执行；新增授权不覆盖其他 CMS 内容、权限、数据库直接操作或其他服务变更。
+
+Word 包冻结为应用 `a2162c5799dc13b497d653cf35b4303b7848a736` 的两文件：`package.json` SHA-256 `7216503611ffea1c853b75c0d4cd0a492b91fada3913ed0ad7f3af43eef46a19`；`dist/index.js` SHA-256 `6a811ca5e6cb709e3421dba7dd0d3e2134c26a58c1c124b46075a4d97fe204d7`。唯一安装目标 `/data/xyy/extensions/directus-extension-xyy-word-import`。Luna 本地包独验 PASS，Nova 批准用于准确授权提案；这不代替准确执行材料审查。
+
 - Sol：本合同、DEV_STATE、docs/SOL.md、必要普通收尾说明与 `output/release/xyy-20261107-08/sol/`；唯一 Git 提交推送、远程只读预检和最终授权核对/部署执行者。私有 transport 不打印、不入 Git 或制品。
 - Terra：本任务 `release-tools/`、`terra/` 与独立任务日志；仅准备任务绑定的本地发布工具、准确 CMS 前置计划及必要离线验证，不运行外部动作。原 Task07 业务保持，真实故障最小修复另行派发。
 - Luna：本任务 `luna/` 与独立任务日志；当前完整 verify/format、扩展 gate、精确 SHA CI/release gate、制品独验及后续明确派发的生产只读验证；只改被派发测试，不改实现。
@@ -37,3 +43,10 @@ Task07 合同与 Luna/Nova 最终记录、最终实现清单；Task05 已审核�
 - 准确干净应用提交已构建生产包 `20261107T120221Z-a2162c5`，构建与打包 exit 0，11 次网络 guard 加载、0 次连接尝试。准确 [CI42370656316](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42370656316) 正在执行，尚无完整 release gate 通过结论。
 - 生产只读证据：既有 Web token 的首页 id/status 投影 HTTP 200，新增 18 字段投影 HTTP 403/FORBIDDEN，尚不能区分 schema 与字段权限原因；Word 扩展目录为空。新首页严格读取会在该条件下失败，保持原线上版本 `20261107T074126Z-9701ffa`，未执行部署或真实 CMS 写入。
 - 单独 CMS 授权前置计划见 `output/release/xyy-20261107-08/terra/cms-activation-prerequisite-plan.md`；需要明确批准准确目标上的字段/首次内容、扩展安装启用与服务重启等动作。Git 同步与发布材料就绪不代表功能已上线。
+
+## 后续核查与 CI 返工
+
+- 上述 CMS 变更已获用户明确授权（见追加授权段落）。只读管理员 API 确认 18 字段/4 分组全缺失，singleton id=1、status=published、key=main；现有 runtime token 已有首页 read 字段权限，无需修改任何权限。扩展目录为空，module_bar=null；实际 CMS 入口 `/admin/`、API 根路径，现有 CSP 支持 Blob Worker/预览。
+- 用户问“18篇文章都要清除掉吗”时，Sol明确解释：18 是首页文案字段，现有文章一篇也不删；只清理本次新建的最多 1 篇测试草稿和 1 张测试图片，按准确 ID 操作。当时真实 CMS 写入和文章删除均未执行。
+- CI42370656316 最终 failure，644 E2E passed、22 skipped、2 failed；`home-product.spec.ts` 桌面和手机均因标题 aria-label 丢失中文逗号失败，formal/LHCI 未执行。原 a2162c5 Web 包和调用者禁止执行并保留证据。
+- 最小返工仅恢复 `HomeHero.astro` 中文非空标题之间的全角逗号，英文空格及单/双空行处理保持；不降低测试断言。Terra 定向检查通过，Luna 双项目 6/6 E2E、完整 verify/format 均通过（1343 单测，883 类型文件零错零警告）；后续须经 Nova Review 建立新准确提交及 CI。首页迁移定义、seed 和 Word 扩展内容均未改变，原源码来源与新 Web 提交须按文件哈希区分。verify/format 完整 stdout 未持久化，保存的是实际工具结果摘要；E2E 另有实际 HTML 报告和 last-run 证据。
