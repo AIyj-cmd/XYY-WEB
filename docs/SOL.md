@@ -3875,3 +3875,5 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Task07 接受 LOCAL_ACCEPTED_WITH_RECORDED_LIMITATIONS：扩展完整audit仍3个构建链low无fix（production audit0），真实CMS安装、权限/CSP、编辑页、首页字段迁移、写入与部署均未验证或执行。Mock正确编辑目标后404仅代表未提供编辑器。HEAD仍57e117f4e857b9d96d09f798c6de9294ad982bd3，本轮未提交/推送/部署。使用说明docs/CONTENT_MAINTENANCE.md，合同docs/plans/xyy-20261107-07-content-maintenance.md，证据output/qa/xyy-20261107-07/与output/playwright/xyy-20261107-07-sol/。
 
 - XYY-20261107-08：用户要求GitHub推送→本地Git同步→正式Web部署，HIGH合同已建立。fresh fetch经本机既有10809代理成功，HEAD/origin57e117f、0/0；原直连超时和系统17890 TLS失败保留，没有改Git配置或关闭TLS验证。Luna当前verify/format/扩展全通过，1343/39测试、50实现hash保持。Sol仅只读预检确认8.138.148.179/l4 current9701ffa、四服务active及canary可用；实际Web token旧首页投影200、新18字段投影403，Nova确认WEB_SWITCH_BLOCKED_CONFIRMED_403。不将403误判为确定缺schema，也不直接改权限；扩展目录空。继续已授权Git工作并准备最小CMS前置计划，未生产写入。
+
+- Task08 Git：Nova APPROVED_GIT_ONLY 绑定88文件/tree3b26d32，Sol提交应用a2162c5799dc13b497d653cf35b4303b7848a736并普通推送main；fresh fetch确认0/0且工作区当时clean。后续仅状态文档独立提交。准确CI42370656316已触发，完整结果待确认；干净detached源码生产构建及打包exit0，release20261107T120221Z-a2162c5，网络guard11次加载/0连接尝试。服务器保持旧9701ffa；未因Git成功绕过CMS403阻断，也未执行CMS写入、扩展安装或部署。

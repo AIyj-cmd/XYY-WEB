@@ -30,4 +30,10 @@
 
 Task07 合同与 Luna/Nova 最终记录、最终实现清单；Task05 已审核的原生 release 工具仅作为待重新绑定模板。预计当前为 `20261107T074126Z-9701ffa`，必须实际只读回读后确认，不能照搬历史绑定。证据放 `output/release/xyy-20261107-08/`，记录命令/退出码、Git 同步、准确 CI、前置诊断、制品与审查，以及授权覆盖时的部署回执和后验。
 
-当前状态：PREPARING，尚未提交、推送或部署本任务候选。
+## 已完成事实
+
+- `GIT_SYNCED_WEB_BLOCKED`：88 文件提交 `a2162c5799dc13b497d653cf35b4303b7848a736` 已普通推送至 GitHub main；fresh fetch 后 HEAD/origin/main 相同、ahead/behind 0/0、工作区当时干净。准确树 `3b26d32e5236e897bb28d6e21a1f58e5c3ac14fb` 经 Nova `APPROVED_GIT_ONLY`，未扩大为发布批准。
+- Luna 提交前完整 verify、format 与扩展 verify 均 exit 0，主站 1343 测试、扩展 39 测试与构建通过。11 个发布工具冻结文件独验通过，caller-binding 21/21，离线测试没有远程动作。
+- 准确干净应用提交已构建生产包 `20261107T120221Z-a2162c5`，构建与打包 exit 0，11 次网络 guard 加载、0 次连接尝试。准确 [CI42370656316](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42370656316) 正在执行，尚无完整 release gate 通过结论。
+- 生产只读证据：既有 Web token 的首页 id/status 投影 HTTP 200，新增 18 字段投影 HTTP 403/FORBIDDEN，尚不能区分 schema 与字段权限原因；Word 扩展目录为空。新首页严格读取会在该条件下失败，保持原线上版本 `20261107T074126Z-9701ffa`，未执行部署或真实 CMS 写入。
+- 单独 CMS 授权前置计划见 `output/release/xyy-20261107-08/terra/cms-activation-prerequisite-plan.md`；需要明确批准准确目标上的字段/首次内容、扩展安装启用与服务重启等动作。Git 同步与发布材料就绪不代表功能已上线。
