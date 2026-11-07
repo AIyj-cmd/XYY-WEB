@@ -5468,3 +5468,15 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - `APPROVED_PRODUCTION_ACCEPTANCE`，无新增P0/P1/P2；限已审动效/R2准确发布及旧实现保护。7d9dffb/release20261107T043839Z-7d9dffb按freeze be25ab3…c0a4部署父0，1154运行清单/21保护项/615CMS/env/非Web服务保持、旧release保留，05:35稳定同Web PID129415。报告/绑定 `nova/production-acceptance.md/.json`。
 - 22页面动效断言通过，但原自动QA仍FAIL父1/18媒体abort；补充2context父0的16abort中4明确卸载、12预加载就绪关联，8片每语playing/mediaerror0、首片time推进；不能倒推出原18或声称浏览器内部原因已证明。1012GET全200/206固定IP、48stats stub，version/health前后相同。原失败/初始衍生分析保留，没有全局豁免或改断言。
 - Nova独看案例英文1440early/final与中文390产品baseline/生产，Sol11图目视通过新动效范围；产品统计旧重叠fonts.loaded后仍在且无动画残留，明确OPEN。原About PERF_OPEN/Range/其他性能/英文旧问题、CI22skip/18warning保留；不称全站全部自动/视觉/性能通过。无生产访问/重测/再委派。Nova已结束本任务tracked日志写入，交Sol最后记录提交同步。
+
+### XYY-20261107-04 — 新闻批量发布接口移除 Review
+
+- `APPROVED_LOCAL_CANDIDATE`，P0/P1/P2=0。精确业务/测试/当前说明 diff SHA `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`：删除 `/api/integrations/news/batch`、四个专用 helper、writer getter/导出、路由测试及当前 token 模板/启用说明；中英文新闻读取/发布时间/页面、后台人工编辑和 contact token 隔离保持。历史权限/验收 helper 按合同保留，非网站运行入口。
+- Luna完整verify父0：audit0、868类型文件0错0警告6既有hint、183文件1318单测及build通过。首份curl命令转录的header引号缺口已明确指出，不将其误作证明；后续可重放Node headers对象实发无认证/伪Bearer两个POST，动态端口36167均404，raw JSON与服务SIGINT清理证据通过。未装CMS计数器，故“不会写CMS”来自路由/构建不存在的代码路径结论，不冒称网络计数。
+- `src/`、当前README/env模板及build无路由、调用方token、writer getter或专用模块残留；contact/worker中旧writer名称仅用于禁止token复用，相关回归保留。未访问真实CMS/数据库/生产/权限，未提交推送部署或运行verify:release。完整报告 `output/qa/xyy-20261107-04/nova/review.md`；当前只批准Sol本地验收，不覆盖任何外部阶段或真实Secret清理。
+
+### XYY-20261107-05 — Git 提交前 Review
+
+- `APPROVED_GIT_ONLY`，P0/P1/P2=0。Task04业务/测试/当前说明diff仍为已批准 `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`；当前23路径只含Task04已验收删除、Task04/05合同与状态/角色记录，`output/`工具和证据被Git忽略。无新增业务、Secret、真实env或越权路径。
+- Luna本次完整verify原始输出落盘，父0：audit0、868类型文件0错0警告6hint、183文件1318单测、build完成；format-check父0，diff-check通过。stderr的`Terminated`与loopback `site_settings` network fallback原样保留，同次父命令和后续摘要完整，不擅自归因或隐藏。
+- 仅批准Sol形成当前精确Git提交、普通推送`AIyj-cmd/XYY-WEB/main`并fresh同步本地；不批准生产执行。准确提交CI/verify:release、干净制品、调用者/current/wrapper绑定、Luna独验与Nova材料Review仍是后续闸门。完整报告 `output/release/xyy-20261107-05/nova/precommit-review.md`；本段写后冻结，等待Sol下一阶段派发。

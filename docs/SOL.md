@@ -1,5 +1,20 @@
 # Sol
 
+### XYY-20261107-05 — 批量发布接口移除 Git 同步与正式发布（进行中）
+
+- 用户本轮授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，随后部署 `8.138.148.179` 现有 Web。HIGH 合同见 `docs/plans/xyy-20261107-05-news-batch-release.md`；本阶段尚未提交/推送/部署，不包含 CMS/数据库/权限/生产环境文件或其他服务修改。
+- fresh fetch 初始 HEAD/origin 为653af245、0/0；直连无响应的自有 fetch 已停止，后用单命令既有 loopback 代理完成，不改持久配置。只读生产预检确认 l4、current20261107T043839Z-7d9dffb、四服务active，保护快照已保存。
+- Luna 当前完整 verify/format 父0，183文件1318单测/build通过；868类型文件0错误/0警告/6既有提示。stderr 的 Terminated/loopback fallback 原样保留，后续构建完整完成与父0已核实，原始日志本次已落盘。Task04业务diff8941a91c…45b保持已批准版本。
+- Terra工具准备及Luna独立工具复核通过：11文件仅Task03→05命名/current替换，20GiB及runtime/wrapper保护保持，offline fixture与20项绑定检查通过、远程动作0。证据 `output/release/xyy-20261107-05/`；精确Git提交、CI、候选和生产执行仍待后续门禁。
+
+### XYY-20261107-04 — 删除新闻批量发布接口
+
+- Sol 验收 `LOCAL_ACCEPTED`。用户要求删除批量发布接口，定位为 `/api/integrations/news/batch`；HIGH 合同见 `docs/plans/xyy-20261107-04-remove-news-batch.md`。基线 HEAD `653af2454314ccc5c3be616993dcf10f755b7d94`，起始工作区干净；按 Terra → Luna → Nova → Sol 顺序完成，无外部写入或部署授权扩张。
+- 删除路由、四份专用模块、writer getter/导出和四份过时路由单测，混合测试仅删路由场景；更新两份 env 模板、README 和英文编辑交接。公开新闻/定时/中英文页面与 server/contact 源码相对基线 diff 为空，历史脚本及旧 writer 名称的 token 隔离检查保留。
+- Luna 完整 verify exit 0：audit0、868 类型文件0错误/0警告/6既有提示、183文件1318单测及build通过；定向格式/lint和diff-check通过。Nova 审查批准本地候选，业务差异 SHA `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`。本轮无页面变更，不扩跑浏览器全量或截图。
+- 首次 curl 证据 header 未正确引用，Sol/Nova要求补测；Luna 保存可重放 Node headers 对象探测及原始 JSON，自有动态端口36167两次 POST 均404、服务SIGINT清理。原转录不再充当认证请求权威证据；verify raw未落盘的限制如实记录。Sol补测动态37701+隔离CMS fixture，两POST404且CMS收到请求0，自有服务已关闭。证据 `output/qa/xyy-20261107-04/`。
+- 本次仅本地源码移除，未提交、推送、发布或修改真实 env/CMS/数据库/权限；线上接口移除尚未生效。收尾只同步本合同/DEV_STATE/本日志，按文档diff与格式检查，不重复已通过全量门禁。
+
 ### XYY-20261030-04 — SEO 整改 Git 同步与正式发布
 
 - Sol最终验收DEPLOYED_ACCEPTED：用户明确授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地Git和部署 `56xyy.com / 8.138.148.179`。HIGH范围为Task03 SEO及发布验证发现的必要修复、网站发布；原9个contact代码/测试与旧Terra日志以SHA保护，真实CMS新闻草稿/Bing/数据库/权限/基础设施变更未包含在本轮写入中。

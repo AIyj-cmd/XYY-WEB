@@ -4,7 +4,6 @@ export {
   getDirectusApiUrl,
   getDirectusAssetUrl,
   getDirectusContentToken,
-  getDirectusNewsWriteToken,
   getDirectusPublicUrl,
 } from './directus-client'
 export {

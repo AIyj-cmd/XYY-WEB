@@ -5,7 +5,6 @@ import {
   preflightNewsTokens,
   verifyNewsWriterPermissionPayload,
 } from '../../scripts/lib/news-token-preflight.mjs'
-import { POST } from '@/pages/api/integrations/news/batch'
 
 const tokens = {
   apiToken: 'a'.repeat(32),
@@ -107,45 +106,6 @@ describe('news controlled acceptance helpers', () => {
       runNewsControlledAcceptance({ admin, create, runId: 'run-a', now })
     ).rejects.toThrow('status=204')
     expect(admin.deleteByExactId).toHaveBeenCalledWith(71)
-  })
-
-  it('accepts the actual batch handler success contract through a local mock adapter', async () => {
-    const now = new Date('2026-10-04T00:00:00.000Z')
-    const records: any[] = []
-    const apiToken = 'd'.repeat(32)
-    vi.stubEnv('NEWS_PUBLISH_API_TOKEN', apiToken)
-    vi.stubEnv('DIRECTUS_NEWS_WRITE_TOKEN', 'e'.repeat(32))
-    vi.stubEnv('DIRECTUS_CONTENT_TOKEN', 'f'.repeat(32))
-    vi.stubEnv('DIRECTUS_URL', 'http://127.0.0.1:8055')
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ data: [{ id: 72 }] }))
-    )
-    const admin = {
-      readByExactSlugs: vi.fn(async () => records),
-      deleteByExactId: vi.fn(async (id) =>
-        records.splice(
-          records.findIndex((record) => record.id === id),
-          1
-        )
-      ),
-    }
-    const create = async (article: Record<string, unknown>) => {
-      const request = new Request('https://example.test/api/integrations/news/batch', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiToken}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ articles: [article] }),
-      })
-      const response = await POST({ request } as any)
-      const body = await response.json()
-      if (response.status === 201)
-        records.push({ id: body.data.articles[0].id, ...article, status: 'published' })
-      return { status: response.status, body }
-    }
-    await expect(
-      runNewsControlledAcceptance({ admin, create, runId: 'run-d', now })
-    ).resolves.toMatchObject({ slug: 'xyy-20261004-03-run-d-1' })
-    expect(admin.deleteByExactId).toHaveBeenCalledWith(72)
   })
 
   it('refuses a preexisting slug without deletion', async () => {

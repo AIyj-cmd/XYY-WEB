@@ -3375,3 +3375,17 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 - 八份核心工具/基础测试除 Task03 命名绑定外逐字等价，网络 guard 仅更新本地日志边界。外层生成器额外固定 expected-current 为 `/data/xyy/releases/20261106T113428Z-cc4e730`，拒绝匹配漂移快照后擅自重绑定；保留准确候选 SHA、归档、预检内容哈希、环境元数据、wrapper SHA/0600 和工具哈希验证。
 - 原生离线 fixture 自测通过，调用绑定自包含测试 20 项通过，远程动作 0；Python AST/bash -n/node --check 共 10 个文件语法验证通过。diff、复用等价清单、自测及工具冻结证据位于本任务 terra/ 与 release-tools/。USAGE 明确仅 Sol 执行 upload/stage/check/apply/rollback，候选 SHA 尚待 Sol 提供，离线 fixture 绝不可发布。
 - 已提示 Sol 保持原 wrapper 0600 约束；未放宽为 0700。此交付只代表本地工具自测通过，不能替代 Luna/Nova 独验、精确提交 verify:release、真实制品与最终调用者冻结审批或线上验收。
+
+### XYY-20261107-04 — 删除新闻批量发布接口（Terra）
+
+- 按 Sol 的 HIGH 合同，仅删除 `POST /api/integrations/news/batch`、四个仅供该路由使用的 `src/lib/news-publishing/` helper、专用 Directus writer getter/导出和四个路由单测；`news-controlled-acceptance` 仅移除实际路由适配场景，历史脚本测试仍保留。
+- 本地与历史环境模板不再声明这两个运行令牌；README 和英文编辑交接明确接口已移除，保留新闻公开读取/发布时间规则及 Directus 后台人工编辑。没有修改新闻读取、定时公开、中英文页面、联系表单、历史权限诊断脚本、server token 隔离保护、真实环境、CMS、数据库或部署材料以外的配置。
+- `rg` 确认 `src/` 无 `getDirectusNewsWriteToken`、`NEWS_PUBLISH_API_TOKEN`、`news-publishing` 或 `news/batch`，新闻 API 目录已无路由文件；`git diff --check`、ESLint 对剩余 TS/测试文件通过。Prettier 对可识别的 README、编辑文档、TS/测试通过；两个 `.env.example` 无 Prettier parser，改动已逐行 diff 审阅。
+- 未运行 build、预览、完整 verify 或实际 POST，避免与独立 Luna 构建/loopback 404 验证并发；未读取或使用真实环境变量，未提交、推送或外部写入。Luna 应在新构建的 loopback 服务上确认 POST 返回 404、无 CMS 写入，并串行验证新闻读取和联系表单回归；Nova 应审阅 server 内保留的历史 writer-token 隔离不会误被删除。
+
+### XYY-20261107-05 — 批量发布接口移除发布材料准备（Terra）
+
+- 按 HIGH 发布合同，仅在本任务 `release-tools/`、`terra/` 和本日志写入。最小克隆 Task03 的11份发布工具，排除源 `__pycache__`、旧 freeze、fixture和历史材料；未改 Task04 业务、测试、生产配置或其他角色文件。
+- 全部任务标识改为 `XYY-20261107-05`，caller、stage、upload、runtime temporary/npm-cache 命名各自使用Task05 namespace；唯一固定 current 为 Sol 已只读核实的 `/data/xyy/releases/20261107T043839Z-7d9dffb`。原生 systemd pipeline、20 GiB容量门槛、wrapper 0600/hash binding、环境身份/保护检查、回滚规则和 smoke 路由保持。候选SHA刻意保持 `null`，等待 Sol 从精确应用提交提供，未从工作树推断。
+- 本地 `rebound/self-test.py` PASS、`self-test-release05.py` 20项 caller binding PASS、remoteActions 0；Python 8文件 `py_compile`、production preflight `bash -n`、network guard `node --check` 通过。冻结11个源文件 SHA 已由 `tool-freeze.json` 与 `terra/tool-freeze-check.json` 复核 PASS；解释器产生的 ignored `__pycache__` 不在clone/freeze内。
+- USAGE 精确限定 Sol 在独立Luna/Nova门禁后使用私有wrapper完成生产序列，并明确 fixture绝不可部署。Terra未读取私有wrapper、访问远端、运行生产预检、构建/打包或执行上传/stage/check/apply/rollback；离线材料不能替代Luna/Nova独验或Sol最终目标复核。

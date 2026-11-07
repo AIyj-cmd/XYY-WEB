@@ -9291,3 +9291,21 @@ PASS_EXACT_CI_WITH_RECORDED_WARNINGS：run42339290528/attempt1准确7d9dffb全�
 ## XYY-20261107-03 生产只读独验及有界媒体诊断
 
 准确7d9dffb/release20261107T043839Z-7d9dffb完整version/health前后恒定，22页面断言通过、40截图；18copy真实16/24px与opacity轨迹、产品双语9/9清理、首页首屏GSAP0。928GET固定IP全200/206，44stats本地stub；原冻结runner因产品18MP4 ERR_ABORTED父1/FAIL保留，不能称自动全绿。经Sol/Nova批准仅新增双语390诊断2context父0，16abort关联4明确卸载+9下一片段预加载ready暂停+3切换已请求但尚未playing；八片皆playing且media error0，首片时间正常推进。84GET全成功，原18缺时序不能逐条追溯的边界保留，不全局豁免abort。当前fonts.ready/四卡静态确认中文当日两行和英文Agreed contract既有排版问题仍在，16旧产品源不变。36应用/42保护保持，自有browser/transport关闭。报告luna/production-report.md及逐条correlation.json，建议Nova/Sol限定范围验收，旧PERF/Range/英文问题OPEN；无应用/原断言修改或22重跑。
+
+## XYY-20261107-04 新闻批量发布接口移除独立验证
+
+PASS_LOCAL_HIGH_SCOPE。`npm run verify` 在显式 loopback/CI 假环境（`DIRECTUS_URL=http://127.0.0.1:1`，未提供新闻写入或调用方令牌）下父进程 exit 0：audit 0 vulnerabilities、Astro check 868 files/0 errors/0 warnings/6既有 hints、Vitest 183 files/1318 tests、构建完成。新闻读取、英文新闻及联系表单相关回归包含在完整单测内通过。`git diff --check` exit 0；`src/`、README、两份 env 模板中无 `news/batch`、`NEWS_PUBLISH_API_TOKEN`、`getDirectusNewsWriteToken` 或 `news-publishing` 悬空引用。
+
+使用本次 build 在隔离 loopback `127.0.0.1:4321` 启动 server（启动前 `ss` 无监听，从空临时 cwd 启动，未加载仓库 `.env`）；对旧 endpoint 的 POST（无 Authorization 与伪 Authorization）均实测返回 `HTTP/1.1 404 Not Found`。探测期间端口仅由该隔离 server 监听，随后发送 SIGINT 退出 130，停止后端口无监听。构建输出未生成该 API 路由；未安装 CMS 写入计数器，因此“未触发 CMS 写入”是由 404 路由行为得出的推断，不是网络拦截计数。证据：`output/qa/xyy-20261107-04/luna/verification.json`。
+
+补充独立可重放探测：`node output/qa/xyy-20261107-04/luna/route-probe.mjs` 自选空闲 loopback 端口 36167，Node `fetch` headers 对象明确发送无 Authorization 与 `authorization: Bearer test-token` 两个 POST，均返回 404；原始输出保存在 `route-probe.raw.json`。子进程收到 SIGINT 后按信号退出，stderr 为空，已清理。
+
+本次未修改应用实现、原有测试或生产环境，未访问外部 CMS/数据库，未部署、推送或运行 `verify:release`。`npm run verify` 产生的本地构建/资源生成属于现有验证流程；既有 6 条 typecheck hints 保留，不构成失败。
+
+## XYY-20261107-05 发布前本地门禁独立验证
+
+PASS_LOCAL_GATES_WITH_RECORDED_STDERR。按发布合同使用 `PUBLIC_SITE_URL=http://127.0.0.1:4399`、`PUBLIC_DIRECTUS_URL=http://127.0.0.1:1`、`DIRECTUS_URL=http://127.0.0.1:1`、`DEPLOY_ENVIRONMENT=ci` 和假 contact/content token；`DIRECTUS_NEWS_WRITE_TOKEN`、`NEWS_PUBLISH_API_TOKEN`、`DIRECTUS_TOKEN` 均从环境移除。完整 `npm run verify` 父 exit 0：audit 0 vulnerabilities，Astro check 868 files/0 errors/0 warnings/6 hints，Vitest 183 files/1318 tests，build Complete。`npm run format:check` 父 exit 0，全部文件通过 Prettier。
+
+本次将 stdout/stderr 原样落盘：`output/release/xyy-20261107-05/luna/verify.stdout`（6215 bytes）、`verify.stderr`（96 bytes）、`format-check.stdout`（483 bytes）和 `format-check.stderr`（0 bytes）。verify stderr 实际包含 `Terminated` 与 `[directus:fallback] collection=site_settings operation=read_singleton reason=network`；父 exit 0，且测试/构建摘要完整通过，未将该现象隐藏或改判为失败。证据汇总 `output/release/xyy-20261107-05/luna/local-gates-result.json`。
+
+Task04 业务 diff 精确 SHA256 为 `8941a91cbcbc6df0b287d63eb491f75321bd1190f8f640b2d27b4f3ea72ae45b`，与 Nova 已批准 SHA 一致；`git diff --check` exit 0，当前源码/说明/env 模板无已删除批量接口或专用令牌残留。Luna 未修改实现，无外部访问；本证据仅覆盖本地提交前门禁，后续精确提交 CI、制品和生产 QA 仍按合同顺序执行。
