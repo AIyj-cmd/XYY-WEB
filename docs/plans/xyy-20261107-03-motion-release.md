@@ -26,7 +26,23 @@
 
 ## 状态与证据
 
-IN_PROGRESS。证据目录 output/release/xyy-20261107-03/。尚未提交、推送或部署；当前线上仍为20261106T113428Z-cc4e730。
+DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS。证据目录 output/release/xyy-20261107-03/。应用已推送并部署，当前线上为20261107T043839Z-7d9dffb；旧release保留。Nova与Sol已完成限定范围验收，原自动QA失败与旧问题保留。
 
 - Luna当前完整verify父0/117.652秒、format:check父0/15.410秒，877类型文件0错0警告6既有提示，187文件1385单测与构建通过；36应用及42保护哈希前后匹配。原Terminated行保留，后续测试/构建完成与父0独立核实。
 - Terra复用11份发布工具并冻结，20项离线绑定及语法检查通过，尚待Luna/Nova独验。Sol生产只读预检/保护快照通过，当前release与基线一致，四服务active；尚无生产写入。
+- 应用7d9dffb566acbc42e82628053c718f3a2e7731a6/tree d68ff196196dd39c6343ca7a739b25a57d5d9067已普通推送，fresh同步0/0且当时工作区clean；准确CI42339290528运行中。干净源码生产构建35.01秒父0、网络尝试0，390341244B包与34材料已绑定，release20261107T043839Z-7d9dffb。
+- Nova发现USAGE把canary阶段误写为check；Terra仅修文档，准确为apply内部切换前执行，10实现/测试文件不变，旧Review证据保留。新tool-freeze62b7dbe…、最终执行freeze be25ab3…，尚待精确CI与Luna完整制品独验后正式批准。
+
+### 已完成发布步骤
+
+- 准确CI42339290528 / attempt1整体success：1385单测、642 E2E通过/22原条件跳过、formal6、完整verify:release、容量/LHCI通过；Luna独核原日志12项、归档32项，48报告与median正确。18非阻断warning、产品移动LCP约3997ms/CLS.14542、About移动LCP约3248ms/CLS.10323及旧本地限制保留。
+- 34材料/1154清单/1156归档项与7调用者独验通过；Nova APPROVED_FOR_EXECUTION准确绑定7d9dffb、release20261107T043839Z-7d9dffb、freeze be25ab3…c0a4；05:18最终目标复核仅磁盘余量变化。
+- Sol唯一upload55.28s、stage5.63s、check1.61s、apply49.23s均父0，于05:24:53Z完成APPLIED。1154清单、runtime与receipt后验通过，21保护项全真、615 CMS静态/env/非Web服务保持，旧release保留。
+- 生产冻结QA22context页面断言与完整version/health前后通过；原整体FAIL保留18媒体ERR_ABORTED。928传输GET全200/206，44统计stub。产品旧统计行距问题有修改前baseline直接证据，保持OPEN；只补双语产品2context事件关联/播放/fonts测量，未改原runner/断言或重跑22。
+
+### 最终限定范围验收
+
+- 双语产品2context补证父0：本次16媒体abort中4对应明确卸载load，12发生在预加载就绪/尚未playing阶段并随后playing；8片段每语均有playing、media error0，首片连续时间推进实测。原18次没有时序，不可逐条倒推；MutationObserver交付时刻/浏览器内部原因限制明确。原22场景runner父1/FAIL完整保留，未修改断言、重跑22或全局忽略abort。
+- 两次生产访问1012 GET均固定8.138.148.179且200/206，48统计本地stub，其余拒绝/传输/页面错误0；准确version/health前后相同。Sol目视11图，新动效的阅读区触发、淡入位移和恢复符合范围；产品原文字重叠在fonts.ready且无动画inline后仍存在，由旧baseline直接确认，继续OPEN。
+- Nova `APPROVED_PRODUCTION_ACCEPTANCE`（动效发布/原实现保护范围，新增P0/P1/P2=0），Sol接受此范围，非全站视觉/性能/自动QA全绿声明。1154清单、21保护、615CMS、环境/非Web服务和旧release保留；05:35稳定性复核仅磁盘余量变化，Web PID129415保持。
+- 原PERF_OPEN、Range、英文服务旧问题、CI22条件跳过/18warning及媒体取消原始FAIL均已记录。无CMS/数据库/生产配置或其他服务写入；只有现有Web release切换与必要重启。最终普通文档提交/推送与fresh同步记在sol/final-git-sync.json，准确应用SHA仍为7d9dffb。

@@ -2,9 +2,13 @@
 
 更新时间：2026-11-07
 
-## 动画补齐发布（2026-11-07，进行中）
+## 动画补齐发布（2026-11-07，已部署并完成范围验收）
 
-- `XYY-20261107-03`：用户已明确授权 GitHub main 推送、本地 Git 同步与正式服务器 Web 部署。当前完整verify父0（117.652秒，187文件1385单测/构建）、format父0，36应用与42保护哈希前后保持；发布材料准备完成，独立审核进行中，尚未推送或部署。
+- `XYY-20261107-03`：`DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS`。应用 `7d9dffb566acbc42e82628053c718f3a2e7731a6` 已推送 GitHub main并fresh同步0/0；正式 `8.138.148.179` 于05:24:53Z切换到 `20261107T043839Z-7d9dffb`，旧 `20261106T113428Z-cc4e730` 保留。Nova批准动效发布/原实现保护范围验收、Sol目视11图后验收；应用提交与后续记录提交区分，最终Git同步见本任务sol/final-git-sync.json。
+- 当前本地完整verify/format父0，1385单测/构建通过。准确[CI42339290528](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42339290528)整体success：877类型0错0警告6hint、1385单测、642 E2E/22既有跳过、formal6、最终build/容量/LHCI通过。Luna独核12日志/32产物项、双设备48报告与median一致；18非阻断warning及既有性能限制保留。
+- 干净准确提交构建父0/网络尝试0，390341244B制品与34冻结材料独验、Nova准确执行批准通过。Sol upload/stage/check/apply均父0，1154清单/runtime后验与21保护检查通过；615 CMS静态文件、web.env和非Web服务身份保持。
+- 生产22代表context动效断言、完整version/health通过；原runner父1/FAIL的18产品mp4 ERR_ABORTED保留。仅追加双语产品2context父0，16新abort中4关联明确卸载、12关联预加载就绪，8片段每语均playing且media error0，首片时间推进已实测；不能倒推原18次原因或全局豁免取消。合计1012 GET固定目标全部200/206、48统计stub，其他错误0。
+- Sol目视11图，新增动效过渡/恢复正常；产品统计原多行紧叠在fonts.ready、opacity1/transform none后仍存在，与修改前baseline一致，既有视觉OPEN。原PERF_OPEN/Range/英文页面限制和原自动QA失败如实保留，不称全站全指标全绿。05:35最终稳定性检查仅磁盘余量变化，新Web PID129415与正确版本保持，自有QA浏览器关闭。
 - 初始 HEAD/origin 为615a00d，fresh fetch 后0/0差异；36应用源与R2最终清单匹配、42首页保护源保持。正式只读预检确认 `8.138.148.179` / l4 当前 `20261106T113428Z-cc4e730`，四服务 active。
 - 合同 `docs/plans/xyy-20261107-03-motion-release.md`，证据 `output/release/xyy-20261107-03/`。仅现有 Web 发布，CMS/数据库及生产配置不变；原性能和旧页面限制继续保留。
 
@@ -16,7 +20,7 @@
 - 真实限制仍OPEN：About原LCP+91.7–133.9%且有界A/B不能排除增量成本，性能未通过；产品原Range测试1FAIL（准确关闭新入口仍复现）及LCP+9.7/+6.9%；英文退货/后整统计重叠、华南标题窄列、直播390第三tab鼠标不可达/焦点不可见。各页其他性能和数据覆盖限制保留，不宣称全站功能/性能全通过，未扩修旧样式或交互。
 - 结果`docs/plans/xyy-20261107-02-motion-results.md`，合同`docs/plans/xyy-20261107-02-motion-execution.md`，证据`output/playwright/xyy-20261107-02/`。本地构建预览`http://127.0.0.1:4399`（pid138635/session95478）、开发预览4321（pid138636/session12575）保持。
 - 4399观感不足反馈已按R2范围修复并刷新预览；首屏/已见内容保持，不通过重复闪烁增强观感。旧性能/英文页面问题继续OPEN，不宣称全站全指标通过。
-- 仅本地修改，HEAD仍615a00d；未提交、推送、部署或操作真实CMS/数据库/生产配置，未运行verify:release。当前线上版本不受本轮改动影响。
+- R2本地验收时HEAD为615a00d，未提交发布；后续提交/部署状态见上方Task03。本轮未操作真实CMS/数据库/生产配置。
 
 ## 首页案例修复正式发布（2026-11-06）
 
