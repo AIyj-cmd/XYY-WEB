@@ -50,3 +50,13 @@ Task07 合同与 Luna/Nova 最终记录、最终实现清单；Task05 已审核�
 - 用户问“18篇文章都要清除掉吗”时，Sol明确解释：18 是首页文案字段，现有文章一篇也不删；只清理本次新建的最多 1 篇测试草稿和 1 张测试图片，按准确 ID 操作。当时真实 CMS 写入和文章删除均未执行。
 - CI42370656316 最终 failure，644 E2E passed、22 skipped、2 failed；`home-product.spec.ts` 桌面和手机均因标题 aria-label 丢失中文逗号失败，formal/LHCI 未执行。原 a2162c5 Web 包和调用者禁止执行并保留证据。
 - 最小返工仅恢复 `HomeHero.astro` 中文非空标题之间的全角逗号，英文空格及单/双空行处理保持；不降低测试断言。Terra 定向检查通过，Luna 双项目 6/6 E2E、完整 verify/format 均通过（1343 单测，883 类型文件零错零警告）；后续须经 Nova Review 建立新准确提交及 CI。首页迁移定义、seed 和 Word 扩展内容均未改变，原源码来源与新 Web 提交须按文件哈希区分。verify/format 完整 stdout 未持久化，保存的是实际工具结果摘要；E2E 另有实际 HTML 报告和 last-run 证据。
+
+### 正式 CMS 分组回读失败与限定恢复
+
+0829 精确 CI 已整体成功（1343 单测、646 E2E/22 既有跳过、formal6、48 Lighthouse 报告；18 项 minScore 警告保留）。经 R6/流式传输独验与复审，上传、stage、Sol 审批绑定成功。原大脚本因本地 ARG_MAX 在 SSH 启动前失败，未产生远程动作；原失败证据保留。
+
+首次 schema 阶段完成 18 字段、4 分组与 18 初始文案写入，但 GET 字段列表不含四个分组，阶段按 UNKNOWN/FAILED 保留且禁止重跑。只读单字段接口确认分组已存在、类型 alias、special 仅 group；Directus 12.5 列表读取仅认可 alias 等标记。18 初始值、首页 id/status/key 与 stats SHA 均保持。
+
+本次返工仅修 `scripts/data/homepage-copy-fields.mjs` 的四分组标记及对应回归测试，并准备只 PATCH 这四个本次新增分组 `meta.special` 的恢复工具；不重复 POST 字段、写文案、改权限或触及文章。该操作完成用户原先明确授权的四分组创建，未扩大目标或内容范围。恢复工具独验/复审后方可执行，随后继续原 R6 module 阶段。已保存原有 27 篇文章的 ID 基线；目前一篇未改未删，尚未创建测试草稿或图片。
+
+0829 Web 包暂停使用；包含修正分组定义的新提交需先完成 verify、Git 推送/同步、新准确 CI 和制品独验，再部署。

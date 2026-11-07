@@ -28,7 +28,12 @@ const textField = (field, name, group, note) => {
 const group = (field, name) => ({
   field,
   type: 'alias',
-  meta: { special: ['group'], interface: 'group-detail', options: { start: 'open' }, note: name },
+  meta: {
+    special: ['alias', 'no-data', 'group'],
+    interface: 'group-detail',
+    options: { start: 'open' },
+    note: name,
+  },
 })
 
 const localeFields = (locale, label) => {

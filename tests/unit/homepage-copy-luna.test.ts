@@ -90,6 +90,11 @@ describe('Luna independent homepage CMS contract', () => {
     )
     expect(calls).toEqual([])
     expect(HOMEPAGE_COPY_ALIASES).toHaveLength(4)
+    expect(
+      HOMEPAGE_COPY_ALIASES.every(
+        ({ meta }) => JSON.stringify(meta.special) === JSON.stringify(['alias', 'no-data', 'group'])
+      )
+    ).toBe(true)
   })
 
   it('blocks a seed retry after PATCH failure and only recovers with explicit reviewed defaults', async () => {

@@ -4,10 +4,11 @@
 
 ## 内容维护功能 Git 已同步（2026-11-07，Web 切换受 CMS 前置条件阻断）
 
+- Task08 当前：`0829f5903bbcd7826807efacffcad0ae538cd44c` 已推送并同步；准确 CI42374209517 整体 success（1343 单测、646 E2E/22 既有 skip、formal6、48 Lighthouse 报告，18 项 minScore 警告保留）。原生 CMS 配套操作已开始：18 文案字段与初始文案写入成功，首页 id/status/key/stats 保持；4 个新分组单字段读取存在，但原定义缺 alias 标记，列表回读失败。schema 阶段记为 UNKNOWN/FAILED，未重跑；正修复这 4 个本次新增分组的定义及迁移源码。Word 尚未安装，测试草稿/图片尚未创建，Web 仍为旧 9701ffa。只读基线确认原有 27 篇文章，未修改或删除。0829 Web 包也暂停使用，待分组修复提交的新准确 CI/制品后发布。
 - `XYY-20261107-08`：Task07 实现及配套记录共 88 文件已提交并推送至 GitHub main，应用提交 `a2162c5799dc13b497d653cf35b4303b7848a736`。推送后 fresh fetch 确认 HEAD/origin/main 一致、0/0，工作区当时干净；后续状态文档提交与应用 SHA 区分。本轮 Luna `PASS_PRECOMMIT`：完整 verify、format、扩展 verify 均 exit 0，1343 主站测试、39 扩展测试及构建通过，50 份实现源保持；Nova `APPROVED_GIT_ONLY` 绑定准确 88 文件树。
 - 正式 `8.138.148.179` 只读预检确认 current 仍为 `20261107T074126Z-9701ffa`，Web/CMS/通知/Nginx 均 active。实际 Web token 读取首页旧 `id,status` 投影为 200，新增 18 字段投影为 403/FORBIDDEN；不能仅凭 403 判断缺字段还是字段权限。新版本在该状态下会使首页 SSR 失败，因此禁止切换。Word 扩展目录 `/data/xyy/extensions` 为空。
 - 原应用包 `20261107T120221Z-a2162c5` 构建与本地制品独验通过，但 [CI42370656316](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42370656316) 已失败：644 E2E 通过、22 既有跳过、2 项桌面/手机首页测试失败，原因是 CMS 标题的无障碍文本拼接遗漏中文逗号。原包和调用者禁止执行。Terra 已仅修复 `HomeHero.astro` 拼接分隔符，保持原测试断言；Luna 6/6 定向 E2E、完整 verify（1343 测试）及格式均通过，其余 49 份实现源保持。新准确提交 CI 尚待验证；该轮 verify/format 只有本次工具输出摘要，未保存完整 stdout。
-- 用户随后明确授权本服务器的 18 文案字段/4 分组及首次审核文案初始化、Word 安装启用与 CMS 重启/新模块回退、最多 1 篇新测试草稿和 1 张图片验证后按 ID 清理；现有文章、内容和权限不改。18 指首页文本字段，不是文章数量。后续只读核查证实目标字段全缺失、首页 singleton 已 published、网站已有所需读取权限，无须权限变更。真实后台入口为 `/admin/`（API 根路径），`/cms/admin/` 返回 404。尚未执行真实 CMS 写入或部署。合同与后续结果见 [Task08](docs/plans/xyy-20261107-08-content-maintenance-release.md)，证据 `output/release/xyy-20261107-08/`。
+- 用户随后明确授权本服务器的 18 文案字段/4 分组及首次审核文案初始化、Word 安装启用与 CMS 重启/新模块回退、最多 1 篇新测试草稿和 1 张图片验证后按 ID 清理；现有文章、内容和权限不改。18 指首页文本字段，不是文章数量。后续只读核查证实目标字段全缺失、首页 singleton 已 published、网站已有所需读取权限，无须权限变更。真实后台入口为 `/admin/`（API 根路径），`/cms/admin/` 返回 404。该次授权与只读核查时尚未执行真实 CMS 写入或部署；最新实施状态见本节首条。合同与后续结果见 [Task08](docs/plans/xyy-20261107-08-content-maintenance-release.md)，证据 `output/release/xyy-20261107-08/`。
 
 ## 内容维护功能（2026-11-07，本地验收，尚未上线）
 
