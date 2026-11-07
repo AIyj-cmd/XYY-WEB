@@ -3845,3 +3845,7 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Task03部署：准确CI全成功与Luna日志/48报告独审通过（1385单测、642 E2E/22跳过、formal6，18warning保留），Nova准确执行批准后Sol四阶段父0发布7d9dffb，05:24:53Z current切至20261107T043839Z-7d9dffb；1154清单/runtime与21保护全真，旧release保留。生产22页面断言/version健康通过，原QA整体FAIL因18产品mp4取消待两context时间因果补证；已目视9图，产品统计重叠由旧baseline直接确认既有，禁止把全局FAIL或旧视觉问题隐藏。DEPLOYED_PENDING_ACCEPTANCE。
 
 - Task03最终：两产品context补证父0，16新abort中4明确卸载/12预加载就绪关联、同8片段随后playing且media error0；原18缺时序不能倒推，原runner父1/FAIL保留。两次共1012 GET固定目标200/206、48统计stub；Sol亲自目视11图，新增动效/首页正常，fonts.ready后产品统计旧重叠继续OPEN。Nova APPROVED_PRODUCTION_ACCEPTANCE限定本轮动效/旧实现保护范围、新增P0/P1/P2=0，Sol接受DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS；旧PERF/Range/英文问题和18CI warning不隐藏。05:35末次稳定性仅磁盘余量变化，正确新版本/PID129415保持。收尾仅5份普通文档，36应用/42保护与本次verify/精确CI源码保持，文档diff/格式核对后提交并fresh同步，应用SHA与记录提交区分。
+
+- Task03 R1文档返工：用户指出遗漏后，Sol按LOW普通文档范围补齐README的旧发布身份/运行方式/Node要求，本日五份动画方案与执行结果的发布链接和时态、维护性新增运行时边界/旧矩阵历史标识、准确CI性能记录与生产模板索引。纠正DEV_STATE预检旧release被写作“当前”的歧义；历史失败与原授权范围保留。审阅12份文档diff、相对文件链接及UTF-8/末尾换行/空白检查，36应用和42保护哈希保持；无行为变化，不新增浏览器测试或重新部署。提交前按规则另跑完整verify，结果与最终同步见sol/docs-r1/。
+
+- R1验证收尾：57个相对文件链接无缺失，12文档diff/格式检查通过；完整verify父0/121.343秒，877类型0错0警告6提示、187文件1385单测和构建通过，原Terminated行与真实父0均保留。只将12份文档纳入提交，按原发布收尾授权推送并fresh同步；最终准确Git身份见sol/docs-r1/final-git-sync.json，生产应用仍7d9dffb，未再次部署。

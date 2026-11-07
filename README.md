@@ -1,22 +1,23 @@
 # 新亦源供应链官网
 
-广州新亦源供应链管理有限公司官方网站。项目采用 Astro SSR、Directus CMS、PostgreSQL 16、PM2 与 Nginx，覆盖鞋服云仓、退货质检、瑕疵修复、数字化履约和智能寄件等业务。
+广州新亦源供应链管理有限公司官方网站。项目采用 Astro SSR、Directus CMS、PostgreSQL 16 与 Nginx，覆盖鞋服云仓、退货质检、瑕疵修复、数字化履约和智能寄件等业务。已验收的生产 Web 由 systemd 的 `xyy-web` 服务运行，使用 `/data/xyy` 原生 release 流程。
 
 - 活动远程环境：`8.138.148.179`（仅环境标识；不构成连接、部署或 CMS 操作授权）
 - 正式域名：<https://56xyy.com>（canonical metadata，不表示已确认指向活动远程环境）
 - GitHub：<https://github.com/AIyj-cmd/XYY-WEB>（主分支 `main`）
 - 当前状态：[DEV_STATE.md](DEV_STATE.md)
 
-文档更新于 2026-10-16。本轮整理代码与文档，没有探测、部署或更改远程运行版本；Git 同步状态见 [DEV_STATE.md](DEV_STATE.md)。
+文档更新于 2026-11-07。动画补齐及 R2 观感修复已完成发布和限定范围验收；应用提交与后续文档提交分别记录，Git 同步状态见 [DEV_STATE.md](DEV_STATE.md)。
 
 | 环境                         | 最近已验收发布记录   | 应用提交  | Release ID                 |
 | ---------------------------- | -------------------- | --------- | -------------------------- |
-| 活动远程环境 `8.138.148.179` | 2026-10-14，原生 Web | `939e634` | `20261014T081032Z-939e634` |
+| 活动远程环境 `8.138.148.179` | 2026-11-07，动画补齐 | `7d9dffb` | `20261107T043839Z-7d9dffb` |
 
-这是一条历史发布身份记录，当前服务器状态必须由获得授权后的实际回读确认。详情见 [DEV_STATE.md](DEV_STATE.md)。
+这是 2026-11-07 发布后实际回读的身份记录；后续服务器变化不能由本文推定。旧版本 `20261106T113428Z-cc4e730` 已保留，完整门禁、线上验证及限制见 [发布记录](docs/plans/xyy-20261107-03-motion-release.md)。
 
 ## 最近代码更新
 
+- 九类双语页面补齐静态展示动效，首页及既有动画保持。新增效果在阅读区域约60%处触发，650ms淡入并从桌面24px/手机16px归位；支持减少动画和状态清理。页面清单见 [动画结果](docs/plans/xyy-20261107-02-motion-results.md)，观感修复见 [R2记录](docs/plans/xyy-20261107-02-motion-r2.md)。
 - 修复公开 HTTPS origin、构建与运行配置一致性，以及本机发布探针和 E2E/formal 验证兼容性。
 - 中英首页及相关服务页正文默认可见；动画仅作渐进增强，脚本失败不再导致主要文案隐藏。
 - 图库使用 157 张派生展示图并保留全部原图及大图预览；隔离性能工具的构建与运行目录，修复语言提示条导致的布局偏移。
@@ -24,10 +25,10 @@
 - 新增 `npm run dev:local`，提供本地隔离依赖、页面身份检查、已有实例复用、严格端口与退出清理。
 - 中英关于页加入视频随滚动收边、介绍与四入口排版；完整保留 157 张原图库照片，拼成 `56XYY`，支持悬停预览、键盘与手机查看原图，背景使用雾白玻璃和局部暖色。
 - 全站共用四栏整屏页脚，中英关于页也使用统一组件；手机内容自然增高，导航入口支持悬停和键盘焦点下划线。
-- 新增 `public/google4adb4e763f43adcd.html`，供 Google Search Console 文件验证；仅加入文件不代表已上线或完成所有权验证。
+- 发布制品已包含 `public/google4adb4e763f43adcd.html` 对应的静态验证文件，供 Google Search Console 使用；未核实 Google 端所有权验证结果。
 - 已删除 Oracle 19c 专属部署、迁移和备份方案及相关测试；保留 PostgreSQL、Web 发布与附件备份流程。
 
-这些源码更新须另行部署后才会影响线上页面。历史验收范围和本次提交前检查见当前状态记录。
+上述记录是源码变更摘要，不能代替每项外部业务验收。当前应用已发布；准确提交的 CI 通过，生产22个代表页面动效断言和版本/健康核对通过。原产品视频取消检查的整体FAIL、产品文字行距及既有性能/英文页面问题仍保留，不宣称全站全指标通过。
 
 ## 技术栈
 
@@ -36,12 +37,12 @@
 | 前端 | Astro 7 SSR、TypeScript、Tailwind CSS 4、页面级 CSS    |
 | 交互 | GSAP 3、Lenis、原生 IntersectionObserver               |
 | CMS  | Directus 12、PostgreSQL 16                             |
-| 服务 | Express 5、PM2、Nginx                                  |
+| 服务 | Express 5、systemd（生产 Web）、Nginx                  |
 | 测试 | Astro Check、ESLint、Vitest、Playwright、Lighthouse CI |
 
 ## 本地开发
 
-Node.js 要求 `>=22.12.0`。
+Node.js 要求 `>=22.19.0`，与 `package.json` 的 engines 一致。
 
 首次安装前，先按 [容量维护说明](docs/RELEASE_CAPACITY_MAINTENANCE.md) 测量安装基线；
 构建和验证还需要对应的完整工作负载基线。以下命令适用于基线已配置的工作区。
@@ -67,7 +68,7 @@ npm run test:e2e             # Playwright 桌面/移动冒烟测试
 npm run build:local-preview  # 使用开发环境配置构建本地验收版本
 npm run verify               # 类型、Lint、维护预算、资源、单测与生产构建
 npm run verify:release       # verify + 候选环境E2E + 正式域名契约，发布脚本使用的完整门禁
-npm run audit                # 生产依赖安全审计
+npm run audit                # 全部依赖安全审计；仅生产依赖用 audit:production
 ```
 
 ## 目录结构

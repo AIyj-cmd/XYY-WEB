@@ -28,7 +28,11 @@
 
 DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS。证据目录 output/release/xyy-20261107-03/。应用已推送并部署，当前线上为20261107T043839Z-7d9dffb；旧release保留。Nova与Sol已完成限定范围验收，原自动QA失败与旧问题保留。
 
-- Luna当前完整verify父0/117.652秒、format:check父0/15.410秒，877类型文件0错0警告6既有提示，187文件1385单测与构建通过；36应用及42保护哈希前后匹配。原Terminated行保留，后续测试/构建完成与父0独立核实。
+### 发布准备过程（历史，后续结果见下文）
+
+以下记录描述当时的进度；其中等待独验、CI运行中和未写生产不代表当前状态。
+
+- Luna提交前完整verify父0/117.652秒、format:check父0/15.410秒，877类型文件0错0警告6既有提示，187文件1385单测与构建通过；36应用及42保护哈希前后匹配。原Terminated行保留，后续测试/构建完成与父0独立核实。
 - Terra复用11份发布工具并冻结，20项离线绑定及语法检查通过，尚待Luna/Nova独验。Sol生产只读预检/保护快照通过，当前release与基线一致，四服务active；尚无生产写入。
 - 应用7d9dffb566acbc42e82628053c718f3a2e7731a6/tree d68ff196196dd39c6343ca7a739b25a57d5d9067已普通推送，fresh同步0/0且当时工作区clean；准确CI42339290528运行中。干净源码生产构建35.01秒父0、网络尝试0，390341244B包与34材料已绑定，release20261107T043839Z-7d9dffb。
 - Nova发现USAGE把canary阶段误写为check；Terra仅修文档，准确为apply内部切换前执行，10实现/测试文件不变，旧Review证据保留。新tool-freeze62b7dbe…、最终执行freeze be25ab3…，尚待精确CI与Luna完整制品独验后正式批准。
@@ -46,3 +50,11 @@ DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS。证据目录 output/release/xyy-20
 - 两次生产访问1012 GET均固定8.138.148.179且200/206，48统计本地stub，其余拒绝/传输/页面错误0；准确version/health前后相同。Sol目视11图，新动效的阅读区触发、淡入位移和恢复符合范围；产品原文字重叠在fonts.ready且无动画inline后仍存在，由旧baseline直接确认，继续OPEN。
 - Nova `APPROVED_PRODUCTION_ACCEPTANCE`（动效发布/原实现保护范围，新增P0/P1/P2=0），Sol接受此范围，非全站视觉/性能/自动QA全绿声明。1154清单、21保护、615CMS、环境/非Web服务和旧release保留；05:35稳定性复核仅磁盘余量变化，Web PID129415保持。
 - 原PERF_OPEN、Range、英文服务旧问题、CI22条件跳过/18warning及媒体取消原始FAIL均已记录。无CMS/数据库/生产配置或其他服务写入；只有现有Web release切换与必要重启。最终普通文档提交/推送与fresh同步记在sol/final-git-sync.json，准确应用SHA仍为7d9dffb。
+
+### R1 文档补齐（发布收尾返工）
+
+用户指出文档未同步，沿用Task03；基线d2a8fb5，工作区干净。风险LOW，Sol负责普通文档事实和状态更新：README、DEV_STATE、SOL日志、本日五份方案/执行/结果/发布文档、维护性与性能记录、生产部署文档索引。排除应用/测试/配置、治理规则、生产操作及历史证据改写；不重新部署纯文档。
+
+验收条件：各当前入口准确指向应用7d9dffb和release20261107T043839Z-7d9dffb，实施历史与发布结论区分；保留真实FAIL、跳过和旧问题；内部相对链接及diff/格式检查通过，提交前运行npm run verify，普通推送后fresh同步0/0且工作区干净。证据归档在output/release/xyy-20261107-03/sol/docs-r1/。
+
+补齐12份文档，57个相对文件链接无缺失、UTF-8/末尾换行及git diff --check通过，36应用/42保护源码哈希保持。本轮完整npm run verify父0/121.343秒，877类型文件0错0警告6既有提示、187文件1385单测与构建通过；原Terminated输出保留，后续完整完成及父0已核实。纯文档不新增浏览器测试、不重复verify:release或部署；最终提交/推送及fresh同步见docs-r1/final-git-sync.json。

@@ -1,6 +1,8 @@
 # XYY-20261107-02 全站动画补齐执行合同
 
-日期：2026-11-07。用户明确授权按 XYY-20261107-01 方案实施。本地实施和验收，不含提交、推送、部署或 CMS 写入。
+日期：2026-11-07。用户明确授权按 XYY-20261107-01 方案实施。本合同记录当时的本地实施和验收范围，不含提交、推送、部署或 CMS 写入。
+
+后续发布已完成：用户随后在Task03明确授权发布，应用 `7d9dffb` 已部署为 `20261107T043839Z-7d9dffb`，完成限定范围验收。最新发布/CI/生产验证及遗留限制见 [发布记录](xyy-20261107-03-motion-release.md)。下文保留逐页实施与R2阶段的实际过程、当时的本地状态和失败证据。
 
 ## 基线与所有权
 
@@ -23,7 +25,7 @@ Sol：合同、状态、最终验收。Terra：每页明确列出的页面/组�
 - 前后截图、trace或录屏、控制台及至少3次同环境性能采样；超过5% LCP退化作排查，开发预览不冒充生产性能。
 - 每页运行相关验证，独立测试和review完成再验收；完整收尾跑适当集成检查。任何提交前必须npm run verify，部署前必须verify:release且需准确环境授权。
 
-## 状态
+## 本地实施阶段状态（历史）
 
 - 02-01 案例列表：LOCAL_ACCEPTED，Luna功能通过且性能限制保留，Nova APPROVED_LOCAL_CANDIDATE，Sol验收。
 - 02-02 案例详情：LOCAL_ACCEPTED，Luna功能通过/性能限制保留，Nova批准，Sol验收。
@@ -207,7 +209,7 @@ LOW只读，Luna仅static-pages证据及日志。/privacy、/en/privacy预期200
 
 原测试3PASS/1FAIL：1440数字strong的Range顶部超article10px，原容差5px；关闭精确新entry后以及fonts.ready后同样失败，新entry不是必要触发原因，不证明字体根因或历史全绿，原测试后续390/360未执行不冒称通过。旧CSS/断言保持。性能LCP两组+9.7%/+6.9%、CLS来源为旧hero而非保障区，保留归因限制。状态LOCAL_FUNCTION_ACCEPTED_WITH_LIMITATIONS，不称全指标PASS。product/luna-report.md及nova-review.md；历史build-manifest不冒充最终verify重建产物。
 
-### 当前最终源码工程验证
+### 初版最终源码工程验证（R2之前）
 
 Sol隔离loopback运行npm run verify，父exit0。876文件typecheck0错误/0警告6既有提示，audit0漏洞、Lint/预算/资源/cache通过，187文件1385单测通过，build完成。35应用文件及dist/server/entry.mjs哈希记录sol/final-verify-result.json，日志final-verify.log。此结果不覆盖产品E2E原Range失败和各页性能限制；若后续应用更改须相应复核。未提交发布。
 
@@ -259,7 +261,7 @@ built4399四类页面24场景、2原spec通过；真实/privacy与/en/privacy200
 
 Luna双语首页12场景/54图、原8项E2E全部通过；首屏无新增GSAP/补齐模块，原服务曲线、390/800横滑、1025/1440展开、弹窗Escape/焦点和代表外壳跳转正常。两次QA菜单隐藏副本定位失败原证据保留，修的是测试工具，非应用。42初始保护、35最终应用、166服务源、11静态页源及100构建文件保持。Sol目视英文1440案例与中文390弹窗，核对final-scope-check后验收。
 
-Nova最终APPROVED_LOCAL_CANDIDATE，新代码P0/P1/P2为0；结果汇总已补标准fallback分支边界、静态标签例外及产品性能数字。最终LOCAL_SCOPE_COMPLETE_WITH_LIMITATIONS：仅本轮动画补齐/保护范围完成，About PERF_OPEN、产品原Range FAIL/性能和英文服务旧视觉/交互问题仍OPEN，不能称全站全绿或发布批准。当前HEAD仍615a00d，未提交/推送/部署/真实CMS操作；两个root本地预览保持。
+Nova最终APPROVED_LOCAL_CANDIDATE，新代码P0/P1/P2为0；结果汇总已补标准fallback分支边界、静态标签例外及产品性能数字。最终LOCAL_SCOPE_COMPLETE_WITH_LIMITATIONS：仅本轮动画补齐/保护范围完成，About PERF_OPEN、产品原Range FAIL/性能和英文服务旧视觉/交互问题仍OPEN，不能称全站全绿或发布批准。初版本地验收时HEAD仍615a00d，当时未提交/推送/部署或操作真实CMS；两个root本地预览保持。后续发布结果见本文开头的Task03链接。
 
 ### R2 用户观感反馈修复（2026-11-07，授权实施）
 
@@ -275,4 +277,4 @@ R2仅修改新supplemental-reveal.ts并新增state辅助，原34应用源、首�
 
 最终23行为自测、format/Lint、877type0错误/0警告6既有提示、1044预算和build父0通过；R2未重跑全verify/旧性能。Nova APPROVED_LOCAL_CANDIDATE，新代码P0/P1/P2为0；Sol验收LOCAL_ACCEPTED。36源+42首页+166服务及dist入口一致。原About PERF_OPEN/productRange/英文旧问题继续保留，BFCache合成、真机未认证及实际近底分支覆盖限制详见Luna报告。
 
-用户4399已更新最终构建（pid138635/session95478，cases脚本BI0xhck2）；开发4321亦重新启动（pid138636/session12575，identity确认）。只本地刷新，无提交推送发布/真实CMS；结果docs/plans/xyy-20261107-02-motion-r2.md，证据perception-r2/。
+用户4399已更新最终构建（pid138635/session95478，cases脚本BI0xhck2）；开发4321亦重新启动（pid138636/session12575，identity确认）。该步骤当时仅本地刷新，未提交推送发布或操作真实CMS；后续Task03已发布。R2结果见docs/plans/xyy-20261107-02-motion-r2.md，证据perception-r2/。

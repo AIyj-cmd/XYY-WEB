@@ -1,5 +1,12 @@
 # 官网性能观察基线
 
+## 2026-11-07 动画发布的 CI 观察
+
+- 应用 `7d9dffb`，正式release `20261107T043839Z-7d9dffb`；[CI42339290528](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42339290528) 完整verify:release、容量及两设备LHCI均成功。Lighthouse采样来自CI loopback构建，不是公网生产性能或CrUX数据。
+- desktop/mobile各8条路由、每条3次，共48份报告；归档digest、采样URL和9项median经独立复核。18条非阻断warning保留：首页best-practices .81，两设备16条路由SEO .69。
+- 移动产品页performance .82、LCP3996.87ms、CLS .14542；关于页performance .90、LCP3248.20ms、CLS .10323。工作流通过不表示所有体验指标达标。
+- 本地动画实施阶段的About PERF_OPEN、产品LCP/原Range失败及其他页面波动继续开放；本次没有新生产CrUX测量，不把旧未知状态改记为通过。详情见 [动画结果](plans/xyy-20261107-02-motion-results.md) 与 [发布记录](plans/xyy-20261107-03-motion-release.md)。原始归档和复核位于 `output/release/xyy-20261107-03/luna/ci/`。
+
 ## 2026-08-15 production_observed
 
 - URL：<https://56xyy.com/>；采集时间：2026-08-15 12:47 左右；设备：桌面。

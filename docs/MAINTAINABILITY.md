@@ -1,8 +1,16 @@
 # 可维护性状态矩阵
 
-更新时间：2026-08-16
+更新时间：2026-11-07（补充动画发布边界；原治理矩阵保留为历史快照）
 
-## 当前结论
+## 当前动画代码边界
+
+- 已发布应用 `7d9dffb`，九类双语页面共36个应用文件涉及本轮补齐；18个页面入口、7个组件静态标记、9个页面脚本和2个共享运行时文件，未改首页/原动画、CSS、数据源或依赖。
+- 页面脚本负责明确目标选择器；[supplemental-reveal.ts](../src/scripts/motion/supplemental-reveal.ts) 负责加载、阅读区触发、滚动容器与清理；[supplemental-reveal-state.ts](../src/scripts/motion/supplemental-reveal-state.ts) 保存和恢复原opacity/transform。产品页通过可选滚动容器复用能力。
+- 本次完整verify及准确提交CI中的维护预算检查通过。页面清单和保护边界见 [动画结果](plans/xyy-20261107-02-motion-results.md)，发布/验证/真实限制见 [发布记录](plans/xyy-20261107-03-motion-release.md)。
+
+以下章节保留2026-08-16治理快照，包括当时的行数、组件职责、新闻空状态和维护债务；不能将其中“当前”表述当作2026-11-07源码盘点或仍待执行的任务。实时状态以 [DEV_STATE](../DEV_STATE.md) 为准，精确预算以 `scripts/check-maintainability.mjs` 为准。
+
+## 历史治理结论（2026-08-16）
 
 本地候选版本已经从“页面单文件应用”收敛为页面编排、业务组件、内容数据、浏览器控制器和样式域五层结构。可维护性不再只靠人工约定：`npm run check:maintainability` 会扫描源码并阻止文件或内联代码重新失控，该门禁已纳入 `npm run verify`。
 
