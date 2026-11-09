@@ -1,0 +1,36 @@
+@media (max-width: 960px) {
+  .live-sync__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .live-stages__tabs[data-enhanced='true'],
+  .live-faq__grid,
+  .live-mcn > .redesign-shell,
+  .live-cta__grid {
+    grid-template-columns: 1fr;
+  }
+  .live-stages__tabs[data-enhanced='true'] [role='tablist'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 3px;
+  }
+  .live-stages [role='tab'] {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
+  .live-stages__list article {
+    min-height: 0;
+    border-radius: 1.5rem;
+  }
+  .live-sync__blocks {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'orders' 'inventory' 'shipping';
+  }
+  :is(.live-returns__directions, .live-mcn__groups) {
+    grid-template-columns: 1fr;
+  }
+}

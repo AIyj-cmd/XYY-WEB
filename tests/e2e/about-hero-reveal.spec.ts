@@ -94,7 +94,7 @@ test.describe('About video edge reveal', () => {
         await expect(stage.locator('h1')).toHaveCount(0)
         await expect(intro.locator('h1')).toHaveCount(1)
         await expect(page.locator('[data-about-explorer-open]')).toHaveCount(4)
-        await expect(video).toHaveAttribute('poster', '/introduce-poster.jpg')
+        await expect(video).toHaveAttribute('poster', '/introduce-poster.webp')
         await expect(video.locator('source[media="(min-width: 768px)"]')).toHaveAttribute(
           'src',
           '/introduce-desktop.mp4'

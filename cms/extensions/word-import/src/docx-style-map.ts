@@ -8,4 +8,5 @@ export const WORD_STYLE_MAP = [
   "p[style-name='heading 1'] => h1:fresh",
   "p[style-name='Heading 2'] => h2:fresh",
   "p[style-name='heading 2'] => h2:fresh",
+  "p[style-name='List Bullet'] => ul > li:fresh",
 ]

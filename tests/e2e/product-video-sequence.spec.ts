@@ -156,22 +156,22 @@ test('product page presents eight muted videos and a static assurance section in
     '08-b2b-stores',
   ])
   const media = [
-    ['01-overview', 'warehouse-sections-20260911/01-overview-clean-20260921'],
-    ['02-returns', 'warehouse-sections-20260911/04-inspection'],
-    ['03-refurbishment', 'warehouse-sections-20260911/05-refurbishment'],
-    ['04-cross-border', 'warehouse-services-20260913/outbound-loading'],
-    ['05-south-china', 'warehouse-sections-20260911/02-storage'],
-    ['06-east-china', 'warehouse-sections-20260911/03-picking'],
-    ['07-live-commerce', 'warehouse-sections-20260911/06-packing'],
-    ['08-b2b-stores', 'warehouse-services-20260913/order-distribution'],
+    ['01-overview', 'warehouse-sections-20260911/01-overview-clean-20260921', 'webp'],
+    ['02-returns', 'warehouse-sections-20260911/04-inspection', 'webp'],
+    ['03-refurbishment', 'warehouse-sections-20260911/05-refurbishment', 'webp'],
+    ['04-cross-border', 'warehouse-services-20260913/outbound-loading', 'jpg'],
+    ['05-south-china', 'warehouse-sections-20260911/02-storage', 'webp'],
+    ['06-east-china', 'warehouse-sections-20260911/03-picking', 'webp'],
+    ['07-live-commerce', 'warehouse-sections-20260911/06-packing', 'webp'],
+    ['08-b2b-stores', 'warehouse-services-20260913/order-distribution', 'jpg'],
   ]
-  for (const [index, [id, path]] of media.entries()) {
+  for (const [index, [id, path, posterExtension]] of media.entries()) {
     const video = page.locator(`[data-product-video][id="${id}"]`)
     await expect(video).toHaveAttribute('loop', '')
     await expect(video).toHaveAttribute('muted', '')
     await expect(video).toHaveAttribute('playsinline', '')
     await expect(video).not.toHaveAttribute('controls')
-    await expect(video).toHaveAttribute('poster', `/videos/${path}.jpg`)
+    await expect(video).toHaveAttribute('poster', `/videos/${path}.${posterExtension}`)
     await expect(video.locator('source')).toHaveAttribute('data-src', `/videos/${path}.mp4`)
     if (index === 0) {
       await expect(video).toHaveAttribute('autoplay', '')

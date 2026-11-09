@@ -41,6 +41,7 @@
     "vue-tsc": "3.2.2"
   },
   "overrides": {
-    "esbuild": "0.28.1"
+    "esbuild": "0.28.1",
+    "deepmerge": "file:vendor/deepmerge"
   }
 }

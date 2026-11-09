@@ -22,7 +22,24 @@ const requiredAssetFamilies = [
   },
   {
     label: '公司介绍媒体',
-    paths: ['introduce-poster.jpg', 'introduce-540p.mp4'],
+    paths: ['introduce-poster.jpg', 'introduce-poster.webp', 'introduce-540p.mp4'],
+  },
+  {
+    label: '产品视频海报',
+    paths: [
+      'videos/warehouse-sections-20260911/01-overview-clean-20260921.jpg',
+      'videos/warehouse-sections-20260911/01-overview-clean-20260921.webp',
+      'videos/warehouse-sections-20260911/02-storage.jpg',
+      'videos/warehouse-sections-20260911/02-storage.webp',
+      'videos/warehouse-sections-20260911/03-picking.jpg',
+      'videos/warehouse-sections-20260911/03-picking.webp',
+      'videos/warehouse-sections-20260911/04-inspection.jpg',
+      'videos/warehouse-sections-20260911/04-inspection.webp',
+      'videos/warehouse-sections-20260911/05-refurbishment.jpg',
+      'videos/warehouse-sections-20260911/05-refurbishment.webp',
+      'videos/warehouse-sections-20260911/06-packing.jpg',
+      'videos/warehouse-sections-20260911/06-packing.webp',
+    ],
   },
 ]
 

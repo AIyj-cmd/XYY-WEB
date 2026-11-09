@@ -157,6 +157,29 @@ test('live redesign controls, content, media, and responsive layout meet the acc
 
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(tablist).toHaveAttribute('aria-orientation', 'horizontal')
+  const mobileTabs = await tabs.evaluateAll((items) =>
+    items.map((item) => {
+      const box = item.getBoundingClientRect()
+      return {
+        left: box.left,
+        right: box.right,
+        top: box.top,
+        bottom: box.bottom,
+        height: box.height,
+      }
+    })
+  )
+  for (const tab of mobileTabs) {
+    expect(tab.left).toBeGreaterThanOrEqual(0)
+    expect(tab.right).toBeLessThanOrEqual(390)
+    expect(tab.height).toBeGreaterThanOrEqual(44)
+  }
+  await tabs.nth(2).click()
+  await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true')
+  await tabs.nth(1).focus()
+  await page.keyboard.press('Tab')
+  await expect(tabs.nth(2)).toBeFocused()
+  await expect(tabs.nth(2)).toHaveCSS('outline-style', 'solid')
   await tabs.nth(0).focus()
   await tabs.nth(0).press('ArrowRight')
   await expect(tabs.nth(1)).toBeFocused()

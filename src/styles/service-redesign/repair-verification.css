@@ -36,16 +36,20 @@
   border-top: 1px solid #171717;
   display: grid;
   gap: 1rem;
-  grid-template-columns: minmax(7rem, 0.45fr) 1fr;
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
   padding-top: 0.85rem;
 }
 .repair-verification__supporting dt {
+  min-width: 0;
   font-size: clamp(1.8rem, 3vw, 2.75rem);
   font-weight: 900;
   line-height: 1;
+  overflow-wrap: anywhere;
 }
 .repair-verification__supporting dd {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .repair-verification__supporting strong,
 .repair-verification__supporting span {
@@ -60,11 +64,14 @@
   max-width: 48rem;
   padding-top: clamp(2rem, 4vw, 3rem);
 }
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .repair-verification__layout {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 640px) {
   .repair-verification__supporting div {
-    grid-template-columns: minmax(6rem, 0.4fr) 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
   }
 }

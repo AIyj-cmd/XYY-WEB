@@ -10,7 +10,7 @@ describe('draft creation', () => {
     const post = vi.fn().mockResolvedValueOnce({ data: { data: { id: assetId } } }).mockResolvedValueOnce({ data: { data: { id: 9 } } })
     await expect(createNewsDraft({ post, defaults: { baseURL: '/cms' } }, draft, () => {})).resolves.toBe(9)
     expect(post.mock.calls[1][0]).toBe('/items/news')
-    expect(post.mock.calls[1][1]).toMatchObject({ status: 'draft', published_at: null, content: `<p>正文<img alt="图片" src="${window.location.origin}/cms/assets/${assetId}" loading="lazy"></p>` })
+    expect(post.mock.calls[1][1]).toMatchObject({ status: 'draft', published_at: null, content: `<p>正文</p><img src="${window.location.origin}/cms/assets/${assetId}" alt="图片" loading="lazy">` })
   })
   it('does not retry an unknown create request', async () => {
     const assetId = '11111111-1111-4111-8111-111111111111'

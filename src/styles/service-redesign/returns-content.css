@@ -18,7 +18,7 @@
 }
 .returns-evidence__layout {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(21rem, 0.7fr);
   gap: clamp(2rem, 7vw, 7rem);
 }
 .returns-evidence ol {
@@ -38,24 +38,32 @@
 }
 .returns-evidence dl > div {
   display: grid;
-  grid-template-columns: minmax(5rem, 0.7fr) 1fr;
+  grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
   gap: 1rem;
   padding: 1.1rem 0;
   border-bottom: 1px solid #d8d3cb;
 }
 .returns-evidence dt {
+  min-width: 0;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 900;
   letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
 }
 .returns-evidence dd {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .returns-evidence dd span {
   display: block;
   color: #635e57;
   font-size: 0.875rem;
   line-height: 1.5;
+}
+html[lang='en'] .returns-evidence dl > div {
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
 }
 .returns-faq details {
   padding: 1rem 0;
@@ -91,11 +99,13 @@
   color: #514c46;
   font-weight: 800;
 }
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .returns-checks__grid,
   .returns-evidence__layout {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 640px) {
   .returns-evidence ol {
     display: grid;
     grid-template-columns: 1fr;

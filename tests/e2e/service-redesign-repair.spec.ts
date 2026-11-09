@@ -148,3 +148,39 @@ test('keeps workshop figures readable when the enhancement module is unavailable
     await expect(panels.nth(index)).toContainText(label)
   }
 })
+
+test('English repair statistics keep long values and labels readable at desktop and mobile widths', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/en/garment-care')
+
+    const rows = page.locator('.repair-verification__supporting > div')
+    await expect(rows).not.toHaveCount(0)
+    const layout = await rows.evaluateAll((items) =>
+      items.map((item) => {
+        const value = item.querySelector('dt')!
+        const label = item.querySelector('dd')!
+        const valueBox = value.getBoundingClientRect()
+        const labelBox = label.getBoundingClientRect()
+        return {
+          valueRight: valueBox.right,
+          valueBottom: valueBox.bottom,
+          labelLeft: labelBox.left,
+          labelTop: labelBox.top,
+          labelWidth: labelBox.width,
+        }
+      })
+    )
+    for (const item of layout) {
+      if (width === 390) {
+        expect(item.labelTop).toBeGreaterThanOrEqual(item.valueBottom)
+        expect(item.labelWidth).toBeGreaterThan(220)
+      } else expect(item.valueRight).toBeLessThanOrEqual(item.labelLeft)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width
+    )
+  }
+})

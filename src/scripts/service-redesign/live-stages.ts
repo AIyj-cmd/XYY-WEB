@@ -5,8 +5,33 @@ if (stages) {
   const panels = Array.from(stages.querySelectorAll<HTMLElement>('[data-live-stage-panel]'))
   const tablist = stages.querySelector<HTMLElement>('[role="tablist"]')
   const compactViewport = window.matchMedia('(max-width: 760px)')
+  const stageRun = new WeakMap<HTMLElement, number>()
   const syncOrientation = () =>
     tablist?.setAttribute('aria-orientation', compactViewport.matches ? 'horizontal' : 'vertical')
+  const animateStage = (panel: HTMLElement) => {
+    if (panel.dataset.liveStageEntering) {
+      delete panel.dataset.liveStageEntering
+      void panel.offsetWidth
+    }
+
+    const run = (stageRun.get(panel) ?? 0) + 1
+    stageRun.set(panel, run)
+    const finish = () => {
+      if (stageRun.get(panel) === run) delete panel.dataset.liveStageEntering
+    }
+    panel.dataset.liveStageEntering = 'true'
+    requestAnimationFrame(() => {
+      if (stageRun.get(panel) !== run) return
+      const animation = panel
+        .getAnimations()
+        .find(
+          (candidate): candidate is CSSAnimation =>
+            candidate instanceof CSSAnimation && candidate.animationName === 'live-stage-fade'
+        )
+      if (!animation) return finish()
+      void animation.finished.then(finish, finish)
+    })
+  }
   const select = (index: number, focus = false) => {
     tabs.forEach((tab, tabIndex) => {
       const active = tabIndex === index
@@ -18,8 +43,7 @@ if (stages) {
       const active = panelIndex === index
       panel.hidden = !active
       if (active) {
-        panel.dataset.liveStageEntering = 'true'
-        window.setTimeout(() => delete panel.dataset.liveStageEntering, 180)
+        animateStage(panel)
       }
     })
   }

@@ -25,6 +25,9 @@ const {
   homepageCopy,
 } = Astro.props
 const copy = homeUi(locale)
+const mobileHero = siteImage('/index-mobile.webp', '100vw')
+const mobileHeroSrcset = 'srcset' in mobileHero ? mobileHero.srcset : mobileHero.src
+const mobileHeroSizes = 'sizes' in mobileHero ? mobileHero.sizes : '100vw'
 const heroCopy = homepageCopy
   ? {
       ...copy.hero,
@@ -40,7 +43,7 @@ const dataGap = locale === 'en' ? ' ' : ''
 
 <section id="s-hero" class="s-hero" aria-labelledby="hero-heading" data-locale={locale}>
   <picture>
-    <source media="(max-width: 767px)" {...siteImage('/index-mobile.webp', '100vw')} />
+    <source media="(max-width: 767px)" srcset={mobileHeroSrcset} sizes={mobileHeroSizes} />
     <img
       {...siteImage(image, 'max(100vw, 177.78vh, 1067px)')}
       alt={heroCopy.imageAlt}

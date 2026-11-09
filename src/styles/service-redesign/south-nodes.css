@@ -4,7 +4,7 @@
 
 .south-warehouses .redesign-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(20rem, 1fr) minmax(18rem, 0.8fr);
   gap: 2rem clamp(2rem, 6vw, 7rem);
   align-items: end;
 }
@@ -135,6 +135,16 @@
 .south-city-service span {
   margin-top: 0.3rem;
   line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .south-warehouses .redesign-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .south-network-stats {
+    margin-top: 0.5rem;
+  }
 }
 
 @media (max-width: 760px) {

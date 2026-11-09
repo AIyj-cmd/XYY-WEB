@@ -20,11 +20,9 @@ describe('English product video localization', () => {
       '07-live-commerce',
       '08-b2b-stores',
     ])
-    expect(
-      PRODUCT_VIDEO_SECTIONS.every(
-        ({ src, poster }) => src.endsWith('.mp4') && poster.endsWith('.jpg')
-      )
-    ).toBe(true)
+    expect(PRODUCT_VIDEO_SECTIONS.every(({ src }) => src.endsWith('.mp4'))).toBe(true)
+    expect(PRODUCT_VIDEO_SECTIONS.filter(({ poster }) => poster.endsWith('.webp'))).toHaveLength(6)
+    expect(PRODUCT_VIDEO_SECTIONS.filter(({ poster }) => poster.endsWith('.jpg'))).toHaveLength(2)
     expect(ENGLISH_PRODUCT_VIDEO_COPY.map(({ href }) => href)).toEqual([
       '/en/apparel-fulfillment',
       '/en/returns-inspection',

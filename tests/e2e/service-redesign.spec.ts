@@ -74,3 +74,26 @@ test.describe('return inspection without JavaScript', () => {
     await expect(page.locator('[data-redesign-faq]')).toHaveCount(5)
   })
 })
+
+test('English return statistics keep values and labels readable without overlap', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/en/returns-inspection')
+
+  const rows = page.locator('.returns-evidence dl > div')
+  await expect(rows).toHaveCount(4)
+  const layout = await rows.evaluateAll((items) =>
+    items.map((item) => {
+      const [value, label] = Array.from(item.children)
+      const valueBox = value.getBoundingClientRect()
+      const labelBox = label.getBoundingClientRect()
+      return { valueBottom: valueBox.bottom, labelTop: labelBox.top, labelWidth: labelBox.width }
+    })
+  )
+  for (const { valueBottom, labelTop, labelWidth } of layout) {
+    expect(labelTop).toBeGreaterThanOrEqual(valueBottom)
+    expect(labelWidth).toBeGreaterThan(180)
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440)
+})

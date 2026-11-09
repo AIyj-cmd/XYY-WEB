@@ -133,7 +133,7 @@ test.describe('product video media without JavaScript', () => {
       await expect(video).toHaveAttribute('preload', 'none')
       await expect(video.locator('source')).not.toHaveAttribute('src', /.*/)
       await expect(video.locator('source')).toHaveAttribute('data-src', /\.mp4$/)
-      await expect(video).toHaveAttribute('poster', /\.jpg$/)
+      await expect(video).toHaveAttribute('poster', /\.(?:jpg|webp)$/)
     }
     await expect(page.locator('[data-product-video-copy]')).toHaveCount(8)
     await expect(page.locator('#assurance')).toContainText(

@@ -9,7 +9,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/xiefu-yuncang',
     link: '了解鞋服云仓服务',
     src: '/videos/warehouse-sections-20260911/01-overview-clean-20260921.mp4',
-    poster: '/videos/warehouse-sections-20260911/01-overview-clean-20260921.jpg',
+    poster: '/videos/warehouse-sections-20260911/01-overview-clean-20260921.webp',
   },
   {
     id: '02-returns',
@@ -21,7 +21,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/tuihuo-zhijian',
     link: '了解退货质检服务',
     src: '/videos/warehouse-sections-20260911/04-inspection.mp4',
-    poster: '/videos/warehouse-sections-20260911/04-inspection.jpg',
+    poster: '/videos/warehouse-sections-20260911/04-inspection.webp',
   },
   {
     id: '03-refurbishment',
@@ -33,7 +33,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/houzheng-xiufu',
     link: '了解后整修复服务',
     src: '/videos/warehouse-sections-20260911/05-refurbishment.mp4',
-    poster: '/videos/warehouse-sections-20260911/05-refurbishment.jpg',
+    poster: '/videos/warehouse-sections-20260911/05-refurbishment.webp',
   },
   {
     id: '04-cross-border',
@@ -57,7 +57,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/huanan-xiefu-yuncang',
     link: '了解华南鞋服云仓服务',
     src: '/videos/warehouse-sections-20260911/02-storage.mp4',
-    poster: '/videos/warehouse-sections-20260911/02-storage.jpg',
+    poster: '/videos/warehouse-sections-20260911/02-storage.webp',
   },
   {
     id: '06-east-china',
@@ -69,7 +69,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/huadong-xiefu-yuncang',
     link: '了解华东鞋服云仓服务',
     src: '/videos/warehouse-sections-20260911/03-picking.mp4',
-    poster: '/videos/warehouse-sections-20260911/03-picking.jpg',
+    poster: '/videos/warehouse-sections-20260911/03-picking.webp',
   },
   {
     id: '07-live-commerce',
@@ -81,7 +81,7 @@ export const PRODUCT_VIDEO_SECTIONS = [
     href: '/zhibo-cangpei',
     link: '了解直播电商仓配服务',
     src: '/videos/warehouse-sections-20260911/06-packing.mp4',
-    poster: '/videos/warehouse-sections-20260911/06-packing.jpg',
+    poster: '/videos/warehouse-sections-20260911/06-packing.webp',
   },
   {
     id: '08-b2b-stores',

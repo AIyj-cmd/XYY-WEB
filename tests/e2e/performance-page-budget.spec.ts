@@ -58,7 +58,7 @@ test('requests no hero video before load and only starts automatic playback afte
 }) => {
   let releasePoster!: () => void
   const posterGate = new Promise<void>((resolve) => (releasePoster = resolve))
-  await page.route('**/introduce-poster.jpg', async (route) => {
+  await page.route('**/introduce-poster.webp', async (route) => {
     await posterGate
     await route.continue()
   })

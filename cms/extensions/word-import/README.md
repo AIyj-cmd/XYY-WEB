@@ -2,6 +2,8 @@
 
 这是面向 Directus 12.5.0 的独立后台模块。它只把本机 `.docx` 变为可继续编辑的中文 `news` 草稿，绝不自动发布、覆盖既有文章或调用已经移除的新闻批量发布接口。
 
+本地修复 `XYY-20261108-01` 尚未发布：新增与 Directus 12.5 富文本编辑器匹配的 HTML 规范化，保留列表、图片和表格的合法合并单元格；非法跨度或冲突网格会明确拒绝。准确版本的本地 parser 回写和扩展独立验证已通过，仍需与下方正式环境记录区分。摘要保持正文开头自动摘录。
+
 ## 编辑者操作
 
 1. 在后台模块栏打开“Word 导入草稿”，选择本机 `.docx`。
@@ -31,7 +33,7 @@ npm run mock:dist
 
 从仓库根目录也可运行 `npm run cms:word-import:verify`、`npm run cms:word-import:mock`。源码 Mock 固定监听 `http://127.0.0.1:4397/mock/`，使用内存 API；选择本机测试 `.docx` 后，可在桌面或窄屏浏览器验证预览和创建跳转。`/mock/csp-none.html` 刻意拒绝 Worker，供验证可见错误。`npm run mock:dist` 会重建并在 `http://127.0.0.1:4398/mock/dist.html` 载入实际 `dist/index.js`；`/mock/dist-csp-none.html` 验证构建产物在 CSP 拒绝时的可见错误。两种 Mock 都不是 Directus 安装/权限成功。
 
-`npm audit` 需分开读取：`mammoth`、`jszip` 是解析时实际打包依赖；Directus SDK、Vue、Vite、Vitest、TypeScript 与 jsdom 仅用于构建、类型或测试。当前 `--omit=dev` 为 0 vulnerabilities；完整审计仍有 3 个 low，路径为 `@directus/extensions-sdk → @rollup/plugin-node-resolve → deepmerge@4.3.1`，当前无修复版本。部署只复制审阅后的 `dist/` 和扩展元数据，绝不复制开发 `node_modules` 或源码依赖树。
+`npm audit` 需分开读取：`mammoth`、`jszip` 是解析时实际打包依赖；Directus SDK、Vue、Vite、Vitest、TypeScript 与 jsdom 仅用于构建、类型或测试。原构建依赖链 `@directus/extensions-sdk → @rollup/plugin-node-resolve → deepmerge@4.3.1` 的 3 项 low 已通过[本地安全回补](vendor/deepmerge/README.md)处理，当前本地完整审计为 0 vulnerabilities；回补不是上游官方发行版，漏洞复现和兼容测试是审计结果之外的修复依据。部署只复制审阅后的 `dist/` 和扩展元数据，不复制开发 `node_modules` 或源码依赖树。
 
 ## 安装（待单独授权）
 
@@ -40,7 +42,7 @@ npm run mock:dist
 3. 用非管理员新闻编辑者验证 `directus_files` 创建、`news` 创建、403、实际 CSP 与网络未知结果的处理；还应确认宿主 CSP 未覆盖掉 Blob Worker/图片预览所需的 `blob:`。不得额外授予权限，也不得升级宿主 Vue。
 4. 隔离环境验收通过后，单独申请真实 CMS 的安装、权限和发布授权。
 
-本仓库交付没有执行安装、权限变更或任何 CMS/数据库写入；真实 Directus 安装、权限与 CSP 覆盖验证仍须单独授权。
+最初本地交付阶段未执行真实安装；随后 Task08 已完成下方记录的正式启用。上述步骤用于其他环境，不能据此扩大当前授权。
 
 ## 本次正式启用记录
 

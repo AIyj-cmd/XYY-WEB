@@ -22,7 +22,7 @@ describe('cache-safe image references', () => {
     expect(sequence).toContain('muted')
     expect(sequence).not.toMatch(/<video\b[^>]*\scontrols(?=[\s=>])/)
     expect(sections.match(/warehouse-sections-20260911\/.*\.mp4/g)).toHaveLength(6)
-    expect(sections.match(/warehouse-sections-20260911\/.*\.jpg/g)).toHaveLength(6)
+    expect(sections.match(/warehouse-sections-20260911\/.*\.webp/g)).toHaveLength(6)
     expect(sections.match(/warehouse-services-20260913\/.*\.mp4/g)).toHaveLength(2)
     expect(sections.match(/warehouse-services-20260913\/.*\.jpg/g)).toHaveLength(2)
     expect(sections).not.toContain('07-dispatch')
@@ -50,16 +50,22 @@ describe('cache-safe image references', () => {
     'public/images/services/warehouse-product-1800.webp',
     'public/videos/warehouse-sections-20260911/01-overview-clean-20260921.mp4',
     'public/videos/warehouse-sections-20260911/01-overview-clean-20260921.jpg',
+    'public/videos/warehouse-sections-20260911/01-overview-clean-20260921.webp',
     'public/videos/warehouse-sections-20260911/02-storage.mp4',
     'public/videos/warehouse-sections-20260911/02-storage.jpg',
+    'public/videos/warehouse-sections-20260911/02-storage.webp',
     'public/videos/warehouse-sections-20260911/03-picking.mp4',
     'public/videos/warehouse-sections-20260911/03-picking.jpg',
+    'public/videos/warehouse-sections-20260911/03-picking.webp',
     'public/videos/warehouse-sections-20260911/04-inspection.mp4',
     'public/videos/warehouse-sections-20260911/04-inspection.jpg',
+    'public/videos/warehouse-sections-20260911/04-inspection.webp',
     'public/videos/warehouse-sections-20260911/05-refurbishment.mp4',
     'public/videos/warehouse-sections-20260911/05-refurbishment.jpg',
+    'public/videos/warehouse-sections-20260911/05-refurbishment.webp',
     'public/videos/warehouse-sections-20260911/06-packing.mp4',
     'public/videos/warehouse-sections-20260911/06-packing.jpg',
+    'public/videos/warehouse-sections-20260911/06-packing.webp',
     'public/videos/warehouse-services-20260913/outbound-loading.mp4',
     'public/videos/warehouse-services-20260913/outbound-loading.jpg',
     'public/videos/warehouse-services-20260913/order-distribution.mp4',
