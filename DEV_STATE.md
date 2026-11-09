@@ -2,12 +2,16 @@
 
 更新时间：2026-11-09
 
-## 修复版本发布（2026-11-09，进行中）
+## 修复版本已部署并验收（2026-11-09）
 
-- `XYY-20261109-01`：用户已明确接受先推送/同步 Git、发布检查、更新 Word 模块并新增入口、再部署网站的顺序。准确目标为 `AIyj-cmd/XYY-WEB/main` 和 `8.138.148.179`；现阶段核对本地已验收候选与发布材料，尚未执行本轮推送或生产变更。
-- Task01 的本地验收结果继续有效；本轮新增授权只覆盖上述模块/入口/网站发布，不改既有文章、权限、首页文案、数据库或其他生产配置。合同见 [Task09-01](docs/plans/xyy-20261109-01-maintenance-release.md)。
+- `XYY-20261109-01`：应用 `aa49230156558d1d76eb57d5cf85507856d161d8` 已推送 GitHub main，准确 [CI42574541741](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42574541741) 全部通过：1349 单测、656 E2E、formal 6、48 份 Lighthouse 报告；16 项预期 CI noindex SEO 警告保留。收尾完整 `npm run verify` 父 0（272.96 秒），应用源码保持，最后提交仅同步普通文档。
+- 正式 `8.138.148.179` 已切换至 `20261109T070245Z-aa49230`，旧 `20261107T142037Z-66b739a` 保留。上传/stage/check/apply 全部 exit 0，1166 文件/runtime 后验与 15 项保护检查通过；615 CMS 静态文件、web.env、CMS 新版及非 Web 服务/PID 保持。固定 IP/TLS 的公开 version/health 均 200，新版本与依赖状态准确。
+- 网站 28 个唯一路由/视口组合已验收：原 24 PASS 加 4 个统计几何断言纠正后的线上补验 PASS。原失败保留，未改写为全绿；合计 842 页面读取、64 个精确遥测本地 stub，网络失败与策略违规为 0。Luna 合并证据通过、Nova Web 验收批准，Sol 已目视四张统计局部图及手机直播第三标签。
+- CMS Word 模块更新及唯一 `news.word_import_link` 顶部入口已完成，原 17 个字段 SHA 保持。实际浏览器入口桌面/手机可见，本地 DOCX 标题、段落、表格与展开预览通过；Luna `PASS_CMS_R9_PRODUCTION_READONLY_EVIDENCE`，Sol 目视四截图。47 个转发请求为 45 GET 与 auth refresh/logout，内容/设置写入为 0；退出 204 空体确认，私有会话已删除。本轮没有新增测试草稿/图片，也未改动或删除原有文章。
+- 验证边界：新版本真实草稿创建/保存未复测；普通编辑账号按用户要求跳过。CMS 手机预览截图右侧局部裁切、仅当前 viewport，不代表手机全页无横溢。遥测脚本投递未验证；本地 deepmerge 补丁维护与既有性能限制保留。历史 QA 失败及返工保留，离线 owner 弹窗叠层不作为生产事实。
+- Nova 最终 `APPROVED_TASK09_PRODUCTION_ACCEPTANCE_WITH_RECORDED_LIMITATIONS`，P0/P1/P2 为 0/0/1（继承 QA 工具维护问题），Sol 验收本轮已授权发布范围。合同与证据见 [Task09-01](docs/plans/xyy-20261109-01-maintenance-release.md)，使用说明见 [内容维护](docs/CONTENT_MAINTENANCE.md)。最终文档提交后的 Git 同步回执为 `output/release/xyy-20261109-01/sol/final-docs/final-git-sync.json`；生产应用 SHA 不随文档提交改变。
 
-## 内容维护与页面问题修复（2026-11-09，本地代码已验收，入口待配置）
+## 内容维护与页面问题修复（2026-11-09，历史本地验收阶段）
 
 - `XYY-20261108-01`：本地代码修复经 Luna 独验与 Nova `APPROVED_LOCAL_CANDIDATE_WITH_LIMITATIONS` 后由 Sol 验收，P0/P1 为 0；新闻表单快捷入口仍是待授权配置，尚未提交、推送或部署。线上仍为下方 Task08 的 `66b739a`，不能把本节结果写成线上已修复。
 - Word 导入继续保存 HTML string，新增与 Directus 12.5 / TipTap 3.31.3 匹配的规范化。R1 合并单元格跨度丢失已返工；R2 五类真实 parser 回写稳定、实际 DOCX/Mammoth 组合链及扩展完整 54 项测试、类型与构建通过，Nova CMS 本地批准。摘要继续自动摘录，普通编辑账号按用户要求跳过；没有转换或删除现有文章。

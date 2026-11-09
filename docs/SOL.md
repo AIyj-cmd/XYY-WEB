@@ -3897,3 +3897,20 @@ Limits：本轮限Chrome152模拟视口及离线/helper验证，空内容schema�
 - Task01 最终验收：Terra 实际事件/帧记录定位180ms硬timer可先于首帧清理状态，Sol最小扩展到live-stages运行时及新行为测试。按准确CSSAnimation.finished完成/取消清理并用代次隔离旧回调后，Luna在HEAD+44文件隔离候选双端6/6通过，含240ms主线程阻塞、同帧快速切换、reduce、390点击/焦点和no-JS。原P1拒绝、事件版失败、R3测试lint失败与R4两项未改动CLI超时保留；R5以VITEST_MAX_WORKERS=1运行完整verify父0，887类型0错误/0警告6提示、1055预算、1349单测及构建通过，原断言/超时未放宽。
 - Nova最终 `APPROVED_LOCAL_CANDIDATE_WITH_LIMITATIONS`，P0/P1=0，44源码哈希保持；Sol验收本地代码并同步状态/使用说明/合同，普通文档差异、格式与历史段落保持另行核对，不重复业务测试。AC2真实入口仍待CMS配置授权，准确方案已保存；未提交、推送、部署或执行verify:release，本轮远程写入0。deepmerge本地补丁维护、海报freshness手动校验及性能样本边界如实保留。
 - XYY-20261109-01：用户明确要求“先推送到github上，就按这个流程来”，接受前述推送/同步、发布检查、更新Word模块及新增入口、网站部署验收顺序。Sol建立HIGH发布合同，准确目标main/8.138.148.179；本轮不改文章、权限、首页文案或生产配置，不复用已消耗的旧测试草稿/图片额度。先核对44文件验收清单、Git基线与准确CI，再准备本次绑定的发布与CMS材料。
+- Task09 Git阶段：Luna核对44源和现有完整verify，Nova批准56文件准确树bc7ef2d；Sol普通提交/推送aa49230，fresh fetch后0/0，当前剩余为持续生成的发布记录。直连HTTPS超时保留，使用本机已运行代理10809完成Git，未改全局配置。准确CI42574541741进行中；生产只读确认66b旧release与四服务active，CMS旧包hash/health正常、入口缺失且sort=1。尚未执行CMS/Web生产变更。
+
+- Task09 发布闸门：准确CI42574541741 success并由Luna核对1349单测、656 E2E、formal6、48份LH报告，保留16项CI noindex警告。干净应用aa49230制品1166文件独验通过。CMS核心R3通过，调用者R3的TOCTOU与R4的stat API真实失败分别记录并最小返工；R5独验/复审前未上传或写生产，不用CI通过覆盖发布工具失败。
+
+- Task09 CMS执行：R5正向解包/错误包与传输独验PASS、Nova APPROVED_CMS_R5_FOR_EXECUTION，立即执行前fresh facts完整一致。Sol上传/stage/approval/execute全部exit0；module-complete与alias-complete回执存在，无rollback/unknown失败回执。更新后两文件hash/权限匹配、healthok、enabled保持，新入口sort0/内部/xyy-word-import，原17字段SHA不变。随后只读Web预检与CMS静态文件/服务保护快照完成，主站尚66b，生产文章/权限/首页没有本轮写操作。
+
+- Task09 Web执行：CMS之后fresh事实与既有caller全部参数相符，Luna增量PASS、Nova APPROVED_WEB_FOR_EXECUTION。390867541B包上传受网络影响约15分钟，最终size/SHA吻合；stage/check/apply分别exit0，实际current切到20261109T070245Z-aa49230，旧66b保留。1166应用文件/runtime后验、15保护检查和Luna独立证据核对通过；615 CMS静态文件/新版扩展/web.env/非Web服务PID保持。固定IP且正常TLS的version/health两200、新SHA/依赖ok。公共QA ENV遗漏和Node24 lookup回调失败保留，CMS QA旧DOM断言与query allowlist返工保留；二者均为验收工具缺陷，不冒称生产功能已完整验证。
+
+- Task09 浏览器阶段：公共R6真实28组的version/health、IP/TLS、750页面读取/56精确telemetry stub及网络策略均通过；24组PASS、4统计geometry假失败。Luna依据真实组件dt=数值/dd=说明和实际布局分类NOT_PRODUCT_REGRESSION，原父1保留，仅4组新工具补证。CMS R5实际入口在桌面/手机截图可见，点击受既有license提示overlay阻挡；未预览，logout204验证通过、私有session已删、内容写0。测试工具将只关闭本地Skip/Remind Later提示，保留原失败。
+
+- Task09 Web验收收口：Stats R8由R6机械复制、保持安全核心并验证全量dt/dd行，当前runner第二行重叠负例独验失败如预期；准确批准后Sol真实4/4 PASS/13.25秒。returns每端4行、garment每端3行无重叠/横溢，Sol目视四局部图。Luna合并原24PASS与四补验，28唯一case全部覆盖；原R6父1不改写，842页面读取与64精确遥测本地stub不代表遥测功能已验证。此时CMS预览仍单独未完成。
+
+- Task09 CMS只读收口：前几轮QA工具的弹窗/退出聚合/叠层fixture问题和原失败均保留。Sol定位本地提示cookie误设HttpOnly，使页面JS无法读写；Terra R9仅修正两枚本地提示cookie，真实session仍HttpOnly。Luna真实Chromium32断言与paired25断言通过，Nova准确批准后，Sol一次生产R9 exit0、PASS_READONLY_WORD_ENTRY。顶部入口双端可见，实际本地DOCX标题/段落/表格/details预览通过；固定IP/TLS，47个转发请求（45 GET、refresh/logout）、2个track/page本地stub，blocked/失败/违规/内容和设置写入为0。logout204空体验证、私有session删除均确认。Luna PASS_CMS_R9_PRODUCTION_READONLY_EVIDENCE，Sol目视四截图。手机预览截图存在右侧局部裁切且仅当前viewport，不宣称CMS手机全页无横溢；未触发dialog按钮，不把离线owner叠层模型当作生产事实。本轮未创建或保存草稿、上传图片、改动或删除已有文章。
+
+- Task09 文档提交门禁：主站源码保持aa49230，收尾完整VITEST_MAX_WORKERS=1 npm run verify父0/272.96秒，887类型文件、1055维护预算、1349单测和构建通过，原5000ms标准保持。记录sol/final-docs/verify-result.json及stdout/stderr，原日志中的Terminated行保留而不改写；随后仅普通Markdown与ignored QA证据变化，无需重复业务测试。应用部署SHA与最终文档提交分开，文档提交不重新部署。
+
+- Task09 最终验收：Luna Web合并28组与CMS R9实际证据PASS，Nova APPROVED_TASK09_PRODUCTION_ACCEPTANCE_WITH_RECORDED_LIMITATIONS，P0/P1/P2=0/0/1（QA工具继承维护问题）。Sol接受DEPLOYED_ACCEPTED_WITH_RECORDED_LIMITATIONS，范围为已授权Git/CMS模块及入口/Web部署，保留本轮真实create/save未验、普通编辑账号跳过、手机CMS预览局部裁切与遥测stub限制。当前仅10份普通Markdown变更；diff/格式与10条新增本地链接核对通过，DEV_STATE历史段落保持。最终Git回执见sol/final-docs/final-git-sync.json，不因文档提交重复部署。
