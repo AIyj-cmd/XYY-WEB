@@ -1,5 +1,37 @@
 # Sol
 
+### XYY-20261110-03 — 新闻分类 Git 同步与正式发布
+
+- 用户明确授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，再部署唯一正式 `8.138.148.179` 的现有 Web 服务。HIGH；发布 Task02 冻结的 13 个业务/测试文件和相关记录。既有归档治理差异、并行 Bing 验证文件保持本地；CMS/数据库、权限、系统配置及无关服务排除。
+- 初始 18 文件候选树 `c974e46a3cc7025ac86a985d0af2389cfc4fe2b5`；fresh fetch 后 HEAD/origin 均 `f5c4552`、0/0。准确清单与基线保存在 `output/release/xyy-20261110-03/sol/`。
+- 只读 SSH identity 通过，正式主机 l4、current `20261109T070245Z-aa49230`。预检 R1 假设 CMS 静态根错误而失败，未写远端；Terra R2 改为实际 Directus app dist 后成功，四服务 active、615 静态文件、3 个包与环境文件 metadata/hash 已记录。
+- Luna 隔离目录验证遇依赖链接与误扫描临时依赖副本的 OOM，原始证据保留；移出副本后类型检查通过，1344 测试通过、8 个既有 CLI 测试因中文路径未解码失败。Sol 核对 `cwd: root.pathname` 后限定改回原项目验证，禁止修改测试迁就环境。主项目独立类型检查 892 文件无错误/警告；完整 verify 正在运行，尚不视为 PRECOMMIT 通过。
+- 原项目完整 verify 与 format:check 随后均 exit 0：892 类型文件无错误/警告、188 文件/1352 测试、构建通过；Luna `PASS_PRECOMMIT`，精确候选树及 13 源哈希保持。Sol 重查用户预览分类 GET 200；已交 Nova 做 Git 范围审查，尚未提交/推送。
+- Nova `APPROVED_GIT_ONLY` 后，以准确 parent/tree 形成应用提交 `6bb16a854127f78dad3b4746f19859d752d5695c` 并普通推送 main；fresh fetch 后 HEAD/origin 一致、0/0，未清除未提交治理/归档记录及并行 Bing 文件。准确 CI42774704747 已启动；Terra 制作该 SHA 的生产包，Luna 跟踪 release gate 并准备后续只读 QA。当前未执行生产写入。
+- 正式包 releaseId `20261110T072336Z-6bb16a8`、390872783 B、SHA256 `217abc6068ac764d18f702b022933a9340a36cb8eb046ec6387508f89425f1e3`；干净准确源构建 exit 0、网络连接尝试 0。Luna 独验 1175 tar members/1173 inventory 全量匹配，Nova `APPROVED_ARTIFACT_AND_CALLERS_PENDING_EXECUTION_GATES`，尚待准确 CI 与 fresh 生产保护核对。两旧参数 smoke 使用默认 urllib 跟随 301 后验证最终 200；Terra 初次“未列入 probe”的描述不实，已纠正，首跳另由 QA 验证。
+- 生产 QA R1 因版本身份判断过宽、四主 URL 错配、中文 nav selector 错误被 Nova 拒绝，尚未线上执行。R2 三项代码缺口已修复并在本地五分类验证，正在补实际 timeout 与最终机械 hash 清单；不修改业务实现、不把工具 dry-run 当生产验证。
+- QA 最小补证完成：Nova 批准 QA SHA `b36b13ffdee25179f1d55500ae58c9e4c24efa26aaf340a8cd77e252c0054762` 与 post-inventory SHA `08b9621bfff12e6e6e91d4b497e54e86783bdb6700dbec7a883e002a2fb6e4fd`，当时仍绑定 `6bb16a8`。后续 CI R1 确认 FAIL，step11 的 E2E 为 628 passed/6 failed/22 skipped/30 did not run；原始 job log 及 Luna 独立诊断保留。
+- 六项失败为两份旧测试的三种陈旧预期在双端重复：sitemap 把新增分类混入 15 文章集合，旧 category 参数已 301 却仍断言正文/200。仅授权 Terra 更新两份 spec 并保留更严格的文章集合、301、缓存隔离与回退语义；不修改业务、缓存策略或测试超时。旧包与 QA 身份不能用于新最终候选，待准确新提交重新绑定并经 CI/release 闸门。
+
+- CI R1 两份测试返工完成，Sol 补核并恢复压行遗漏的原首请求 200 断言；Luna 独验完整 verify 1352、两 spec 双端 48、格式及预览均通过，13 原实现哈希保持。Nova `APPROVED_GIT_ONLY_R2` 绑定三文件 tree `80e8de48c32181b439fea42a5150ccf920de0e44`；形成新提交 `9e1ed2b6c8b2aba94fd88475f02d79035fbbbbdd`，普通 push 后 fresh fetch 0/0。仅重绑新包与材料，正式尚未写入。
+
+- 准确 CI42783221061 全部 success（43m21s）：1352 单测、666 E2E/22 条条件跳过、formal6、容量及48份LH报告通过，16 SEO minScore warning与Actions环境提示保留。Luna独审与Nova准确执行批准后，Sol执行upload405.18s/stage5.53s/check2.07s/apply32.46s，均exit0；正式current已为20261110T083256Z-9e1ed2b，旧aa49230保留。
+- 部署前QA摘要曾漏写SHA末尾c，执行前机械校验阻止误用并保存失败，文件未变；最终64位hash已纠正。R2 post-inventory的env mode期待string0640与真实receipt整数416不符而exit1，Terra仅改新R3工具为0o640、Luna正负独验通过，待Review和复验。Sol新增cwd断言也曾错误期待candidate路径，实际baseline/after均为/，保留失败后按真实服务字段核对。独立29保护项全真，固定TLS version七字段精确、health依赖ok；没有重部署或修改真实配置，线上QA尚待执行。
+
+- R3 post-inventory经Terra单行修正、Luna正负独验与Nova批准后正式exit0，1173文件及runtime/manifest/receipt/env link准确，旧版保留。Luna生产10双端场景与36链接全部通过，四主URL、五旧301、三空filter、sitemap/SEO/health正常；策略违规、非读取请求、页面错误和WebSocket均0，20遥测预阻，10截图机械hash通过。Sol已目视四代表图，Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol接受`DEPLOYED_ACCEPTED`。
+- 最后只读稳定性复核仅磁盘余量变化，Web PID3453566/current和所有保护字段保持。两个本次工作树以git worktree move完整归档到新亦源测试归档/2026-11/XYY-20261110-03，目录inode、HEAD、状态、diff与独有资料保持，依赖链接无断裂；用户主项目预览35319仍200。收尾仅同步普通记录，不再部署；既有AGENTS、Task09-02两文档差异及Bing文件保留本地。原CI/工具/转录失败及22条件skip/16LH警告保留，未验证Google重新收录。
+
+### XYY-20261110-02 — 新闻分类独立收录优化
+
+- 用户已自行确认四个新闻/联系规范主网址在 GSC 正常，授权实施前述五个有内容分类的本地优化。MEDIUM，按 Terra → Luna → Nova → Sol 完成；HEAD `f5c45520f10a8a8751f273a74956646322ed871f`，原 `AGENTS.md`、`DEV_STATE.md`、本日志的未提交内容保持，合同见 `docs/plans/xyy-20261110-02-news-category-seo.md`。
+- 五个分类使用稳定 `/news/category/*` 与 `/en/news/category/*` 路径，旧目标参数 301 并保留展开/其余参数；补齐标题、description、唯一 H1、可见简介、canonical/OG/CollectionPage/Breadcrumb、按双边内容决定的 hreflang 与按可见文章决定的 sitemap。原四主页面、联系参数、三种空分类筛选、中文 FAQ/咨询 CTA 保持；未知或成功空的新分类有 404/noindex 和返回入口。
+- Terra 定向单测/类型/格式/lint/维护预算通过；首次行数超预算已最小修正。Luna 完整 verify R2 exit 0：892 类型文件零错误/警告、6 既有 hints，188 文件/1352 单测、构建通过。首轮未改 CMS CLI 5 秒超时在单 worker 复测通过，原断言/超时未放宽，原始失败保留。
+- Luna 14 项桌面/手机 E2E、R7 五分类十组 SSR/截图/点击与负例通过；R8 双向撤回某语言内容后，保留侧 200、自 canonical 且无不存在对端 hreflang，四主页面自引用与四联系参数归并均正确。补充 QA 早期脚本加载/选择器错误不算业务返工；早轮同名截图被覆盖，最终只依据 R7 哈希截图，限制保留。R7 仅实际模拟 503，未冒称直接探测断网。
+- Nova APPROVED（P0/P1/P2=0/0/0）；Sol 目视英文行业双端、中文物流桌面与英文公司手机四图，核对 13 个冻结文件与本次证据后接受 `LOCAL_ACCEPTED`。中途出现的并行 `public/BingSiteAuth.xml` 单独记录并保护，不纳入本任务候选。
+- 收尾发现截图清单一项摘要转录少两位，原无效清单已保留；Luna 从现存 PNG 机械重建、Nova 独立校验 10/10 通过。图片和业务源码未变化，未重跑页面测试；最终 Review SHA256 为 `50b6d5b4a0f50579a79f709e6ea2c0aaf6bf3323ab1d522a350da2c73ccba6ae`。
+- 只完成本地实现与验收，未提交、推送、部署或写真实 CMS/数据库；未运行 verify:release，不宣称生产或 Google 收录结果。任务服务已关闭；使用仓库既有 `output/seo/xyy-20261110-02/` 证据目录，无新工作树。收尾仅本合同/状态/角色日志的文档检查，不重复运行已通过的应用测试。
+- 用户查看续步（LOW）：按明确请求启动并保留本地示例预览 `http://127.0.0.1:35319/news`，复用已验证构建和 R7 五分类示例文章，未改业务文件。范围仅本地服务与启动记录，验收为两总览及五分类 GET 200，实际 7/7 通过；PID `934342`、CMS fixture `127.0.0.1:38289`，命令与状态见 `output/seo/xyy-20261110-02/sol/user-preview/`。没有生产访问或外部写入，未重复应用测试；预览按用户要求保留运行。
+
 ### XYY-20261107-05 — 批量发布接口移除 Git 同步与正式发布
 
 - Sol验收 `DEPLOYED_ACCEPTED_WITH_RECORDED_WARNINGS`。用户本轮授权推送 `AIyj-cmd/XYY-WEB/main`、同步本地 Git，随后部署 `8.138.148.179` 现有 Web。HIGH 合同见 `docs/plans/xyy-20261107-05-news-batch-release.md`；不包含 CMS/数据库/权限/生产环境文件或其他服务修改。
