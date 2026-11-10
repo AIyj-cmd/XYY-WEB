@@ -29,3 +29,10 @@
 
 - 本任务证据使用仓库既有 `output/release/xyy-20261110-03/`。新工作树仅在 `/home/yj/data/新亦源测试/工作区/XYY-20261110-03/`，收尾归档到 `/home/yj/data/新亦源测试归档/2026-11/XYY-20261110-03/`。
 - Task09 Web 发布工具仅作已验证模板，必须按本次提交/包/当前正式状态重新绑定；禁止执行旧调用者。Task09 的 CMS 更新授权不适用于本任务。
+
+## CI R1 返工范围
+
+- 准确应用 `6bb16a8` 的 CI42774704747 发布闸门失败：628 passed、6 failed、22 skipped、30 did not run。Luna 依据原始日志确认三种旧预期各在桌面/手机重复：新增分类 sitemap 被误算为文章、旧分类查询已 301 却仍断言正文/200。生产未写入，原始 CI 证据保留。
+- Terra 仅新增所有权 `tests/e2e/english-news-seo-release.spec.ts`、`tests/e2e/performance-cache.spec.ts`，按已批准分类行为更新回归契约；不改业务、缓存策略、测试超时、重试或 CI 流程。
+- 验收：15 篇文章仍须严格完整匹配，分类 URL 独立准确校验；旧 URL 精确 301/Location 且不得错误复用缓存，新分类正文/分类隔离/展开行为和实际缓存策略均有断言，原 overview 的 all/UTM 缓存语义、成功空和仅不可用回退的保护继续验证。
+- Terra 自测后由 Luna 独立完整 verify、两份 spec 双端回归及 Nova Review；形成新的准确提交、推送同步并通过完整 CI，再重新绑定发布包与 QA 版本身份。旧 `6bb16a8` 包/调用者只保留为证据，禁止用于最终部署。

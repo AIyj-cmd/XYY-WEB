@@ -25,6 +25,7 @@ const slugs = [
 ] as const
 
 const paths = slugs.map((slug) => `/en/news/${slug}`)
+const categoryPaths = ['/en/news/category/industry-news'] as const
 const compact = (value: string) => value.replace(/\s+/g, ' ').trim()
 
 function records() {
@@ -144,12 +145,39 @@ test.describe.serial('15 English news SEO release contract with CMS fixture', ()
     })
     expect(response?.status()).toBe(200)
     const locations = await page.locator('loc').allTextContents()
-    const actual = locations
+    const actualArticles = locations
       .map((location) => new URL(location).pathname)
-      .filter((path) => path.startsWith('/en/news/'))
+      .filter((path) => path.startsWith('/en/news/') && !path.startsWith('/en/news/category/'))
       .sort()
-    expect(actual).toEqual([...paths].sort())
+    expect(actualArticles).toEqual([...paths].sort())
+    const actualCategories = locations
+      .map((location) => new URL(location).pathname)
+      .filter((path) => path.startsWith('/en/news/category/'))
+      .sort()
+    expect(actualCategories).toEqual([...categoryPaths])
+    expect(new Set(records().map(({ english }) => english.category))).toEqual(
+      new Set(['industry-news'])
+    )
     expect(violations).toEqual([])
+  })
+
+  test('industry category keeps its English canonical and published article collection', async ({
+    page,
+  }) => {
+    const path = categoryPaths[0]
+    const response = await page.goto(`${fixture.app.url}${path}`, { waitUntil: 'domcontentloaded' })
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `http://127.0.0.1:${process.env.PLAYWRIGHT_PORT ?? '4399'}${path}`
+    )
+    await expect(page.locator('main h1')).toContainText('Industry news')
+    await expect(page.locator('[aria-labelledby="news-list-heading"] article')).toHaveCount(10)
+    await expect(page.getByRole('link', { name: 'View all 15 articles' })).toHaveAttribute(
+      'href',
+      `${path}?all=1`
+    )
   })
 
   for (const path of paths) {
