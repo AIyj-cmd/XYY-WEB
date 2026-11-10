@@ -3422,3 +3422,10 @@ Status: PARTIAL_READY（仅本地资料与译稿；未生成最终候选、未�
 
 - 按 Luna R2 maintainability FAIL 最小拆分本任务新增代码：`getHomepageCopy` 与其 record 类型移到两份 copy 专用 module，`directus.ts`/`directus-types.ts` 的公开接口保持；迁移测试分为 schema/validation 与 apply/recovery 两份，fixture 抽到专用 test helper，断言没有删除。预算检查器报告 `directus-content-queries.ts` 257、`directus-types.ts` 242、主 migration test 145，全部低于 260/260/220 阈值。
 - 定向 copy Vitest 5 files/36 tests PASS；`npm run typecheck` exit 0（883 files、0 errors/0 warnings/6 hints）；精确 ESLint、`npm run check:maintainability`（1050 files）与 diff check PASS。未重跑完整 verify、未改 Word/Luna文件、根依赖或外部状态；原 root verify FAIL 仍由 Luna 最终复跑闭环。
+### XYY-20261110-02 — 新闻分类独立收录优化（Terra）
+
+- 新增五个受控分类定义和中英文分类路由：中文为新亦源动态、行业资讯、物流干货；英文为 XINYIYUAN news、Industry news。分类页仅在本地可见文章存在时以 200 输出分类标题、简介、canonical、OG URL、CollectionPage/Breadcrumb JSON-LD；未知或成功为空的分类以带返回总览入口的 404/noindex 页面输出，不伪造文章或可索引内容。
+- 原中文 `cat`、英文 `category` 中对应五个分类的链接以 301 归并到新路径，保留 `all=1` 与其他参数；三种未授权空分类继续使用既有参数筛选。分类按钮、展开链接与英文已有列表契约同步为规范路径。中文分类路由保留既有 FAQ 与咨询 CTA；仅为 `/news/category/*` 添加中文新闻导航 active，未触及全局 canonical 或服务端策略。
+- sitemap 仅基于本次 Directus 读取到的可见文章加入五个分类 URL；fixture 现真实解析 `filter.category._eq`，新 E2E 对分类内容隔离、动态构建 canonical、互惠 hreflang、空分类排除与旧参数 301 均有覆盖。
+- 自测：`npx vitest run tests/unit/news-categories.test.ts` 3/3 PASS；`npm run typecheck` 完成，892 files、0 errors、0 warnings、6 个既有 hints；目标 Prettier 与 ESLint、`git diff --check`、`npm run check:maintainability`（1060 files）均 PASS。初次维护预算发现 `EnglishNewsLanding.astro` 182/180 行，随后仅移除两处空白行，复跑维护预算 PASS；原失败日志保留。证据位于 `output/seo/xyy-20261110-02/terra/`。
+- 未运行浏览器/Playwright、构建、完整 `verify` 或 `verify:release`；未访问真实 CMS/数据库、未提交、推送或部署。交 Luna：使用本地 fixture 独立验证五路由桌面/390px、分类点击/文章点击/`all=1`、301 Location、404 页面、分类内容隔离、sitemap 与 hreflang（中文物流不配对）；交 Nova：复核类别白名单、成功空不入 sitemap、localePair 与既有总览/空分类参数契约。

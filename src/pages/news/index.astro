@@ -7,6 +7,7 @@ import NewsLandingIntro from '@/components/news/NewsLandingIntro.astro'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import { BRAND } from '@/lib/brand'
 import { getFaqs, getNewsByCategory, getPublishedNews, NEWS_CATEGORIES } from '@/lib/directus'
+import { getNewsCategoryPageForCategory } from '@/lib/news-categories'
 import { createFaqSchema } from '@/lib/seo'
 import { NEWS_FAQS } from '@/data/news'
 import '@/styles/news.css'
@@ -15,6 +16,12 @@ const requestedCategory = Astro.url.searchParams.get('cat') ?? ''
 const category = NEWS_CATEGORIES.includes(requestedCategory as (typeof NEWS_CATEGORIES)[number])
   ? requestedCategory
   : ''
+const categoryPage = category ? getNewsCategoryPageForCategory('zh-CN', category) : undefined
+if (categoryPage) {
+  const params = new URLSearchParams(Astro.url.searchParams)
+  params.delete('cat')
+  return Astro.redirect(`${categoryPage.path}${params.size ? `?${params}` : ''}`, 301)
+}
 const showAll = Astro.url.searchParams.get('all') === '1'
 const allArticles = category
   ? await getNewsByCategory(category, 100)

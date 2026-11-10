@@ -1,0 +1,99 @@
+---
+import EnglishLayout from '@/components/en/EnglishLayout.astro'
+import EnglishNewsLanding from '@/components/news/EnglishNewsLanding.astro'
+import { BRAND } from '@/lib/brand'
+import { getNewsByCategory, getPublishedEnglishNews } from '@/lib/directus'
+import { getNewsCategoryPage } from '@/lib/news-categories'
+import type { EnglishNewsCategory } from '@/lib/news-english'
+import { createBreadcrumbSchema } from '@/lib/seo'
+import '@/styles/news.css'
+
+const page = getNewsCategoryPage('en', Astro.params.category ?? '')
+const showAll = Astro.url.searchParams.get('all') === '1'
+const allArticles = page
+  ? await getPublishedEnglishNews(100, 1, page.category as EnglishNewsCategory)
+  : []
+const unavailable = !page || !allArticles.length
+if (unavailable) Astro.response.status = 404
+
+const articles = showAll ? allArticles : allArticles.slice(0, 10)
+const viewAllHref = !showAll && allArticles.length > 10 && page ? `${page.path}?all=1` : undefined
+const pairedArticles = page?.counterpartCategory
+  ? await getNewsByCategory(page.counterpartCategory, 1)
+  : []
+const localePair =
+  pairedArticles.length && page?.counterpartPath
+    ? ([page.counterpartPath, page.path] as const)
+    : undefined
+const breadcrumbSchema =
+  page &&
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/en' },
+    { name: 'Insights', path: '/en/news' },
+    {
+      name: page.category === 'industry-news' ? 'Industry news' : 'XINYIYUAN news',
+      path: page.path,
+    },
+  ])
+const pageSchema = page && {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${BRAND.url}${page.path}`,
+  name: page.title,
+  description: page.description,
+  url: `${BRAND.url}${page.path}`,
+  inLanguage: 'en',
+}
+const unavailableCanonical = new URL(
+  `/en/news/category/${encodeURIComponent(Astro.params.category || 'unavailable')}`,
+  BRAND.url
+).href
+---
+
+{
+  page && !unavailable ? (
+    <EnglishLayout
+      title={page.title}
+      description={page.description}
+      canonical={`${BRAND.url}${page.path}`}
+      jsonLd={[breadcrumbSchema!, pageSchema!]}
+      {localePair}
+    >
+      <EnglishNewsLanding
+        {articles}
+        category={page.category as EnglishNewsCategory}
+        totalCount={allArticles.length}
+        {viewAllHref}
+        categoryPage={page}
+      />
+    </EnglishLayout>
+  ) : (
+    <EnglishLayout
+      title="News category not found"
+      description="The requested news category is unavailable or has no published content."
+      canonical={unavailableCanonical}
+      noIndex
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">News category not found</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            This news category has no published content or is no longer available.
+          </p>
+          <a
+            href="/en/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            Back to insights
+          </a>
+        </div>
+      </section>
+    </EnglishLayout>
+  )
+}
+
+<script>
+  import '@/scripts/news-list-motion'
+</script>

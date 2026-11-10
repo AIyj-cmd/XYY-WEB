@@ -9333,3 +9333,18 @@ PASS_PRODUCTION_READ_ONLY。仅使用 Sol 签发的 `state=deployed` binding（a
 父 exit 0，stderr 0 bytes。`/version` 与 `/healthz` 均 200，版本返回准确 app/release/production，健康依赖 `cmsContent=ok`、`contactStorage=ok`；中英首页、新闻列表、联系页六个代表 GET 均 200，标题/H1/核心内容断言通过。旧 `/api/integrations/news/batch` 两次 POST（`absent`、`fake-bearer`）均来自固定 IP 返回 404。未提交真实联系表单、未执行其他方法或 CMS/数据库操作。
 
 原始证据：`output/release/xyy-20261107-05/luna/production-qa-result.stdout`、`production-qa-result.stderr`、`production-qa-result.exit`；汇总 `production-qa-result.json`。工具没有 CMS 写入计数器或网络拦截，404 只能证明旧路由不存在，不能冒称 CMS 写入计数为零。工具实际执行前后 version/health 校验，但输出数组只序列化前两次与页面/POST记录（10条），两次 after identity 请求未写入输出记录，限制已保留，未为补记录增加生产请求。
+
+### XYY-20261110-02 — 新闻分类独立收录优化
+
+- **Task ID:** `XYY-20261110-02`；**Result: PASS**。Luna 未修改应用实现、CMS、生产或权限；Terra 13 个冻结业务/测试文件 hash 与 `output/seo/xyy-20261110-02/sol/terra-freeze.json` 一致，非本任务并行 `public/BingSiteAuth.xml` 保留不纳入范围。
+- **Tests performed:** 首轮 `npm run verify` exit 1（原始证据 `verify.stdout`/`verify.stderr`/`verify.exit`）：187/188 Vitest 文件、1351/1352 tests 通过，唯一失败为未改动 `tests/unit/cms-initialization-acceptance-cli.test.ts` 5s timeout，未进入 build。按合同复测使用显式 `DIRECTUS_URL=http://127.0.0.1:1`、`PUBLIC_DIRECTUS_URL=http://127.0.0.1:1`、`PUBLIC_SITE_URL=http://127.0.0.1:4399`、`DEPLOY_ENVIRONMENT=ci`、fake tokens、`VITEST_MAX_WORKERS=1`，`verify-r2.exit=0`；892 files typecheck 0 errors/0 warnings/6 existing hints，188 files/1352 tests PASS，build Complete。stderr 原样保留 `Terminated` 与 site_settings network fallback。
+- 定向 `english-news-category-seo.spec.ts` 与 `news-presentation-navigation.spec.ts` 双项目（1440×900、390×844）14/14 PASS，exit 0；证据 `category-e2e.stdout`/`category-e2e.stderr`/`category-e2e.exit`。补充 `category-contract-runner.mjs` R7 exit 0、stderr 0，复用本地 `EnglishNewsFixture`：五分类 10 场景实际 SSR 标题/简介/唯一 H1、canonical/OG/CollectionPage schema、主站和分类 active、文章点击、横向溢出检查及截图；五类旧参数 301 保留 `all=1&source=fixture`；三类旧空筛选 200；未知与成功空 404/noindex；401/403/invalid 明确 500；503 回退保持 404（本次未直接探测断网，网络行为由未变公共适配器及既有单测覆盖）；未来/草稿不进入 sitemap；中英互惠仅两对，物流无假英文配对。
+- **Evidence:** 最终 R7 截图 10 张位于 `output/seo/xyy-20261110-02/luna/category-{desktop-1440,mobile-390}-*.png`，尺寸分别为中文 1440×3524/390×4149、英文 1440×2408/390×3094；对应 SHA256 见 `r7-screenshot-sha256.txt`。R1–R6 仅为 runner 工具缺陷（TS 扩展解析、跨上下文 `assert`、exact accessible-name、hreflang 把 x-default 重复计数），原始 stdout/stderr/exit 保留，未改实现或放宽业务断言；同名截图被后续 R7 覆盖，无法完整回溯前六轮截图。
+- **Regression coverage:** 本次完整 verify 已覆盖全量单测/类型/lint/维护性/资源/cache/build；定向 E2E 覆盖新闻导航、分类内容隔离、`all=1`、文章入口和双视口。未运行 `verify:release`，未访问真实 CMS、旧域名/IP、数据库、GSC，未提交/推送/部署；任务结束时 4321/4399 无监听。
+- **Remaining risks:** 证据仅证明本地 loopback fixture 与当前构建；不能证明生产部署、真实 CMS 数据或 Google 抓取/排名。首轮既有 CMS 初始化 CLI timeout 已由单 worker 复测通过，原始失败仍保留供 Nova/Sol 判断。
+- **R8 补证:** 独立 SSR GET runner `output/seo/xyy-20261110-02/luna/r8/locale-pair-and-contact-runner.mjs` exit 0、stderr 0。中文保留/英文清空与英文保留/中文清空两方向各自 200、自 canonical、无不存在对端 hreflang；`/contact`、`/en/contact`、`/news`、`/en/news` 共 4 个主 URL 200/self-canonical；中英文各 2 个 `contact?from=...&entry=...` 参数 URL 均 200 且 canonical 正确归并。未运行浏览器、verify 或外部请求；fixture/app 已关闭。
+
+### XYY-20261110-02 — R7 截图清单校正
+
+- **Result: PASS（证据校正）**。未重跑测试、浏览器或业务验证，未覆盖任何 PNG。Sol 复核发现 `r7-screenshot-sha256.txt` 中 `category-mobile-390-_news_category_industry-news.png` 为 62 位错误转录，真实 SHA256 为 `c21f58cd86466a0d5728f3e15e29fb7aa670eb09bce2532389e2a42b950689ad`；从当前 10 张 PNG 机械重建清单后，10/10 hash 均为 64 位并匹配文件。
+- 原错误清单保留为 `output/seo/xyy-20261110-02/luna/r7-screenshot-sha256.invalid-transcription.txt`，其 SHA256 为 `2796784e8ca0c53ebbe5c7656ca107fca9af2456412b846b975c5e7dad23986b`。这是证据摘要转录错误，不是业务测试失败；R7 图片 mtime 与内容未变。

@@ -3,6 +3,7 @@ import { BRAND } from '@/lib/brand'
 import { CASE_FALLBACKS } from '@/data/cases'
 import { getWhitepapers } from '@/data/whitepapers'
 import { getCases, getPublishedEnglishNews, getPublishedNews } from '@/lib/directus'
+import { NEWS_CATEGORY_PAGES } from '@/lib/news-categories'
 import { translateCases } from '@/i18n/cases'
 import { localizedCasePath } from '@/i18n/case-routes'
 import { newsSitemapLastmod } from '@/lib/news-sitemap-lastmod'
@@ -113,6 +114,19 @@ export const GET: APIRoute = async () => {
   </url>`
     })
     .join('\n')
+  const newsCategoryEntries = NEWS_CATEGORY_PAGES.filter((page) =>
+    page.locale === 'zh-CN'
+      ? news.some((article) => article.category === page.category)
+      : englishNews.some((article) => article.categoryKey === page.category)
+  )
+    .map(
+      (page) => `  <url>
+    <loc>${BRAND.url}${page.path}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.55</priority>
+  </url>`
+    )
+    .join('\n')
   const whitepaperEntries = getWhitepapers()
     .map(
       (article) => `  <url>
@@ -130,6 +144,7 @@ ${caseEntries}
 ${englishCaseEntries}
 ${newsEntries}
 ${englishNewsEntries}
+${newsCategoryEntries}
 ${whitepaperEntries}
 </urlset>`
 

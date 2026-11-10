@@ -1,0 +1,119 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import HomeFAQ from '@/components/home/HomeFAQ.astro'
+import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
+import NewsEmptyState from '@/components/news/NewsEmptyState.astro'
+import NewsGrid from '@/components/news/NewsGrid.astro'
+import NewsLandingIntro from '@/components/news/NewsLandingIntro.astro'
+import { BRAND } from '@/lib/brand'
+import { getFaqs, getNewsByCategory, getPublishedEnglishNews } from '@/lib/directus'
+import { getNewsCategoryPage } from '@/lib/news-categories'
+import type { EnglishNewsCategory } from '@/lib/news-english'
+import { createBreadcrumbSchema } from '@/lib/seo'
+import { NEWS_FAQS } from '@/data/news'
+import '@/styles/news.css'
+
+const page = getNewsCategoryPage('zh-CN', Astro.params.category ?? '')
+const showAll = Astro.url.searchParams.get('all') === '1'
+const allArticles = page ? await getNewsByCategory(page.category, 100) : []
+const unavailable = !page || !allArticles.length
+if (unavailable) Astro.response.status = 404
+
+const articles = showAll ? allArticles : allArticles.slice(0, 10)
+const viewAllHref = !showAll && allArticles.length > 10 && page ? `${page.path}?all=1` : undefined
+const pairedArticles = page?.counterpartCategory
+  ? await getPublishedEnglishNews(1, 1, page.counterpartCategory as EnglishNewsCategory)
+  : []
+const localePair =
+  pairedArticles.length && page?.counterpartPath
+    ? ([page.path, page.counterpartPath] as const)
+    : undefined
+const breadcrumbSchema =
+  page &&
+  createBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '行业动态', path: '/news' },
+    { name: page.category, path: page.path },
+  ])
+const pageSchema = page && {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${BRAND.url}${page.path}`,
+  name: page.title,
+  description: page.description,
+  url: `${BRAND.url}${page.path}`,
+  inLanguage: 'zh-CN',
+}
+const faqs = !unavailable ? await getFaqs('news', NEWS_FAQS) : []
+const unavailableCanonical = new URL(
+  `/news/category/${encodeURIComponent(Astro.params.category || 'unavailable')}`,
+  BRAND.url
+).href
+---
+
+{
+  page && !unavailable ? (
+    <Layout
+      title={page.title}
+      description={page.description}
+      canonical={`${BRAND.url}${page.path}`}
+      jsonLd={[breadcrumbSchema!, pageSchema!]}
+      {localePair}
+    >
+      <NewsLandingIntro category={page.category} categoryPage={page} />
+      {articles.length ? (
+        <NewsGrid {articles} totalCount={allArticles.length} {viewAllHref} />
+      ) : (
+        <NewsEmptyState category={page.category} />
+      )}
+      <HomeFAQ
+        heading="行业内容使用与更新说明"
+        headingId="page-faq-heading"
+        items={faqs}
+        phone={BRAND.phone.toll}
+        showConversionCta={false}
+      />
+      <ConversionCTA
+        headingId="news-conversion-cta-heading"
+        eyebrow="START A CONVERSATION"
+        headingLines={['想了解适合您品类的', '物流方案？']}
+        description="告诉我们商品类型、销售渠道和当前履约问题，物流顾问将为您提供针对性的分析与建议。"
+        actionLabel="获取物流方案"
+        preparationTitle="沟通前可准备这 3 类信息"
+        preparationItems={[
+          { label: '商品与渠道', detail: '商品类型 · 主要销售平台' },
+          { label: '业务规模', detail: '订单量 · SKU 与库存规模' },
+          { label: '关注方向', detail: '仓配运营 · 退货处理 · 行业趋势' },
+        ]}
+      />
+    </Layout>
+  ) : (
+    <Layout
+      title="新闻分类未找到｜新亦源"
+      description="您访问的新闻分类暂无公开内容或已不再提供。"
+      canonical={unavailableCanonical}
+      noIndex
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">新闻分类未找到</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            您访问的新闻分类暂无已发布内容，或该分类已不再提供。
+          </p>
+          <a
+            href="/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            返回行业动态
+          </a>
+        </div>
+      </section>
+    </Layout>
+  )
+}
+
+<script>
+  import '@/scripts/news-list-motion'
+</script>

@@ -125,12 +125,12 @@ test.describe.serial('news presentation navigation', () => {
       .locator('nav[aria-label="Insight categories"]')
       .getByRole('link', { name: 'Industry news', exact: true })
       .click()
-    await expect(page).toHaveURL(/\/en\/news\?category=industry-news$/)
+    await expect(page).toHaveURL(/\/en\/news\/category\/industry-news$/)
     await expect(page.getByRole('heading', { name: 'Industry news', level: 2 })).toBeVisible()
     await expect(page.locator('[aria-labelledby="news-list-heading"] article')).toHaveCount(10)
     await expect(page.getByRole('link', { name: 'View all 11 articles' })).toHaveAttribute(
       'href',
-      '/en/news?category=industry-news&all=1'
+      '/en/news/category/industry-news?all=1'
     )
   })
 })

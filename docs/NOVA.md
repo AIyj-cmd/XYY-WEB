@@ -5525,3 +5525,9 @@ Remaining Risks / Handoff：本任务不部署，生产仍为 e42，故 GitHub �
 - Result更新为`GIT_PREPARATION_CONTINUE / WEB_SWITCH_BLOCKED_CONFIRMED_403`。Sol脱敏证据显示实际Web只读Token仅GET时，旧`id,status`投影200，新`id,status,<18 fields>`精确投影403/FORBIDDEN，mutation0；按源码新双语首页SSR会失败，当前确证未ready。
 - 403只证明当前运行查询不满足契约，不能单独断言字段不存在、字段级权限缺失或直接建议改权限。生产`/data/xyy/extensions`为空、`/data/xyy/cms`指向`cms-12.5.0`，仅确认Word扩展未安装，不扩大为安装/模块栏动作。
 - 保持现有Web current且不批准切换；Git-only仍待Luna verify/format和精确staged Review。Nova未自行访问生产、未重测或读取Secret/private transport。完整报告已更新。
+### XYY-20261110-02 — 新闻分类独立收录优化 Review
+
+- `APPROVED`，P0/P1/P2=`0/0/0`。R8 后 `terra-freeze.json` 的 13 个业务/测试文件逐项 SHA256 仍一致；并行 `public/BingSiteAuth.xml` 保留且不属候选。五个分类白名单、规范路径和仅两组双语 counterpart 集中在 `news-categories.ts`，分类页与 sitemap 复用既有 Directus 可见性/错误分类；未改 adapter、CMS 权限/种子、claims 或外部状态。
+- 旧 `cat/category` 仅对白名单分类 301 到固定本地路径，保留 `all=1` 与其余参数，无开放重定向；原中文政策、英文物流/政策三个空筛选仍为 200。未知/成功空新分类为 404/noindex；401/403/invalid 冒泡，网络/超时/5xx 仅用既有空回退，不伪造文章或 sitemap URL。
+- hreflang 仅双方有可见内容时输出，中文物流无假英文配对。Luna R8 双向撤回任一语言内容后，保留侧均 200/self-canonical/0 hreflang；四主 URL 均 200 且 canonical 自引用，四个代表联系参数 URL 均 200 且 canonical 正确归并到对应无参数主页面。完整 verify R2 exit0（892 类型文件、188 files/1352 tests、build），定向 E2E 14/14，R7 SSR/双视口 10 图与 R8 补证均 PASS；Nova 目视最终 10 图无新增裁切/页面横溢。原 R7 清单有一项 62 位错误转录，不能称原清单 10/10 通过；原件已保留，Luna 从未变 PNG 机械重建，Nova 独立 `sha256sum -c` 复核当前清单 10/10 OK，目标图真实 SHA256 `c21f58cd86466a0d5728f3e15e29fb7aa670eb09bce2532389e2a42b950689ad` 且 mtime 仍为 R7 的 14:28:37。
+- 首轮既有 CMS 初始化 CLI 5s timeout、R1-R6 runner 工具错误、早期同名截图被 R7 覆盖、原 62 位无效截图清单及 R7 只实际模拟 503（断网由未改适配器既有单测覆盖）均据实保留。仅批准 Sol 对当前精确本地候选最终验收，不批准提交、推送、部署、真实 CMS/数据库或搜索收录声明。完整报告 `output/seo/xyy-20261110-02/nova/review.md`。

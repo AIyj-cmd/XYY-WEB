@@ -1,5 +1,6 @@
 ---
 import { ENGLISH_NEWS_CATEGORIES, formatEnglishNewsDate } from '@/lib/news-english'
+import { newsCategoryHref, type NewsCategoryPage } from '@/lib/news-categories'
 import { getDirectusAssetUrl, type EnglishNewsArticle } from '@/lib/directus'
 import { cmsImageSrcSet } from '@/lib/cms-image'
 import EnglishNewsResearchLibrary from './EnglishNewsResearchLibrary.astro'
@@ -10,9 +11,14 @@ interface Props {
   category?: keyof typeof ENGLISH_NEWS_CATEGORIES
   totalCount: number
   viewAllHref?: string
+  categoryPage?: NewsCategoryPage
 }
 
-const { articles, category, totalCount, viewAllHref } = Astro.props
+const { articles, category, totalCount, viewAllHref, categoryPage } = Astro.props
+const heroTitle = categoryPage?.heroTitle ?? ['Industry insights.', 'Apparel operations.']
+const intro =
+  categoryPage?.intro ??
+  'Explore industry trends and practical perspectives on apparel fulfilment, quality management and returns.'
 ---
 
 <section
@@ -29,11 +35,10 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
   <div class="news-hero__content relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <p class="news-hero__eyebrow">Industry &amp; operations</p>
     <h1 id="insights-heading" class="news-hero__title">
-      <span>Industry insights.</span><span>Apparel operations.</span>
+      <span>{heroTitle[0]}</span><span>{heroTitle[1]}</span>
     </h1>
     <p class="news-hero__description text-blue-100">
-      Explore industry trends and practical perspectives on apparel fulfilment, quality management
-      and returns.
+      {intro}
     </p>
   </div>
 </section>
@@ -52,7 +57,7 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
       {
         Object.entries(ENGLISH_NEWS_CATEGORIES).map(([key, item]) => (
           <a
-            href={`/en/news?category=${encodeURIComponent(key)}`}
+            href={newsCategoryHref('en', key)}
             class:list={[
               'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
               category === key
@@ -67,9 +72,7 @@ const { articles, category, totalCount, viewAllHref } = Astro.props
     </div>
   </div>
 </nav>
-
 <EnglishNewsResearchLibrary />
-
 <section class="bg-gray-50 py-14 lg:py-16" aria-labelledby="news-list-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mb-8 flex items-end justify-between gap-4">

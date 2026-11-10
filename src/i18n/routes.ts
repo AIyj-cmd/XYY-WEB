@@ -82,5 +82,7 @@ export function isNavigationActive(href: string, pathname: string, locale: SiteL
       pathname.startsWith('/en/news/') ||
       pathname === '/en/supply-chain-whitepapers'
     )
+  if (locale === 'zh-CN' && href === '/news')
+    return pathname === href || pathname.startsWith('/news/')
   return pathname === href
 }

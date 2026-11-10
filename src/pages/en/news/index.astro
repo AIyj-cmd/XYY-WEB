@@ -4,6 +4,7 @@ import EnglishNewsLanding from '@/components/news/EnglishNewsLanding.astro'
 import { BRAND } from '@/lib/brand'
 import { getPublishedEnglishNews } from '@/lib/directus'
 import { ENGLISH_NEWS_CATEGORIES, type EnglishNewsCategory } from '@/lib/news-english'
+import { getNewsCategoryPageForCategory } from '@/lib/news-categories'
 import { createBreadcrumbSchema } from '@/lib/seo'
 import '@/styles/news.css'
 
@@ -11,6 +12,12 @@ const requestedCategory = Astro.url.searchParams.get('category') ?? ''
 const category = Object.hasOwn(ENGLISH_NEWS_CATEGORIES, requestedCategory)
   ? (requestedCategory as EnglishNewsCategory)
   : undefined
+const categoryPage = category ? getNewsCategoryPageForCategory('en', category) : undefined
+if (categoryPage) {
+  const params = new URLSearchParams(Astro.url.searchParams)
+  params.delete('category')
+  return Astro.redirect(`${categoryPage.path}${params.size ? `?${params}` : ''}`, 301)
+}
 const showAll = Astro.url.searchParams.get('all') === '1'
 const allArticles = await getPublishedEnglishNews(100, 1, category)
 const articles = showAll ? allArticles : allArticles.slice(0, 10)

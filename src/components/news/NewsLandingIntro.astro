@@ -1,12 +1,17 @@
 ---
 import { NEWS_CATEGORIES } from '@/lib/directus'
+import { newsCategoryHref, type NewsCategoryPage } from '@/lib/news-categories'
 import NewsHeroImage from './NewsHeroImage.astro'
 
 interface Props {
   category: string
+  categoryPage?: NewsCategoryPage
 }
 
-const { category } = Astro.props
+const { category, categoryPage } = Astro.props
+const heroTitle = categoryPage?.heroTitle ?? ['看见行业变化', '读懂鞋服仓配']
+const intro =
+  categoryPage?.intro ?? '聚焦鞋服行业趋势，分享仓储履约、品质管理与退货处理的思考和实践。'
 ---
 
 <section class="news-hero relative overflow-hidden py-16" aria-labelledby="news-hero-heading">
@@ -20,10 +25,10 @@ const { category } = Astro.props
   <div class="news-hero__content relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <p class="news-hero__eyebrow">行业洞察 · 仓配实务</p>
     <h1 id="news-hero-heading" class="news-hero__title">
-      <span>看见行业变化</span><span>读懂鞋服仓配</span>
+      <span>{heroTitle[0]}</span><span>{heroTitle[1]}</span>
     </h1>
     <p class="news-hero__description text-navy-100">
-      聚焦鞋服行业趋势，分享仓储履约、品质管理与退货处理的思考和实践。
+      {intro}
     </p>
   </div>
 </section>
@@ -45,7 +50,7 @@ const { category } = Astro.props
       {
         NEWS_CATEGORIES.map((item) => (
           <a
-            href={`/news?cat=${encodeURIComponent(item)}`}
+            href={newsCategoryHref('zh-CN', item)}
             class:list={[
               'flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors',
               category === item

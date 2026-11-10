@@ -73,15 +73,18 @@ function sendJson(response: ServerResponse, status: number, body: unknown) {
   response.end(payload)
 }
 
-function querySlug(request: IncomingMessage) {
+function queryFilter(request: IncomingMessage) {
   const query = new URL(request.url ?? '/', 'http://127.0.0.1')
   const filter = query.searchParams.get('filter')
-  if (!filter) return undefined
+  if (!filter) return {}
   try {
-    const parsed = JSON.parse(filter) as { slug?: { _eq?: string } }
-    return parsed.slug?._eq
+    const parsed = JSON.parse(filter) as {
+      slug?: { _eq?: string }
+      category?: { _eq?: string }
+    }
+    return { slug: parsed.slug?._eq, category: parsed.category?._eq }
   } catch {
-    return undefined
+    return {}
   }
 }
 
@@ -146,8 +149,10 @@ async function startMockDirectus(initial: Awaited<ReturnType<typeof loadFixtureR
         : collection === 'english_news'
           ? state.englishRecords
           : []
-    const slug = querySlug(request)
-    const records = slug ? source.filter((record) => record.slug === slug) : source
+    const { slug, category } = queryFilter(request)
+    const records = source.filter(
+      (record) => (!slug || record.slug === slug) && (!category || record.category === category)
+    )
     return sendJson(response, 200, { data: records })
   })
   const port = await listen(server)
