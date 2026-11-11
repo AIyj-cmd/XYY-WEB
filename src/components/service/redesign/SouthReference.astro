@@ -1,0 +1,45 @@
+---
+import type { ServicePageContent } from '@/lib/directus-content-queries'
+import type { SiteLocale } from '@/i18n/routes'
+import type { SouthStatGroups } from './south-content'
+interface Props {
+  content: ServicePageContent
+  stats: SouthStatGroups
+  locale: SiteLocale
+}
+const { content, stats, locale } = Astro.props
+---
+
+<section class="south-reference south-section" aria-labelledby="south-reference-heading">
+  <div class="redesign-shell">
+    <>
+      <header>
+        <>
+          <p class="redesign-kicker">
+            {locale === 'en' ? 'Dispatch and delivery' : '发货与配送'}
+          </p>
+          <h2 id="south-reference-heading">
+            {
+              locale === 'en'
+                ? 'When orders dispatch and when they arrive'
+                : '什么时候发出，多久可以送达'
+            }
+          </h2>
+        </>
+      </header>
+      <div>
+        {content.contentDesc && <p>{content.contentDesc}</p>}
+        {
+          stats.warehouse.concat(stats.other).map(({ stat, label, sub }) => (
+            <p class="south-stat">
+              <b>{stat}</b>
+              <span>
+                {label} · {sub}
+              </span>
+            </p>
+          ))
+        }
+      </div>
+    </>
+  </div>
+</section>

@@ -652,7 +652,7 @@ r4 由 Terra 分别深化核心四页与区域/业务五页，共九个原文件
 
 r5 Terra 负责 8 个原 Astro 文件：FootwearPage、ReturnInspectionPage、RepairPage、LiveCommercePage、SouthNetworkPage、EastInventoryPage、B2BAllocationPage 和 wuliu-shuzihua。Sol 负责 81 条复核、172 条清单、构建与收尾；Luna 独立验证，Nova Review。没有新增应用文件。
 
-任务累计应用及测试 25 个文件（含原新增的 helper 和 helper 测试），文档为本记录与 DEV_STATE。工作区原有 workflow/agent/发布工具等修改不属于本任务。未创建新工作树、未移动或删除历史资料，未恢复回收站原件。
+r5 内容阶段应用及测试 25 个文件（含原新增的 helper 和 helper 测试）；发布返工等价拆分新增 9 个组件/helper/spec，累计 34 个应用/测试文件，文档为本记录与 DEV_STATE。工作区原有 workflow/agent/发布工具等修改不属于本任务。未创建新工作树、未移动或删除历史资料，未恢复回收站原件。
 
 ## Git 同步与正式发布
 
@@ -661,3 +661,17 @@ r5 Terra 负责 8 个原 Astro 文件：FootwearPage、ReturnInspectionPage、Re
 - 沿用已验收应用与发布工具；精确候选须通过 GitHub 完整 CI，再构建独立生产包并绑定实际 current 状态。部署后检查 version、health、SEO 新小节/路由、metadata/sitemap 及代表双端。
 - 仅授权本次 Web 上传、暂存、切换/重启及失败时回退；不写 CMS、数据库、环境配置、权限、DNS/TLS/Nginx 或无关服务。用户本地预览保留。
 - 发布开始基线：本地 HEAD 与 fresh `origin/main` 均为 `6f0cddeb31bbc0f14a5762e95a8ec99cd3e01027`，ahead/behind 0/0；25 个任务源文件 Prettier 检查通过。发布证据在 `output/seo/xyy-20261111-02/release/`。
+
+### 发布 CI R1 返工
+
+- 应用 `04f303adac9d53da4ecc24b6f88178ddae8a060e` 已普通推送 main，fresh fetch 后 0/0。CI42956162433 格式、依赖审计、类型及 lint 通过；维护预算失败：FootwearPage 256/180、CrossborderPage 208/180、SouthNetworkPage 212/180、ServiceLanding 240/180、request-policy.test 243/220。后续测试尚未运行，服务器没有切换。
+- 保留失败候选生产包为证据，禁止部署；返工仅将现有内容/逻辑和广州测试等价拆分到小组件/helper/spec，不提高预算、删减文案或更改样式/业务行为。返工后由 Luna 定向独验、Nova Review，并以新提交重新执行 CI 和生产包绑定。
+- 正式 CMS 只读核对 8/8 服务均满足 `chineseEditorial` 审核源条件；title/description/hero 原值匹配，主服务新增 3 条 FAQ、直播新增 2 条 FAQ 的条件成立。证据 `release/cms-readonly-result.json`，没有写入 CMS 或输出凭据。
+
+### 发布 CI R1 等价拆分范围
+
+- 改动原 5 个超限文件，新增 FootwearWomenswear、FootwearEditorial、SouthEditorial、SouthReference、CrossborderEditorial 五个组件，以及 service-display、service-schemas 两个纯函数模块；广州 3 个重定向测试原样移到 request-policy-guangzhou.test.ts，并添加 service-display.test.ts 定向语义验证。
+- 原 25 个任务应用/测试文件中的另外 20 个哈希保持不变。未改文案、DOM 标签/class/aria/链接、CSS 或维护预算；CMS 门控、中文 metadata、英文映射和 FAQ/schema 同源逻辑维持。Nova 初审确认抽取部分等价；独立测试结果在下一条记录。
+- Terra 的维护预算（1072 文件）、限定文件格式/lint/diff、6 文件 34 项单测通过。首轮新英文测试误期望未审核源保留 FAQ，按既有拒绝语义修正测试后通过，未为通过测试修改业务行为。
+
+- Luna 独验 PASS：9 个相关测试文件/51 项通过，另有 1 项已审核 footwear 英文内容、FAQ 映射与 FAQPage JSON-LD 配对核验通过；源码搬移等价和 diff 检查通过。未在本地重复完整 verify 或构建，最终实际页面视觉验收留到正式发布后。证据 `release/luna/candidate-review.json`。
