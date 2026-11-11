@@ -19,8 +19,9 @@ interface Props {
   videoSrc: string
   poster: string
   locale?: SiteLocale
+  editorial?: boolean
 }
-const { content, faqs, videoSrc, poster, locale = 'zh-CN' } = Astro.props
+const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const copy = eastUi(locale)
 const available = hasRedesignContent(content, faqs.length)
 const groups = groupEastFeatures(content.features, locale)
@@ -43,6 +44,45 @@ const stats = groupEastStats(content.stats, locale)
           stats.fees.length > 0 ||
           stats.other.length > 0) && (
           <EastServiceInfo {stats} contentDesc={content.contentDesc} {locale} />
+        )}
+        {locale === 'zh-CN' && editorial && (
+          <section class="east-section" aria-labelledby="east-editorial-heading">
+            <div class="redesign-shell">
+              <header>
+                <p class="redesign-kicker">服务说明</p>
+                <h2 id="east-editorial-heading">华东服装仓储与代发</h2>
+              </header>
+              <div class="east-business__grid">
+                <article class="east-business__service">
+                  <span>01</span>
+                  <div class="east-business__feature">
+                    <h3>围绕华东市场布局库存</h3>
+                    <p>
+                      结合货源位置、货品和库存量、订单去向及门店补货节奏，评估上海青浦、昆山花桥和合肥联亚仓的使用安排。可先从单仓开始，也可结合订单分布评估多仓；入仓前确认仓容与作业范围。
+                    </p>
+                  </div>
+                </article>
+                <article class="east-business__service">
+                  <span>02</span>
+                  <div class="east-business__feature">
+                    <h3>兼顾电商与门店</h3>
+                    <p>
+                      华东仓承接平台订单发货，也可按门店整理货品，支持整件发货、拆零分拣与补货配送。订单渠道与目的地共同影响库存和发货安排。
+                    </p>
+                  </div>
+                </article>
+                <article class="east-business__service">
+                  <span>03</span>
+                  <div class="east-business__feature">
+                    <h3>退货与跨区域库存</h3>
+                    <p>
+                      各仓可处理退货质检，回仓路径结合启用仓点与货品情况安排；符合重新销售条件的商品按约定重新上架，需修复的商品另行安排。华东与华南库存可统一查看，按订单地区、库存和约定规则安排发货、补货与对账。仓内发货时间与承运商揽收、运输及送达时间分别核对。
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
         )}
         <EastFaqContact {faqs} {groups} {locale} />
       </>

@@ -1,6 +1,8 @@
 const LEGACY_PATH_REDIRECTS = new Map([
   ['/index.html', '/'],
   ['/about.html', '/about'],
+  ['/guangzhou-xiefu-yuncang', '/huanan-xiefu-yuncang'],
+  ['/guangzhou-xiefu-yuncang/', '/huanan-xiefu-yuncang'],
   ['/senlinqikan', '/supply-chain-whitepapers/'],
   ['/senlinqikan/', '/supply-chain-whitepapers/'],
 ])

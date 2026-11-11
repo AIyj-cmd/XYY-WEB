@@ -18,25 +18,34 @@ interface Props {
   videoSrc: string
   poster: string
   locale?: SiteLocale
+  editorial?: boolean
 }
 
-const { presentation, content, faqs, videoSrc, poster, locale = 'zh-CN' } = Astro.props
+const {
+  presentation,
+  content,
+  faqs,
+  videoSrc,
+  poster,
+  locale = 'zh-CN',
+  editorial = false,
+} = Astro.props
 ---
 
 {
   presentation === 'returns' ? (
-    <ReturnInspectionPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <ReturnInspectionPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : presentation === 'repair' ? (
-    <RepairPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <RepairPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : presentation === 'south' ? (
-    <SouthNetworkPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <SouthNetworkPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : presentation === 'east' ? (
-    <EastInventoryPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <EastInventoryPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : presentation === 'live' ? (
-    <LiveCommercePage {content} {faqs} {videoSrc} {poster} {locale} />
+    <LiveCommercePage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : presentation === 'b2b' ? (
-    <B2BAllocationPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <B2BAllocationPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   ) : (
-    <CrossborderPage {content} {faqs} {videoSrc} {poster} {locale} />
+    <CrossborderPage {content} {faqs} {videoSrc} {poster} {locale} {editorial} />
   )
 }

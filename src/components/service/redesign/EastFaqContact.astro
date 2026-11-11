@@ -46,6 +46,12 @@ const copy = eastUi(locale)
     ...groups.support.map(({ title, desc }) => ({ label: title, detail: desc, isFeature: true })),
   ]}
   secondaryLinks={[
+    ...(locale === 'zh-CN'
+      ? [
+          { href: '/xiefu-yuncang', label: '了解鞋服云仓' },
+          { href: '/tuihuo-zhijian', label: '了解退货质检' },
+        ]
+      : []),
     { href: locale === 'en' ? '/en/cases' : '/cases', label: copy.cases },
     { href: locale === 'en' ? '/en/services' : '/product', label: copy.services },
   ]}

@@ -25,7 +25,13 @@ const copy = eastUi(locale)
             ><em>{copy.heroClaim[0]}</em><em>{copy.heroClaim[1]}</em></span
           >
         </h1>
-        <p class="east-hero__cities">{copy.cities.map((city) => <span>{city}</span>)}</p>
+        <p class="east-hero__cities">
+          {
+            copy.cities.map((city) => (
+              <span>{locale === 'en' ? city : <a href={`#east-warehouse-${city}`}>{city}</a>}</span>
+            ))
+          }
+        </p>
       </div>
       <div class="east-hero__intro">
         {content.h1sub && <p class="east-hero__sub">{content.h1sub}</p>}

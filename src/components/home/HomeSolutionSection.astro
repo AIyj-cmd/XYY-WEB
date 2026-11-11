@@ -110,7 +110,24 @@ const externalReportId =
     {externalReportId && <ExternalReportReference reportId={externalReportId} placement="home" />}
     <div class="svc-scenarios" aria-label={copy.solutions.scenarios}>
       <span>{copy.solutions.scenarios}</span><div>
-        {(display?.scenarios ?? []).map((scenario) => <b>{scenario}</b>)}
+        {
+          (display?.scenarios ?? []).map((scenario) =>
+            locale === 'zh-CN' && scenario === '直播电商' ? (
+              <a href="/zhibo-cangpei">
+                <b>{scenario}</b>
+              </a>
+            ) : (
+              <b>{scenario}</b>
+            )
+          )
+        }
+        {
+          locale === 'zh-CN' && resolvedChineseServiceHref === '/tuihuo-zhijian' && (
+            <a href="/houzheng-xiufu">
+              <b>瑕疵修复</b>
+            </a>
+          )
+        }
       </div>
     </div>
     {

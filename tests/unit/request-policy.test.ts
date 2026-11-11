@@ -104,6 +104,40 @@ describe('canonical redirect policy', () => {
     expect(next).toHaveBeenCalledOnce()
   })
 
+  it.each(['GET', 'HEAD'])('merges the Guangzhou URL into South China for %s', (method) => {
+    for (const path of ['/guangzhou-xiefu-yuncang', '/guangzhou-xiefu-yuncang/']) {
+      const { redirect, next } = runCanonicalRedirect(
+        path,
+        `${path}?utm_source=search&next=https%3A%2F%2Fexample.com`,
+        config,
+        { method }
+      )
+
+      expect(redirect).toHaveBeenCalledOnce()
+      expect(redirect).toHaveBeenCalledWith(
+        301,
+        '/huanan-xiefu-yuncang?utm_source=search&next=https%3A%2F%2Fexample.com'
+      )
+      expect(next).not.toHaveBeenCalled()
+    }
+    const destination = runCanonicalRedirect('/huanan-xiefu-yuncang')
+    expect(destination.redirect).not.toHaveBeenCalled()
+    expect(destination.next).toHaveBeenCalledOnce()
+  })
+
+  it('combines Guangzhou and formal-host normalization without an intermediate URL', () => {
+    const { redirect } = runCanonicalRedirect(
+      '/guangzhou-xiefu-yuncang/',
+      '/guangzhou-xiefu-yuncang/?source=old-link',
+      config,
+      { hostname: 'www.56xyy.com' }
+    )
+    expect(redirect).toHaveBeenCalledWith(
+      301,
+      'https://56xyy.com/huanan-xiefu-yuncang?source=old-link'
+    )
+  })
+
   it.each([
     ['/supply-chain-whitepapers', '/supply-chain-whitepapers/?source=canonical'],
     ['/senlinqikan', '/supply-chain-whitepapers/?source=legacy'],

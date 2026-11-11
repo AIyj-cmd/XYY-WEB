@@ -26,6 +26,7 @@ import { ENGLISH_SERVICE_SOURCES } from '@/i18n/service-source-catalog'
 import { englishPathFor, type SiteLocale } from '@/i18n/routes'
 import { getEnglishSiteSettings } from '@/i18n/site-settings'
 import { serviceSeoMetadata } from '@/lib/english-seo'
+import { chineseEditorial } from '@/components/service/editorial-zh'
 interface Props extends ServicePageContent {
   variant: ServiceVariant
   slug: string
@@ -71,6 +72,30 @@ const content = await getServicePageContent(slug, {
   features,
 })
 const displayFaqs = await getFaqs(slug, faqs)
+const editorial =
+  locale === 'zh-CN'
+    ? chineseEditorial(
+        slug,
+        content,
+        {
+          title,
+          description,
+          breadcrumbLabel,
+          eyebrow,
+          h1,
+          h1sub,
+          heroDesc,
+          imgSrc,
+          imgAlt,
+          stats,
+          contentDesc,
+          featuresLabel,
+          features,
+        },
+        displayFaqs,
+        faqs
+      )
+    : undefined
 const publicCopy =
   slug === 'huanan-xiefu-yuncang' && presentation === 'south'
     ? toSouthPublicCopy(content, displayFaqs)
@@ -89,9 +114,38 @@ const english =
   locale === 'en' && ENGLISH_SERVICE_SOURCES[slug]
     ? translateReviewedService(ENGLISH_SERVICE_SOURCES[slug], content, displayFaqs)
     : undefined
-const visibleContent = english?.content ?? displayContent
-const visibleFaqs = english?.faqs ?? publicFaqs
+const visibleContent =
+  locale === 'zh-CN' &&
+  slug === 'xiefu-yuncang' &&
+  editorial?.reviewed &&
+  content.heroDesc &&
+  content.heroDesc === heroDesc
+    ? {
+        ...displayContent,
+        heroDesc:
+          '新亦源为鞋服品牌提供入仓、库存管理、电商订单发货、门店补货和退货处理等仓配服务。服装云仓、电商云仓和鞋服仓储都是这一服务的不同称呼，具体作业范围按项目沟通。',
+      }
+    : (english?.content ?? displayContent)
+const visibleFaqs =
+  english?.faqs ??
+  (editorial ? [...publicFaqs, ...editorial.faqs.slice(displayFaqs.length)] : publicFaqs)
 const metadata = serviceSeoMetadata(locale, slug, visibleContent)
+if (locale === 'zh-CN' && slug === 'xiefu-yuncang') {
+  if (content.title && content.title === title)
+    metadata.title = '鞋服云仓服务｜服装仓储与电商代发｜新亦源'
+  if (content.description && content.description === description)
+    metadata.description =
+      '新亦源为鞋服品牌提供服装仓储、电商订单代发、门店补货、退货质检与后整修复服务，支持款色码管理和多渠道库存协同。可根据货品、订单与退货需求沟通仓配合作方案。'
+}
+if (
+  locale === 'zh-CN' &&
+  slug === 'houzheng-xiufu' &&
+  content.description &&
+  content.description === description
+) {
+  metadata.description =
+    '新亦源为鞋服品牌提供服装瑕疵修复与退货商品后整服务，涵盖清污、缝补、配饰、熨烫和标识处理，完成后按品牌标准进行二次质检。'
+}
 const hasVisibleClassicContent = locale !== 'en' || Boolean(visibleContent.h1)
 const hideClassicFaqSchema = presentation === 'classic' && !hasVisibleClassicContent
 const uniqueClass = ['service-unique', `service-unique--${variant}`]
@@ -125,10 +179,16 @@ const heroMedia = getServiceHeroMedia(slug)
 >
   {
     slug === 'xiefu-yuncang' && presentation === 'footwear' ? (
-      <FootwearPage content={visibleContent} faqs={visibleFaqs} {locale} />
+      <FootwearPage
+        content={visibleContent}
+        faqs={visibleFaqs}
+        {locale}
+        editorial={editorial?.reviewed}
+      />
     ) : isRedesignPresentation(presentation) ? (
       <RedesignServicePage
         {presentation}
+        editorial={editorial?.reviewed}
         content={visibleContent}
         faqs={visibleFaqs}
         videoSrc={heroMedia?.src ?? ''}

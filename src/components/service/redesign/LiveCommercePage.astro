@@ -20,8 +20,9 @@ interface Props {
   videoSrc: string
   poster: string
   locale?: SiteLocale
+  editorial?: boolean
 }
-const { content, faqs, videoSrc, poster, locale = 'zh-CN' } = Astro.props
+const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const copy = liveUi(locale)
 const available = hasRedesignContent(content, faqs.length)
 const groups = groupLiveFeatures(content.features, locale)
@@ -49,6 +50,71 @@ const hasPrimaryContent = Boolean(hasHero || content.features.length || content.
         )}
         <LiveReturns features={groups.returns} stats={stats.returns} {locale} />
         <LiveMcn features={groups.mcn} support={groups.support} stats={stats.support} {locale} />
+        {locale === 'zh-CN' && editorial && (
+          <section class="live-section" aria-labelledby="live-preparation-heading">
+            <div class="redesign-shell">
+              <header class="live-section-heading">
+                <p class="redesign-kicker">直播仓配准备</p>
+                <h2 id="live-preparation-heading">抖音与直播订单仓配准备</h2>
+              </header>
+              <div class="live-returns__directions">
+                <article>
+                  <h3>开播前准备</h3>
+                  <p>
+                    主播或品牌提供场次排期、货品清单、备货计划和预计订单，提前核对款色码库存与包材要求。仓内结合预测货量安排仓容、人员及物流通道，明确场次的作业安排。
+                  </p>
+                </article>
+                <article>
+                  <h3>集中订单履约</h3>
+                  <p>
+                    直播订单集中进入后，结合库存核对组织作业波次，按货品定位拣货、复核和打包。多渠道库存同步可降低库存差异带来的超卖风险，但不等于零超卖；库存或订单异常按双方确认的流程跟进。
+                  </p>
+                </article>
+                <article>
+                  <h3>退货处理与回补</h3>
+                  <p>
+                    退货回仓后拆包核对，按品牌规则开展<a href="/tuihuo-zhijian">退货质检</a>
+                    ；需要整理的商品进入<a href="/houzheng-xiufu">后整修复</a>
+                    ，修复后再次质检；符合品牌标准的商品重新上架并更新库存，未通过的按确认规则处理。
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+        )}
+        {locale === 'zh-CN' && editorial && (
+          <section class="live-section" aria-labelledby="live-collaboration-heading">
+            <div class="redesign-shell">
+              <header class="live-section-heading">
+                <p class="redesign-kicker">直播合作</p>
+                <h2 id="live-collaboration-heading">寄样与多品牌协同</h2>
+              </header>
+              <div class="live-returns__directions">
+                <article>
+                  <h3>达人寄样如何交接</h3>
+                  <p>
+                    品牌可先整理寄样货品、款色码和收件信息，区分样品与普通销售订单；样品寄回及后续去向按品牌规则事先约定。
+                    <a href="/cases/xingmian">幸棉</a>与<a href="/cases/romi-studio">ROMI STUDIO</a>
+                    案例均披露达播寄样服务。
+                  </p>
+                </article>
+                <article>
+                  <h3>多品牌共仓如何分工</h3>
+                  <p>
+                    MCN
+                    或代播团队可按品牌分区管理货品，配置库存和订单查看权限，并使用独立出库单与报表。合作前需梳理各品牌货品与管理需求，明确各方分工。
+                  </p>
+                </article>
+                <article>
+                  <h3>预售货品与场次安排</h3>
+                  <p>
+                    品牌可提供预售商品清单、预计到仓时间和直播场次计划，仓内据此核对库存及包材并沟通作业安排；若到货计划变化，双方需要及时协调订单处理。
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+        )}
         <LiveFaq {faqs} {locale} />
         {hasPrimaryContent && <LiveCta {locale} />}
       </>

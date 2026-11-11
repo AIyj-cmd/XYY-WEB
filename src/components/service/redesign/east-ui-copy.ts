@@ -31,7 +31,7 @@ export const EAST_UI_COPY = {
     warehouseKicker: '华东仓配服务',
     warehouseFallbackHeading: '华东仓库分布',
     warehouseFallbackDesc:
-      '上海、昆山、合肥，按你的库存布局与订单需求安排仓配服务。各仓均具备质检能力。',
+      '上海、昆山、合肥多仓布局，服务鞋服品牌的服装仓储、电商发货、门店补货与退货质检需求。',
     serviceKicker: '服务安排',
     serviceHeading: '发货时间清楚，费用提前说明',
     serviceSections: [

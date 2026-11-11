@@ -130,6 +130,21 @@ describe('east public copy and content grouping', () => {
     expect(content).toEqual(before)
   })
 
+  it('updates the approved current network description without replacing custom or empty values', () => {
+    const features = [
+      {
+        title: '华东仓库分布',
+        desc: '上海、昆山、合肥多仓布局，按库存与订单需求安排仓配服务，各仓均具备质检能力。',
+      },
+      { title: '华东仓库分布', desc: '自定义仓网说明' },
+      { title: '华东仓库分布', desc: '' },
+    ]
+    const result = toEastPublicCopy({ ...baseContent, features }, []).content.features
+    expect(result[0].desc).toContain('服装仓储')
+    expect(result.slice(1)).toEqual(features.slice(1))
+    expect(toEastPublicCopy({ ...baseContent, features: [] }, []).content.features).toEqual([])
+  })
+
   it('keeps six recognized features and unknown features exactly once', () => {
     const features = [...legacyFeatures, ['未知能力', '未知能力说明']] as const
     const groups = groupEastFeatures(features.map(([title, desc]) => ({ title, desc })))

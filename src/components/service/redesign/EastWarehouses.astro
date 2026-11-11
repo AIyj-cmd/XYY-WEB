@@ -50,7 +50,7 @@ const [primaryNetwork, ...otherNetwork] = groups.network
     <div class="east-warehouses__grid">
       {
         copy.warehouses.map(({ city, name, address }) => (
-          <article>
+          <article id={locale === 'zh-CN' ? `east-warehouse-${city}` : undefined}>
             <>
               <p>{city}</p>
               <h3>{name}</h3>

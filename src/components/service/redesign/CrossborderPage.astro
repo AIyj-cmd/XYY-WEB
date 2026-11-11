@@ -18,9 +18,10 @@ interface Props {
   videoSrc: string
   poster: string
   locale?: SiteLocale
+  editorial?: boolean
 }
 
-const { content, faqs, videoSrc, poster, locale = 'zh-CN' } = Astro.props
+const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const available = hasRedesignContent(content, faqs.length)
 const features = groupCrossborderFeatures(content.features, locale)
 const stats = groupCrossborderStats(content.stats, locale)
@@ -112,6 +113,37 @@ const copy = crossborderUi(locale)
                   </span>
                 </p>
               ))}
+            </div>
+          </section>
+        )}
+        {locale === 'zh-CN' && editorial && (
+          <section class="crossborder-section" aria-labelledby="crossborder-editorial-heading">
+            <div class="redesign-shell">
+              <header>
+                <p class="redesign-kicker">服务说明</p>
+                <h2 id="crossborder-editorial-heading">跨境业务的国内仓配边界</h2>
+              </header>
+              <div class="crossborder-documents__grid">
+                <article class="crossborder-documents__quality">
+                  <h3>国内备货与质检</h3>
+                  <p>
+                    跨境货品在国内入仓、存储，按客户及目标市场确认的标准安排质检，并按项目约定记录或输出质检结果，为后续包装和发货做好准备。
+                  </p>
+                </article>
+                <article class="crossborder-documents__label">
+                  <h3>换标、包装与交接</h3>
+                  <p>
+                    品牌提供目标市场、平台和商品对应的标签与包装规范；仓内按确认模板处理洗水唛、条码及外包装，再按项目方案交接物流资源。商品合规和标签内容的责任按合同约定。
+                  </p>
+                </article>
+                <article class="crossborder-documents__packaging">
+                  <h3>退货回国后的处理</h3>
+                  <p>
+                    包裹到达国内仓后，可按项目拆包入库、核对订单与
+                    SKU、质检分级，并安排修复分流或二次上架。海外仓储与清关不属于此处描述的国内仓内服务，运输和清关责任以合同为准。
+                  </p>
+                </article>
+              </div>
             </div>
           </section>
         )}

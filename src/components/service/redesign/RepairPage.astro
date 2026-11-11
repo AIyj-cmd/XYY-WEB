@@ -18,9 +18,10 @@ interface Props {
   videoSrc: string
   poster: string
   locale?: SiteLocale
+  editorial?: boolean
 }
 
-const { content, faqs, videoSrc, poster, locale = 'zh-CN' } = Astro.props
+const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const available = hasRedesignContent(content, faqs.length)
 const hasProcess = Boolean(content.features.length || content.contentDesc || content.stats.length)
 const repairFeatures = repairFeaturesInSourceOrder(content.features)
@@ -43,6 +44,36 @@ const repairFeatures = repairFeaturesInSourceOrder(content.features)
         {hasProcess && <RepairProcess {locale} />}
         {(content.contentDesc || content.stats.length > 0) && (
           <RepairVerification contentDesc={content.contentDesc} stats={content.stats} {locale} />
+        )}
+        {locale === 'zh-CN' && editorial && (
+          <section class="repair-section" aria-labelledby="repair-editorial-heading">
+            <div class="redesign-shell">
+              <header>
+                <p class="redesign-kicker">服务说明</p>
+                <h2 id="repair-editorial-heading">成衣整理与瑕疵处理</h2>
+              </header>
+              <div class="repair-process__outcomes">
+                <div>
+                  <strong>先评估材质与异常</strong>
+                  <p>
+                    先核对面料材质、异常类型和品牌验收标准。粉底印、油渍或破洞需要分别判断工艺；真丝、羽绒等商品处理前还需与品牌确认工艺和风险，不适合仓内处理的按授权分流。
+                  </p>
+                </div>
+                <div>
+                  <strong>分项整理与修复</strong>
+                  <p>
+                    结合面料特点处理污渍和领口发黄，按线色和工艺要求修补断线或跳线；吊牌与码唛不一致时核对标识，潮湿异味按商品情况处理。掉钻、配件缺失等异常所需配件由品牌提供或确认，也可按商品情况安排熨烫。
+                  </p>
+                </div>
+                <div>
+                  <strong>复检与后续去向</strong>
+                  <p>
+                    处理后依据品牌确认的质检标准和销售渠道要求复检，核对修复结果是否达到约定上架等级；通过后进入后续上架流程，未通过的按约定继续处理或转入相应等级。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
         )}
         <RepairFaq {faqs} {locale} />
       </>

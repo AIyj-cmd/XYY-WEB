@@ -7,9 +7,10 @@ interface Props {
   features: FeatureItem[]
   full: boolean
   locale?: SiteLocale
+  editorial?: boolean
 }
 
-const { features, full, locale = 'zh-CN' } = Astro.props
+const { features, full, locale = 'zh-CN', editorial = false } = Astro.props
 const channels =
   locale === 'en'
     ? FOOTWEAR_ENGLISH_UI.network.channels
@@ -58,4 +59,12 @@ const channels =
       ))
     }
   </div>
+  {
+    locale === 'zh-CN' && editorial && (
+      <p>
+        了解区域仓配：<a href="/huanan-xiefu-yuncang">华南鞋服云仓</a> ·{' '}
+        <a href="/huadong-xiefu-yuncang">华东鞋服云仓</a>
+      </p>
+    )
+  }
 </section>
