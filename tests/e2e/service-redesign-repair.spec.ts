@@ -7,6 +7,9 @@ test('repair redesign keeps its six sections, source content, and links readable
   await page.setViewportSize({ width: 1024, height: 844 })
   await page.goto('/houzheng-xiufu')
 
+  await expect(
+    page.locator('[aria-labelledby="repair-editorial-heading"] .repair-process__outcomes > div')
+  ).toHaveCount(3)
   await expect(page.locator('.repair-page')).toHaveCount(1)
   await expect(page.locator('main #lp-h1')).toHaveText('服装瑕疵修复与二次上架')
   const video = page.locator('.repair-hero__video')
@@ -28,7 +31,7 @@ test('repair redesign keeps its six sections, source content, and links readable
   await expect(page.locator('[data-repair-workshop-controls]')).toBeVisible()
   await expect(page.locator('.repair-workshop__zones span')).toHaveCount(9)
   await expect(page.locator('.repair-process__steps > li')).toHaveCount(4)
-  await expect(page.locator('.repair-process__outcomes > div')).toHaveCount(2)
+  await expect(page.locator('.repair-process .repair-process__outcomes > div')).toHaveCount(2)
   await expect(page.locator('.repair-verification__success')).toContainText(
     CLAIM_TEXT.repairSuccessRate
   )
@@ -101,7 +104,7 @@ test.describe('repair redesign on mobile without JavaScript', () => {
     )
     await expect(page.locator('.repair-workshop__zones span')).toHaveCount(9)
     await expect(page.locator('.repair-process__steps > li')).toHaveCount(4)
-    await expect(page.locator('.repair-process__outcomes > div')).toHaveCount(2)
+    await expect(page.locator('.repair-process .repair-process__outcomes > div')).toHaveCount(2)
     await expect(page.locator('[data-redesign-faq]')).toHaveCount(5)
     await expect(page.locator('[data-repair-workshop-panel="1"]')).toContainText('缝补工位')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)

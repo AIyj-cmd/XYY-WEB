@@ -39,7 +39,7 @@ test('live redesign controls, content, media, and responsive layout meet the acc
   await expect(page.locator('.live-stat')).toHaveCount(4)
 
   const faqRows = page.locator('.live-faq details')
-  await expect(faqRows).toHaveCount(5)
+  await expect(faqRows).toHaveCount(7)
   const renderedFaq = await faqRows.evaluateAll((rows) =>
     rows.map((row) => ({
       q: (row.querySelector('summary')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
@@ -210,7 +210,7 @@ test.describe('live redesign without JavaScript', () => {
     }
     await expect(page.locator('.live-stages [role="tablist"]')).toBeHidden()
     await expect(page.locator('[data-redesign-feature]')).toHaveCount(6)
-    await expect(page.locator('[data-redesign-faq]')).toHaveCount(5)
+    await expect(page.locator('[data-redesign-faq]')).toHaveCount(7)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   })
 })

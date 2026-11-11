@@ -36,6 +36,18 @@ test('keeps homepage transfer and about HTML, initial DOM and fonts within budge
       }
     })
     expect(resources.fonts).toBeLessThanOrEqual(mobile ? 0 : 150_000)
+    if (!mobile) {
+      for (const link of await page.locator('[data-deferred-desktop-font]').all()) {
+        await expect(link).toHaveAttribute('media', 'all')
+      }
+    }
+    const settledFontBytes = await page.evaluate(async () => {
+      await document.fonts.ready
+      return (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
+        .filter((entry) => /\.woff2?(?:\?|$)/.test(entry.name))
+        .reduce((sum, entry) => sum + entry.encodedBodySize, 0)
+    })
+    expect(settledFontBytes).toBeLessThanOrEqual(mobile ? 0 : 150_000)
     expect(resources.overflow).toBeLessThanOrEqual(0)
     if (path === '/') {
       expect(resources.transfer).toBeLessThanOrEqual(1_000_000)

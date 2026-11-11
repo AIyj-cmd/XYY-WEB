@@ -39,6 +39,16 @@ test('formal direct cleartext requests cannot use the proxy route', async ({ pla
   }
 })
 
+test('formal Guangzhou legacy route redirects once to South China', async ({ request }) => {
+  for (const path of ['/guangzhou-xiefu-yuncang', '/guangzhou-xiefu-yuncang/']) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = await request.fetch(`${path}?source=legacy`, { method, maxRedirects: 0 })
+      expect(response.status()).toBe(301)
+      expect(response.headers().location).toBe('/huanan-xiefu-yuncang?source=legacy')
+    }
+  }
+})
+
 test('formal-domain build publishes indexable canonical pages', async ({ page }) => {
   const paths = [
     '/',

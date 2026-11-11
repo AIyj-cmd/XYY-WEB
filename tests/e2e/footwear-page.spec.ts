@@ -10,10 +10,12 @@ const knownFeatures = [
 ]
 const viewports = [1440, 961, 960, 768, 390, 360]
 
-test('footwear full page keeps eight zones, content, metadata and hero video', async ({ page }) => {
+test('footwear full page keeps twelve zones, content, metadata and hero video', async ({
+  page,
+}) => {
   await page.goto('/xiefu-yuncang')
   await expect(page.locator('.footwear-page')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > section')).toHaveCount(8)
+  await expect(page.locator('.footwear-page > section')).toHaveCount(12)
   await expect(page.locator('.footwear-page > section').first()).toHaveClass(/footwear-hero/)
   await expect(page.locator('.footwear-page > .footwear-goods')).toHaveCount(1)
   await expect(page.locator('.footwear-page > .footwear-network')).toHaveCount(1)
@@ -22,10 +24,18 @@ test('footwear full page keeps eight zones, content, metadata and hero video', a
   await expect(page.locator('.footwear-page > .footwear-returns')).toHaveCount(1)
   await expect(page.locator('.footwear-page > .footwear-faq')).toHaveCount(1)
   await expect(page.locator('.footwear-page > .footwear-cta')).toHaveCount(1)
+  for (const id of [
+    'footwear-womenswear-heading',
+    'footwear-dropshipping-heading',
+    'footwear-planning-heading',
+    'footwear-operations-heading',
+  ]) {
+    await expect(page.locator(`#${id}`)).toBeVisible()
+  }
   for (const title of knownFeatures) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(1)
   }
-  await expect(page.locator('.footwear-faq details')).toHaveCount(5)
+  await expect(page.locator('.footwear-faq details')).toHaveCount(8)
   await expect(
     page.getByText(
       '适合需要管理款色码、库存和多渠道订单的鞋服品牌。具体仓配安排、费用和服务范围按项目确认。',
@@ -34,21 +44,25 @@ test('footwear full page keeps eight zones, content, metadata and hero video', a
   ).toHaveCount(1)
   await expect(
     page.locator(
-      '.footwear-page a[href="/tuihuo-zhijian"], .footwear-page a[href="/houzheng-xiufu"], .footwear-page a[href^="/contact?from=%2Fxiefu-yuncang&entry="]'
+      '.footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href="/tuihuo-zhijian"], .footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href="/houzheng-xiufu"], .footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href^="/contact?from=%2Fxiefu-yuncang&entry="]'
     )
   ).toHaveCount(4)
+
+  await expect(
+    page.locator('[aria-labelledby="footwear-womenswear-heading"] a[href="/tuihuo-zhijian"]')
+  ).toHaveCount(1)
 
   const metadata = await page
     .locator('script[type="application/ld+json"]')
     .evaluateAll((scripts) => scripts.map((x) => JSON.parse(x.textContent ?? '{}')))
   const service = metadata.find((x) => x['@type'] === 'Service')
   const faq = metadata.find((x) => x['@type'] === 'FAQPage')
-  expect(await page.title()).toContain('款色码管理与全渠道仓配')
+  expect(await page.title()).toBe('鞋服云仓服务｜服装仓储与电商代发｜新亦源')
   expect(service?.name).toBe(await page.locator('.footwear-hero__service').textContent())
   expect(service?.description).toBe(
     await page.locator('meta[name="description"]').getAttribute('content')
   )
-  expect(faq?.mainEntity).toHaveLength(5)
+  expect(faq?.mainEntity).toHaveLength(8)
   const pairs = await page
     .locator('.footwear-faq details')
     .evaluateAll((details) =>
@@ -167,7 +181,7 @@ test.describe('footwear page without scripts', () => {
     for (const id of ['inbound', 'orders', 'outbound']) {
       await expect(page.locator(`#footwear-stage-${id}`)).toBeVisible()
     }
-    await expect(page.locator('.footwear-faq summary')).toHaveCount(5)
+    await expect(page.locator('.footwear-faq summary')).toHaveCount(8)
     await expect(page.locator('.footwear-returns a[href="/tuihuo-zhijian"]')).toBeVisible()
   })
 })

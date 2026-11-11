@@ -13,6 +13,9 @@ test('crossborder redesign keeps documents, domestic return handling, and source
   })
   await page.goto('/kuajing-yuncang')
 
+  await expect(
+    page.locator('[aria-labelledby="crossborder-editorial-heading"] article')
+  ).toHaveCount(3)
   await expect(page.locator('.crossborder-page')).toHaveCount(1)
   await expect(
     page.getByRole('heading', {
@@ -27,7 +30,9 @@ test('crossborder redesign keeps documents, domestic return handling, and source
   await expect(
     page.locator('.crossborder-hero__sub').filter({ hasText: /把出海前的\s*国内仓配准备好/ })
   ).toBeVisible()
-  await expect(page.locator('.crossborder-documents__grid article')).toHaveCount(3)
+  await expect(
+    page.locator('.crossborder-documents .crossborder-documents__grid article')
+  ).toHaveCount(3)
   await expect(page.getByText('模板确认', { exact: true })).toBeVisible()
   await expect(page.getByText('抽检标准', { exact: true })).toBeVisible()
   await expect(page.locator('[data-redesign-feature]')).toHaveCount(6)

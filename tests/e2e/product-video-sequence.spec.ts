@@ -17,7 +17,7 @@ test('product page presents eight muted videos and a static assurance section in
     {
       heading: '鞋服云仓，让多渠道共用一盘货',
       description:
-        '面向款式、颜色、尺码繁多的鞋服商品，统一管理库存与订单。从电商发货到门店补货，衔接入库、存储、拣货与出库，让线上线下的货品流转更有序。',
+        '为鞋服品牌提供服装仓储与电商代发服务，按款式、颜色、尺码管理库存与订单。从电商发货到门店补货，衔接入库、存储、拣货与出库，让线上线下的货品流转更有序。',
       highlights: ['款色码管理', '库存协同', '全渠道发货'],
     },
     {
@@ -81,10 +81,11 @@ test('product page presents eight muted videos and a static assurance section in
     ['B2B门店仓配', '/b2b-mendian-cangpei'],
   ]
   for (const [label, href] of serviceDetails) {
-    await expect(copies.getByRole('link', { name: `了解${label}服务` })).toHaveAttribute(
-      'href',
-      href
-    )
+    await expect(
+      copies.getByRole('link', {
+        name: label === '鞋服云仓' ? '了解服装仓储与电商代发' : `了解${label}服务`,
+      })
+    ).toHaveAttribute('href', href)
   }
   const firstSlide = page.locator('[data-product-video-slide]').first()
   const layout = await firstSlide.evaluate((slide) => {

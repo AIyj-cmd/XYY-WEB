@@ -43,18 +43,18 @@ test('core pages and discovery endpoints preserve SEO and AEO contracts', async 
 
   const removedServicePath = '/guangzhou-xiefu-yuncang'
   const canonicalRemovedServicePage = await request.get(removedServicePath, { maxRedirects: 0 })
-  expect(canonicalRemovedServicePage.status()).toBe(404)
-  expect(canonicalRemovedServicePage.headers().location).toBeUndefined()
+  expect(canonicalRemovedServicePage.status()).toBe(301)
+  expect(canonicalRemovedServicePage.headers().location).toBe('/huanan-xiefu-yuncang')
 
   const trailingSlashRemovedServicePage = await request.get(`${removedServicePath}/`, {
     maxRedirects: 0,
   })
   expect(trailingSlashRemovedServicePage.status()).toBe(301)
-  expect(trailingSlashRemovedServicePage.headers().location).toBe(removedServicePath)
+  expect(trailingSlashRemovedServicePage.headers().location).toBe('/huanan-xiefu-yuncang')
 
   const normalizedRemovedServicePage = await request.get(removedServicePath, { maxRedirects: 0 })
-  expect(normalizedRemovedServicePage.status()).toBe(404)
-  expect(normalizedRemovedServicePage.headers().location).toBeUndefined()
+  expect(normalizedRemovedServicePage.status()).toBe(301)
+  expect(normalizedRemovedServicePage.headers().location).toBe('/huanan-xiefu-yuncang')
 })
 
 test('homepage, SEO, structured data, FAQ and llms share reviewed claims', async ({

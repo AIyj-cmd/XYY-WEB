@@ -23,7 +23,7 @@ function findFaqSchema(value: unknown): Array<{ name: string; text: string }> | 
   return findFaqSchema(record['@graph'])
 }
 
-test('B2B redesign renders seven readable sections and preserves media, fees, and FAQ schema', async ({
+test('B2B redesign renders eight readable sections and preserves media, fees, and FAQ schema', async ({
   page,
 }) => {
   test.setTimeout(45_000)
@@ -32,18 +32,22 @@ test('B2B redesign renders seven readable sections and preserves media, fees, an
   await page.goto('/b2b-mendian-cangpei')
 
   const sections = page.locator('.b2b-page > header, .b2b-page > section')
-  await expect(sections).toHaveCount(7)
+  await expect(sections).toHaveCount(8)
   const sectionOrder = await sections.evaluateAll((nodes) =>
-    nodes.map((node) =>
-      [
-        'b2b-hero',
-        'b2b-allocation',
-        'b2b-replenishment',
-        'b2b-system',
-        'b2b-preparation',
-        'b2b-faq',
-        'b2b-cta',
-      ].find((name) => node.classList.contains(name))
+    nodes.map(
+      (node) =>
+        [
+          'b2b-hero',
+          'b2b-allocation',
+          'b2b-replenishment',
+          'b2b-system',
+          'b2b-preparation',
+          'b2b-faq',
+          'b2b-cta',
+        ].find((name) => node.classList.contains(name)) ??
+        (node.getAttribute('aria-labelledby') === 'b2b-editorial-heading'
+          ? 'b2b-editorial'
+          : undefined)
     )
   )
   expect(sectionOrder).toEqual([
@@ -52,9 +56,11 @@ test('B2B redesign renders seven readable sections and preserves media, fees, an
     'b2b-replenishment',
     'b2b-system',
     'b2b-preparation',
+    'b2b-editorial',
     'b2b-faq',
     'b2b-cta',
   ])
+  await expect(page.locator('[aria-labelledby="b2b-editorial-heading"] article')).toHaveCount(3)
   await expect(page.locator('.b2b-page h1')).toHaveCount(1)
   await expect(page.locator('.b2b-hero h1 span')).toHaveText('B2B门店仓配')
   await expect(page.locator('.b2b-hero h1 strong')).toHaveText('按店配好货，门店好收货。')
@@ -80,7 +86,9 @@ test('B2B redesign renders seven readable sections and preserves media, fees, an
     })
     .toBeGreaterThan(0.5)
 
-  await expect(page.locator('.b2b-distribution__objects > article')).toHaveCount(3)
+  await expect(page.locator('.b2b-distribution .b2b-distribution__objects > article')).toHaveCount(
+    3
+  )
   const featureTitles = await page.locator('.b2b-page [data-redesign-feature] b').allTextContents()
   expect(featureTitles).toEqual([
     '门店分货精准分拣',

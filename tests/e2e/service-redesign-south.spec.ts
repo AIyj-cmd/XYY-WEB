@@ -1,22 +1,12 @@
 import { expect, test } from '@playwright/test'
-
-const warehouseRows = [
-  '黄埔仓广东省广州市黄埔区果园一路2号',
-  '兴泰仓（番禺仓）广东省广州市番禺区石楼镇华山路2号',
-  '新塘仓暂不公布',
-  '智谷仓东莞市常平镇多宝路2号常平智谷',
-  '朗州仓东莞市常平镇朗洲村鸿腾缘工业园',
-  '桥头仓东莞市桥头镇多宝路2号常平桥头',
-  '云谷仓暂不公布',
-  '宏盛仓（佛山仓）广东省佛山市三水区大塘镇大塘园区园东一路',
-  '四会仓（肇庆仓）肇庆市四会市东城街道唯品会物流园20号库',
-]
+import { warehouseRows } from './service-redesign-routes'
 
 test('south network restores its prior sections while keeping all warehouse addresses', async ({
   page,
 }) => {
   await page.goto('/huanan-xiefu-yuncang')
 
+  await expect(page.locator('[aria-labelledby="south-editorial-heading"] article')).toHaveCount(3)
   await expect(page.locator('.south-page')).toHaveCount(1)
   await expect(page.locator('.south-hero h1')).toHaveCount(1)
   const video = page.locator('.south-hero__video')
@@ -33,7 +23,7 @@ test('south network restores its prior sections while keeping all warehouse addr
       .evaluateAll((rows) => rows.map((row) => row.textContent?.replaceAll(/\s/g, '') ?? ''))
   ).toEqual(warehouseRows)
   await expect(page.locator('.south-page [data-redesign-feature]')).toHaveCount(6)
-  await expect(page.locator('.south-business__lanes article')).toHaveCount(3)
+  await expect(page.locator('.south-business .south-business__lanes article')).toHaveCount(3)
   await expect(page.locator('.south-confirm__rows article')).toHaveCount(4)
   await expect(page.locator('.south-reference')).toHaveCount(1)
   await expect(
@@ -71,10 +61,12 @@ test('south presentation keeps the public copy, lanes, and FAQ schema aligned', 
   ]) {
     expect(pageText).not.toContain(phrase)
   }
-  await expect(page.locator('.south-business__lanes article').nth(0)).toContainText(
+  await expect(page.locator('.south-business .south-business__lanes article').nth(0)).toContainText(
     '货源入仓与库存安排'
   )
-  await expect(page.locator('.south-business__lanes article').nth(2)).toContainText('各仓退货质检')
+  await expect(page.locator('.south-business .south-business__lanes article').nth(2)).toContainText(
+    '各仓退货质检'
+  )
   await expect(page.getByText('各仓退货质检', { exact: true })).toHaveCount(1)
 
   const visibleAnswers = await page.locator('.south-faq details > p').allTextContents()

@@ -6,6 +6,7 @@ const addressTexts = [
   '安徽省合肥市蜀山区紫蓬路2886号',
 ]
 const bannedCopy = /核心节点|仓点索引|线路核验|适用口径|商务BD|实际启用|仓容|SLA|OMS/
+const bannedEditorialCopy = /核心节点|仓点索引|线路核验|适用口径|商务BD|实际启用|SLA|OMS/
 const viewports = [
   { width: 1440, height: 900 },
   { width: 768, height: 900 },
@@ -33,10 +34,11 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
     const response = await page.goto('/huadong-xiefu-yuncang')
     expect(response?.ok(), `${viewport.width}px route response`).toBe(true)
 
+    await expect(page.locator('[aria-labelledby="east-editorial-heading"] article')).toHaveCount(3)
     await expect(page.locator('.east-page')).toHaveCount(1)
     await expect(page.locator('.east-hero__video')).toHaveCount(1)
     await expect(page.locator('.east-warehouses article')).toHaveCount(3)
-    await expect(page.locator('.east-business__service')).toHaveCount(3)
+    await expect(page.locator('.east-business .east-business__service')).toHaveCount(3)
     await expect(page.locator('.east-collaboration__items article')).toHaveCount(3)
     await expect(page.locator('.east-service-info__grid article')).toHaveCount(2)
     await expect(page.locator('.east-faq details')).toHaveCount(5)
@@ -51,7 +53,14 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
     )
     await expect(contactLink).toHaveCount(1)
     await expect(contactLink).toHaveAccessibleName(/咨询华东仓配/)
-    await expect(page.locator('.east-page')).not.toContainText(bannedCopy)
+    for (const section of await page
+      .locator('.east-page > :not([aria-labelledby="east-editorial-heading"])')
+      .all()) {
+      await expect(section).not.toContainText(bannedCopy)
+    }
+    await expect(page.locator('[aria-labelledby="east-editorial-heading"]')).not.toContainText(
+      bannedEditorialCopy
+    )
 
     const facts = await page.locator('.east-page').evaluate((root) => {
       const nodes = Array.from(root.querySelectorAll<HTMLElement>('*'))

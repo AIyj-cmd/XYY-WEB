@@ -675,3 +675,21 @@ r5 内容阶段应用及测试 25 个文件（含原新增的 helper 和 helper 
 - Terra 的维护预算（1072 文件）、限定文件格式/lint/diff、6 文件 34 项单测通过。首轮新英文测试误期望未审核源保留 FAQ，按既有拒绝语义修正测试后通过，未为通过测试修改业务行为。
 
 - Luna 独验 PASS：9 个相关测试文件/51 项通过，另有 1 项已审核 footwear 英文内容、FAQ 映射与 FAQPage JSON-LD 配对核验通过；源码搬移等价和 diff 检查通过。未在本地重复完整 verify 或构建，最终实际页面视觉验收留到正式发布后。证据 `release/luna/candidate-review.json`。
+
+### 发布 CI R2 返工
+
+- 拆分后的 `e0c4d9b2fb82e119e7348ed51403fd3c17c32166` 已推送并同步 0/0，Nova APPROVED；完整 CI42957335909 通过前置检查后在 E2E 阶段失败，640 通过、26 失败、22 跳过。失败摘要在 `release/ci-42957335909-failures.log`，该提交生产包也禁止部署。
+- 主要失败为既有测试未同步批准的新行为：广州旧址还断言 404，小节/FAQ 数量仍按旧页，product 首段仍期望原文，以及复用 CSS 的新卡片使旧全局计数选择器误包含新内容。另有桌面字体资源 217104 B 超过 150000 B 预算，需要单独复现定位，不能直接提高预算。
+- 返工保持业务文案与布局不变；测试保留旧区域能力断言并新增新内容核验，价格、文章、英文和真实 CMS 不变。服务器未上传或切换；本轮只有正式 CMS 与已有案例页的只读检查。
+
+### 发布 CI R2 修正与字体复现
+
+- 12 个既有 E2E/formal 文件同步批准的中文文案、新小节、FAQ、metadata 与广州 301 契约；旧区域断言缩小选择器范围，新小节另作断言。华东旧区域仍检查全部禁用文案，新小节只允许批准的“仓容”，其他禁用词检查保留。没有删减原能力验证或提高超时/性能预算。
+- 字体根因已受控复现：将 900 字重 CSS 延迟 1200 ms，旧加载器会先激活 400 字重，使粗体临时请求普通字重的额外分片；About 完整字体为 217104 B，与 CI 失败一致。主 CSS 延迟对照没有复现该问题，不能把它归因于主 CSS。
+- `document-head.ts` 保留每个字体 link 的 load/sheet 路径及桌面限制，仅等待 window.load 后激活。相同 900 延迟条件下，字体完全完成后的首页/英文首页为 140380 B，About 为 77908 B，英文 About 为 75532 B，低于原 150000 B 上限。移动端继续不激活自定义字体。
+- 原性能断言保留，追加等待字体激活及 `document.fonts.ready` 后的相同预算检查；新 `font-loading.spec.ts` 专门覆盖 900 声明迟到，避免只把字体请求移出测试采样窗口。
+- 调查时比较过生产/CI 两种内容源，最初将其误认为初始化前后字形差异；字形清单调整已完整撤回，`scripts/lib/font-page-corpus.mjs` 与候选 HEAD 一致。首页 Hero、字体设计、CSS 和内容不因本次修复改变。
+- 复现证据：`release/font-audit-bold-before.json`、`font-audit-bold-gated.json`、`font-audit-delay-before.json`、`font-audit-delay-gated.json`。旧失败和尝试产物保留，最终代码独验及完整 CI 状态另行记录。
+
+- Luna 最终定向独验 PASS：12 个 E2E spec 共 78 项，74 通过、4 项既有移动条件跳过、0 失败；formal 广州 GET/HEAD 两种斜杠及 query 保留 1 项通过。双端字体 gate 与完成加载后的原预算均通过，首页桌面 140380 B、手机 0 B，无横溢。证据 `release/luna/candidate-r3-verification.json` 与报告/截图；Sol 已看代表桌面首页和手机服务页。
+- 本轮 15 个源/测试文件冻结哈希见 `release/test-font-scope-r3.json`；限定格式/lint/diff 和 1073 文件维护预算通过。新完整 CI 尚未执行，不将定向独验作为发布通过。用户预览按原 fixture 重新构建并恢复于 44112，首页 Hero、canonical 与新增选仓小节检查通过。

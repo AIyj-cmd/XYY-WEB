@@ -41,7 +41,7 @@ test('shared service landing layout renders every visual variant', async ({ page
       await expect(page.locator('.service-faq')).toHaveCount(0)
       await expect(page.locator('.footwear-hero__video')).toHaveCount(1)
       await expect(page.locator('#footwear-fulfillment [role="tab"]')).toHaveCount(3)
-      await expect(page.locator('.footwear-faq details')).toHaveCount(5)
+      await expect(page.locator('.footwear-faq details')).toHaveCount(8)
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
@@ -61,7 +61,7 @@ test('shared service landing layout renders every visual variant', async ({ page
       for (const [selector, count] of redesigned.required) {
         await expect(page.locator(selector)).toHaveCount(count)
       }
-      await expect(page.locator(redesigned.faq)).toHaveCount(5)
+      await expect(page.locator(redesigned.faq)).toHaveCount(path === '/zhibo-cangpei' ? 7 : 5)
       if (path === '/kuajing-yuncang' || path === '/huanan-xiefu-yuncang') {
         const mediaPath = `/videos/service-detail-heroes-clean-20260913/${path.slice(1)}`
         const heroVideo = page.locator(redesigned.video)
