@@ -1,8 +1,8 @@
 # XYY-20261111-02：中文服务页 SEO 变更与关键词验收
 
-- 日期：2026-11-11；最新范围为用户确认的 r5 关键词缺口补充。本任务累计风险 MEDIUM；本轮仅文案与局部结构复用，风险 LOW。
-- 起始 HEAD：`6f0cddeb31bbc0f14a5762e95a8ec99cd3e01027`。本地修改，未提交、推送、部署或写入真实 CMS。
-- 状态：r5 `LOCAL_VERIFIED`；用户现已授权推送、同步 Git 和部署，进入发布阶段。原先 42 条部分承接与 39 条未做专题共 81 条已逐项复核，在 8 个现有页面补充正文并完成本地验证；全表仍有部分覆盖和未执行项目，详见逐条清单。没有提交、推送或部署。
+- 日期：2026-11-11；最新范围为用户确认的 r5 关键词缺口补充。内容阶段累计风险 MEDIUM，r5 文案与局部结构复用为 LOW；用户授权正式发布按 HIGH 执行。
+- 起始 HEAD：`6f0cddeb31bbc0f14a5762e95a8ec99cd3e01027`。应用 `4e66df42ceb0d50b9d4cb7b4da8b6eda2cf3de86` 已推送并部署；没有写入真实 CMS。
+- 状态：`DEPLOYED_ACCEPTED`；完整 CI、服务器切换和独立线上验收通过，Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol 最终验收完成。原先 42 条部分承接与 39 条未做专题共 81 条已逐项复核，在 8 个现有页面补充正文并完成本地验证；全表仍有部分覆盖和未执行项目，详见逐条清单。应用已推送和部署，Git 收尾文档提交与线上应用 SHA 分开记录。
 - 本记录包含最终变更、逐条内链和全部 172 条处理结果，不把“有对应页面”“已补说明”当作已经取得 Google 展示或排名。
 
 ## 用户确认的最终范围
@@ -652,7 +652,7 @@ r4 由 Terra 分别深化核心四页与区域/业务五页，共九个原文件
 
 r5 Terra 负责 8 个原 Astro 文件：FootwearPage、ReturnInspectionPage、RepairPage、LiveCommercePage、SouthNetworkPage、EastInventoryPage、B2BAllocationPage 和 wuliu-shuzihua。Sol 负责 81 条复核、172 条清单、构建与收尾；Luna 独立验证，Nova Review。没有新增应用文件。
 
-r5 内容阶段应用及测试 25 个文件（含原新增的 helper 和 helper 测试）；发布返工等价拆分新增 9 个组件/helper/spec，累计 34 个应用/测试文件，文档为本记录与 DEV_STATE。工作区原有 workflow/agent/发布工具等修改不属于本任务。未创建新工作树、未移动或删除历史资料，未恢复回收站原件。
+r5 内容阶段应用及测试 25 个文件（含原新增的 helper 和 helper 测试）；发布返工等价拆分新增 9 个组件/helper/spec，随后同步 E2E/formal 契约及字体加载修复，最终应用提交累计 48 个应用/测试文件，文档为本记录与 DEV_STATE。工作区原有 workflow/agent/发布工具等修改不属于本任务。内容阶段未创建新工作树；发布独立工作树已完整归档，详情见发布记录。未删除历史资料，未恢复回收站原件。
 
 ## Git 同步与正式发布
 
@@ -693,3 +693,27 @@ r5 内容阶段应用及测试 25 个文件（含原新增的 helper 和 helper 
 
 - Luna 最终定向独验 PASS：12 个 E2E spec 共 78 项，74 通过、4 项既有移动条件跳过、0 失败；formal 广州 GET/HEAD 两种斜杠及 query 保留 1 项通过。双端字体 gate 与完成加载后的原预算均通过，首页桌面 140380 B、手机 0 B，无横溢。证据 `release/luna/candidate-r3-verification.json` 与报告/截图；Sol 已看代表桌面首页和手机服务页。
 - 本轮 15 个源/测试文件冻结哈希见 `release/test-font-scope-r3.json`；限定格式/lint/diff 和 1073 文件维护预算通过。新完整 CI 尚未执行，不将定向独验作为发布通过。用户预览按原 fixture 重新构建并恢复于 44112，首页 Hero、canonical 与新增选仓小节检查通过。
+
+### 发布候选 R3
+
+- Nova 对最终冻结的 15 个源/测试文件 Review APPROVED，零未解决 findings；本轮应用提交 `4e66df42ceb0d50b9d4cb7b4da8b6eda2cf3de86` 已推送 GitHub main，fresh fetch 后 HEAD/origin 一致、ahead/behind 为 0/0。初次直连 GitHub 443 超时，复用本机既有 10809 代理，以命令级选项正常 push/fetch；未修改 origin、全局网络配置或 TLS 校验。
+- 完整 CI 为 [42964375425](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42964375425)，启动时状态 in_progress；发布状态以后续最终记录为准。
+- 生产包 r4 绑定 release `20261111T051227Z-4e66df4`、同一精确应用 SHA。独立干净工作树生产构建 exit 0，网络 guard 安装 11 次/连接 0 次；包 390883320 字节，SHA-256 `f58042e13fbe2988e0aee52ab6ad589a72937e64eee11cea72d4d6d31300e066`。29 路由绑定与本地暂存通过；证据 `release/terra/production-package-r4/`、`production-callers-r4/`、`local-stage-r4/`。
+- 对齐新 SHA 前的生产工作树 15 项测试候选修改已逐项比对新提交一致，原始快照保留在 Git stash `XYY-20261111-02-production-pre-r4`；不自动删除。
+
+- 最终完整 CI42964375425 SUCCESS：191 个测试文件/1360 单测通过，E2E 668 通过、22 项既有条件跳过，formal 7 通过；格式、依赖审计、维护预算、构建、容量与桌面/移动 Lighthouse 均通过。精确 SHA 仍为 `4e66df42ceb0d50b9d4cb7b4da8b6eda2cf3de86`，证据 `release/ci-r3-success.json`。没有本地重复全量 verify。
+- 发布前两次只读预检确认 current `20261110T083256Z-9e1ed2b`，Web/CMS/通知/Nginx 均 active，环境文件摘要、CMS 静态文件/包和非 Web 服务均与基线一致。最终执行前预检 `production-preflight-final.json` 与绑定一致。
+- 已上传并暂存 r4：服务器包大小 390883320、SHA-256 与本地匹配，暂存回执为 `STAGED_NOT_ACTIVATED`。证据 `release/upload-r4.json`、`stage-r4.json`；激活和线上验收结果见后续最终记录。
+
+### 正式切换与线上验收
+
+- upload/stage/check/apply 全部退出码 0；当前正式 `8.138.148.179` Web release 为 `20261111T051227Z-4e66df4`，应用 SHA `4e66df42ceb0d50b9d4cb7b4da8b6eda2cf3de86`；上一版 `20261110T083256Z-9e1ed2b` 保留。线上 `/version` 精确匹配，`/healthz` 与 CMS/contactStorage 均为 ok。
+- 发布后只读核对：环境文件摘要、CMS 静态文件与包、Nginx/CMS/通知服务与发布前一致，所有服务 active。没有 CMS、数据库、DNS/TLS/Nginx 配置或既有权限配置变更。证据 `release/protected-state-after-r4.json`。
+- 中英文首页 title、description、H1 与发布前逐值一致；Sol 已核对 `home-public-before-r4.json` 与 `public-postflight-r4.json`，首页顶部未改稿。
+- Luna 正式只读 QA PASS：25 项检查，9/9 服务页 HTTP 200、15/15 小节正文存在并可见；两处 metadata/canonical 与稿一致，主服务 FAQ/UI-schema 8/8、直播 7/7；sitemap 包含九页且不包含广州旧址；广州 GET/HEAD、斜杠变体均 301 到华南并保留 query；幸棉、ROMI 两个新增案例链接返回 200。代表桌面与手机无横溢，Sol 已目视手机主服务及两个新增小节截图。
+- 首轮两处标题被采样于既有 reveal 动画中途，聚焦等待可见状态后确认完整正文（229/249 字符）及截图，未修改应用或样式。请求脚本先后遇到 fetch/undici 与 `curl --request HEAD` 的本地兼容问题，分别改为固定目标的 `curl --resolve` 与 `--head`；失败日志保留，实际 301/Location 正确。跟进报告曾把已拦截的四个裸 IP 遥测 GET 记为 FAIL，最终汇总区分为预期保护事件，没有发出外域/非 GET/HEAD 请求。未因报告问题重复全套检查或重新部署。
+- 最终证据 `release/luna/production/production-final-summary.json`，原首轮及工具失败日志保留。测试不写 CMS、不提交表单，浏览器遥测请求预先阻断。截图为模拟桌面/手机视口，不代表真机或全站图片专项验收。
+- 生产工作树确认无活动进程、Git 干净后，通过 `git worktree move` 完整归档到 `/home/yj/data/新亦源测试归档/2026-11/XYY-20261111-02/production`；注册路径与 node_modules 本地目录复核通过，source SHA 保持 4e66df4。证据仍在主项目 `output/seo/xyy-20261111-02/`，候选快照 stash 保留；用户主项目预览 44112 与 fixture 41883 继续运行。
+- 最后仅提交本任务变更清单与 DEV_STATE 的 Task02 发布摘要；其余 workflow/agent/package/治理/工具/Bing 等既有改动保留本地，不混入发布。本次文档收尾不改变应用、依赖、构建或测试输入，复用上述精确应用 SHA 的 CI 与生产包，不重复发布验证。
+
+- Nova 最终结论 `APPROVED_PRODUCTION_ACCEPTANCE`，零发布阻塞；Sol 已核对身份链、线上事实和代表截图，状态为 `DEPLOYED_ACCEPTED`。22 条既有条件跳过已记录，没有未解决验收问题。

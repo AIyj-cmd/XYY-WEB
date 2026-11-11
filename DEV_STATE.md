@@ -1,6 +1,15 @@
 # DEV_STATE
 
-更新时间：2026-11-10
+更新时间：2026-11-11
+
+## 中文服务页 SEO 已部署并验收（2026-11-11）
+
+- `XYY-20261111-02`：`DEPLOYED_ACCEPTED`。已按用户授权推送 GitHub、fresh fetch 同步 0/0，并发布正式 `8.138.148.179` Web。应用 `4e66df42ceb0d50b9d4cb7b4da8b6eda2cf3de86`，release `20261111T051227Z-4e66df4`；上一版 `20261110T083256Z-9e1ed2b` 保留。Git 收尾文档提交与线上应用 SHA 分开记录。
+- 中文九页十五节、必要概述/内链、FAQ 和广州旧址 301 至华南已上线；不新增收费、唯品会、城市或文章页，首页顶部及英文业务文案保持。全表 172 条已逐项核对：54 条实质补强、56 条部分承接、62 条保留/排除/待确认等；不等于已取得搜索排名。
+- 精确 [CI42964375425](https://github.com/AIyj-cmd/XYY-WEB/actions/runs/42964375425) SUCCESS：1360 单测、668 E2E/22 条件跳过、7 formal、构建/容量/双端 Lighthouse 通过。生产包干净源构建、网络 guard 连接 0；upload/stage/check/apply 均 exit 0，version/health 正确。
+- Luna 正式只读 QA 九页十五节/25 项 PASS，metadata/canonical、FAQ/UI-schema 8/8 与 7/7、sitemap、广州 GET/HEAD 301/query、两案例及代表双端通过。初次两处 reveal 可见性采样和请求工具兼容问题已定向复核闭环，原始证据保留。Nova `APPROVED_PRODUCTION_ACCEPTANCE`，Sol 已验收。
+- 中英文首页 title/description/H1 与发布前保持；环境、CMS 文件及非 Web 服务保护项一致。未写 CMS/数据库、未变更生产配置或既有权限。其他 workflow/agent/package/治理/工具/Bing 等本地修改未混入候选。
+- 发布工作树完整归档至 `/home/yj/data/新亦源测试归档/2026-11/XYY-20261111-02/production`，Git 干净、依赖与候选 stash 保留；主项目预览 44112/fixture 41883 保留。权威清单见 [Task02](docs/plans/xyy-20261111-02-chinese-service-seo.md)，证据 `output/seo/xyy-20261111-02/release/`。
 
 ## 新闻分类优化已部署并验收（2026-11-10）
 
