@@ -32,6 +32,11 @@ test('product assurance metrics keep their complete text inside separate cards',
     const cards = page.locator('.product-video-sequence__assurance-slide .assurance-grid article')
     await expect(cards).toHaveCount(4)
     await cards.first().scrollIntoViewIfNeeded()
+    if (viewport.width >= 768) {
+      for (const link of await page.locator('[data-deferred-desktop-font]').all()) {
+        await expect(link).toHaveAttribute('media', 'all')
+      }
+    }
     await page.evaluate(() => document.fonts.ready)
 
     const metrics = (await cards.evaluateAll((articles) =>
@@ -73,7 +78,7 @@ test('product assurance metrics keep their complete text inside separate cards',
           expect(rect.height, `${viewport.width}px ${range.name} text height`).toBeGreaterThan(0)
           expect(
             within(rect, metric.article),
-            `${viewport.width}px ${range.name} stays in card`
+            `${viewport.width}px ${range.name} stays in card: text=${JSON.stringify(rect)} card=${JSON.stringify(metric.article)}`
           ).toBe(true)
         }
       }
