@@ -32,6 +32,7 @@ test('product assurance metrics keep their complete text inside separate cards',
     const cards = page.locator('.product-video-sequence__assurance-slide .assurance-grid article')
     await expect(cards).toHaveCount(4)
     await cards.first().scrollIntoViewIfNeeded()
+    await page.evaluate(() => document.fonts.ready)
 
     const metrics = (await cards.evaluateAll((articles) =>
       articles.map((article) => {
