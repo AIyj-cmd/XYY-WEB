@@ -120,11 +120,15 @@ const privacyPath = locale === 'en' ? '/en/privacy' : '/privacy'
                   d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                 ></path>
               </svg>
-              <span>{locale === 'en' ? 'Nationwide hotline: ' : '全国热线：'}{settings.phone}</span>
+              <span
+                ><span class="footer-contact-label"
+                  >{locale === 'en' ? 'Nationwide hotline: ' : '全国热线：'}</span
+                >{settings.phone}</span
+              >
             </a>
           </li>
           <li class="text-sm">
-            <span class="text-brand-orange font-medium">
+            <span class="text-brand-orange font-medium footer-contact-label">
               {locale === 'en' ? 'Business enquiries & partnerships' : '商务合作与咨询'}
             </span>
             <a
