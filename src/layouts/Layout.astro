@@ -80,6 +80,9 @@ const enableAnalytics =
 
 <script>
   import { scheduleRecorder } from '@/scripts/recorder-loader'
+  import { installConsoleEasterEgg } from '@/scripts/console-easter-egg'
+
+  installConsoleEasterEgg()
 
   if (
     import.meta.env.PROD &&

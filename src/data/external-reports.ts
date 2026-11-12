@@ -1,5 +1,5 @@
 export type ExternalReportId =
-  'quality-training' | 'digital-wms' | 'campus-talk' | 'industry-profile'
+  'quality-training' | 'digital-wms' | 'campus-talk' | 'industry-profile' | 'aurorago-reprint'
 
 export interface ExternalReport {
   id: ExternalReportId
@@ -86,6 +86,22 @@ export const EXTERNAL_REPORTS: Record<ExternalReportId, ExternalReport> = {
     summary:
       '物流进化通过与新亦源团队交流，介绍其专注鞋服云仓、建设退货质检体系及推进作业标准化的实践。',
     url: 'https://translog.cn/article/cmv0f12uq0036maoqpgqd65ph',
+  },
+  'aurorago-reprint': {
+    id: 'aurorago-reprint',
+    title: '鞋服云仓质检与品牌协同实践',
+    category: '媒体转载',
+    logo: {
+      src: '/images/external-reports/aurorago-logo.webp',
+      alt: '极光出海 AuroraGo 标识',
+      width: 300,
+      height: 54,
+    },
+    publisher: '极光出海（来源：物流进化）',
+    publishedAt: '2026-10-08',
+    publishedLabel: '2026.10.08',
+    summary: '极光出海转载物流进化对新亦源的访谈，介绍退货质检、后整修复及品牌供应商协同管理实践。',
+    url: 'https://www.aurorago.cn/?dx/1672.html',
   },
 }
 

@@ -42,9 +42,17 @@ const sources = {
     external: 'https://translog.cn/article/cmv0f12uq0036maoqpgqd65ph',
     anchor: '/about#external-report-industry-profile',
   },
+  aurorago: {
+    title: '鞋服云仓质检与品牌协同实践',
+    category: '媒体转载',
+    publisher: '极光出海（来源：物流进化）',
+    summary: '极光出海转载物流进化对新亦源的访谈，介绍退货质检、后整修复及品牌供应商协同管理实践。',
+    external: 'https://www.aurorago.cn/?dx/1672.html',
+    anchor: '/about#external-report-aurorago-reprint',
+  },
 } as const
 
-const expectedSources = [sources.quality, sources.digital, sources.campus, sources.industry]
+const expectedSources = Object.values(sources)
 
 async function guard(page: Page) {
   const violations: string[] = []
@@ -85,7 +93,7 @@ test.describe('external report references', () => {
     await mkdir('output/external-reports/xyy-20261104-09/luna', { recursive: true })
   })
 
-  test('about page exposes all four sources in SSR and internal anchors resolve', async ({
+  test('about page exposes all listed sources in SSR and internal anchors resolve', async ({
     page,
   }, testInfo) => {
     const violations = await guard(page)
