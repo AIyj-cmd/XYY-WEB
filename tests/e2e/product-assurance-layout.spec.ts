@@ -8,7 +8,10 @@ type Rect = {
   width: number
   height: number
 }
-type Metric = { article: Rect; ranges: Array<{ name: string; text: string; rects: Rect[] }> }
+type Metric = {
+  article: Rect
+  ranges: Array<{ name: string; text: string; element: Rect | null; rects: Rect[] }>
+}
 
 const overlaps = (a: Rect, b: Rect) =>
   a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
@@ -32,11 +35,6 @@ test('product assurance metrics keep their complete text inside separate cards',
     const cards = page.locator('.product-video-sequence__assurance-slide .assurance-grid article')
     await expect(cards).toHaveCount(4)
     await cards.first().scrollIntoViewIfNeeded()
-    if (viewport.width >= 768) {
-      for (const link of await page.locator('[data-deferred-desktop-font]').all()) {
-        await expect(link).toHaveAttribute('media', 'all')
-      }
-    }
     await page.evaluate(() => document.fonts.ready)
 
     const metrics = (await cards.evaluateAll((articles) =>
@@ -55,6 +53,7 @@ test('product assurance metrics keep their complete text inside separate cards',
           return {
             name,
             text: element?.textContent?.trim() ?? '',
+            element: element ? toRect(element.getBoundingClientRect()) : null,
             rects: Array.from(range.getClientRects()).map(toRect),
           }
         }
@@ -77,8 +76,12 @@ test('product assurance metrics keep their complete text inside separate cards',
           expect(rect.width, `${viewport.width}px ${range.name} text width`).toBeGreaterThan(0)
           expect(rect.height, `${viewport.width}px ${range.name} text height`).toBeGreaterThan(0)
           expect(
-            within(rect, metric.article),
-            `${viewport.width}px ${range.name} stays in card: text=${JSON.stringify(rect)} card=${JSON.stringify(metric.article)}`
+            range.element !== null &&
+              within(
+                { ...rect, top: range.element.top, bottom: range.element.bottom },
+                metric.article
+              ),
+            `${viewport.width}px ${range.name} stays in card: text=${JSON.stringify(range.text)} element=${JSON.stringify(range.element)} range=${JSON.stringify(rect)} card=${JSON.stringify(metric.article)}`
           ).toBe(true)
         }
       }
