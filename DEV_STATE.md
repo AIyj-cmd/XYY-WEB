@@ -2,6 +2,20 @@
 
 更新时间：2026-11-12
 
+## 2026-11-12 · XYY-20261112-04 发布验收
+
+- `XYY-20261112-04`：`DEPLOYED_ACCEPTED`。用户授权将Task02报道及Task03彩蛋推送GitHub main并部署现有正式Web；提交7个源/资源/测试文件，另修正1项既有布局测试；原治理/CI/工具等修改未混入，CMS/数据库/生产配置排除。应用 `a0ff3def1c183a265020cee43c0fb941200a9f06`，release `20261112T112438Z-a0ff3de`。
+  - 首CI43196955410与第二CI43202934091均仅桌面卡片Range边界失败（各667 E2E通过/22跳过/1失败）；字体link等待未解决。新增坐标及字体hhea1060/-340、units1000确认46.08px字体行框约64.512px，隔离编译预览预加载/reload复现65px、元素盒46.08px且字形完整。测试纵向改文字元素盒，保留Range横向/非空/大小/跨卡片重叠及原容差，去除无效link等待、保留fonts.ready；页面代码不改。Terra实施，Sol隔离双端2项通过及字体热加载双端截图独验。首张桌面截图动画中为空，原件保留、稳定截图正常。
+  - 最终精确CI43208893263全 SUCCESS；干净源r3生产包390889432字节，SHA-256 `8327e06b46b809cc87e32f535821df453ba7144155d9cdd927314736227bd09f`，guard11/连接0；共用本地暂存、upload/stage/check/apply均0。原生工具仅重绑本任务/候选及当前12872d3，两个失败候选只暂存、未激活；上一版12872d3保留。
+  - 线上version精确a0ff3de、health全部ok、四服务active；环境文件摘要/权限、Node/npm及服务身份保持。双端1440/390新卡片署名/原文/Logo/2列或1列/普通灰边/无溢出通过；英文About无中文卡片；新上下文各11行诗句/两色样式、直接again()两次返回均通过，无pageerror。只允许同源GET/HEAD，遥测script/recorder主动拦截，未当网站资源故障；无表单或CMS写入。Sol验收完成，未额外本地全量测试。
+  - 工作树已用git worktree move归档 `/home/yj/data/新亦源测试归档/2026-11/XYY-20261112-04/production`，来源a0ff3de、Git干净、无活动cwd进程、私有依赖及bin链接保持；stash和失败/各轮材料保留，证据在原output目录。主预览4322保持。
+
+- `XYY-20261112-03`：MEDIUM，`DEPLOYED_ACCEPTED`（随Task04）。用户确认的“未发送消息”控制台彩蛋已实现：Layout客户端接入 `console-easter-egg.ts`，加载后每500ms逐行打印11行，灰色诗句/提示与深橙色未发送状态及静态光标；`again()` 首次返回“这次也没有发出去。”，第二次及以后返回“其实已经没有收件人了。”。只注册该命令，不覆盖已有同名值；离页清理定时器，无DOM、存储、网络或控制台拦截/清空行为。
+  - Terra负责Layout、脚本和4项定向单测，单测/目标ESLint/Prettier/脚本TS检查通过；Sol独验中英文浏览器各11行顺序与约500ms间隔、两段样式/静态光标、命令三次返回、重复初始化不重播、同名全局保护和pagehide停印全部通过。证据 `output/playwright/XYY-20261112-03/`。未本地重复全量验证；已随Task04最终a0ff3de发布，完整CI与线上验收通过，未写CMS；治理修改保留。预览固定 `http://127.0.0.1:4322/`，打开Console后刷新可看完整过程。
+
+- `XYY-20261112-02`：LOW，`DEPLOYED_ACCEPTED`（随Task04）。中文 About“合作与外部报道”新增极光出海转载卡片（2026-10-08，来源物流进化），真实原文 `https://www.aurorago.cn/?dx/1672.html` 已读取，采用官网标识；摘要不搬用报道历史经营数字，不改变官网 claims。修改 `src/data/external-reports.ts`、局部 `external-reports.css`、已有 E2E 期望，新增 `public/images/external-reports/aurorago-logo.webp`；首页/服务页来源引用和英文页保持。
+  - 定向验证：桌面1440/手机390共5卡、2列/1列、Logo加载、链接安全属性/转载署名和无横向溢出通过，英文About仍无中文卡片；格式/diff/维护预算通过（更新期望时初次225>220，改独立fixture的 Object.values 后通过）。新文案曾使本地冷上下文字体248800字节；仅报道区域统一既有系统字体回退后77908字节，字号/颜色/布局保持。证据 `output/external-reports/xyy-20261112-02/`，预览 `http://127.0.0.1:4322/about#external-report-aurorago-reprint`；本地开发预览已验收；已随Task04最终a0ff3de发布，完整CI与线上验收通过，未写CMS，其他并行修改保留。
+
 ## 页脚联系方式已部署并验收（2026-11-12）
 
 - `XYY-20261112-01`：`DEPLOYED_ACCEPTED`。用户授权的 GitHub main 推送、同步和正式 Web 发布完成；应用 12872d3，release `20261112T081533Z-12872d3`。修改 8 个源文件（页脚两组件/图标组件、两样式、联系同意文案、中英文隐私）及 1 个测试同步行；其他任务的修改未混入。
