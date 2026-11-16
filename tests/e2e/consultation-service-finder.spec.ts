@@ -27,6 +27,7 @@ test.describe('consultation enquiry protection', () => {
 
   test('template preserves text and the 1100-char limit', async ({ page }) => {
     await page.goto('/contact?need=returns-inspection&region=any&case=ur#contact-form')
+    await page.locator('[data-contact-optional-fields] summary').click()
     const message = page.locator('textarea[name="message"]')
     const template = page.locator('[data-contact-template]')
     const original = '已有需求说明：请保留这段文字。\n品类：已填写'
@@ -71,6 +72,7 @@ test.describe('consultation enquiry protection', () => {
       }
     })
     await page.goto('/contact?need=returns-inspection&region=any#contact-form')
+    await page.locator('[data-contact-optional-fields] summary').click()
     await page.locator('input[name="name"]').fill('QA 保留输入')
     await page.locator('input[name="countryOrRegion"]').fill('中国')
     await page.locator('input[name="phone"]').fill('+1 (555) 123-4567')
@@ -106,11 +108,12 @@ test.describe('consultation enquiry protection', () => {
       })
       await page.waitForLoadState('load')
       await page.waitForTimeout(700)
+      await page.locator('[data-contact-optional-fields] summary').click()
       const geometry = await page.evaluate(() => {
         const rect = (selector: string) =>
           document.querySelector<HTMLElement>(selector)!.getBoundingClientRect()
         const nav = rect('header')
-        const name = rect('input[name="name"]')
+        const name = rect('input[name="phone"]')
         const template = rect('[data-contact-template]')
         return {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,

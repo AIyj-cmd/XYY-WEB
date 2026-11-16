@@ -29,7 +29,7 @@ const fallback =
   'We could not submit your enquiry. Please try again and keep your details in the form.'
 const emailField = (page: Page) => page.getByRole('textbox', { name: 'Email', exact: true })
 const requirementsField = (page: Page) =>
-  page.getByRole('textbox', { name: 'Your requirements', exact: true })
+  page.getByRole('textbox', { name: 'Your enquiry (optional)', exact: true })
 const submitButton = (page: Page) => page.locator('#contact-form button[type="submit"]')
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', async (route) => {
@@ -39,6 +39,7 @@ test.beforeEach(async ({ page }) => {
   })
 })
 async function fillEnglishEnquiry(page: Page) {
+  await page.locator('[data-contact-optional-fields] summary').click()
   await page.getByLabel('Your name').fill(enquiry.name)
   await page.getByLabel('Country or region').fill(enquiry.countryOrRegion)
   await emailField(page).fill(enquiry.email)
@@ -91,20 +92,15 @@ async function serveContact(route: Route, mode: Exclude<ContactMode, 'busy'>) {
       },
     })
   }
-  if (mode === 'unknown-toString') {
-    return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code: 'toString' } })
-  }
-  if (mode === 'unknown-constructor') {
-    return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code: 'constructor' } })
-  }
-  if (mode === 'unknown-proto') {
-    return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code: '__proto__' } })
+  if (mode === 'unknown-toString' || mode === 'unknown-constructor' || mode === 'unknown-proto') {
+    const code = mode === 'unknown-proto' ? '__proto__' : mode.slice('unknown-'.length)
+    return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code } })
   }
   return route.fulfill({ status: 500, json: { error: '内部文字不应显示', code: 'mystery' } })
 }
 const responseCases: Array<[Exclude<ContactMode, 'busy'>, string]> = [
   ['success', thankYou],
-  ['validation', 'Please provide your name, country or region, a valid email address'],
+  ['validation', 'Please provide a valid email address and consent'],
   [
     'storage',
     'We could not save your enquiry. Please try again and keep your details in the form.',
@@ -201,6 +197,7 @@ test('rejects invalid English fields locally and preserves values', async ({ pag
     await route.fulfill({ status: 200, json: { success: true } })
   })
   await page.goto('/en/contact')
+  await page.locator('[data-contact-optional-fields] summary').click()
   await page.getByLabel('Your name').fill(enquiry.name)
   await page.getByLabel('Country or region').fill(enquiry.countryOrRegion)
   await requirementsField(page).fill(enquiry.requirements)
@@ -209,11 +206,11 @@ test('rejects invalid English fields locally and preserves values', async ({ pag
   await expect(page.locator('#form-result')).toContainText('Please enter your email address.')
   await expect(page.getByLabel('Your name')).toHaveValue(enquiry.name)
   await emailField(page).fill(enquiry.email)
-  await page.getByLabel('Phone number (optional)').fill('13800138000')
+  await page.getByLabel('Phone number (optional)').fill('123')
   await submitButton(page).click()
   await expect(page.locator('#form-result')).toContainText(
-    'If you add a phone number, include + and the country or region code.'
+    'Enter a mainland China mobile number or an international number with + and country code.'
   )
-  await expect(page.getByLabel('Phone number (optional)')).toHaveValue('13800138000')
+  await expect(page.getByLabel('Phone number (optional)')).toHaveValue('123')
   expect(requests).toBe(0)
 })

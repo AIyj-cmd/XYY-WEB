@@ -9,6 +9,9 @@ export interface ContactLead {
 }
 
 export const CONTACT_FIELD_MAX_LENGTHS = {
+  name: 80,
+  company: 120,
+  service: 80,
   countryOrRegion: 80,
   phone: 40,
   email: 120,
@@ -42,6 +45,12 @@ export function isValidInternationalContactPhone(phone: string) {
   return /^\+[1-9]\d{6,14}$/.test(normalized)
 }
 
+export function isValidContactPhone(phone: string) {
+  return (
+    /^1[3-9]\d{9}$/.test(phone.replace(/[\s()-]/g, '')) || isValidInternationalContactPhone(phone)
+  )
+}
+
 export function maskContactPhone(phone: string) {
   return phone.length > 7 ? `${phone.slice(0, 3)}****${phone.slice(-4)}` : '***'
 }
@@ -67,39 +76,46 @@ export function validateContactBody(body: Record<string, unknown>) {
   if (!isWithinContactFieldLength(rawPhone, CONTACT_FIELD_MAX_LENGTHS.phone)) {
     return { error: '国际电话号码长度不能超过40个字符' }
   }
-  if (!name || !message || (!isEnglish && !phone)) {
-    return { error: '请填写姓名、电话和需求描述' }
+  for (const [field, max] of [
+    ['name', 80],
+    ['company', 120],
+    ['service', 80],
+  ] as const) {
+    if (!isWithinContactFieldLength(rawString(body[field]), max))
+      return { error: '字段长度超出限制' }
   }
-  if (!isValidCountryOrRegion(rawCountryOrRegion)) {
-    return {
-      error:
-        typeof rawCountryOrRegion === 'string' && rawCountryOrRegion.trim()
-          ? '国家或地区应为不超过80个字符的单行文字'
-          : '请填写国家或地区',
-    }
+  if (!isWithinContactFieldLength(rawEmail, CONTACT_FIELD_MAX_LENGTHS.email)) {
+    return { error: '邮箱长度不能超过120个字符' }
+  }
+  if (
+    typeof rawCountryOrRegion === 'string' &&
+    rawCountryOrRegion &&
+    !isValidCountryOrRegion(rawCountryOrRegion)
+  ) {
+    return { error: '国家或地区应为不超过80个字符的单行文字' }
+  }
+  if (rawCountryOrRegion != null && typeof rawCountryOrRegion !== 'string') {
+    return { error: '国家或地区应为不超过80个字符的单行文字' }
   }
   if (privacyConsent !== 'on' && privacyConsent !== 'true') {
     return { error: '请先同意个人信息使用说明' }
   }
 
   if (isEnglish) {
-    if (!isWithinContactFieldLength(rawEmail, CONTACT_FIELD_MAX_LENGTHS.email)) {
-      return { error: '邮箱长度不能超过120个字符' }
-    }
     if (!email || !isValidContactEmail(email)) return { error: '请输入有效的邮箱地址' }
-    if (phone && !isValidInternationalContactPhone(phone)) {
-      return { error: '请填写含 + 和国家/地区区号的有效国际电话号码' }
+    if (phone && !isValidContactPhone(phone)) {
+      return { error: '请填写有效的中国大陆手机号或含 + 和区号的国际电话号码' }
     }
   } else {
-    if (!isValidInternationalContactPhone(phone)) {
-      return { error: '请填写含 + 和国家/地区区号的有效国际电话号码' }
+    if (!isValidContactPhone(phone)) {
+      return { error: '请填写有效的中国大陆手机号或含 + 和区号的国际电话号码' }
     }
     if (email && !isValidContactEmail(email)) return { error: '请输入有效的邮箱地址' }
   }
 
   const lead: ContactLead = {
     name,
-    countryOrRegion: rawCountryOrRegion.trim(),
+    countryOrRegion: typeof rawCountryOrRegion === 'string' ? rawCountryOrRegion.trim() : '',
     phone,
     company: company || null,
     email: email || null,

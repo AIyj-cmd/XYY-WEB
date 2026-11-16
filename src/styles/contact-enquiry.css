@@ -40,6 +40,8 @@
 }
 
 .contact-optional-fields__content {
+  display: grid;
+  gap: 1.25rem;
   border-top: 1px solid #e2e8f0;
   padding: 1rem;
 }

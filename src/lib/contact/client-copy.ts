@@ -7,7 +7,7 @@ const messages = {
   rate_limited: 'Too many submissions. Please try again later.',
   invalid_json: 'The request could not be read. Please try again.',
   validation_failed:
-    'Please provide your name, country or region, a valid email address, your requirements, and consent. If you add a phone number, include + and the country or region code.',
+    'Please provide a valid email address and consent. Optional phone numbers may be mainland China mobile numbers or international numbers with + and country code.',
   storage_unavailable:
     'We could not save your enquiry. Please try again and keep your details in the form.',
   internal_error: 'Something went wrong. Please try again and keep your details in the form.',
@@ -28,5 +28,6 @@ export function contactRateLimitMessage(locale: 'en' | 'zh-CN', seconds: number)
 export const englishContactClientValidation = {
   missingEmail: 'Please enter your email address.',
   invalidEmail: 'Please enter a valid email address.',
-  invalidPhone: 'If you add a phone number, include + and the country or region code.',
+  invalidPhone:
+    'Enter a mainland China mobile number or an international number with + and country code.',
 } as const

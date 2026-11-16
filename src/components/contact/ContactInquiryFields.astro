@@ -3,55 +3,71 @@ import type { SiteLocale } from '@/i18n/routes'
 import { CONTACT_SERVICE_OPTIONS, type ContactServiceValue } from '@/lib/contact/service-options'
 import { CONTACT_FIELD_MAX_LENGTHS } from '@/lib/contact/validation'
 
-const { locale = 'zh-CN', preselectedService } = Astro.props as {
+const {
+  locale = 'zh-CN',
+  preselectedService,
+  group = 'message',
+} = Astro.props as {
   locale?: SiteLocale
   preselectedService?: ContactServiceValue | null
+  group?: 'message' | 'optional'
 }
 const english = locale === 'en'
 ---
 
-<div>
-  <label for="service" class="mb-1.5 block text-sm font-semibold text-gray-700"
-    >{english ? 'Service' : '咨询服务'}</label
-  >
-  <select
-    id="service"
-    name="service"
-    class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition-colors focus:border-navy-400 focus:ring-2 focus:ring-navy-100"
-  >
-    <option value="" selected={!preselectedService}
-      >{english ? 'Select a service' : '请选择您感兴趣的服务'}</option
-    >
-    {
-      CONTACT_SERVICE_OPTIONS.map((option) => (
-        <option value={option.value} selected={preselectedService === option.value}>
-          {english ? option.english : option.value}
+{
+  group === 'optional' && (
+    <div>
+      <label for="service" class="mb-1.5 block text-sm font-semibold text-gray-700">
+        {english ? 'Service (optional)' : '咨询服务（选填）'}
+      </label>
+      <select
+        id="service"
+        name="service"
+        class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition-colors focus:border-navy-400 focus:ring-2 focus:ring-navy-100"
+      >
+        <option value="" selected={!preselectedService}>
+          {english ? 'Select a service' : '请选择您感兴趣的服务'}
         </option>
-      ))
-    }
-  </select>
-</div>
+        {CONTACT_SERVICE_OPTIONS.map((option) => (
+          <option value={option.value} selected={preselectedService === option.value}>
+            {english ? option.english : option.value}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
 
-<div>
-  <label for="message" class="mb-1.5 block text-sm font-semibold text-gray-700">
-    {english ? 'Your requirements' : '需求描述'}
-    <span class="text-brand-orange" aria-hidden="true">*</span>
-  </label>
-  <textarea
-    id="message"
-    name="message"
-    required
-    maxlength={CONTACT_FIELD_MAX_LENGTHS.message}
-    rows={5}
-    placeholder={english
-      ? 'Describe your category, current operating scale and priorities so we can prepare a relevant discussion.'
-      : '请简要描述您的品类、当前规模（日均出库量/SKU数）和主要痛点，便于我们为您准备针对性方案'}
-    class="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition-colors focus:border-navy-400 focus:ring-2 focus:ring-navy-100"
-  ></textarea>
-  <div class="contact-enquiry-template">
-    <button type="button" data-contact-template>
-      {english ? 'Insert enquiry outline' : '插入填写提纲'}
-    </button>
-    <p id="contact-template-status" role="status" aria-live="polite"></p>
-  </div>
-</div>
+{
+  group === 'message' && (
+    <div>
+      <label for="message" class="mb-1.5 block text-sm font-semibold text-gray-700">
+        {english ? 'Your enquiry (optional)' : '咨询内容（选填）'}
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        maxlength={CONTACT_FIELD_MAX_LENGTHS.message}
+        rows={3}
+        placeholder={
+          english
+            ? 'Tell us briefly how we can help. SKU counts and order volumes are not required.'
+            : '简单说说您想咨询什么，无需提供 SKU 数或单量。'
+        }
+        class="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition-colors focus:border-navy-400 focus:ring-2 focus:ring-navy-100"
+      />
+    </div>
+  )
+}
+
+{
+  group === 'optional' && (
+    <div class="contact-enquiry-template">
+      <button type="button" data-contact-template>
+        {english ? 'Insert enquiry outline' : '插入填写提纲'}
+      </button>
+      <p id="contact-template-status" role="status" aria-live="polite" />
+    </div>
+  )
+}

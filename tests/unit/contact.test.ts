@@ -45,7 +45,6 @@ describe('contact API', () => {
 
   it.each([
     ['missing number', ''],
-    ['domestic number without a country code', '13800138000'],
     ['overlong number', '+1' + '2'.repeat(40)],
   ])('rejects Chinese requests with a %s', async (_label, phone) => {
     const response = await POST({
@@ -74,7 +73,6 @@ describe('contact API', () => {
   it.each([
     ['missing email', { email: '', phone: '' }],
     ['invalid email', { email: 'not-an-email', phone: '' }],
-    ['non-international phone', { email: 'buyer@example.com', phone: '13800138000' }],
     ['too-short international phone', { email: 'buyer@example.com', phone: '+123' }],
     [
       'too-long international phone',

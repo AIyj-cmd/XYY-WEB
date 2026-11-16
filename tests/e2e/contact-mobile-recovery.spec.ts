@@ -26,23 +26,25 @@ async function fill(page: Page, locale: 'zh' | 'en') {
 }
 
 for (const locale of ['zh', 'en'] as const) {
-  test(`${locale} blocks a missing country or region and focuses it`, async ({ page }) => {
+  test(`${locale} submits only the required contact and consent`, async ({ page }) => {
+    let payload: Record<string, unknown> = {}
+    await page.route('**/api/contact', async (route) => {
+      payload = JSON.parse(route.request().postData() ?? '{}')
+      await route.fulfill({ status: 200, json: { success: true } })
+    })
     await page.goto(locale === 'zh' ? '/contact' : '/en/contact')
-    const values =
-      locale === 'zh'
-        ? { name: '测试品牌', contact: '+1 (555) 123-4567', message: '想了解鞋服云仓方案' }
-        : { name: 'QA apparel brand', contact: 'buyer@example.com', message: 'Need fulfilment.' }
-    await page.locator('#contact-form #name').fill(values.name)
-    await page.locator(`#contact-form #${locale === 'zh' ? 'phone' : 'email'}`).fill(values.contact)
-    await page.locator('#contact-form #message').fill(values.message)
+    await page
+      .locator(`#contact-form #${locale === 'zh' ? 'phone' : 'email'}`)
+      .fill(locale === 'zh' ? '13800138000' : 'buyer@example.com')
     await page.getByRole('checkbox').check()
-
     await submit(page).click()
-
-    await expect(result(page)).toContainText(
-      locale === 'zh' ? '请填写国家或地区' : 'Please enter your country or region'
-    )
-    await expect(page.locator('#contact-form #countryOrRegion')).toBeFocused()
+    await expect(result(page)).toContainText(locale === 'zh' ? '提交成功' : 'Thank you')
+    expect(payload).toMatchObject({
+      name: '',
+      countryOrRegion: '',
+      message: '',
+      privacyConsent: 'on',
+    })
   })
 
   for (const [name, response] of scenarios) {
@@ -59,7 +61,7 @@ for (const locale of ['zh', 'en'] as const) {
         locale === 'zh'
           ? response.body.error
           : name === '400'
-            ? /Please provide your name, country or region, a valid email address/
+            ? /Please provide a valid email address and consent/
             : /save your enquiry/
       )
       await expect(result(page)).toBeFocused()
@@ -86,7 +88,9 @@ for (const locale of ['zh', 'en'] as const) {
     await invalidField.fill(locale === 'zh' ? 'invalid-email' : '12345')
     await submit(page).click()
     await expect(result(page)).toContainText(
-      locale === 'zh' ? '请输入有效的邮箱地址' : 'include + and the country or region code'
+      locale === 'zh'
+        ? '请输入有效的邮箱地址'
+        : 'mainland China mobile number or an international number'
     )
     await expect(invalidField).toBeFocused()
   })

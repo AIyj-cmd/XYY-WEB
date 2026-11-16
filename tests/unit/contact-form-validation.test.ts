@@ -32,12 +32,8 @@ const en = (overrides: Record<string, string> = {}) =>
 
 describe('contact form client validation', () => {
   it.each([
-    ['name', { name: '' }],
-    ['countryOrRegion', { countryOrRegion: '' }],
     ['phone', { phone: 'abc' }],
-    ['phone', { phone: '13800138000' }],
     ['email', { email: 'not-an-email' }],
-    ['message', { message: '' }],
     ['privacyConsent', { privacyConsent: '' }],
   ])('reports the first invalid Chinese field: %s', (field, overrides) => {
     expect(validateContactForm(zh(overrides), 'zh-CN')?.field).toBe(field)
@@ -45,11 +41,8 @@ describe('contact form client validation', () => {
 
   it.each([
     ['email', { email: '' }],
-    ['countryOrRegion', { countryOrRegion: '' }],
     ['email', { email: 'not-an-email' }],
-    ['phone', { phone: '13800138000' }],
     ['phone', { phone: '+123' }],
-    ['message', { message: '' }],
     ['privacyConsent', { privacyConsent: '' }],
   ])('reports the first invalid English field: %s', (field, overrides) => {
     expect(validateContactForm(en(overrides), 'en')?.field).toBe(field)
@@ -59,7 +52,7 @@ describe('contact form client validation', () => {
     expect(validateContactForm(zh({ email: 'buyer@example.com' }), 'zh-CN')).toBeNull()
     expect(validateContactForm(zh({ phone: '+44 (20) 7946-0958' }), 'zh-CN')).toBeNull()
     expect(validateContactForm(en({ phone: '+44 (20) 7946-0958' }), 'en')).toBeNull()
-    expect(validateContactForm(en({ phone: '13800138000' }), 'en')?.field).toBe('phone')
+    expect(validateContactForm(en({ phone: '13800138000' }), 'en')).toBeNull()
   })
 
   it('rejects overlong raw contact values before trimming', () => {
@@ -93,8 +86,11 @@ describe('contact form client validation', () => {
   it('accepts complete bilingual payloads and exposes only stable field names', () => {
     expect(validateContactForm(zh(), 'zh-CN')).toBeNull()
     expect(validateContactForm(en(), 'en')).toBeNull()
-    expect(validateContactForm(en({ name: '' }), 'en')?.field).toMatch(
-      /^(name|countryOrRegion|phone|email|message|privacyConsent)$/
-    )
+    expect(
+      validateContactForm(data({ phone: '13800138000', privacyConsent: 'on' }), 'zh-CN')
+    ).toBeNull()
+    expect(
+      validateContactForm(data({ email: 'buyer@example.com', privacyConsent: 'on' }), 'en')
+    ).toBeNull()
   })
 })

@@ -10,13 +10,13 @@ function logStorageFailure(reason: string, status?: number) {
 
 function storedLead(lead: ContactLead) {
   return {
-    name: lead.name,
+    name: lead.name || '未填写',
     phone: lead.phone,
     company: lead.company,
     email: lead.email,
     service: lead.service,
-    message: lead.message,
-    country_or_region: lead.countryOrRegion,
+    message: lead.message || '未填写',
+    country_or_region: lead.countryOrRegion || '未填写',
     source: 'website',
     notification_status: 'pending',
     notification_attempts: 0,

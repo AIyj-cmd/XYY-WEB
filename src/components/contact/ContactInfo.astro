@@ -56,6 +56,39 @@ const english = locale === 'en'
     )
   }
 
+  <div class="mb-8">
+    <h3 class="text-xs font-bold text-navy-500 uppercase tracking-wider mb-4">
+      {english ? 'Email enquiries' : '邮件联系'}
+    </h3>
+    <a
+      href="mailto:yangjiang@56xyy.com"
+      class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-navy-300 hover:bg-navy-50 transition-all group"
+    >
+      <div
+        class="w-10 h-10 rounded-lg bg-brand-orange/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-orange/20 transition-colors"
+      >
+        <svg
+          class="w-5 h-5 text-brand-orange"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm0 0l9 7 9-7"
+          ></path>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="font-bold text-navy-800 break-all">yangjiang@56xyy.com</div>
+        <div class="text-xs text-gray-500">{english ? 'Business enquiries' : '商务合作与咨询'}</div>
+      </div>
+    </a>
+  </div>
+
   {
     english && (
       <div class="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-4">

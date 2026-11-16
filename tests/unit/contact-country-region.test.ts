@@ -29,7 +29,6 @@ describe('contact country or region API validation', () => {
   })
 
   it.each([
-    ['missing', undefined],
     ['Unicode whitespace only', '　'],
     ['non-string', { value: '中国' }],
     ['overlong', '中'.repeat(81)],
@@ -43,6 +42,28 @@ describe('contact country or region API validation', () => {
     expect(response.status).toBe(400)
     await expect(response.json()).resolves.toMatchObject({ code: 'validation_failed' })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [{ phone: '13800138000', privacyConsent: 'on' }, '13800138000', null],
+    [{ locale: 'en', email: 'buyer@example.com', privacyConsent: 'on' }, '', 'buyer@example.com'],
+  ])('stores a minimal submission with explicit placeholders', async (body, phone, email) => {
+    const fetchMock = vi.fn(async (...args: [string, RequestInit]) => {
+      void args
+      return new Response(null, { status: 204 })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const response = await POST({ request: request(body) } as any)
+    expect(response.status).toBe(200)
+    const options = fetchMock.mock.calls[0]?.[1] as RequestInit
+    expect(JSON.parse(options.body as string)).toMatchObject({
+      name: '未填写',
+      message: '未填写',
+      country_or_region: '未填写',
+      phone,
+      email,
+      notification_status: 'pending',
+    })
   })
 
   it('rejects a message over the shared 1100-character limit before storage', async () => {

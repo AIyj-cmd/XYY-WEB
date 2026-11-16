@@ -63,6 +63,7 @@ test('SSR selection, language preservation, and customer reselection work withou
   await page.goto('/contact?from=%2Fxiefu-yuncang&entry=hero#contact-form')
   const service = page.locator('select[name="service"]')
   await expect(service).toHaveValue('鞋服云仓')
+  await page.locator('[data-contact-optional-fields] summary').click()
   await service.selectOption('退货质检')
   await page.reload()
   await expect(service).toHaveValue('鞋服云仓')
@@ -108,6 +109,7 @@ test('renders exactly eight page-name options in both languages and preserves Ch
         items.slice(1).map((item) => (item as HTMLOptionElement).value)
       )
     ).toEqual(serviceOptions.map(([zh]) => zh))
+    await page.locator('[data-contact-optional-fields] summary').click()
     for (const [value] of serviceOptions) {
       await page.locator('select[name="service"]').selectOption(value)
       await expect(page.locator('select[name="service"]')).toHaveValue(value)
@@ -136,7 +138,7 @@ test('Chinese hash entry leaves the first field below the fixed header', async (
   const geometry = await page.evaluate(() => {
     const header = document.querySelector('header')?.getBoundingClientRect()
     const field = document
-      .querySelector('#contact-form input[name="name"]')
+      .querySelector('#contact-form input[name="phone"]')
       ?.getBoundingClientRect()
     return { headerBottom: header?.bottom ?? null, fieldTop: field?.top ?? null }
   })
@@ -163,6 +165,7 @@ test('click, form completion, and successful submission do not send statistics',
   await page.goto('/xiefu-yuncang')
   await page.locator('a[href="/contact?from=%2Fxiefu-yuncang&entry=hero#contact-form"]').click()
   await expect(page).toHaveURL(/\/contact\?from=%2Fxiefu-yuncang&entry=hero#contact-form$/)
+  await page.locator('[data-contact-optional-fields] summary').click()
   await page.locator('input[name="name"]').fill('QA')
   await page.locator('input[name="name"]').fill('QA again')
   await page.locator('input[name="countryOrRegion"]').fill('中国')
@@ -193,6 +196,7 @@ test('failed contact responses and honeypot submissions keep contact feedback wi
   await page.goto('/xiefu-yuncang')
   await page.locator('a[href="/contact?from=%2Fxiefu-yuncang&entry=hero#contact-form"]').click()
   await expect(page).toHaveURL(/\/contact\?from=%2Fxiefu-yuncang&entry=hero#contact-form$/)
+  await page.locator('[data-contact-optional-fields] summary').click()
   await page.locator('input[name="name"]').fill('QA')
   await page.locator('input[name="countryOrRegion"]').fill('中国')
   await page.locator('input[name="phone"]').fill('+1 (555) 123-4567')

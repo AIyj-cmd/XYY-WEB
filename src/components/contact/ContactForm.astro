@@ -98,9 +98,22 @@ const enquiryContext = [
       {english && <input name="locale" type="hidden" value="en" />}
     </div>
 
+    <p class="text-sm text-gray-600">
+      {
+        english
+          ? 'Leave your email to enquire; all other information is optional.'
+          : '留下电话即可咨询，其他信息均为选填。'
+      }
+    </p>
     <ContactIdentityFields {locale} group="primary" />
-    <ContactIdentityFields {locale} group="optional" />
-    <ContactInquiryFields {locale} {preselectedService} />
+    <ContactInquiryFields {locale} {preselectedService} group="message" />
+    <details class="contact-optional-fields" data-contact-optional-fields>
+      <summary>{english ? 'Additional information (optional)' : '补充信息（选填）'}</summary>
+      <div class="contact-optional-fields__content">
+        <ContactIdentityFields {locale} group="optional" />
+        <ContactInquiryFields {locale} {preselectedService} group="optional" />
+      </div>
+    </details>
     <ContactPrivacyConsent {locale} />
 
     <button

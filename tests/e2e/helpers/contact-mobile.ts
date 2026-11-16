@@ -32,6 +32,7 @@ const field = (
 
 export async function fillRequired(page: Page, locale: ContactLocale) {
   const values = contactValues[locale]
+  await page.locator('[data-contact-optional-fields] summary').click()
   await field(page, 'name').fill(values.name)
   await field(page, 'countryOrRegion').fill(values.countryOrRegion)
   if (locale === 'zh') await field(page, 'phone').fill(values.phone)
