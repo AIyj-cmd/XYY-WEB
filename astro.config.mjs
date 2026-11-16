@@ -5,6 +5,7 @@ import { loadEnv } from 'vite'
 import { fileURLToPath } from 'node:url'
 import {
   createPublicSiteOriginManifestPlugin,
+  createSsrAllowedDomains,
   resolvePublicSiteConfig,
   resolveViteMode,
 } from './config/public-site.mjs'
@@ -22,6 +23,7 @@ export const shouldInlineStylesheet = (filePath, content) =>
 
 export default defineConfig({
   output: 'server',
+  security: { allowedDomains: createSsrAllowedDomains(publicSite.origin) },
   adapter: node({ mode: 'middleware' }),
   i18n: {
     defaultLocale: 'zh-CN',

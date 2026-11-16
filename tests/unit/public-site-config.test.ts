@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   assertBuildPublicSiteOrigin,
+  createSsrAllowedDomains,
   PublicSiteConfigError,
   resolvePublicSiteConfig,
   resolveViteMode,
@@ -55,6 +56,34 @@ describe('public site origin configuration', () => {
         }).origin
       ).toBe('http://127.0.0.1:4399')
     }
+  })
+
+  it('allows exact production hosts and deduplicates the configured default origin', () => {
+    expect(createSsrAllowedDomains('https://56xyy.com:443')).toEqual([
+      { protocol: 'https', hostname: '56xyy.com' },
+      { protocol: 'https', hostname: 'www.56xyy.com' },
+    ])
+  })
+
+  it('rejects configured wildcard host patterns', () => {
+    expect(() => createSsrAllowedDomains('https://*.example.com')).toThrow(PublicSiteConfigError)
+  })
+
+  it('allows configured loopback with dynamic ports and keeps explicit public ports', () => {
+    expect(createSsrAllowedDomains('http://127.0.0.1:4399')).toEqual([
+      { protocol: 'https', hostname: '56xyy.com' },
+      { protocol: 'https', hostname: 'www.56xyy.com' },
+      { protocol: 'http', hostname: '127.0.0.1' },
+    ])
+    expect(createSsrAllowedDomains('https://example.com:8443')[2]).toEqual({
+      protocol: 'https',
+      hostname: 'example.com',
+      port: '8443',
+    })
+    expect(createSsrAllowedDomains('http://[::1]:4399')[2]).toEqual({
+      protocol: 'http',
+      hostname: '[::1]',
+    })
   })
 
   it('does not reject ordinary public-looking hostnames that start with fc or fd', () => {

@@ -116,6 +116,34 @@ export function resolvePublicSiteConfig(env = process.env) {
   }
 }
 
+export function createSsrAllowedDomains(origin) {
+  const configured = new URL(origin)
+  if (configured.hostname.includes('*')) {
+    throw new PublicSiteConfigError('PUBLIC_SITE_URL hostname must not contain wildcards')
+  }
+  const patterns = [
+    { protocol: 'https', hostname: '56xyy.com' },
+    { protocol: 'https', hostname: 'www.56xyy.com' },
+  ]
+  const protocol = configured.protocol.slice(0, -1)
+  const hostname = configured.hostname
+  // Local test servers bind dynamic ports; release origins keep an explicit non-default port.
+  const loopback = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
+  const pattern = {
+    protocol,
+    hostname,
+    ...(configured.port && !loopback ? { port: configured.port } : {}),
+  }
+  if (
+    !patterns.some(
+      (item) => item.protocol === protocol && item.hostname === hostname && !pattern.port
+    )
+  ) {
+    patterns.push(pattern)
+  }
+  return patterns
+}
+
 export function createPublicSiteOriginManifestPlugin(origin) {
   let isSsrBuild = false
 
