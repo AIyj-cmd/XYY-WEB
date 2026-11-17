@@ -66,6 +66,7 @@ test.describe.serial('Chinese seller guides', () => {
       await page.screenshot({
         path: `output/playwright/XYY-20261117-01/news-home-${width}.png`,
         fullPage: true,
+        scale: 'css',
       })
       await page.goto(`${fixture.app.url}/news/category/seller-guides`)
       const cards = page.locator('[aria-labelledby="news-list-heading"] article')
@@ -83,6 +84,7 @@ test.describe.serial('Chinese seller guides', () => {
       await page.screenshot({
         path: `output/playwright/XYY-20261117-01/seller-guides-${width}.png`,
         fullPage: true,
+        scale: 'css',
       })
       await page.goto(`${fixture.app.url}/news/guide-fixture-0`)
       await expect(page.locator('main')).toContainText('卖家指南')
@@ -91,6 +93,7 @@ test.describe.serial('Chinese seller guides', () => {
       await page.screenshot({
         path: `output/playwright/XYY-20261117-01/seller-detail-${width}.png`,
         fullPage: true,
+        scale: 'css',
       })
     })
   }
@@ -119,6 +122,7 @@ test.describe.serial('Chinese seller guides', () => {
         await page.screenshot({
           path: 'output/playwright/XYY-20261117-01/news-home-640.png',
           fullPage: true,
+          scale: 'css',
         })
     })
   }
