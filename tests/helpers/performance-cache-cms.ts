@@ -53,11 +53,13 @@ export async function startPerformanceCacheCms() {
     // Chinese lists rely on Directus applying category, whereas English lists filter locally.
     const filter = JSON.parse(url.searchParams.get('filter') ?? '{}') as Record<
       string,
-      { _eq?: string }
+      { _eq?: string; _in?: string[] }
     >
     const data = source.filter((record) =>
       (['slug', 'category', 'status'] as const).every(
-        (key) => filter[key]?._eq === undefined || record[key] === filter[key]._eq
+        (key) =>
+          (filter[key]?._eq === undefined || record[key] === filter[key]._eq) &&
+          (filter[key]?._in === undefined || filter[key]._in.includes(record[key]))
       )
     )
     return send(200, { data })

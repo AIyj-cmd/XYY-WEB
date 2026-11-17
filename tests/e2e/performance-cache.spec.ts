@@ -32,14 +32,14 @@ test.describe('public HTML cache with real Astro rendering and a local CMS fixtu
         id: 3000 + index,
         slug: `cache-industry-${index}`,
         title: `缓存行业样本${index}`,
-        category: '行业资讯',
+        category: index === 11 ? '物流干货' : '行业资讯',
       })),
       {
         ...chinese,
-        id: 4000,
-        slug: 'cache-logistics',
-        title: '缓存物流样本',
-        category: '物流干货',
+        id: 4001,
+        slug: 'cache-company',
+        title: '缓存公司样本',
+        category: '新亦源动态',
       },
     ])
     const english = fixture.englishRecords[0]
@@ -61,7 +61,7 @@ test.describe('public HTML cache with real Astro rendering and a local CMS fixtu
       },
     ])
     for (const [path, visible, later, other] of [
-      ['/news', '缓存行业样本0', '缓存行业样本11', '缓存物流样本'],
+      ['/news', '缓存行业样本0', '缓存行业样本11', '缓存公司样本'],
       ['/en/news', 'Cache English sample 0', 'Cache English sample 11', 'Cache guide sample'],
     ]) {
       const first = await fixture.get(`${path}?all=1`)
@@ -74,7 +74,7 @@ test.describe('public HTML cache with real Astro rendering and a local CMS fixtu
       expect(tracked.body).toBe(first.body)
     }
     for (const [path, visible, later, other] of [
-      ['/news/category/industry-news', '缓存行业样本0', '缓存行业样本11', '缓存物流样本'],
+      ['/news/category/seller-guides', '缓存行业样本0', '缓存行业样本11', '缓存公司样本'],
       [
         '/en/news/category/industry-news',
         'Cache English sample 0',
@@ -95,12 +95,11 @@ test.describe('public HTML cache with real Astro rendering and a local CMS fixtu
       expect(all).toMatchObject({ status: 200, headers: { 'x-page-cache': 'BYPASS' } })
       expect([all.body.includes(later), all.body.includes(other)]).toEqual([true, false])
     }
-    const chineseLogistics = await fixture.get('/news/category/logistics-guides')
-    expect(chineseLogistics).toMatchObject({ status: 200, headers: { 'x-page-cache': 'MISS' } })
-    expect(chineseLogistics.body).toContain('缓存物流样本')
-    expect(chineseLogistics.body).not.toContain('缓存行业样本0')
     for (const [path, location] of Object.entries({
-      '/news?cat=%E8%A1%8C%E4%B8%9A%E8%B5%84%E8%AE%AF&all=1': '/news/category/industry-news?all=1',
+      '/news?cat=%E8%A1%8C%E4%B8%9A%E8%B5%84%E8%AE%AF&all=1': '/news/category/seller-guides?all=1',
+      '/news/category/industry-news?all=1': '/news/category/seller-guides?all=1',
+      '/news/category/logistics-guides?all=1': '/news/category/seller-guides?all=1',
+      '/news/category/policy-updates?all=1': '/news/category/seller-guides?all=1',
       '/en/news?category=industry-news&all=1': '/en/news/category/industry-news?all=1',
     })) {
       for (let attempt = 0; attempt < 2; attempt++) {

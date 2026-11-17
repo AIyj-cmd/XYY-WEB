@@ -81,6 +81,11 @@ const privacyPath = locale === 'en' ? '/en/privacy' : '/privacy'
               <li>
                 <a
                   href={href}
+                  style={
+                    locale === 'zh-CN' && href === '/news'
+                      ? "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+                      : undefined
+                  }
                   class="footer-navigation-link text-sm text-slate-600 transition-colors hover:text-navy-900"
                 >
                   {label}

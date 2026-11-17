@@ -40,6 +40,11 @@ const links = locale === 'en' ? ENGLISH_NAVIGATION : NAV_LINKS
       return (
         <a
           href={href}
+          style={
+            locale === 'zh-CN' && href === '/news'
+              ? "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+              : undefined
+          }
           class:list={[
             'rounded-full px-3 py-2 text-[15px] font-medium leading-none tracking-[-0.15px] transition-colors',
             isActive

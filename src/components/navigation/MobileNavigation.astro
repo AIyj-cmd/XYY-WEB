@@ -32,6 +32,11 @@ const menuId = `site-header-overflow-menu-${locale}`
         return (
           <a
             href={href}
+            style={
+              locale === 'zh-CN' && href === '/news'
+                ? "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+                : undefined
+            }
             data-header-overflow-link
             class:list={[
               'site-header__mobile-link rounded-md text-sm font-medium transition-colors',
