@@ -68,8 +68,8 @@ describe('News publication timestamps', () => {
     const requester = vi.fn(async () => rows)
     __setDirectusRequesterForTests(requester)
 
-    await expect(getPublishedNews(1, 1)).resolves.toEqual([rows[1]])
-    await expect(getPublishedNews(1, 2)).resolves.toEqual([rows[2]])
+    await expect(getPublishedNews(1, 1)).resolves.toEqual([{ ...rows[1], category: '卖家指南' }])
+    await expect(getPublishedNews(1, 2)).resolves.toEqual([{ ...rows[2], category: '卖家指南' }])
     expect(requester).toHaveBeenLastCalledWith(
       'news',
       expect.objectContaining({
@@ -90,9 +90,14 @@ describe('News publication timestamps', () => {
     })
     __setDirectusRequesterForTests(requester)
 
-    await expect(getNewsByCategory('物流干货', 6)).resolves.toEqual([visible])
+    await expect(getNewsByCategory('物流干货', 6)).resolves.toEqual([
+      { ...visible, category: '卖家指南' },
+    ])
     await expect(getNewsArticle('future-category')).resolves.toBeNull()
-    await expect(getNewsArticle('visible-category')).resolves.toEqual(visible)
+    await expect(getNewsArticle('visible-category')).resolves.toEqual({
+      ...visible,
+      category: '卖家指南',
+    })
     expect(requester).toHaveBeenNthCalledWith(
       2,
       'news',

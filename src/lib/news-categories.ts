@@ -28,25 +28,13 @@ export const NEWS_CATEGORY_PAGES: readonly NewsCategoryPage[] = [
   },
   {
     locale: 'zh-CN',
-    category: '行业资讯',
-    slug: 'industry-news',
-    path: '/news/category/industry-news',
-    title: '鞋服供应链行业资讯｜仓配与物流运营洞察｜新亦源',
-    description: '聚焦鞋服供应链行业资讯、仓配运营变化与物流协同实践，帮助品牌理解履约现场。',
-    heroTitle: ['行业资讯', '读懂鞋服仓配变化'],
-    intro: '聚焦鞋服仓配、退货质检和物流协同的行业变化，分享可落地的运营观察。',
-    counterpartPath: '/en/news/category/industry-news',
-    counterpartCategory: 'industry-news',
-  },
-  {
-    locale: 'zh-CN',
-    category: '物流干货',
-    slug: 'logistics-guides',
-    path: '/news/category/logistics-guides',
-    title: '鞋服仓配物流干货｜云仓与退货质检实务｜新亦源',
-    description: '阅读鞋服云仓、退货质检与物流协同实务，获取贴近仓配运营现场的物流干货。',
-    heroTitle: ['物流干货', '沉淀仓配实务'],
-    intro: '围绕云仓履约、退货质检与物流协同，整理来自鞋服供应链一线的实务经验。',
+    category: '卖家指南',
+    slug: 'seller-guides',
+    path: '/news/category/seller-guides',
+    title: '卖家指南｜鞋服仓配百科｜新亦源',
+    description: '了解鞋服仓配、退货质检、物流协同与供应链运营实践。',
+    heroTitle: ['卖家指南', '读懂鞋服仓配'],
+    intro: '围绕鞋服仓配、退货质检和物流协同，分享行业观察与运营实践。',
   },
   {
     locale: 'en',
@@ -73,8 +61,6 @@ export const NEWS_CATEGORY_PAGES: readonly NewsCategoryPage[] = [
     heroTitle: ['Industry news.', 'Apparel operations.'],
     intro:
       'Industry observations on apparel fulfilment, returns operations and supply-chain coordination.',
-    counterpartPath: '/news/category/industry-news',
-    counterpartCategory: '行业资讯',
   },
 ]
 
@@ -82,8 +68,23 @@ export function getNewsCategoryPage(locale: NewsCategoryLocale, slug: string) {
   return NEWS_CATEGORY_PAGES.find((page) => page.locale === locale && page.slug === slug)
 }
 
+export const SELLER_GUIDE_CATEGORIES = ['卖家指南', '行业资讯', '物流干货', '政策解读'] as const
+export const LEGACY_SELLER_GUIDE_SLUGS = ['industry-news', 'logistics-guides', 'policy-updates']
+
+export function chineseNewsCategoryFilter(category?: string) {
+  if (!category) return {}
+  return {
+    category: category === '卖家指南' ? { _in: [...SELLER_GUIDE_CATEGORIES] } : { _eq: category },
+  }
+}
+
+export function normalizeChineseNewsCategory(category: string) {
+  return (SELLER_GUIDE_CATEGORIES as readonly string[]).includes(category) ? '卖家指南' : category
+}
+
 export function getNewsCategoryPageForCategory(locale: NewsCategoryLocale, category: string) {
-  return NEWS_CATEGORY_PAGES.find((page) => page.locale === locale && page.category === category)
+  const normalized = locale === 'zh-CN' ? normalizeChineseNewsCategory(category) : category
+  return NEWS_CATEGORY_PAGES.find((page) => page.locale === locale && page.category === normalized)
 }
 
 export function newsCategoryHref(locale: NewsCategoryLocale, category: string) {

@@ -87,7 +87,10 @@ test('unknown Chinese news is a true noindex 404 with an encoded self canonical'
   )
   await expect(page.locator('link[hreflang]')).toHaveCount(0)
   await expect(page.locator('h1')).toHaveText('资讯未找到')
-  await expect(page.getByRole('link', { name: '返回行业动态' })).toHaveAttribute('href', '/news')
+  await expect(page.getByRole('link', { name: '返回鞋服仓配百科' })).toHaveAttribute(
+    'href',
+    '/news'
+  )
 })
 
 test('return inspection H1 text stays complete in Chinese and English at target widths', async ({

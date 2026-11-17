@@ -91,7 +91,7 @@ ${whitepaperLinks}
 
 ## Optional
 
-- [行业动态](${page('/news')}): 鞋服物流、云仓、质检和供应链行业内容。
+- [鞋服仓配百科](${page('/news')}): 鞋服物流、云仓、质检和供应链行业内容。
 - [English insights](${page('/en/news')}): English insights and article summaries for apparel supply-chain operations.
 - [供应链白皮书](${page('/supply-chain-whitepapers/')}): 新亦源发布的鞋服供应链知识内容。
 - [个人信息保护说明](${page('/privacy')}): 官网咨询表单的个人信息收集、使用和权利说明。

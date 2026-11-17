@@ -110,19 +110,6 @@ test.describe.serial('news category SEO routes with local CMS fixture', () => {
     )
     await expectCategoryPage(
       page,
-      '/news/category/industry-news',
-      '聚焦鞋服仓配、退货质检',
-      '鞋服供应链行业资讯',
-      '/en/news/category/industry-news'
-    )
-    await expectCategoryPage(
-      page,
-      '/news/category/logistics-guides',
-      '围绕云仓履约、退货质检',
-      '鞋服仓配物流干货'
-    )
-    await expectCategoryPage(
-      page,
       '/en/news/category/xinyiyuan-news',
       'Updates from XINYIYUAN',
       'XINYIYUAN category news',
@@ -132,8 +119,7 @@ test.describe.serial('news category SEO routes with local CMS fixture', () => {
       page,
       '/en/news/category/industry-news',
       'Industry observations on apparel fulfilment',
-      'Apparel industry category news',
-      '/news/category/industry-news'
+      'Apparel industry category news'
     )
   })
 
@@ -147,7 +133,7 @@ test.describe.serial('news category SEO routes with local CMS fixture', () => {
       }
     )
     expect(chinese.status()).toBe(301)
-    expect(chinese.headers().location).toBe('/news/category/industry-news?all=1&source=fixture')
+    expect(chinese.headers().location).toBe('/news/category/seller-guides?all=1&source=fixture')
     const english = await request.get(
       `${fixture.app.url}/en/news?category=industry-news&all=1&source=fixture`,
       {
@@ -166,8 +152,7 @@ test.describe.serial('news category SEO routes with local CMS fixture', () => {
     const sitemap = await response.text()
     for (const path of [
       '/news/category/xinyiyuan-news',
-      '/news/category/industry-news',
-      '/news/category/logistics-guides',
+      '/news/category/seller-guides',
       '/en/news/category/xinyiyuan-news',
       '/en/news/category/industry-news',
     ])

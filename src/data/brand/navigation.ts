@@ -3,7 +3,7 @@ export const NAV_LINKS = [
   { href: '/product', label: '仓配服务' },
   { href: '/about', label: '关于我们' },
   { href: '/cases', label: '合作案例' },
-  { href: '/news', label: '行业动态' },
+  { href: '/news', label: '鞋服仓配百科' },
   { href: '/supply-chain-whitepapers/', label: '供应链白皮书' },
   { href: '/contact', label: '联系我们' },
 ] as const

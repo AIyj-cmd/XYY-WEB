@@ -7,12 +7,16 @@ import NewsGrid from '@/components/news/NewsGrid.astro'
 import NewsLandingIntro from '@/components/news/NewsLandingIntro.astro'
 import { BRAND } from '@/lib/brand'
 import { getFaqs, getNewsByCategory, getPublishedEnglishNews } from '@/lib/directus'
-import { getNewsCategoryPage } from '@/lib/news-categories'
+import { getNewsCategoryPage, LEGACY_SELLER_GUIDE_SLUGS } from '@/lib/news-categories'
 import type { EnglishNewsCategory } from '@/lib/news-english'
 import { createBreadcrumbSchema } from '@/lib/seo'
 import { NEWS_FAQS } from '@/data/news'
+import { normalizeNewsFaqs } from '@/lib/news-faq'
 import '@/styles/news.css'
 
+if (LEGACY_SELLER_GUIDE_SLUGS.includes(Astro.params.category ?? '')) {
+  return Astro.redirect(`/news/category/seller-guides${Astro.url.search}`, 301)
+}
 const page = getNewsCategoryPage('zh-CN', Astro.params.category ?? '')
 const showAll = Astro.url.searchParams.get('all') === '1'
 const allArticles = page ? await getNewsByCategory(page.category, 100) : []
@@ -32,7 +36,7 @@ const breadcrumbSchema =
   page &&
   createBreadcrumbSchema([
     { name: '首页', path: '/' },
-    { name: '行业动态', path: '/news' },
+    { name: '鞋服仓配百科', path: '/news' },
     { name: page.category, path: page.path },
   ])
 const pageSchema = page && {
@@ -44,7 +48,7 @@ const pageSchema = page && {
   url: `${BRAND.url}${page.path}`,
   inLanguage: 'zh-CN',
 }
-const faqs = !unavailable ? await getFaqs('news', NEWS_FAQS) : []
+const faqs = !unavailable ? normalizeNewsFaqs(await getFaqs('news', NEWS_FAQS)) : []
 const unavailableCanonical = new URL(
   `/news/category/${encodeURIComponent(Astro.params.category || 'unavailable')}`,
   BRAND.url
@@ -106,7 +110,7 @@ const unavailableCanonical = new URL(
             href="/news"
             class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
           >
-            返回行业动态
+            返回鞋服仓配百科
           </a>
         </div>
       </section>

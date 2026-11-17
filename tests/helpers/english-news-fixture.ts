@@ -80,9 +80,13 @@ function queryFilter(request: IncomingMessage) {
   try {
     const parsed = JSON.parse(filter) as {
       slug?: { _eq?: string }
-      category?: { _eq?: string }
+      category?: { _eq?: string; _in?: string[] }
     }
-    return { slug: parsed.slug?._eq, category: parsed.category?._eq }
+    return {
+      slug: parsed.slug?._eq,
+      category: parsed.category?._eq,
+      categories: parsed.category?._in,
+    }
   } catch {
     return {}
   }
@@ -149,9 +153,12 @@ async function startMockDirectus(initial: Awaited<ReturnType<typeof loadFixtureR
         : collection === 'english_news'
           ? state.englishRecords
           : []
-    const { slug, category } = queryFilter(request)
+    const { slug, category, categories } = queryFilter(request)
     const records = source.filter(
-      (record) => (!slug || record.slug === slug) && (!category || record.category === category)
+      (record) =>
+        (!slug || record.slug === slug) &&
+        (!category || record.category === category) &&
+        (!categories || categories.includes(record.category))
     )
     return sendJson(response, 200, { data: records })
   })

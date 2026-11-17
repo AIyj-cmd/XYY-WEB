@@ -6,17 +6,18 @@ import NewsGrid from '@/components/news/NewsGrid.astro'
 import NewsLandingIntro from '@/components/news/NewsLandingIntro.astro'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import { BRAND } from '@/lib/brand'
-import { getFaqs, getNewsByCategory, getPublishedNews, NEWS_CATEGORIES } from '@/lib/directus'
+import { getFaqs, getNewsByCategory, getPublishedNews } from '@/lib/directus'
 import { getNewsCategoryPageForCategory } from '@/lib/news-categories'
 import { createFaqSchema } from '@/lib/seo'
 import { NEWS_FAQS } from '@/data/news'
+import { normalizeNewsFaqs } from '@/lib/news-faq'
 import '@/styles/news.css'
 
 const requestedCategory = Astro.url.searchParams.get('cat') ?? ''
-const category = NEWS_CATEGORIES.includes(requestedCategory as (typeof NEWS_CATEGORIES)[number])
-  ? requestedCategory
-  : ''
-const categoryPage = category ? getNewsCategoryPageForCategory('zh-CN', category) : undefined
+const categoryPage = requestedCategory
+  ? getNewsCategoryPageForCategory('zh-CN', requestedCategory)
+  : undefined
+const category = categoryPage?.category ?? ''
 if (categoryPage) {
   const params = new URLSearchParams(Astro.url.searchParams)
   params.delete('cat')
@@ -34,14 +35,14 @@ const viewAllHref =
       ? `/news?cat=${encodeURIComponent(category)}&all=1`
       : '/news?all=1'
     : undefined
-const faqs = await getFaqs('news', NEWS_FAQS)
+const faqs = normalizeNewsFaqs(await getFaqs('news', NEWS_FAQS))
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.url },
-    { '@type': 'ListItem', position: 2, name: '行业动态', item: `${BRAND.url}/news` },
+    { '@type': 'ListItem', position: 2, name: '鞋服仓配百科', item: `${BRAND.url}/news` },
   ],
 }
 
@@ -49,7 +50,7 @@ const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   '@id': `${BRAND.url}/news`,
-  name: '新亦源行业动态',
+  name: '新亦源鞋服仓配百科',
   description: '新亦源行业内容中心，发布鞋服仓配、退货质检与供应链运营实践。',
   url: `${BRAND.url}/news`,
 }
@@ -58,7 +59,7 @@ const faqSchema = createFaqSchema(faqs)
 ---
 
 <Layout
-  title="鞋服供应链行业动态｜云仓、退货质检与仓配资讯｜新亦源"
+  title="鞋服仓配百科｜卖家指南与新亦源动态｜新亦源"
   description="新亦源行业内容中心，持续发布鞋服仓配、退货质检、物流数字化与供应链运营实践。"
   jsonLd={[breadcrumbSchema, pageSchema, faqSchema]}
 >

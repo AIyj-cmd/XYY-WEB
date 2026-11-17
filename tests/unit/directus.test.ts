@@ -59,7 +59,7 @@ describe('Directus helpers', () => {
     const requester = vi.fn(async () => [article])
     __setDirectusRequesterForTests(requester)
 
-    await expect(getPublishedNews(1, 1)).resolves.toEqual([article])
+    await expect(getPublishedNews(1, 1)).resolves.toEqual([{ ...article, category: '卖家指南' }])
     expect(requester).toHaveBeenCalledWith(
       'news',
       expect.objectContaining({

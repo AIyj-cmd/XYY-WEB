@@ -1,3 +1,4 @@
+import { normalizeChineseNewsCategory, chineseNewsCategoryFilter } from './news-categories'
 import { getDirectusAssetUrl, requestItems, requestSingleton } from './directus-client'
 import { fallbackForUnavailable, invalidDirectusData } from './directus/request-state'
 import { interpolateClaims } from './directus-interpolation'
@@ -188,7 +189,9 @@ export async function getNewsArticle(slug: string): Promise<NewsArticle | null> 
       },
       limit: 1,
     })
-    return items[0] && isPublicNewsArticle(items[0]) ? items[0] : null
+    return items[0] && isPublicNewsArticle(items[0])
+      ? { ...items[0], category: normalizeChineseNewsCategory(items[0].category) }
+      : null
   } catch (error) {
     return fallbackForUnavailable(error, null)
   }
@@ -221,7 +224,7 @@ function isPublicNewsArticle(article: NewsArticle) {
 async function getVisibleNews(category?: string) {
   const items = await requestItems<NewsArticle[]>('news', {
     filter: {
-      ...(category ? { category: { _eq: category } } : {}),
+      ...chineseNewsCategoryFilter(category),
       status: { _eq: 'published' },
       published_at: { _nnull: true },
     },
@@ -229,11 +232,14 @@ async function getVisibleNews(category?: string) {
     limit: -1,
     fields: NEWS_LIST_FIELDS,
   })
-  return items.filter(isPublicNewsArticle).sort((left, right) => {
-    const leftTime = parseNewsPublicationTime(left.published_at) ?? 0
-    const rightTime = parseNewsPublicationTime(right.published_at) ?? 0
-    return rightTime - leftTime
-  })
+  return items
+    .filter(isPublicNewsArticle)
+    .map((item) => ({ ...item, category: normalizeChineseNewsCategory(item.category) }))
+    .sort((left, right) => {
+      const leftTime = parseNewsPublicationTime(left.published_at) ?? 0
+      const rightTime = parseNewsPublicationTime(right.published_at) ?? 0
+      return rightTime - leftTime
+    })
 }
 
 export function formatDate(dateStr: string | null | undefined): string {
@@ -248,4 +254,4 @@ export function formatDate(dateStr: string | null | undefined): string {
   })
 }
 
-export const NEWS_CATEGORIES = ['行业资讯', '物流干货', '政策解读', '新亦源动态'] as const
+export const NEWS_CATEGORIES = ['卖家指南', '新亦源动态'] as const
