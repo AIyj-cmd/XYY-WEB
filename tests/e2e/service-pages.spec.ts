@@ -126,7 +126,7 @@ test('shared service landing layout renders every visual variant', async ({ page
   }
 })
 
-test('mobile overflow navigation and honors dialog remain usable', async ({ page }) => {
+test('mobile overflow navigation and honors gallery remain usable', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/about')
 
@@ -137,20 +137,18 @@ test('mobile overflow navigation and honors dialog remain usable', async ({ page
   )
   await expect(mobileLinks).toHaveCount(7)
   await expect(mobileLinks.filter({ hasText: '首页' }).first()).toBeVisible()
+  await overflowMenu.locator('summary').click()
 
-  await page.getByRole('button', { name: '资质与荣誉', exact: true }).click()
-  const explorer = page.getByRole('dialog', { name: '资质与荣誉', exact: true })
-  await expect(explorer).toBeVisible()
-
-  await page.locator('.honor-card').first().click()
-  const honorDialog = page.getByRole('dialog', { name: '证书大图' })
-  await expect(honorDialog).toBeVisible()
-  await expect(honorDialog.locator('img')).toHaveAttribute('src', /.+/)
-  await page.keyboard.press('Escape')
-  await expect(honorDialog).toBeHidden()
-  await expect(explorer).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(explorer).toBeHidden()
+  const honors = page.getByRole('region', { name: '资质与荣誉', exact: true })
+  const track = honors.getByRole('list', { name: '资质与荣誉', exact: true })
+  const firstCertificate = track.getByRole('listitem').first().locator('img')
+  await firstCertificate.scrollIntoViewIfNeeded()
+  await expect(firstCertificate).toBeInViewport()
+  await expect
+    .poll(() => firstCertificate.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  await honors.getByRole('button', { name: '向右浏览资质与荣誉' }).click()
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
 
   await page.goto('/supply-chain-whitepapers/')
   const whitepaperMenu = page.locator('[data-header-overflow-menu]')
