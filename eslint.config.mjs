@@ -17,6 +17,7 @@ export default [
       'cms/extensions/word-import/src/generated/docx-worker-source.ts',
       'public/fonts/**',
       'scripts/vendor/http-cache-semantics/index.js',
+      'scripts/vendor/picomatch/**/*.js',
     ],
   },
   js.configs.recommended,

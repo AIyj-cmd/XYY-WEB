@@ -6,3 +6,4 @@ coverage
 public/fonts
 package-lock.json
 scripts/vendor/http-cache-semantics/index.js
+scripts/vendor/picomatch/**/*.js
