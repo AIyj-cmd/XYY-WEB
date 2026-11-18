@@ -1,0 +1,132 @@
+.company-culture {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.company-culture__image {
+  position: relative;
+}
+
+.company-culture__image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--ink), rgb(17 30 44 / 75%) 30%, transparent 56%);
+  pointer-events: none;
+  content: '';
+}
+
+.company-culture__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.company-culture__statement {
+  padding-block-start: 1.25rem;
+}
+
+.company-culture h2 {
+  margin-bottom: clamp(1.25rem, 2.3vw, 2.25rem);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4.75rem);
+  line-height: 1.07;
+}
+
+.company-culture__vision p {
+  margin-top: 0.625rem;
+  font-size: clamp(1.375rem, 0.35rem + 5vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+
+.company-culture__vision p span {
+  display: block;
+}
+
+.company-culture__vision:lang(en) p {
+  max-width: 35ch;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.375rem);
+}
+
+.company-culture__values {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-gap);
+}
+
+.company-culture h3 {
+  color: var(--on-dark-accent);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  font-weight: 750;
+}
+
+.company-culture__values p {
+  max-width: 42ch;
+  margin-top: 0.625rem;
+  color: var(--on-dark-muted);
+  line-height: 1.75;
+}
+
+@media (min-width: 40rem) {
+  .company-culture__values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: none) {
+  .company-culture__statement {
+    position: relative;
+    margin-block-start: calc(-1 * clamp(3.25rem, 2.25rem + 4vw, 5.5rem));
+    padding-block-start: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .company-culture__photo {
+    aspect-ratio: 2.15;
+    max-height: 54rem;
+    object-fit: cover;
+    object-position: center 85%;
+  }
+
+  .company-culture__values {
+    grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) and (forced-colors: none) {
+  .company-culture__hero {
+    display: grid;
+  }
+
+  .company-culture__image,
+  .company-culture__statement {
+    grid-area: 1 / 1;
+  }
+
+  .company-culture__image::after {
+    background:
+      linear-gradient(to top, var(--ink), rgb(17 30 44 / 55%) 18%, transparent 42%),
+      radial-gradient(
+        ellipse 92% 86% at left bottom,
+        rgb(17 30 44 / 94%) 57%,
+        rgb(17 30 44 / 80%) 68%,
+        transparent 100%
+      );
+  }
+
+  .company-culture__statement {
+    align-self: end;
+    margin-block-start: 0;
+    padding-block-end: clamp(1.5rem, 3vw, 3.5rem);
+  }
+
+  .company-culture__vision {
+    max-width: 58%;
+  }
+
+  .company-culture__vision:lang(zh) p {
+    font-size: clamp(2.5rem, 1.65rem + 1.55vw, 3.25rem);
+  }
+}

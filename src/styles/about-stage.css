@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100svh;
   overflow: clip;
-  background: #f4f7fb;
+  background: #fff;
 }
 
 .about-stage__frame {
@@ -65,91 +65,6 @@
 .about-stage__video-controls #hero-mute-btn:hover {
   border-color: #f16a2d;
   background: #f16a2d;
-}
-
-.about-introduction {
-  background: #f4f7fb;
-  color: #0b1c36;
-}
-
-.about-introduction__shell {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(5.5rem, 10vw, 8rem) 2rem;
-}
-
-.about-introduction__header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
-  gap: clamp(3rem, 9vw, 8rem);
-  align-items: start;
-}
-
-.about-introduction__eyebrow {
-  margin: 0 0 1.15rem;
-  color: #e85d26;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.4em;
-}
-
-.about-introduction__title {
-  margin: 0;
-  color: #0b1c36;
-  font-size: clamp(3rem, 3.6vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-}
-
-.about-introduction__brand {
-  display: block;
-  margin-bottom: 0.65rem;
-  color: #e85d26;
-  font-size: 0.42em;
-  letter-spacing: 0.03em;
-}
-
-.about-introduction[data-locale='en'] .about-introduction__brand {
-  font-size: clamp(1rem, 1.4vw, 1.35rem);
-}
-
-.about-introduction__subtitle {
-  max-width: 30rem;
-  margin: 1rem 0 0;
-  color: rgba(11, 28, 54, 0.72);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.about-introduction__accent {
-  color: #e85d26;
-}
-
-.about-introduction__overview {
-  padding-left: clamp(1.5rem, 3vw, 2.5rem);
-  border-left: 1px solid rgba(11, 28, 54, 0.2);
-}
-
-.about-introduction__overview h2 {
-  margin: 0;
-  color: #0b1c36;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-}
-
-.about-introduction__overview p {
-  margin: 1rem 0 0;
-  color: rgba(11, 28, 54, 0.75);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.about-introduction__explorer {
-  margin-top: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

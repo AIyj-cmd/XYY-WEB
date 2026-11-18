@@ -1,0 +1,20 @@
+:where(.about-stage, .company-page, .about-gallery) {
+  --paper: #f3f0e8;
+  --surface: #fcfaf4;
+  --tint: #e6dfd2;
+  --ink: #111e2c;
+  --muted: #46515c;
+  --line: #c6bbae;
+  --oxide: #ae421f;
+  --on-dark: #fff8ec;
+  --on-dark-muted: #d9e1e9;
+  --on-dark-accent: #ff906b;
+  --measure: 77rem;
+  --gutter: clamp(1.25rem, 5.6vw, 5rem);
+}
+
+.company-page,
+.about-gallery,
+.company-faq {
+  font-family: system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}

@@ -1,18 +1,14 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-import PageFAQ from '@/components/PageFAQ.astro'
 import AboutHero from '@/components/about/AboutHero.astro'
+import AboutCompany from '@/components/about/AboutCompany.astro'
 import AboutScrollGallery from '@/components/about/AboutScrollGallery.astro'
-import AboutExplorer from '@/components/about/AboutExplorer.astro'
-import AboutHistory from '@/components/about/AboutHistory.astro'
-import AboutWarehouseNetwork from '@/components/about/AboutWarehouseNetwork.astro'
-import AboutWarehouseRegions from '@/components/about/AboutWarehouseRegions.astro'
-import AboutHonors from '@/components/about/AboutHonors.astro'
-import ExternalReportCards from '@/components/evidence/ExternalReportCards.astro'
+import HomeFAQ from '@/components/home/HomeFAQ.astro'
 import { ABOUT_FAQS, ABOUT_HISTORY, groupWarehouses } from '@/data/about'
 import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { BRAND, HONORS, WAREHOUSES } from '@/lib/brand'
 import { CLAIM_TEXT } from '@/lib/claims'
+import { ABOUT_CONTENT_FALLBACK, ABOUT_OVERVIEW_SOURCE } from '@/i18n/about-content'
 import {
   getAboutContent,
   getAboutHistory,
@@ -27,19 +23,17 @@ const honorFallbacks = HONORS.map((title, index) => ({
   title,
   image: `/about/honor/${index + 1}.jpg`,
 }))
-const aboutFallback = {
-  overview: `新亦源供应链总部位于广州，是专注鞋服垂直领域的云仓服务商。公司以鞋服为核心，延伸服务潮玩、美妆、箱包、IT电子、快消、医药、安防、智能家居等行业，围绕鞋服质检中心、鞋服仓配中心和商圈寄件平台“运到”构建一体化服务能力。目前合作品牌${CLAIM_TEXT.partnerBrands}、服务门店${CLAIM_TEXT.servedStores}、覆盖${CLAIM_TEXT.coveredCities}城市、管理SKU ${CLAIM_TEXT.managedSkus}。`,
-  heroDescription: `从仓储质检到履约交付，我们为鞋服品牌提前解决出货链路中的复杂问题。\n15年、${CLAIM_TEXT.employeeCount}名员工、${CLAIM_TEXT.warehouseArea}直营仓储，只为一件事：让发货更准确、高效、快捷。`,
-}
-const [warehouses, faqs, about, history, honors, siteSettings] = await Promise.all([
+const [warehouses, about, history, honors, faqs, siteSettings] = await Promise.all([
   getWarehouses(WAREHOUSES),
-  getFaqs('about', ABOUT_FAQS),
-  getAboutContent(aboutFallback),
+  getAboutContent(ABOUT_CONTENT_FALLBACK),
   getAboutHistory(ABOUT_HISTORY),
   getAboutHonors(honorFallbacks),
+  getFaqs('about', ABOUT_FAQS),
   getSiteSettings(DEFAULT_SITE_SETTINGS),
 ])
 const warehouseGroups = groupWarehouses(warehouses)
+const overview =
+  about.overview === ABOUT_CONTENT_FALLBACK.overview ? ABOUT_OVERVIEW_SOURCE : about.overview
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -51,44 +45,30 @@ const breadcrumbSchema = {
 }
 
 const orgSchema = createOrganizationSchema()
-const faqSchema = createFaqSchema(faqs)
+const schemas = [breadcrumbSchema, orgSchema, ...(faqs.length > 0 ? [createFaqSchema(faqs)] : [])]
 ---
 
 <Layout
   title="关于新亦源 XINYIYUAN｜广州新亦源供应链管理有限公司"
   description={`广州新亦源供应链管理有限公司2011年成立，专注鞋服仓配、退货质检和瑕疵修复，服务${CLAIM_TEXT.partnerBrands}品牌。了解新亦源的发展历程、仓网与服务能力。`}
-  jsonLd={[breadcrumbSchema, orgSchema, faqSchema]}
+  jsonLd={schemas}
   {siteSettings}
   showFloatingContact={false}
 >
-  <AboutHero overview={about.overview}>
-    <AboutExplorer>
-      <Fragment slot="history">
-        <AboutHistory items={history} />
-      </Fragment>
-      <Fragment slot="warehouse">
-        <AboutWarehouseNetwork />
-        <AboutWarehouseRegions
-          southGroups={warehouseGroups.south}
-          eastGroups={warehouseGroups.east}
-        />
-      </Fragment>
-      <Fragment slot="honors">
-        <AboutHonors honors={honors} />
-      </Fragment>
-      <Fragment slot="faq">
-        <PageFAQ heading="关于新亦源的常见问题" items={faqs} />
-      </Fragment>
-    </AboutExplorer>
-  </AboutHero>
-  <ExternalReportCards />
+  <AboutHero />
+  <AboutCompany {overview} groups={warehouseGroups} {history} {honors} />
   <AboutScrollGallery />
+  {
+    faqs.length > 0 && (
+      <div id="about-faq" class="company-faq">
+        <HomeFAQ
+          heading="关于新亦源的常见问题"
+          headingId="page-faq-heading"
+          items={faqs}
+          phone={BRAND.phone.toll}
+          showConversionCta={false}
+        />
+      </div>
+    )
+  }
 </Layout>
-
-<script>
-  import '@/scripts/about-page'
-</script>
-
-<script>
-  import '@/scripts/about-copy-motion'
-</script>

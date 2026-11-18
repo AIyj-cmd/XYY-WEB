@@ -1,0 +1,60 @@
+---
+import type { SiteLocale } from '@/i18n/routes'
+import '@/styles/about-record-rail.css'
+
+interface Props {
+  id: string
+  headingId: string
+  title: string
+  locale: SiteLocale
+}
+
+const { id, headingId, title, locale } = Astro.props
+const trackId = `${id}-track`
+const en = locale === 'en'
+---
+
+<section
+  {id}
+  class="company-record-rail"
+  aria-labelledby={headingId}
+  data-record-rail
+  data-locale={locale}
+>
+  <header class="company-record-rail__header">
+    <h2 class="company-title" id={headingId}>{title}</h2>
+    <div class="company-record-rail__controls" data-record-controls hidden>
+      <button
+        type="button"
+        aria-label={en ? `Scroll ${title.toLowerCase()} left` : `向左浏览${title}`}
+        aria-controls={trackId}
+        data-record-previous
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        aria-label={en ? `Scroll ${title.toLowerCase()} right` : `向右浏览${title}`}
+        aria-controls={trackId}
+        data-record-next
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </header>
+  <ul
+    id={trackId}
+    class="company-record-rail__track"
+    aria-labelledby={headingId}
+    role="list"
+    tabindex="0"
+    data-record-track
+  >
+    <slot />
+  </ul>
+  <p class="sr-only" role="status" data-record-status></p>
+</section>
+
+<script>
+  import '@/scripts/about/record-rails'
+</script>

@@ -1,0 +1,126 @@
+.company-history {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.company-history .company-title {
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.625rem);
+}
+
+.company-history__intro {
+  max-width: 76ch;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.company-history__timeline {
+  --history-axis: 0.375rem;
+  --history-marker: 1.05rem;
+  max-width: 67rem;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+}
+
+.company-history__event {
+  position: relative;
+  display: grid;
+  align-items: start;
+  gap: 0.875rem;
+  padding-inline-start: 1.75rem;
+}
+
+.company-history__event:not(:last-child) {
+  padding-block-end: clamp(1.75rem, 4.5vw, 3.5rem);
+}
+
+.company-history__event:not(:last-child)::before {
+  position: absolute;
+  inset-block: var(--history-marker) calc(-1 * var(--history-marker));
+  inset-inline-start: calc(var(--history-axis) - 1px);
+  inline-size: 2px;
+  background: var(--line);
+  content: '';
+}
+
+.company-history__event::after {
+  position: absolute;
+  inset-block-start: calc(var(--history-marker) - 0.3125rem);
+  inset-inline-start: calc(var(--history-axis) - 0.3125rem);
+  inline-size: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--oxide);
+  content: '';
+}
+
+.company-history__year {
+  grid-area: year;
+  color: var(--oxide);
+  font-size: clamp(1.75rem, 1.45rem + 1.25vw, 2.5rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.company-history__copy h3 {
+  grid-area: heading;
+  margin-block-start: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 730;
+  line-height: 1.45;
+}
+
+.company-history__summary {
+  grid-area: summary;
+  margin-block-start: 0.375rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.company-history__image {
+  display: block;
+  inline-size: min(100%, 20rem);
+  aspect-ratio: 16 / 9;
+  background: var(--tint);
+  object-fit: contain;
+}
+
+.company-history__image--brand {
+  padding: 2rem;
+  background: var(--ink);
+}
+
+@media (min-width: 48rem) {
+  .company-history__timeline {
+    --history-axis: 50%;
+  }
+
+  .company-history__event {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2.25rem, 5vw, 4rem);
+    padding-inline-start: 0;
+  }
+
+  .company-history__copy {
+    display: grid;
+    grid-area: 1 / 2;
+    grid-template: 'year heading' auto 'year summary' auto / auto minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .company-history__image {
+    grid-area: 1 / 1;
+    justify-self: end;
+  }
+
+  .company-history__event:nth-child(odd) .company-history__copy {
+    grid-column: 1;
+    grid-template: 'heading year' auto 'summary year' auto / minmax(0, 1fr) auto;
+    text-align: end;
+  }
+
+  .company-history__event:nth-child(odd) .company-history__image {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

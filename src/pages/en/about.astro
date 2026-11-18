@@ -1,15 +1,11 @@
 ---
 import EnglishLayout from '@/components/en/EnglishLayout.astro'
 import AboutHero from '@/components/about/AboutHero.astro'
-import AboutExplorer from '@/components/about/AboutExplorer.astro'
-import AboutHistory from '@/components/about/AboutHistory.astro'
-import AboutWarehouseNetwork from '@/components/about/AboutWarehouseNetwork.astro'
-import AboutWarehouseRegions from '@/components/about/AboutWarehouseRegions.astro'
-import AboutHonors from '@/components/about/AboutHonors.astro'
+import AboutCompany from '@/components/about/AboutCompany.astro'
 import AboutScrollGallery from '@/components/about/AboutScrollGallery.astro'
-import PageFAQ from '@/components/PageFAQ.astro'
+import HomeFAQ from '@/components/home/HomeFAQ.astro'
 import { ABOUT_FAQS, ABOUT_HISTORY, groupWarehouses } from '@/data/about'
-import { HONORS, WAREHOUSES } from '@/lib/brand'
+import { BRAND, HONORS, WAREHOUSES } from '@/lib/brand'
 import { translateAboutWarehouses } from '@/i18n/about-catalog'
 import {
   ABOUT_CONTENT_FALLBACK,
@@ -32,7 +28,7 @@ const honorFallbacks = HONORS.map((title, index) => ({
   title,
   image: `/about/honor/${index + 1}.jpg`,
 }))
-const [about, history, honors, warehouses, faqs, settings] = await Promise.all([
+const [about, history, honors, warehouses, sourceFaqs, settings] = await Promise.all([
   getAboutContent(ABOUT_CONTENT_FALLBACK),
   getAboutHistory(ABOUT_HISTORY),
   getAboutHonors(honorFallbacks),
@@ -50,38 +46,33 @@ const groups = {
 const overview = translateAboutOverview(about.overview)
 const historyItems = translateAboutHistory(history)
 const honorItems = translateAboutHonors(honors)
-const faqItems = translateAboutFaqs(faqs)
+const faqs = translateAboutFaqs(sourceFaqs)
 const orgSchema = createOrganizationSchema()
-const faqSchema = createFaqSchema(faqItems)
+const schemas = [orgSchema, ...(faqs.length > 0 ? [createFaqSchema(faqs)] : [])]
 ---
 
 <EnglishLayout
   title="About XINYIYUAN Supply Chain | Apparel Fulfilment in China"
   description="Learn about XINYIYUAN Supply Chain in Guangzhou, China: apparel warehousing, quality inspection, fulfilment and returns operations."
-  jsonLd={[orgSchema, faqSchema]}
+  jsonLd={schemas}
   siteSettings={settings}
   showFloatingContact={false}
 >
-  <AboutHero {overview} locale="en">
-    <AboutExplorer locale="en">
-      <Fragment slot="history"><AboutHistory items={historyItems} locale="en" /></Fragment>
-      <Fragment slot="warehouse">
-        <AboutWarehouseNetwork locale="en" />
-        <AboutWarehouseRegions southGroups={groups.south} eastGroups={groups.east} locale="en" />
-      </Fragment>
-      <Fragment slot="honors"><AboutHonors honors={honorItems} locale="en" /></Fragment>
-      <Fragment slot="faq">
-        <PageFAQ heading="Frequently asked questions about XINYIYUAN" items={faqItems} />
-      </Fragment>
-    </AboutExplorer>
-  </AboutHero>
+  <AboutHero locale="en" />
+  <AboutCompany locale="en" {overview} {groups} history={historyItems} honors={honorItems} />
   <AboutScrollGallery locale="en" />
+  {
+    faqs.length > 0 && (
+      <div id="about-faq" class="company-faq">
+        <HomeFAQ
+          heading="Frequently asked questions about XINYIYUAN"
+          headingId="page-faq-heading"
+          items={faqs}
+          phone={BRAND.phone.toll}
+          showConversionCta={false}
+          locale="en"
+        />
+      </div>
+    )
+  }
 </EnglishLayout>
-
-<script>
-  import '@/scripts/about-page'
-</script>
-
-<script>
-  import '@/scripts/about-copy-motion'
-</script>

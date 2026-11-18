@@ -4,6 +4,8 @@ const routes = [
   ['/news', 'news-conversion-cta-heading'],
   ['/supply-chain-whitepapers/', 'publications-conversion-cta-heading'],
   ['/en/supply-chain-whitepapers', 'english-whitepapers-conversion-cta-heading'],
+  ['/about', null],
+  ['/en/about', null],
 ] as const
 
 const viewports = [
@@ -12,10 +14,10 @@ const viewports = [
   { width: 360, height: 800 },
 ]
 
-test('content FAQs use the home accordion while preserving their data and CTAs', async ({
-  page,
-}) => {
-  for (const [path, ctaHeadingId] of routes) {
+for (const [path, ctaHeadingId] of routes) {
+  test(`${path} FAQ uses the shared accordion and matches its structured data`, async ({
+    page,
+  }) => {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     const faq = page.locator('#s-faq')
     const details = faq.locator('details')
@@ -38,7 +40,11 @@ test('content FAQs use the home accordion while preserving their data and CTAs',
     await expect(faq.locator('details[open]')).toHaveCount(1)
 
     await expect(page.locator('#home-conversion-cta-heading')).toHaveCount(0)
-    await expect(page.locator(`#${ctaHeadingId}`)).toHaveCount(1)
+    if (ctaHeadingId) {
+      await expect(page.locator(`#${ctaHeadingId}`)).toHaveCount(1)
+    } else {
+      await expect(page.locator('main > #about-faq > #s-faq')).toHaveCount(1)
+    }
 
     const questions = await faq.locator('.faq-q > span:nth-child(2)').allTextContents()
     const answers = await faq.locator('.faq-a').allTextContents()
@@ -52,13 +58,11 @@ test('content FAQs use the home accordion while preserving their data and CTAs',
         item.acceptedAnswer.text.trim()
       )
     ).toEqual(answers.map((answer) => answer.trim()))
-  }
-})
+  })
 
-test('content FAQs stay readable at supported desktop and mobile widths', async ({ page }) => {
-  for (const viewport of viewports) {
-    await page.setViewportSize(viewport)
-    for (const [path] of routes) {
+  test(`${path} FAQ stays readable at supported desktop and mobile widths`, async ({ page }) => {
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport)
       await page.goto(path, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('#s-faq')).toBeVisible()
       const pageOverflow = await page.evaluate(
@@ -66,5 +70,5 @@ test('content FAQs stay readable at supported desktop and mobile widths', async 
       )
       expect(pageOverflow, `${path} at ${viewport.width}px`).toBe(false)
     }
-  }
-})
+  })
+}

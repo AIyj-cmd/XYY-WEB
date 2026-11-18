@@ -3,10 +3,6 @@
     top: 5.5rem;
     right: 2.5rem;
   }
-
-  .about-introduction__header {
-    gap: clamp(2.5rem, 6vw, 4rem);
-  }
 }
 
 @media (max-width: 767px) {
@@ -17,37 +13,6 @@
   .about-stage__video-controls {
     top: 6.25rem;
     right: 1.25rem;
-  }
-
-  .about-introduction__shell {
-    padding: 5rem 1.25rem 5.5rem;
-  }
-
-  .about-introduction__header {
-    display: block;
-  }
-
-  .about-introduction__title {
-    font-size: clamp(2.25rem, 10vw, 3rem);
-  }
-
-  .about-introduction__subtitle {
-    font-size: 1.0625rem;
-  }
-
-  .about-introduction__overview {
-    margin-top: 2.5rem;
-    padding: 1.5rem 0 0;
-    border-top: 1px solid rgba(11, 28, 54, 0.2);
-    border-left: 0;
-  }
-
-  .about-introduction__overview p {
-    font-size: 0.9375rem;
-  }
-
-  .about-introduction__explorer {
-    margin-top: 3.5rem;
   }
 }
 

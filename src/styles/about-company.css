@@ -1,0 +1,125 @@
+.company-page {
+  --section-gap: clamp(3.5rem, 8vw, 7.5rem);
+  background: #edf1f2;
+  color: var(--ink);
+}
+
+.company-wrap {
+  width: min(var(--measure), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.company-page [id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.company-title {
+  font-size: clamp(1.875rem, 1.35rem + 2vw, 3.75rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.company-page :is(a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.company-lead {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.company-intro {
+  align-self: center;
+  min-width: 0;
+  padding-block: clamp(3rem, 5vw, 5rem);
+  padding-inline: var(--gutter);
+}
+
+.company-intro__label {
+  margin-bottom: 1rem;
+  color: var(--on-dark-accent);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.company-intro h1 {
+  font-size: clamp(2.3rem, 1.35rem + 3.35vw, 4.75rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.company-intro h1 span {
+  display: block;
+}
+
+.company-page:lang(en) .company-intro h1 {
+  font-size: clamp(2.25rem, 1.4rem + 2.9vw, 4.25rem);
+}
+
+.company-intro__identity {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.company-intro__name {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 720;
+}
+
+.company-intro__identity span,
+.company-intro__overview {
+  color: var(--on-dark-muted);
+  font-size: 0.875rem;
+}
+
+.company-intro__overview {
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  line-height: 1.85;
+}
+
+.company-lead__photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.company-lead__photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.company-lead__photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+
+.company-lead__photo figcaption {
+  padding: 0.75rem var(--gutter);
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: end;
+}
+
+@media (min-width: 64rem) {
+  .company-intro {
+    padding-inline-start: max(var(--gutter), calc((100vi - var(--measure)) / 2));
+    padding-inline-end: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .company-lead__photo-frame {
+    min-height: clamp(27rem, 37vw, 36rem);
+    aspect-ratio: auto;
+  }
+}

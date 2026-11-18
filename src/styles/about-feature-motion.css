@@ -1,0 +1,145 @@
+@media (prefers-reduced-motion: no-preference) {
+  .company-page {
+    --about-feature-ease: cubic-bezier(0.3, 0.08, 0.2, 1);
+  }
+
+  [data-about-entered][data-about-motion='intro'] > * {
+    animation: about-intro-slide 1.48s var(--about-feature-ease) backwards;
+  }
+
+  [data-about-entered][data-about-motion='intro'] > :nth-child(2) {
+    animation-delay: 140ms;
+  }
+
+  [data-about-entered][data-about-motion='intro'] > :nth-child(3) {
+    animation-delay: 260ms;
+  }
+
+  [data-about-entered][data-about-motion='intro'] > :nth-child(4) {
+    animation-delay: 380ms;
+  }
+
+  [data-about-entered]:is([data-about-motion='lead-photo'], [data-about-motion='work-photo']) {
+    overflow: clip;
+  }
+
+  [data-about-entered][data-about-motion='lead-photo'] > img {
+    transform-origin: right center;
+    animation: about-intro-photo 1.72s var(--about-feature-ease);
+  }
+
+  [data-about-entered][data-about-motion='culture-photo'] > img {
+    animation: about-culture-photo 1.82s var(--about-feature-ease);
+  }
+
+  [data-about-entered][data-about-motion='culture-title'] {
+    animation: about-culture-title 1.42s var(--about-feature-ease);
+  }
+
+  [data-about-entered][data-about-motion='culture'] {
+    animation: about-rise 1.25s var(--about-feature-ease) backwards;
+  }
+
+  .company-culture__vision[data-about-entered] {
+    --about-rise-distance: 2.25rem;
+
+    animation-delay: 160ms;
+  }
+
+  .company-culture__values [data-about-entered][data-about-motion='culture']:nth-child(2) {
+    animation-delay: 110ms;
+  }
+
+  .company-culture__values [data-about-entered][data-about-motion='culture']:nth-child(3) {
+    animation-delay: 220ms;
+  }
+
+  [data-about-entered][data-about-motion='work-photo'] > img {
+    transform-origin: center 60%;
+    animation: about-work-photo 1.68s var(--about-feature-ease);
+  }
+
+  [data-about-entered][data-about-motion='work-title'] {
+    --about-rise-distance: 2rem;
+
+    animation: about-rise 1.38s var(--about-feature-ease);
+  }
+
+  [data-about-entered][data-about-motion='work-steps']:not(:focus-within) > li {
+    transform-origin: center top;
+    animation: about-work-step 1.42s var(--about-feature-ease) backwards;
+  }
+
+  [data-about-entered][data-about-motion='work-steps'] > li:nth-child(2) {
+    animation-delay: 220ms;
+  }
+
+  [data-about-entered][data-about-motion='work-steps'] > li:nth-child(3) {
+    animation-delay: 440ms;
+  }
+
+  @keyframes about-rise {
+    from {
+      opacity: 0.3;
+      translate: 0 var(--about-rise-distance, 0.875rem);
+    }
+  }
+
+  @keyframes about-intro-slide {
+    from {
+      opacity: 0.12;
+      translate: clamp(-4.5rem, -5vw, -2rem) 0;
+    }
+  }
+
+  @keyframes about-intro-photo {
+    from {
+      opacity: 0.46;
+      translate: 30% 0;
+      scale: 1.16;
+    }
+  }
+
+  @keyframes about-culture-photo {
+    from {
+      clip-path: inset(0 0 93% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes about-culture-title {
+    from {
+      opacity: 0.12;
+      clip-path: inset(0 0 100% 0);
+      translate: 0 3rem;
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      translate: none;
+    }
+  }
+
+  @keyframes about-work-photo {
+    from {
+      opacity: 0.58;
+      scale: 1.28;
+    }
+  }
+
+  @keyframes about-work-step {
+    from {
+      opacity: 0.12;
+      transform: perspective(36rem) translateY(2.5rem) rotateX(-34deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

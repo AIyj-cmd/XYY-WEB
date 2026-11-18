@@ -30,8 +30,8 @@ const pages = [
     name: 'about-zh',
     route: '/about',
     lang: 'zh-Hans',
-    brandSelector: '.about-introduction__brand',
-    brand: '新亦源供应链 · XINYIYUAN',
+    brandSelector: '.company-intro__name',
+    brand: '新亦源供应链',
     title: /新亦源.*XINYIYUAN/,
     chinese: true,
   },
@@ -39,8 +39,8 @@ const pages = [
     name: 'about-en',
     route: '/en/about',
     lang: 'en',
-    brandSelector: '.about-introduction__brand',
-    brand: 'XINYIYUAN SUPPLY CHAIN',
+    brandSelector: '.company-intro__name',
+    brand: 'XINYIYUAN Supply Chain',
     title: 'About XINYIYUAN Supply Chain | Apparel Fulfilment in China',
     chinese: false,
   },
@@ -70,10 +70,7 @@ test.describe('brand identity pages', () => {
         await expect(brand).toBeVisible()
         if (target.name === 'about-en') {
           await expect(page.locator('h1')).toHaveCount(1)
-          await expect(page.locator('h1')).toHaveText('About XINYIYUAN Supply Chain')
-          await expect(page.locator('.about-introduction__subtitle')).toHaveText(
-            'Every brand deserves professional fulfilment.'
-          )
+          await expect(page.locator('h1')).toHaveText('Fulfilment built for apparel.')
         }
 
         const metadata = await schemas(page)
@@ -160,7 +157,7 @@ test.describe('brand identity pages', () => {
           await brand.screenshot({ path: testInfo.outputPath('home-zh-brand.png') })
         }
         if (target.name === 'about-zh' && viewport.name === 'desktop') {
-          await page.locator('.about-overview').screenshot({
+          await page.locator('.company-intro__overview').screenshot({
             path: testInfo.outputPath('about-zh-overview.png'),
           })
         }

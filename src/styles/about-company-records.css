@@ -1,0 +1,85 @@
+.company-records {
+  padding-block: clamp(3rem, 6vw, 6rem) var(--section-gap);
+}
+
+.company-press {
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.company-press .company-title {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.625rem);
+  text-wrap: wrap;
+}
+
+.company-press a:hover {
+  color: var(--oxide);
+}
+
+.company-press ul {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+
+.company-press li {
+  display: grid;
+  grid-template-columns: clamp(4.375rem, 8vw, 7rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block: 0.5rem;
+}
+
+.company-press li:target .company-press__source a {
+  color: var(--oxide);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.company-press__logo {
+  display: grid;
+  aspect-ratio: 2 / 1;
+  place-items: center;
+  padding: 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+}
+
+.company-press__logo--college {
+  background: #004098;
+}
+
+.company-press__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.company-press__source {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+}
+
+.company-press__source a {
+  font-weight: 750;
+}
+
+.company-press__source > span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.company-press li p {
+  max-width: 66ch;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 56rem) {
+  .company-press ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,5 +1,10 @@
 export type ExternalReportId =
-  'quality-training' | 'digital-wms' | 'campus-talk' | 'industry-profile' | 'aurorago-reprint'
+  | 'quality-training'
+  | 'digital-wms'
+  | 'campus-talk'
+  | 'jmpt-recruitment-talk'
+  | 'industry-profile'
+  | 'aurorago-reprint'
 
 export interface ExternalReport {
   id: ExternalReportId
@@ -69,6 +74,23 @@ export const EXTERNAL_REPORTS: Record<ExternalReportId, ExternalReport> = {
     summary:
       '院校官网报道新亦源开展校园招聘宣讲，介绍岗位环境与员工培养安排，促进企业和物流专业学生交流。',
     url: 'https://jmxy.scbt.edu.cn/html/jmxy/jiaoxuekeyan1256/xiaoqihezuo1260/2073732573846130689.html',
+  },
+  'jmpt-recruitment-talk': {
+    id: 'jmpt-recruitment-talk',
+    title: '江门职院专场招聘宣讲',
+    category: '人才交流',
+    logo: {
+      src: '/images/external-reports/jmpt-logo.webp',
+      alt: '江门职业技术学院标识',
+      width: 224,
+      height: 112,
+    },
+    publisher: '江门职业技术学院经济管理学院',
+    publishedAt: '2025-11-17',
+    publishedLabel: '2025.11.17',
+    summary:
+      '2025 年 11 月 12 日，新亦源面向该院毕业生介绍仓储管理、供应链数据分析等岗位，并提供岗位匹配、简历优化和面试指导。',
+    url: 'https://www.jmpt.edu.cn/info/1411/190801.htm',
   },
   'industry-profile': {
     id: 'industry-profile',

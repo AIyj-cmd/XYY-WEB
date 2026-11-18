@@ -1,0 +1,123 @@
+---
+import AboutRecordRail from './AboutRecordRail.astro'
+import type { AboutHistoryItem } from '@/data/about'
+import { aboutUi } from '@/i18n/about-ui'
+import type { SiteLocale } from '@/i18n/routes'
+import { EXTERNAL_REPORT_LIST, externalReportAnchor } from '@/data/external-reports'
+import '@/styles/about-company-records.css'
+import '@/styles/about-history-timeline.css'
+
+interface Props {
+  locale: SiteLocale
+  history: AboutHistoryItem[]
+  honors: { title: string; image: string }[]
+}
+
+const { locale, history, honors } = Astro.props
+const en = locale === 'en'
+const milestones = history.toSorted((a, b) => a.year.localeCompare(b.year, 'en', { numeric: true }))
+---
+
+<div class="company-wrap company-records">
+  {
+    milestones.length > 0 && (
+      <section class="company-history" id="about-history" aria-labelledby="history-heading">
+        <h2 class="company-title" id="history-heading">
+          {en ? 'Our history' : '发展历程'}
+        </h2>
+        <p class="company-history__intro">{aboutUi(locale).history.introduction.join('\n')}</p>
+        <ol class="company-history__timeline" role="list" aria-labelledby="history-heading">
+          {milestones.map(({ year, subtitle, text, img }) => (
+            <li class="company-history__event" data-about-motion="milestone">
+              <div class="company-history__copy">
+                <p class="company-history__year">{year}</p>
+                <h3>{subtitle}</h3>
+                <p class="company-history__summary">{text}</p>
+              </div>
+              {year !== '2011' && img && (
+                <img
+                  class:list={[
+                    'company-history__image',
+                    { 'company-history__image--brand': img === '/logo.png' },
+                  ]}
+                  src={img}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    honors.length > 0 && (
+      <AboutRecordRail
+        id="about-honors"
+        headingId="honors-heading"
+        title={en ? 'Recognition' : '资质与荣誉'}
+        {locale}
+      >
+        {honors.map(({ title, image }) => (
+          <li data-about-motion="certificate">
+            <figure>
+              {image && (
+                <img
+                  class="company-record-image company-record-image--certificate"
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <figcaption>{title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </AboutRecordRail>
+    )
+  }
+
+  {
+    !en && (
+      <section class="company-press" aria-labelledby="external-reports-heading">
+        <h2 class="company-title" id="external-reports-heading">
+          合作与外部报道
+        </h2>
+        <ul>
+          {EXTERNAL_REPORT_LIST.map((report) => (
+            <li id={externalReportAnchor(report.id)} data-about-motion="report">
+              <div
+                class:list={[
+                  'company-press__logo',
+                  { 'company-press__logo--college': report.logo.surface === 'college-blue' },
+                ]}
+              >
+                <img
+                  src={report.logo.src}
+                  alt={report.logo.alt}
+                  width={report.logo.width}
+                  height={report.logo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div>
+                <div class="company-press__source">
+                  <a href={report.url} target="_blank" rel="noopener noreferrer">
+                    {report.title} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span>{report.publisher}</span>
+                </div>
+                <p>{report.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</div>

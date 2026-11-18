@@ -1,0 +1,141 @@
+---
+import AboutOperations from './AboutOperations.astro'
+import AboutCompanyRecords from './AboutCompanyRecords.astro'
+import type { AboutHistoryItem, WarehouseGroup } from '@/data/about'
+import { BRAND } from '@/lib/brand'
+import type { SiteLocale } from '@/i18n/routes'
+import '@/styles/about-theme.css'
+import '@/styles/about-company.css'
+import '@/styles/about-culture.css'
+import '@/styles/about-company-motion.css'
+import '@/styles/about-feature-motion.css'
+
+interface Props {
+  locale?: SiteLocale
+  overview: string
+  groups: { south: WarehouseGroup[]; east: WarehouseGroup[] }
+  history: AboutHistoryItem[]
+  honors: { title: string; image: string }[]
+}
+
+const { locale = 'zh-CN', overview, groups, history, honors } = Astro.props
+const en = locale === 'en'
+const [visionLabel, visionLines]: [string, string[]] = en
+  ? [
+      'Vision',
+      [
+        'To become the most professional and trusted strategic partner for footwear and apparel brands.',
+      ],
+    ]
+  : ['愿景', ['成为鞋服品牌最专业', '最值得信赖的战略伙伴。']]
+
+const principles = en
+  ? [
+      [
+        'Mission',
+        'Improve inventory turnover and logistics efficiency through smart warehousing so footwear and apparel brands can focus on creating and growing.',
+      ],
+      ['Values', 'Simplicity · Sincerity · Shared success'],
+      ['Service philosophy', 'Respect customer needs and put customers first.'],
+    ]
+  : [
+      ['使命', '用智慧云仓提高库存周转与物流效率，让鞋服品牌专注创造与增长。'],
+      ['价值观', '简单 · 真诚 · 共赢'],
+      ['服务理念', '尊重需求，客户至上。'],
+    ]
+---
+
+<div class="company-page">
+  <div class="company-lead grid grid-cols-4 sm:grid-cols-8 xl:grid-cols-16">
+    <header
+      class="company-intro col-span-full lg:col-span-3 xl:col-span-6"
+      id="about-company"
+      data-about-motion="intro"
+    >
+      <p class="company-intro__label">{en ? 'About us' : '关于新亦源'}</p>
+      <h1>
+        {
+          en ? (
+            'Fulfilment built for apparel.'
+          ) : (
+            <Fragment>
+              <span>专为鞋服</span>
+              <span>而做的仓配</span>
+            </Fragment>
+          )
+        }
+      </h1>
+      <div class="company-intro__identity">
+        <p class="company-intro__name">{en ? BRAND.englishName : BRAND.name}</p>
+        <span>{en ? 'Guangzhou, China' : BRAND.fullName}</span>
+      </div>
+      {overview && <p class="company-intro__overview">{overview}</p>}
+    </header>
+
+    <figure class="company-lead__photo col-span-full lg:col-span-5 xl:col-span-10">
+      <div class="company-lead__photo-frame" data-about-motion="lead-photo">
+        <img
+          src="/about/gallery/gallery-130.webp"
+          width="1280"
+          height="960"
+          alt={en
+            ? 'Rows of hanging garments in the XINYIYUAN warehouse'
+            : '新亦源仓内成排悬挂存储的服装'}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        {en ? 'Inside XINYIYUAN · Hanging garment storage' : '新亦源仓内实拍 · 服装悬挂存储'}
+      </figcaption>
+    </figure>
+  </div>
+
+  <section
+    id="company-culture-heading"
+    class="company-culture"
+    aria-labelledby="company-culture-title"
+  >
+    <div class="company-culture__hero">
+      <div class="company-culture__image" data-about-motion="culture-photo">
+        <img
+          class="company-culture__photo"
+          src="/about/culture-campus.webp"
+          srcset="/about/culture-campus-768.webp 768w, /about/culture-campus.webp 1397w"
+          sizes="100vw"
+          width="1397"
+          height="786"
+          alt={en ? 'Exterior of the XINYIYUAN warehouse' : '新亦源仓储园区外景'}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="company-wrap company-culture__statement">
+        <h2 id="company-culture-title" class="company-title" data-about-motion="culture-title">
+          {en ? 'Our culture' : '企业文化'}
+        </h2>
+        <div class="company-culture__vision" data-about-motion="culture">
+          <h3>{visionLabel}</h3>
+          <p>{visionLines.map((line) => <span>{line}</span>)}</p>
+        </div>
+      </div>
+    </div>
+    <ul class="company-wrap company-culture__values">
+      {
+        principles.map(([label, description]) => (
+          <li data-about-motion="culture">
+            <h3>{label}</h3>
+            <p>{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <AboutOperations {locale} {groups} />
+  <AboutCompanyRecords {locale} {history} {honors} />
+</div>
+
+<script>
+  import '@/scripts/about/company-motion'
+</script>

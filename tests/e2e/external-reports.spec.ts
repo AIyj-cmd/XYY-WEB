@@ -1,20 +1,18 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { mkdir } from 'node:fs/promises'
 
 const sources = {
   quality: {
+    logo: '/images/external-reports/gz-logo.png',
     title: '鞋服 QC 培训实践',
-    category: '质检能力',
     publisher: '广检集团',
-    date: '2023.07.11',
     summary:
       '广检集团报道，双方于 2023 年 7 月联合举办鞋服 QC 技能培训，内容包括理论讲解、实物操作与考试。',
     external: 'https://www.gzgjjt.cn/1777.html',
     anchor: '/about#external-report-quality-training',
   },
   digital: {
+    logo: '/images/external-reports/ittx-logo.svg',
     title: '仓储数字化合作案例',
-    category: '数字化协同',
     publisher: '通天晓软件',
     summary:
       '公开案例介绍了通天晓 WMS 与订单履约中心物流管理系统的协同，覆盖入库、库存、拣货与复核等作业环节。',
@@ -22,29 +20,36 @@ const sources = {
     anchor: '/about#external-report-digital-wms',
   },
   campus: {
+    logo: '/images/external-reports/college-logo.png',
     title: '校园宣讲与人才交流',
-    category: '人才交流',
     publisher: '广州华南商贸职业学院经济管理学院',
-    date: '2026.07.05',
     summary:
       '院校官网报道新亦源开展校园招聘宣讲，介绍岗位环境与员工培养安排，促进企业和物流专业学生交流。',
     external:
       'https://jmxy.scbt.edu.cn/html/jmxy/jiaoxuekeyan1256/xiaoqihezuo1260/2073732573846130689.html',
     anchor: '/about#external-report-campus-talk',
   },
+  jmpt: {
+    logo: '/images/external-reports/jmpt-logo.webp',
+    title: '江门职院专场招聘宣讲',
+    publisher: '江门职业技术学院经济管理学院',
+    summary:
+      '2025 年 11 月 12 日，新亦源面向该院毕业生介绍仓储管理、供应链数据分析等岗位，并提供岗位匹配、简历优化和面试指导。',
+    external: 'https://www.jmpt.edu.cn/info/1411/190801.htm',
+    anchor: '/about#external-report-jmpt-recruitment-talk',
+  },
   industry: {
+    logo: '/images/external-reports/translog-logo.png',
     title: '鞋服云仓与退货质检实践',
-    category: '行业报道',
     publisher: '物流进化',
-    date: '2026.10.09',
     summary:
       '物流进化通过与新亦源团队交流，介绍其专注鞋服云仓、建设退货质检体系及推进作业标准化的实践。',
     external: 'https://translog.cn/article/cmv0f12uq0036maoqpgqd65ph',
     anchor: '/about#external-report-industry-profile',
   },
   aurorago: {
+    logo: '/images/external-reports/aurorago-logo.webp',
     title: '鞋服云仓质检与品牌协同实践',
-    category: '媒体转载',
     publisher: '极光出海（来源：物流进化）',
     summary: '极光出海转载物流进化对新亦源的访谈，介绍退货质检、后整修复及品牌供应商协同管理实践。',
     external: 'https://www.aurorago.cn/?dx/1672.html',
@@ -89,10 +94,6 @@ async function waitForRenderedText(locator: Locator, text: string) {
 }
 
 test.describe('external report references', () => {
-  test.beforeAll(async () => {
-    await mkdir('output/external-reports/xyy-20261104-09/luna', { recursive: true })
-  })
-
   test('about page exposes all listed sources in SSR and internal anchors resolve', async ({
     page,
   }, testInfo) => {
@@ -104,16 +105,21 @@ test.describe('external report references', () => {
       expect(html).toContain(source.title)
       expect(html).toContain(source.external)
     }
-    await expect(page.locator('.external-report-card')).toHaveCount(expectedSources.length)
-    await expect(page.locator('.external-report-card time')).toHaveCount(0)
+    await expect(page.locator('.company-press li')).toHaveCount(expectedSources.length)
+    await expect(page.locator('.company-press time')).toHaveCount(0)
 
     for (const source of expectedSources) {
       const card = page.locator(`#${source.anchor.split('#')[1]}`)
       await expect(card).toHaveCount(1)
-      await expect(card).toContainText(source.category)
       await expect(card).toContainText(source.title)
       await expect(card).toContainText(source.summary)
-      await expect(card).toContainText(`发布：${source.publisher}`)
+      await expect(card).toContainText(source.publisher)
+      const logo = card.getByRole('img', { name: /标识$/ })
+      await expect(logo).toHaveAttribute('src', source.logo)
+      await logo.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
       await expect(card.locator('a')).toHaveAttribute('href', source.external)
       await expect(card.locator('a')).toHaveAttribute('target', '_blank')
       await expect(card.locator('a')).toHaveAttribute('rel', 'noopener noreferrer')
@@ -121,26 +127,20 @@ test.describe('external report references', () => {
 
     for (const width of [1440, 390, 360]) {
       await page.setViewportSize({ width, height: 900 })
-      await page.locator('.external-report-card').first().scrollIntoViewIfNeeded()
-      for (const card of await page.locator('.external-report-card').all()) {
-        await waitForRenderedText(card, '发布：')
+      await page.locator('.company-press li').first().scrollIntoViewIfNeeded()
+      for (const source of expectedSources) {
+        await waitForRenderedText(page.locator(`#${source.anchor.split('#')[1]}`), source.publisher)
       }
-      const columns = await page
-        .locator('.external-reports__grid')
-        .evaluate(
-          (element) => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
-        )
-      expect(columns, `about grid @ ${width}px`).toBe(width === 1440 ? 2 : 1)
       await assertNoOverflow(page, `about @ ${width}px`)
-      await page.locator('.external-reports').screenshot({
-        path: `output/external-reports/xyy-20261104-09/luna/${testInfo.project.name}-about-${width}.png`,
+      await page.locator('.company-press').screenshot({
+        path: testInfo.outputPath(`about-${width}.png`),
       })
     }
 
-    await page.goto(sources.industry.anchor, { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('#external-report-industry-profile')).toBeVisible()
-    expect(page.url()).toContain(sources.industry.anchor)
-    for (const link of await page.locator('.external-report-card a').all()) {
+    await page.goto(sources.jmpt.anchor, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('#external-report-jmpt-recruitment-talk')).toBeVisible()
+    expect(page.url()).toContain(sources.jmpt.anchor)
+    for (const link of await page.locator('.company-press a').all()) {
       await link.focus()
       await expect(link).toBeFocused()
     }
@@ -194,10 +194,7 @@ test.describe('external report references', () => {
     await homepageQualityLink.scrollIntoViewIfNeeded()
     await expect(homepageQualityLink).toBeInViewport()
     await assertNoOverflow(page, 'homepage @ 390px')
-    await page.screenshot({
-      path: `output/external-reports/xyy-20261104-09/luna/${testInfo.project.name}-home-390.png`,
-      fullPage: false,
-    })
+    await page.screenshot({ path: testInfo.outputPath('home-390.png') })
     for (const anchor of [sources.quality.anchor, sources.digital.anchor]) {
       await page.goto('/', { waitUntil: 'domcontentloaded' })
       const link = page.locator(`a[href="${anchor}"]`).first()

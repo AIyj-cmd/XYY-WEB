@@ -141,10 +141,6 @@ test('keyboard and native dialog restore focus, unlock scrolling and preserve mo
   await expect(popup).toHaveURL(new RegExp((await trigger.getAttribute('href'))!))
   await popup.close()
   await expect(page.locator(dialog)).not.toBeVisible()
-  await page.locator('[data-about-explorer-open]').first().click()
-  await expect(page.locator('#about-explorer-dialog')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('#about-explorer-dialog')).not.toBeVisible()
 })
 
 test('touch opens a proportional photo without hover and restores the wall on close', async ({

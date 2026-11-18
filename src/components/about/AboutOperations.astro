@@ -1,0 +1,167 @@
+---
+import type { WarehouseGroup } from '@/data/about'
+import '@/styles/about-operations.css'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+
+interface Props {
+  locale: SiteLocale
+  groups: { south: WarehouseGroup[]; east: WarehouseGroup[] }
+}
+
+const { locale, groups } = Astro.props
+const en = locale === 'en'
+const services = [
+  {
+    path: '/xiefu-yuncang',
+    title: en ? 'Warehousing and fulfilment' : '鞋服仓储与发货',
+    text: en
+      ? 'Receive, store, pick and dispatch stock for online orders and retail replenishment.'
+      : '从入库、存储到拣货发运，衔接电商订单和门店补货。',
+  },
+  {
+    path: '/tuihuo-zhijian',
+    title: en ? 'Returns inspection' : '退货质检',
+    text: en
+      ? 'Inspect returned items and determine which are ready to go back on sale.'
+      : '检查退回商品的状态，判断哪些货品可以重新上架。',
+  },
+  {
+    path: '/houzheng-xiufu',
+    title: en ? 'Garment care and repair' : '后整修复',
+    text: en
+      ? 'Remove stains, press garments or repair minor flaws where the item can be recovered.'
+      : '对可修复的货品进行去渍、整烫或轻微瑕疵修补。',
+  },
+]
+const regions = [
+  {
+    id: 'south-warehouses',
+    name: en ? 'South China' : '华南',
+    area: en ? 'Pearl River Delta' : '珠三角区域',
+    groups: groups.south,
+    image: en
+      ? '/about/network/pearl-river-delta-admin-en.webp'
+      : '/about/network/pearl-river-delta-admin.webp',
+    imageAlt: en
+      ? 'Pearl River Delta administrative map marking Guangzhou, Dongguan, Foshan and Zhaoqing'
+      : '珠三角行政区划示意图，标注广州、东莞、佛山和肇庆',
+  },
+  {
+    id: 'east-warehouses',
+    name: en ? 'East China' : '华东',
+    area: en ? 'Yangtze River Delta' : '长三角区域',
+    groups: groups.east,
+    image: en
+      ? '/about/network/yangtze-river-delta-admin-en.webp'
+      : '/about/network/yangtze-river-delta-admin.webp',
+    imageAlt: en
+      ? 'Yangtze River Delta administrative map marking Kunshan, Shanghai and Hefei'
+      : '长三角行政区划示意图，标注昆山、上海和合肥',
+  },
+]
+  .map((region) => ({ ...region, groups: region.groups.filter(({ items }) => items.length > 0) }))
+  .filter((region) => region.groups.length > 0)
+---
+
+<section
+  class="company-wrap company-work grid grid-cols-4 items-center gap-6 md:grid-cols-8 md:gap-8 xl:grid-cols-16 xl:gap-12"
+  aria-labelledby="company-work-heading"
+>
+  <figure class="col-span-full md:col-span-4 xl:col-span-8">
+    <div data-about-motion="work-photo">
+      <img
+        src="/about/gallery/gallery-141.webp"
+        alt={en
+          ? 'An operator checks a garment at a warehouse workbench'
+          : '工作人员在仓内操作台检查服装'}
+        width="960"
+        height="1280"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption>
+      {en ? 'Inside XINYIYUAN · Garment inspection' : '新亦源仓内实拍 · 服装检查'}
+    </figcaption>
+  </figure>
+  <div class="col-span-full md:col-span-4 xl:col-span-8">
+    <h2 class="company-title" id="company-work-heading" data-about-motion="work-title">
+      {en ? 'Inside the warehouse' : '一件衣服在仓里经历什么？'}
+    </h2>
+    <ul class="company-work__steps" data-about-motion="work-steps">
+      {
+        services.map(({ title, text, path }) => (
+          <li>
+            <a href={en ? englishPathFor(path) : path}>
+              <h3>{title}</h3>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{
+  regions.length > 0 && (
+    <section class="company-network" id="about-warehouse" aria-labelledby="warehouse-heading">
+      <div class="company-wrap company-network__inner">
+        <h2 id="warehouse-heading" class="company-title">
+          {en ? 'Warehouse network' : '仓网布局'}
+        </h2>
+        {regions.map((region, index) => (
+          <section
+            class="company-network__region grid grid-cols-4 items-start gap-6 sm:grid-cols-8 xl:grid-cols-16 xl:gap-8"
+            aria-labelledby={region.id}
+          >
+            <figure class="relative col-span-full lg:col-span-3 xl:col-span-5">
+              <img
+                class="company-network__photo"
+                src={region.image}
+                alt={region.imageAlt}
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                data-about-motion="map"
+              />
+              {index === 0 && (
+                <figcaption class="absolute right-0 bottom-0 bg-[var(--surface)] text-xs text-[var(--muted)]">
+                  <a
+                    class="inline-flex min-h-6 items-center px-1.5 hover:underline"
+                    href="https://www.openstreetmap.org/copyright"
+                  >
+                    © OpenStreetMap
+                  </a>
+                </figcaption>
+              )}
+            </figure>
+            <div class="col-span-full lg:col-span-5 xl:col-span-11">
+              <h3 id={region.id}>
+                <span>{region.name}</span>
+                <span class="company-network__area">{region.area}</span>
+              </h3>
+              <div class="company-network__cities">
+                {region.groups.map(({ items }) => (
+                  <div class="company-network__city">
+                    <h4>{items[0].city}</h4>
+                    <ul role="list">
+                      {items.map(({ name, address }) => (
+                        <li>
+                          <strong>{name}</strong>
+                          {address && <p>{address}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  )
+}

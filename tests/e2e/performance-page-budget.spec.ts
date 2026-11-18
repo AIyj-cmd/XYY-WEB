@@ -55,12 +55,26 @@ test('keeps homepage transfer and about HTML, initial DOM and fonts within budge
     } else {
       expect(Buffer.byteLength(html)).toBeLessThanOrEqual(150_000)
       expect(await page.locator('[data-gallery-grid] img').count()).toBeLessThanOrEqual(24)
-      await page.locator('[data-about-gallery]').scrollIntoViewIfNeeded()
-      await expect(page.locator('[data-about-gallery]')).toHaveAttribute(
-        'data-gallery-loaded',
-        'true'
+      await expect(
+        page.locator(':is(#about-history, [data-record-track]) img:not([loading="lazy"])')
+      ).toHaveCount(0)
+      const photos = page.locator(
+        '.company-lead__photo img, .company-work figure img, .company-network__photo'
       )
-      await expect(page.locator('[data-gallery-grid] img')).toHaveCount(157)
+      await expect(photos).toHaveCount(4)
+      for (const photo of await photos.all()) {
+        await expect(photo).toHaveAttribute('loading', 'lazy')
+        await expect(photo).toHaveAttribute('width', /[1-9][0-9]*/)
+        await expect(photo).toHaveAttribute('height', /[1-9][0-9]*/)
+        await photo.scrollIntoViewIfNeeded()
+        await expect
+          .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+          .toBeGreaterThan(0)
+      }
+      const gallery = page.locator('[data-about-gallery]')
+      await gallery.scrollIntoViewIfNeeded()
+      await expect(gallery).toHaveAttribute('data-gallery-loaded', 'true')
+      await expect(gallery.locator('[data-gallery-grid] img')).toHaveCount(157)
     }
   }
 })
@@ -86,7 +100,7 @@ test('requests no hero video before load and only starts automatic playback afte
   })
   try {
     await page.goto('/about', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('[data-about-gallery]')).toHaveAttribute('data-preview-ready', 'true')
+    await expect(page.locator('#about-company h1')).toBeVisible()
     expect(await page.evaluate(() => document.readyState)).not.toBe('complete')
     await expect(page.locator('#hero-bg-video')).toHaveAttribute('preload', 'none')
     await expect(page.locator('#hero-bg-video source[src]')).toHaveCount(0)

@@ -8,7 +8,7 @@ const widths = [
   { name: '1440', width: 1440, height: 900, desktop: true },
   { name: '768', width: 768, height: 900, desktop: true },
   { name: '390', width: 390, height: 844, desktop: false },
-  { name: '360', width: 360, height: 768, desktop: false },
+  { name: '320', width: 320, height: 740, desktop: false },
 ] as const
 
 const locales = [
@@ -87,13 +87,12 @@ test.describe('About video edge reveal', () => {
 
         const main = page.locator('main')
         const stage = page.locator('#about-hero')
-        const intro = page.locator('.about-introduction')
+        const intro = page.locator('#about-company')
         const video = page.locator('#hero-bg-video')
 
         await expect(main.locator('h1')).toHaveCount(1)
         await expect(stage.locator('h1')).toHaveCount(0)
         await expect(intro.locator('h1')).toHaveCount(1)
-        await expect(page.locator('[data-about-explorer-open]')).toHaveCount(4)
         await expect(video).toHaveAttribute('poster', '/introduce-poster.webp')
         await expect(video.locator('source[media="(min-width: 768px)"]')).toHaveAttribute(
           'src',
@@ -123,7 +122,7 @@ test.describe('About video edge reveal', () => {
         }
 
         await page.screenshot({
-          path: `${evidenceDir}/luna-${locale.key}-${viewport.name}-top.png`,
+          path: `${evidenceDir}/${locale.key}-${viewport.name}-top.png`,
         })
 
         const middle = await scrollToStageProgress(page, 0.28)
@@ -142,37 +141,20 @@ test.describe('About video edge reveal', () => {
         expect(Math.abs(exit.width - (viewport.width - expectedInset))).toBeLessThanOrEqual(2)
         await expect(intro).toBeVisible()
         await page.screenshot({
-          path: `${evidenceDir}/luna-${locale.key}-${viewport.name}-middle.png`,
+          path: `${evidenceDir}/${locale.key}-${viewport.name}-middle.png`,
         })
 
         await intro.scrollIntoViewIfNeeded()
         await expect(intro.locator('h1')).toBeVisible()
-        const introLayout = await intro
-          .locator('.about-introduction__shell')
-          .evaluate((shell: HTMLElement) => {
-            const style = getComputedStyle(shell)
-            const rect = shell.getBoundingClientRect()
-            return {
-              width: rect.width,
-              maxWidth: style.maxWidth,
-              paddingLeft: style.paddingLeft,
-              paddingRight: style.paddingRight,
-            }
-          })
-        const headerLayout = await intro
-          .locator('.about-introduction__header')
-          .evaluate((header: HTMLElement) => {
-            const style = getComputedStyle(header)
-            return { display: style.display, columns: style.gridTemplateColumns }
-          })
-        expect(introLayout.maxWidth).toBe('1200px')
-        expect(introLayout.paddingLeft).toBe(viewport.desktop ? '32px' : '20px')
-        expect(introLayout.paddingRight).toBe(viewport.desktop ? '32px' : '20px')
-        expect(introLayout.width).toBeLessThanOrEqual(1200.5)
-        if (viewport.desktop) expect(headerLayout.columns.split(' ').length).toBe(2)
-        else expect(headerLayout.display).toBe('block')
+        const bounds = await visibleBounds(page, '#about-company h1')
+        expect(bounds.left).toBeGreaterThan(0)
+        expect(bounds.right).toBeLessThan(viewport.width)
+        const titlePanel = await visibleBounds(page, '#about-company')
+        const photo = await visibleBounds(page, '.company-lead__photo')
+        if (viewport.width >= 1024) expect(photo.left).toBeCloseTo(titlePanel.right, 0)
+        else expect(photo.top).toBeCloseTo(titlePanel.bottom, 0)
         await page.screenshot({
-          path: `${evidenceDir}/luna-${locale.key}-${viewport.name}-introduction.png`,
+          path: `${evidenceDir}/${locale.key}-${viewport.name}-introduction.png`,
         })
 
         await page.evaluate(() => window.scrollTo(0, 0))
@@ -183,7 +165,7 @@ test.describe('About video edge reveal', () => {
           .poll(() => frameState(page).then((state) => Math.abs(state.width - viewport.width)))
           .toBeLessThanOrEqual(1)
         await page.screenshot({
-          path: `${evidenceDir}/luna-${locale.key}-${viewport.name}-restored.png`,
+          path: `${evidenceDir}/${locale.key}-${viewport.name}-restored.png`,
         })
       }
     }
