@@ -33,7 +33,7 @@ test('refactored about, cases, publications and Yundao modules preserve their co
   await expect(intro.getByRole('heading', { level: 1 })).toHaveText(/专为鞋服\s*而做的仓配/)
   await expect(intro.locator('.company-intro__overview')).toBeVisible()
   await expect(page.locator('#about-explorer-dialog')).toHaveCount(0)
-  await expect(page.locator('main > .company-page + #about-gallery')).toHaveCount(1)
+  await expect(page.locator('main > .company-page ~ #about-gallery')).toHaveCount(1)
   await expect(
     page.locator('footer.site-footer').getByRole('link', {
       name: '关于我们',
