@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { englishClaim } from '@/i18n/claims'
+import { CLAIM_TEXT } from '@/lib/claims'
 
 const routes = [
   {
@@ -8,7 +10,9 @@ const routes = [
     peak: /实际单仓单日运营峰值.*单场可承接量按场次评估/,
     inventoryScope: /衡量仓内库存准确率.*接口同步时效按项目联调确认/,
     collection: /当日揽收.*合同约定/,
-    returns: /符合重新销售条件.*服务约定.*24小时内完成质检与二次上架/,
+    returns: new RegExp(
+      `符合重新销售条件.*服务约定.*${CLAIM_TEXT.returnTurnaround}内完成质检与二次上架`
+    ),
   },
   {
     path: '/en/livestream-fulfillment',
@@ -17,7 +21,9 @@ const routes = [
     peak: /Reported daily peak at one warehouse.*individual session is assessed separately/,
     inventoryScope: /measures warehouse inventory accuracy.*Interface timing is confirmed/,
     collection: /Same-day collection, subject to the contract/,
-    returns: /Under the service agreement, eligible items.*within 24 hours/,
+    returns: new RegExp(
+      `Under the service agreement, eligible items.*within ${englishClaim('returnTurnaround', 'service:zhibo-cangpei')}`
+    ),
   },
 ]
 

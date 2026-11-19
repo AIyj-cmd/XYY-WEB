@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test'
+import { englishClaim } from '@/i18n/claims'
+import { CLAIM_TEXT } from '@/lib/claims'
 
 const routes = [
   {
     path: '/huadong-xiefu-yuncang',
     h1: '华东鞋服云仓',
-    returns: /符合重新销售条件.*24小时内完成质检与二次上架/,
+    returns: new RegExp(`符合重新销售条件.*${CLAIM_TEXT.returnTurnaround}内完成质检与二次上架`),
     timing: /参考次日达.*实际到达时间/,
     contract: /当日揽收，具体以合同约定为准/,
     fees: /接口实施和定制费用按方案确认/,
@@ -13,7 +15,9 @@ const routes = [
   {
     path: '/en/east-china-fulfillment',
     h1: 'East China apparel fulfilment',
-    returns: /suitable for resale.*within 24 hours under the service agreement/,
+    returns: new RegExp(
+      `suitable for resale.*within ${englishClaim('returnTurnaround', 'service:huadong-xiefu-yuncang')} under the service agreement`
+    ),
     timing: /Next-day delivery may be available.*Actual arrival/,
     contract: /Same-day collection, subject to the contract/,
     fees: /Interface implementation and customisation follow the agreed plan/,
