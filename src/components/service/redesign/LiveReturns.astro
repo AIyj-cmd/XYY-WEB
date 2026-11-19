@@ -1,70 +1,77 @@
 ---
 import type { FeatureItem, StatItem } from '@/data/service'
 import type { SiteLocale } from '@/i18n/routes'
-import { liveUi } from './live-ui-copy'
+import { englishClaim } from '@/i18n/claims'
+import { LIVE_STORY } from '@/i18n/live-story'
 
 interface Props {
   features: FeatureItem[]
   stats: StatItem[]
-  locale?: SiteLocale
+  locale: SiteLocale
+  reviewed: boolean
 }
-
-const { features, stats, locale = 'zh-CN' } = Astro.props
-const copy = liveUi(locale)
-const returns = copy.returns
+const { features, stats, locale, reviewed } = Astro.props
+const copy = LIVE_STORY[locale]
+const en = locale === 'en'
+const turnaround = en && reviewed ? englishClaim('returnTurnaround', 'service:zhibo-cangpei') : ''
+const presentFeature = (feature: FeatureItem) =>
+  en && reviewed && feature.title === 'Fast handling of high return volumes'
+    ? {
+        title: 'Inspection and re-listing time',
+        desc: `Under the service agreement, eligible items complete inspection and re-listing within ${turnaround}. Assess items needing repair separately and confirm the return warehouse by project.`,
+      }
+    : feature
 ---
 
 {
   (features.length > 0 || stats.length > 0) && (
     <section class="live-returns live-section" aria-labelledby="live-returns-heading">
-      <div class="redesign-shell">
-        <header class="live-section-heading">
-          <p class="redesign-kicker">{returns[0]}</p>
-          <h2 id="live-returns-heading">{returns[1]}</h2>
-          <p>{returns[2]}</p>
-        </header>
-        <div class="live-returns__directions">
-          <article>
-            <>
-              <b>{returns[3]}</b>
-              <p>{returns[4]}</p>
-            </>
-          </article>
-          <article>
-            <>
-              <b>{returns[5]}</b>
-              <p>{returns[6]}</p>
-            </>
-          </article>
-          <article>
-            <>
-              <b>{returns[7]}</b>
-              <p>{returns[8]}</p>
-            </>
-          </article>
-        </div>
-        {features.map(({ title, desc }) => (
-          <p class="live-returns__feature" data-redesign-feature>
-            <b data-feature-title>{title}</b>
-            <span data-feature-description>{desc}</span>
-          </p>
-        ))}
-        {stats.map(({ stat, label, sub }) => (
-          <p class="live-stat">
-            <b>{stat}</b>
-            <span>
-              {label} · {sub}
-            </span>
-          </p>
-        ))}
-        <p class="live-returns__links">
-          <>
-            <a href={locale === 'en' ? '/en/returns-inspection' : '/tuihuo-zhijian'}>
-              {returns[9]}
+      <div class="apparel-shell live-returns__layout">
+        <div>
+          <h2 id="live-returns-heading">{copy.returnsTitle}</h2>
+          {features.map((feature) => {
+            const { title, desc } = presentFeature(feature)
+            return (
+              <p class="live-returns__feature" data-redesign-feature>
+                <b data-feature-title>{title}</b>
+                <span data-feature-description>{desc}</span>
+              </p>
+            )
+          })}
+          {stats.map(({ stat, label, sub }) => (
+            <div class="live-stat">
+              <span>{label}</span>
+              <b>{stat}</b>
+              <span>{sub}</span>
+            </div>
+          ))}
+          <p class="live-returns__links">
+            <a class="live-story-link" href={en ? '/en/returns-inspection' : '/tuihuo-zhijian'}>
+              {copy.returnsLink}
             </a>
-            <a href={locale === 'en' ? '/en/garment-care' : '/houzheng-xiufu'}>{returns[10]}</a>
-          </>
-        </p>
+            <a class="live-story-link" href={en ? '/en/garment-care' : '/houzheng-xiufu'}>
+              {copy.careLink}
+            </a>
+          </p>
+        </div>
+        <figure data-live-scene="returns">
+          <img
+            src="/images/services/inspection-workbench.webp"
+            alt={copy.returnsPhoto}
+            width="1599"
+            height="1026"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="live-returns__directions">
+          {copy.returnsSteps.map(([title, text]) => (
+            <article>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1,16 +1,20 @@
 ---
 import type { FaqItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
+import { REPAIR_STORY } from '@/i18n/repair-story'
+import type { SiteLocale } from '@/i18n/routes'
 import '@/styles/service-redesign.css'
+import '@/styles/service-footwear.css'
+import '@/styles/service-footwear/apparel-story.css'
 import { hasRedesignContent } from './content-presence'
 import RepairDirectory from './RepairDirectory.astro'
+import RepairEditorial from './RepairEditorial.astro'
 import RepairFaq from './RepairFaq.astro'
-import RepairHero from './RepairHero.astro'
 import RepairProcess from './RepairProcess.astro'
 import RepairVerification from './RepairVerification.astro'
 import RepairWorkshop from './RepairWorkshop.astro'
 import { repairFeaturesInSourceOrder } from './repair-content'
-import type { SiteLocale } from '@/i18n/routes'
 
 interface Props {
   content: ServicePageContent
@@ -24,57 +28,48 @@ interface Props {
 const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const available = hasRedesignContent(content, faqs.length)
 const hasProcess = Boolean(content.features.length || content.contentDesc || content.stats.length)
-const repairFeatures = repairFeaturesInSourceOrder(content.features)
+const features = repairFeaturesInSourceOrder(content.features)
+const copy = REPAIR_STORY[locale]
+const hasHero = Boolean(content.h1 || content.h1sub || content.heroDesc || content.stats.length)
+const hasVerification = Boolean(content.contentDesc || content.stats.length)
+const showEditorial = locale === 'en' ? Boolean(content.h1) : editorial
+const heroContent = { ...content, breadcrumbLabel: content.breadcrumbLabel || copy.name }
 ---
 
-<article class:list={['repair-page', { 'repair-page--empty': !available }]}>
+<article class:list={['repair-page', { 'repair-page--empty': !available }]} data-locale={locale}>
   {
     available ? (
       <>
-        <RepairHero
-          serviceName={content.h1 || content.breadcrumbLabel}
-          subheading={content.h1sub}
-          description={content.heroDesc}
-          {videoSrc}
-          {poster}
-          {locale}
-        />
-        <RepairDirectory features={repairFeatures} {locale} />
-        {repairFeatures.length > 0 && <RepairWorkshop {locale} />}
-        {hasProcess && <RepairProcess {locale} />}
-        {(content.contentDesc || content.stats.length > 0) && (
-          <RepairVerification contentDesc={content.contentDesc} stats={content.stats} {locale} />
-        )}
-        {locale === 'zh-CN' && editorial && (
-          <section class="repair-section" aria-labelledby="repair-editorial-heading">
-            <div class="redesign-shell">
-              <header>
-                <p class="redesign-kicker">服务说明</p>
-                <h2 id="repair-editorial-heading">成衣整理与瑕疵处理</h2>
-              </header>
-              <div class="repair-process__outcomes">
-                <div>
-                  <strong>先评估材质与异常</strong>
-                  <p>
-                    先核对面料材质、异常类型和品牌验收标准。粉底印、油渍或破洞需要分别判断工艺；真丝、羽绒等商品处理前还需与品牌确认工艺和风险，不适合仓内处理的按授权分流。
-                  </p>
-                </div>
-                <div>
-                  <strong>分项整理与修复</strong>
-                  <p>
-                    结合面料特点处理污渍和领口发黄，按线色和工艺要求修补断线或跳线；吊牌与码唛不一致时核对标识，潮湿异味按商品情况处理。掉钻、配件缺失等异常所需配件由品牌提供或确认，也可按商品情况安排熨烫。
-                  </p>
-                </div>
-                <div>
-                  <strong>复检与后续去向</strong>
-                  <p>
-                    处理后依据品牌确认的质检标准和销售渠道要求复检，核对修复结果是否达到约定上架等级；通过后进入后续上架流程，未通过的按约定继续处理或转入相应等级。
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+        <div class="footwear-page apparel-body repair-film" data-locale={locale}>
+          <FootwearPanorama
+            content={heroContent}
+            stats={content.stats}
+            showActions={hasHero}
+            {videoSrc}
+            {poster}
+            {locale}
+            copy={{
+              video: copy.film,
+              contact: copy.contact,
+              jump: features.length
+                ? { href: '#repair-workshop-heading', label: copy.workshopLink }
+                : undefined,
+            }}
+          />
+        </div>
+        <div class="repair-story" data-service-detail-static>
+          {features.length > 0 && (
+            <>
+              <RepairDirectory {features} {locale} />
+              <RepairWorkshop {locale} />
+            </>
+          )}
+          {hasProcess && <RepairProcess {locale} />}
+          {hasVerification && (
+            <RepairVerification contentDesc={content.contentDesc} stats={content.stats} {locale} />
+          )}
+          {showEditorial && <RepairEditorial {locale} />}
+        </div>
         <RepairFaq {faqs} {locale} />
       </>
     ) : (
@@ -86,3 +81,39 @@ const repairFeatures = repairFeaturesInSourceOrder(content.features)
     )
   }
 </article>
+
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const scenes = document.querySelectorAll<HTMLElement>(
+    '.repair-film .apparel-panorama__proof, .repair-story [data-repair-scene]'
+  )
+
+  if (scenes.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!preference.matches) return
+        for (const { target, isIntersecting } of entries) {
+          if (!(target instanceof HTMLElement) || !isIntersecting) continue
+          if (target.matches('.apparel-panorama__proof')) target.dataset.apparelMotion = 'play'
+          else target.dataset.repairPlaying = ''
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px -22px' }
+    )
+
+    const sync = () => {
+      observer.disconnect()
+      for (const scene of scenes) {
+        if (!preference.matches) {
+          delete scene.dataset.repairPlaying
+          delete scene.dataset.apparelMotion
+        } else if (!scene.hasAttribute('data-repair-playing') && !scene.dataset.apparelMotion) {
+          observer.observe(scene)
+        }
+      }
+    }
+    sync()
+    preference.addEventListener('change', sync)
+  }
+</script>

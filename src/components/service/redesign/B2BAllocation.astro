@@ -1,78 +1,73 @@
 ---
 import type { FeatureItem, StatItem } from '@/data/service'
 import type { SiteLocale } from '@/i18n/routes'
-import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { B2B_STORY } from '@/i18n/b2b-story'
+
 interface Props {
   allocation: FeatureItem[]
   labels: FeatureItem[]
   accuracy: StatItem[]
-  contentDesc: string
-  locale?: SiteLocale
+  reportedAccuracy: string
+  locale: SiteLocale
 }
-const { allocation, labels, accuracy, contentDesc, locale = 'zh-CN' } = Astro.props
-const copy = REDESIGN_ENGLISH_UI.b2b
+const { allocation, labels, accuracy, reportedAccuracy, locale } = Astro.props
+const copy = B2B_STORY[locale]
+const details = [allocation, [], labels]
 ---
 
 <section
   class="b2b-allocation b2b-distribution b2b-section"
   aria-labelledby="b2b-distribution-heading"
 >
-  <div class="redesign-shell">
-    <header class="b2b-section-heading">
-      <p class="redesign-kicker">{locale === 'en' ? copy.distribution : '分货与收货信息'}</p>
-      <h2 id="b2b-distribution-heading">
-        {locale === 'en' ? copy.distributionHeading : '货分到店，信息跟着货走。'}
-      </h2>
-    </header>
-    <div class="b2b-distribution__objects">
-      <article class="b2b-object b2b-object--goods">
-        <span class="b2b-object__number">01</span><i aria-hidden="true"></i><h3>
-          {locale === 'en' ? copy.goods : '货品分清楚'}
-        </h3><p>
-          {locale === 'en' ? copy.goodsDesc : '按门店分货，区分款式、颜色、尺码与数量。'}
-        </p>{
-          allocation.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <b>{title}</b>
-              {desc}
-            </p>
+  <div class="apparel-shell">
+    <h2 id="b2b-distribution-heading">{copy.allocation}</h2>
+    <div class="b2b-distribution__layout">
+      <figure data-b2b-scene="allocation">
+        <img
+          src="/images/services/product-care-packaging-20260821.webp"
+          alt={copy.allocationPhoto}
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="b2b-distribution__objects">
+        {
+          copy.allocationSteps.map(([heading, text], index) => (
+            <article>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+              {details[index].map(({ title, desc }) => (
+                <p data-redesign-feature>
+                  <b>{title}</b>
+                  <span>{desc}</span>
+                </p>
+              ))}
+            </article>
           ))
         }
-      </article>
-      <article class="b2b-object b2b-object--carton">
-        <span class="b2b-object__number">02</span><i aria-hidden="true"></i><h3>
-          {locale === 'en' ? copy.carton : '外箱认得出'}
-        </h3><p>
-          {locale === 'en' ? copy.cartonDesc : '目的门店、箱号和装箱信息按品牌要求组织。'}
-        </p>
-      </article>
-      <article class="b2b-object b2b-object--note">
-        <span class="b2b-object__number">03</span><i aria-hidden="true"></i><h3>
-          {locale === 'en' ? copy.note : '明细核得上'}
-        </h3><p>
-          {locale === 'en' ? copy.noteDesc : '随箱分货明细便于清点，标签与吊牌按品牌模板加工。'}
-        </p>{
-          labels.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <b>{title}</b>
-              {desc}
-            </p>
-          ))
-        }
-      </article>
+      </div>
     </div>
     {
-      accuracy.map(({ stat, label, sub }) => (
-        <p class="b2b-stat">
-          <>
-            <b>{stat}</b>
-            <span>
-              {label} · {sub}
-            </span>
-          </>
-        </p>
-      ))
+      (accuracy.length > 0 || reportedAccuracy) && (
+        <div class="b2b-distribution__proof">
+          {accuracy.map(({ stat, label, sub }) => (
+            <div class="b2b-stat">
+              <b>{stat}</b>
+              <span>
+                {label} · {sub}
+              </span>
+            </div>
+          ))}
+          {reportedAccuracy && (
+            <div class="b2b-distribution__accuracy b2b-stat">
+              <b>{reportedAccuracy}</b>
+              <span>{copy.accuracyScope}</span>
+            </div>
+          )}
+        </div>
+      )
     }
-    {contentDesc && <p class="b2b-distribution__accuracy">{contentDesc}</p>}
   </div>
 </section>

@@ -1,0 +1,33 @@
+.returns-page .inspection-hero[data-locale='en'] .apparel-panorama h1 {
+  max-inline-size: min(13em, 71%);
+  font-size: clamp(2.2rem, 1.08rem + 4.3vw, 5rem);
+  letter-spacing: -0.065em;
+}
+.inspection-hero[data-locale='en'] .apparel-panorama__proof {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.inspection-hero[data-locale='en'] .apparel-panorama__proof strong {
+  font-size: clamp(1.4rem, 0.95rem + 1.45vw, 2.25rem);
+}
+.inspection-story[data-locale='en'] .returns-record__sheet article {
+  overflow-wrap: anywhere;
+}
+.inspection-story[data-locale='en'] .external-report-reference h2 {
+  font-size: clamp(1.85rem, 1.3rem + 1.7vw, 3.15rem);
+}
+.inspection-story[data-locale='en'] .inspection-followup__new h2 {
+  font-size: clamp(2rem, 1.2rem + 2.5vw, 3.7rem);
+}
+@media (max-width: 760px) {
+  .returns-page .inspection-hero[data-locale='en'] .apparel-panorama h1 {
+    max-inline-size: min(12em, 100%);
+  }
+  .inspection-hero[data-locale='en'] .apparel-panorama__proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.35rem;
+  }
+  .inspection-hero[data-locale='en'] .apparel-panorama__proof dt {
+    min-block-size: 3em;
+  }
+}

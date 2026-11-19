@@ -1,14 +1,15 @@
 ---
 import { SOUTH_WAREHOUSE_CITIES } from '@/data/service/south-network'
-import type { SouthFeatureGroups, SouthStatGroups } from './south-content'
+import type { SouthFeatureGroups } from './south-content'
+import { SOUTH_STORY } from '@/i18n/south-story'
 import type { SiteLocale } from '@/i18n/routes'
 
 interface Props {
   groups: SouthFeatureGroups
-  stats: SouthStatGroups
   locale?: SiteLocale
 }
-const { groups, stats, locale = 'zh-CN' } = Astro.props
+const { groups, locale = 'zh-CN' } = Astro.props
+const copy = SOUTH_STORY[locale].directory
 const englishCities = ['Guangzhou', 'Dongguan', 'Foshan', 'Zhaoqing'] as const
 const englishWarehouses = [
   [
@@ -41,37 +42,33 @@ const englishWarehouses = [
 ---
 
 <section class="south-warehouses south-section" aria-labelledby="south-warehouses-heading">
-  <div class="redesign-shell">
-    <header class="south-section__heading">
-      <p class="redesign-kicker">{locale === 'en' ? 'Warehouse locations' : '仓库分布'}</p>
-      <h2 id="south-warehouses-heading">
-        {locale === 'en' ? 'South China warehouse locations' : '华南仓库分布'}
-      </h2>
-      <p>
-        {
-          locale === 'en'
-            ? 'Warehouses in Guangzhou, Dongguan, Foshan and Zhaoqing support nearby receiving, order dispatch and returns inspection.'
-            : '广州、东莞、佛山、肇庆多仓布局，服务鞋服品牌的服装仓储、电商发货、门店补货与退货质检需求。'
-        }
-      </p>
-    </header>
-    {
-      stats.network.length > 0 && (
-        <div
-          class="south-network-stats"
-          aria-label={locale === 'en' ? 'South China warehouse services' : '华南仓储服务'}
-        >
-          {stats.network.map(({ stat, label, sub }) => (
-            <p class="south-stat">
-              <b>{stat}</b>
-              <span>
-                {label} · {sub}
-              </span>
-            </p>
-          ))}
-        </div>
-      )
-    }
+  <div class="apparel-shell">
+    <div class="south-warehouses__lead">
+      <header class="south-section__heading">
+        <h2 id="south-warehouses-heading">{copy.title}</h2>
+        <p>{copy.intro}</p>
+        <nav class="south-warehouses__cities" aria-label={copy.navigation}>
+          {
+            SOUTH_WAREHOUSE_CITIES.map(({ city }, index) => (
+              <a href={`#south-warehouse-${city}`}>
+                {locale === 'en' ? englishCities[index] : city}
+              </a>
+            ))
+          }
+        </nav>
+        <p class="south-warehouses__note">{copy.note}</p>
+      </header>
+      <figure class="south-warehouses__photo" data-south-scene="directory">
+        <img
+          src="/w-hanging1.webp"
+          alt={copy.photo}
+          width="1920"
+          height="1079"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
     <div class="south-warehouse-list">
       {
         SOUTH_WAREHOUSE_CITIES.map(({ city, warehouses }, cityIndex) => (

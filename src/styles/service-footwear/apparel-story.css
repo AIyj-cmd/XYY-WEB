@@ -1,0 +1,159 @@
+/* Hallmark custom design: apparel fulfilment seen through the warehouse's real work. */
+/* Scale comes from photography and type. Operational detail stays close to the work it describes. */
+:root {
+  --apparel-paper: #faf9f5;
+  --apparel-sand: #f0ebdf;
+  --apparel-copper-paper: #f2c5a9;
+  --apparel-ink: #242824;
+  --apparel-ink-raised: #343a34;
+  --apparel-body: #4e544e;
+  --apparel-pale: #d4d9d0;
+  --apparel-white: #fffdf7;
+  --apparel-accent: #a13a19;
+  --apparel-highlight: #ffad83;
+  --apparel-gutter: clamp(1.25rem, 5vw, 5.75rem);
+  --apparel-measure: 80rem;
+  --apparel-space: clamp(3.15rem, 6.5vw, 6.5rem);
+  --apparel-gap: clamp(1.75rem, 6vw, 6rem);
+}
+.apparel-body {
+  color: var(--apparel-ink);
+  background: var(--apparel-paper);
+}
+.apparel-shell {
+  inline-size: min(var(--apparel-measure), calc(100% - 2 * var(--apparel-gutter)));
+  margin-inline: auto;
+}
+.footwear-page .apparel-body h2 {
+  max-inline-size: 13em;
+  margin-block-end: 1.3rem;
+  color: inherit;
+  font-size: clamp(2rem, 1.35rem + 2.7vw, 4rem);
+  font-weight: 735;
+  letter-spacing: -0.064em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.apparel-body :where(h1, h2, h3) {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+.apparel-body img {
+  display: block;
+  inline-size: 100%;
+}
+:where(.apparel-body figure) {
+  margin: 0;
+}
+.apparel-body :where(figcaption) {
+  margin-block-start: 0.55rem;
+  color: var(--apparel-body);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.apparel-body :is(a, button, [role='tabpanel']):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.apparel-body .apparel-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.9rem;
+  padding: 0.6rem 1.05rem;
+  background: var(--apparel-accent);
+  color: var(--apparel-white);
+  font-weight: 680;
+}
+.apparel-body :is(.apparel-action, button):active {
+  transform: translateY(1px);
+}
+.apparel-body .apparel-action:hover {
+  background: var(--apparel-ink);
+}
+.apparel-body .apparel-action:focus-visible {
+  outline-color: var(--apparel-accent);
+}
+.apparel-body .apparel-link {
+  color: var(--apparel-accent);
+  font-weight: 680;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.apparel-body .apparel-link:hover {
+  text-decoration-thickness: 2px;
+}
+.apparel-feature-copy {
+  display: grid;
+  align-content: start;
+  gap: 1.65rem;
+}
+.apparel-feature-copy h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.apparel-feature-copy p {
+  margin: 0;
+  color: var(--apparel-body);
+}
+.apparel-story {
+  overflow-x: clip;
+}
+.footwear-page .apparel-story h2 {
+  font-size: clamp(2.15rem, 1.2rem + 3.55vw, 4.9rem);
+  line-height: 1.06;
+}
+.apparel-materials {
+  padding-block: var(--apparel-space) calc(var(--apparel-space) + 1rem);
+}
+.footwear-page .apparel-materials h2 {
+  max-inline-size: 12em;
+  margin-block-end: clamp(1.75rem, 4vw, 3.6rem);
+}
+.footwear-page .apparel-materials h2 span {
+  font: inherit;
+}
+.apparel-materials__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(0, 0.82fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5.2rem);
+}
+.apparel-materials__garment img {
+  aspect-ratio: 1.44;
+  object-fit: cover;
+  object-position: right 22%;
+}
+.apparel-materials__margin {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block-start: clamp(1rem, 4vw, 4rem);
+}
+.apparel-materials__margin img {
+  aspect-ratio: 1.78;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .apparel-materials__spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apparel-materials__margin {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 1rem;
+    padding-block-start: 0;
+  }
+}
+@media (max-width: 510px) {
+  .apparel-materials h2 span {
+    display: block;
+  }
+  .apparel-materials__margin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apparel-materials__margin figure {
+    inline-size: 78%;
+    justify-self: end;
+  }
+}

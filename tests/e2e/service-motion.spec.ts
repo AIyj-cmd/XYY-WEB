@@ -25,7 +25,7 @@ test('all service dropdown pages share the same prompt scroll reveal', async ({
       const allocation = page.locator('.b2b-allocation')
       await allocation.scrollIntoViewIfNeeded()
       await expect(allocation).toBeInViewport()
-      await expect(page.locator('.b2b-hero__video')).toHaveCount(1)
+      await expect(page.locator('.b2b-hero video')).toHaveCount(1)
       continue
     }
 

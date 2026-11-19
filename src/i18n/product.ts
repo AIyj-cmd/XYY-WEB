@@ -1,4 +1,4 @@
-import type { AssuranceIcon } from '@/data/product/care-assurance'
+import type { AssuranceCopy } from '@/data/product/care-assurance'
 import { englishClaim } from './claims'
 import type { SiteLocale } from './routes'
 
@@ -107,69 +107,31 @@ export const PRODUCT_SEQUENCE_LABELS: Record<
   },
 }
 
-type AssurancePoint = { value: string; label: string; note: string }
-type AssuranceMechanism = { title: string; note: string; icon: AssuranceIcon }
-
-export const ENGLISH_ASSURANCE_COPY: {
-  heading: string
-  introduction: readonly string[]
-  points: readonly AssurancePoint[]
-  mechanismsHeading: string
-  mechanisms: readonly AssuranceMechanism[]
-} = {
-  heading: 'Make service visible, reviewable and continuously improved.',
-  introduction: [
-    'From receiving through dispatch, each step has standards, records and feedback.',
-    'This keeps the service process visible, results reviewable and improvements continuous.',
-  ],
-  points: [
+export const ENGLISH_ASSURANCE_COPY: AssuranceCopy = {
+  heading: ['From receiving to delivery,', 'every step is recorded'],
+  photoAlt: 'An inspector checks a garment tag at a warehouse workstation',
+  photoCaption: 'XINYIYUAN warehouse inspection station',
+  checkpoints: [
     {
-      value: englishClaim('inventoryAccuracy', 'product'),
-      label: 'Inventory accuracy',
-      note: 'Locations and inventory status are managed continuously.',
+      title: 'Receiving checks',
+      note: 'Check style, colour, size, quantity and condition against the inbound list, then log the receiving result.',
     },
     {
-      value: 'Same-day order submission',
-      label: 'Pickup arrangement',
-      note: 'Order rules follow the agreed project terms.',
+      title: 'Dispatch verification',
+      note: 'Check the items, quantities and delivery details against the order. Keep the dispatch and shipping records.',
     },
     {
-      value: 'Agreed contract',
-      label: 'Applicable terms',
-      note: 'Specific conditions follow the agreed contract and order rules.',
-    },
-    {
-      value: 'End to end',
-      label: 'Traceable item status',
-      note: 'Key milestones can be traced from receiving through delivery.',
+      title: 'Exception follow-up',
+      note: 'Log stock or order discrepancies, track how they are handled and report the outcome as agreed for the project.',
     },
   ],
-  mechanismsHeading: 'Service assurance mechanisms',
-  mechanisms: [
-    {
-      title: 'Standard operating procedures',
-      note: 'SOPs support consistent delivery.',
-      icon: 'standard',
-    },
-    {
-      title: 'Multiple inspection checks',
-      note: 'Key steps are inspected to reduce error risk.',
-      icon: 'check',
-    },
-    {
-      title: 'System records retained',
-      note: 'End-to-end records can be reviewed and traced.',
-      icon: 'record',
-    },
-    {
-      title: 'Fast exception response',
-      note: 'Exceptions are identified and handled in a timely loop.',
-      icon: 'alert',
-    },
-    {
-      title: 'Continuous improvement',
-      note: 'Operations are refined from data and feedback.',
-      icon: 'improve',
-    },
-  ],
+  inventory: {
+    label: 'Inventory accuracy',
+    value: englishClaim('inventoryAccuracy', 'product'),
+    note: 'Warehouse teams check stock quantities, locations and status.',
+  },
+  pickup: {
+    label: 'Collection for routine orders',
+    note: `${englishClaim('shippingSla', 'product')}. This applies to eligible outbound orders.`,
+  },
 }

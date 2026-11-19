@@ -1,0 +1,77 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-repair-scene='directory'][data-repair-playing] img {
+    animation: repair-diagonal 1.4s cubic-bezier(0.21, 0.72, 0.25, 1) backwards;
+  }
+  [data-repair-scene='workshop'][data-repair-playing] figure:not([hidden]) img {
+    animation: repair-shutter 1.1s cubic-bezier(0.2, 0.72, 0.25, 1) backwards;
+  }
+  [data-repair-scene='process'][data-repair-playing]::before {
+    animation: repair-thread 1.45s cubic-bezier(0.2, 0.72, 0.27, 1) backwards;
+  }
+  [data-repair-scene='process'][data-repair-playing] li > p {
+    animation: repair-knot 0.85s cubic-bezier(0.21, 0.7, 0.3, 1) var(--repair-step-wait, 0s)
+      backwards;
+  }
+  [data-repair-scene='process'] li:nth-child(2) {
+    --repair-step-wait: 0.17s;
+  }
+  [data-repair-scene='process'] li:nth-child(3) {
+    --repair-step-wait: 0.34s;
+  }
+  [data-repair-scene='process'] li:nth-child(4) {
+    --repair-step-wait: 0.51s;
+  }
+  [data-repair-scene='verification'][data-repair-playing] strong {
+    animation: repair-result 1.45s cubic-bezier(0.22, 0.79, 0.23, 1) backwards;
+  }
+  [data-repair-scene='finishing'][data-repair-playing] img {
+    animation: repair-detail-focus 1.65s cubic-bezier(0.22, 0.79, 0.23, 1) backwards;
+  }
+}
+@keyframes repair-diagonal {
+  from {
+    clip-path: polygon(0 0, 16% 0, 0 88%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes repair-shutter {
+  from {
+    clip-path: inset(0 47% 0 47%);
+    transform: scale(1.28);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes repair-thread {
+  from {
+    transform: scale(0.06);
+  }
+}
+@keyframes repair-knot {
+  from {
+    opacity: 0.15;
+    transform: scale(0.4) rotate(-70deg);
+  }
+  67% {
+    transform: scale(1.15) rotate(6deg);
+  }
+}
+@keyframes repair-result {
+  from {
+    opacity: 0.1;
+    transform: scaleX(0.18) skewX(-16deg);
+  }
+  70% {
+    transform: scaleX(1.045) skewX(1deg);
+  }
+}
+@keyframes repair-detail-focus {
+  from {
+    opacity: 0.32;
+    transform: scale(1.85) translate(9%, 13%);
+  }
+}

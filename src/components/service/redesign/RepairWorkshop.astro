@@ -2,6 +2,7 @@
 import { REPAIR_WORKSHOP_PHOTOS, REPAIR_ZONES } from '@/data/service/repair-workshop'
 import type { SiteLocale } from '@/i18n/routes'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { REPAIR_STORY } from '@/i18n/repair-story'
 
 const workshopNotes = [
   '根据面料特点控制工艺，结果以二次质检为准。',
@@ -13,20 +14,22 @@ interface Props {
 }
 const { locale = 'zh-CN' } = Astro.props
 const copy = REDESIGN_ENGLISH_UI.repair
+const story = REPAIR_STORY[locale]
 const englishPhotos = [
-  { label: 'Spot-cleaning workstation', alt: 'Garment spot-cleaning workstation' },
+  {
+    label: 'Spot-cleaning workstation',
+    alt: 'A worker uses a spray gun to spot-clean a white garment',
+  },
   { label: 'Stitch-repair workstation', alt: 'Garment stitch-repair workstation' },
-  { label: 'Pressing workstation', alt: 'Garment manual-pressing workstation' },
+  { label: 'Pressing workstation', alt: 'A worker uses a steam iron to press a blue garment' },
 ] as const
 ---
 
 <section class="repair-workshop repair-section" aria-labelledby="repair-workshop-heading">
-  <div class="redesign-shell">
+  <div class="apparel-shell">
     <header class="repair-section__heading">
       <p class="redesign-kicker">{locale === 'en' ? copy.workshop : '专业工位'}</p>
-      <h2 id="repair-workshop-heading">
-        {locale === 'en' ? copy.workshopHeading : '在对应工位，完成具体处理。'}
-      </h2>
+      <h2 id="repair-workshop-heading">{story.workshopHeading}</h2>
       <p>
         {locale === 'en' ? copy.workshopDesc : '从清污、缝补到熨烫，按面料特点和品牌标准安排处理。'}
       </p>
@@ -37,15 +40,12 @@ const englishPhotos = [
           REPAIR_WORKSHOP_PHOTOS.map((photo, index) => (
             <button type="button" data-repair-workshop-tab={String(index)}>
               <img src={photo.src} alt="" width="96" height="64" loading="lazy" decoding="async" />
-              <span>
-                <b>{locale === 'en' ? englishPhotos[index].label : photo.label}</b>
-                <small data-repair-workshop-status={photo.code} />
-              </span>
+              <span>{story.tabLabels[index]}</span>
             </button>
           ))
         }
       </div>
-      <div class="repair-workshop__panels">
+      <div class="repair-workshop__panels" data-repair-scene="workshop">
         {
           REPAIR_WORKSHOP_PHOTOS.map((photo, index) => (
             <figure data-repair-workshop-panel={String(index)}>
@@ -55,12 +55,11 @@ const englishPhotos = [
                   alt={locale === 'en' ? englishPhotos[index].alt : photo.alt}
                   loading="lazy"
                   decoding="async"
-                  width={index === 0 ? '1707' : index === 1 ? '1000' : '1512'}
-                  height={index === 0 ? '1280' : index === 1 ? '667' : '747'}
+                  width={photo.width}
+                  height={photo.height}
                 />
               </div>
               <figcaption>
-                <p class="redesign-kicker">{photo.code}</p>
                 <h3>{locale === 'en' ? englishPhotos[index].label : photo.label}</h3>
                 <p>{locale === 'en' ? copy.workshopNotes[index] : workshopNotes[index]}</p>
               </figcaption>
@@ -69,18 +68,19 @@ const englishPhotos = [
         }
       </div>
     </div>
-    <div
-      class="repair-workshop__zones"
-      aria-label={locale === 'en' ? copy.zonesLabel : '九个专业修复专区'}
-    >
-      {
-        REPAIR_ZONES.map((zone, index) => (
-          <span>
-            <b>{String(index + 1).padStart(2, '0')}</b>
-            {locale === 'en' ? copy.zones[index] : zone}
-          </span>
-        ))
-      }
+    <div class="repair-workshop__areas">
+      <h3 id="repair-workshop-zones-heading">{story.zones}</h3>
+      <div
+        class="repair-workshop__zones"
+        role="list"
+        aria-labelledby="repair-workshop-zones-heading"
+      >
+        {
+          REPAIR_ZONES.map((zone, index) => (
+            <span role="listitem">{locale === 'en' ? copy.zones[index] : zone}</span>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>

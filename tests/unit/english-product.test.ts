@@ -44,13 +44,12 @@ describe('English product video localization', () => {
   })
 
   it('uses approved values for assurance figures and English accessible navigation labels', () => {
-    expect(ENGLISH_ASSURANCE_COPY.points.map(({ value }) => value)).toEqual([
-      englishClaim('inventoryAccuracy', 'product'),
-      'Same-day order submission',
-      'Agreed contract',
-      'End to end',
-    ])
-    expect(ENGLISH_ASSURANCE_COPY.mechanisms).toHaveLength(5)
+    expect(ENGLISH_ASSURANCE_COPY.inventory.value).toBe(
+      englishClaim('inventoryAccuracy', 'product')
+    )
+    expect(ENGLISH_ASSURANCE_COPY.pickup.note).toContain(englishClaim('shippingSla', 'product'))
+    expect(ENGLISH_ASSURANCE_COPY.pickup.note).toContain('eligible outbound orders')
+    expect(ENGLISH_ASSURANCE_COPY.checkpoints).toHaveLength(3)
     expect(PRODUCT_SEQUENCE_LABELS.en).toEqual({
       navigation: 'Service section navigation',
       previous: 'Previous section',

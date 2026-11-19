@@ -1,0 +1,34 @@
+---
+import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
+import type { SiteLocale } from '@/i18n/routes'
+import { crossborderUi } from './crossborder-ui-copy'
+
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const copy = crossborderUi(locale)
+---
+
+<ConversionCTA
+  className="crossborder-contact"
+  headingId="crossborder-contact-heading"
+  eyebrow={copy.eyebrow}
+  headingLines={[...copy.lines]}
+  description={copy.description}
+  actionLabel={copy.action}
+  preparationAriaLabel={locale === 'en' ? 'Information to prepare before consultation' : undefined}
+  preparationItems={copy.preparationItems}
+  secondaryLinks={[
+    {
+      href: locale === 'en' ? '/en/cases' : '/cases',
+      label: locale === 'en' ? 'View cases' : '查看合作案例',
+    },
+    {
+      href: locale === 'en' ? '/en/services' : '/product',
+      label: locale === 'en' ? 'Explore services' : '查看全部仓配服务',
+    },
+  ]}
+  reveal="service"
+/>

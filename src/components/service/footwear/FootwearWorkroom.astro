@@ -1,0 +1,112 @@
+---
+import { englishClaim } from '@/i18n/claims'
+import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import type { SiteLocale } from '@/i18n/routes'
+import { chineseStages } from './stages'
+import '@/styles/service-footwear/workroom.css'
+
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const en = locale === 'en'
+const copy = FOOTWEAR_STORY_EN.workroom
+const stages = en
+  ? chineseStages.map((stage, index) => {
+      const translated = FOOTWEAR_ENGLISH_UI.fulfillment.stages[index]
+      return {
+        id: stage.id,
+        label: copy.labels[index],
+        title: translated.title,
+        steps: stage.steps.map(([icon], stepIndex) => {
+          const [label, description] = translated.steps[stepIndex]
+          return [
+            icon,
+            label,
+            icon === 'dispatch'
+              ? `${englishClaim('shippingSla', 'service:xiefu-yuncang')}.`
+              : description,
+          ] as const
+        }),
+      }
+    })
+  : chineseStages
+
+const photographs = {
+  inbound: {
+    src: '/images/services/apparel-story/storage-aisle.webp',
+    alt: en ? copy.inboundAlt : '服装分货位排放在新亦源仓内货架上',
+    width: 1280,
+    height: 720,
+  },
+  orders: {
+    src: '/videos/warehouse-sections-20260911/03-picking.webp',
+    alt: en ? copy.ordersAlt : '仓内工作人员使用手持设备扫描待出库货品',
+    width: 854,
+    height: 480,
+  },
+  outbound: {
+    src: '/images/services/apparel-story/packing-station.webp',
+    alt: en ? copy.outboundAlt : '肇庆仓工作人员在打包工位处理出库商品',
+    width: 1280,
+    height: 720,
+  },
+}
+---
+
+<section
+  class="apparel-workroom"
+  id="footwear-fulfillment"
+  aria-labelledby="footwear-fulfillment-heading"
+>
+  <div class="apparel-shell">
+    <h2 id="footwear-fulfillment-heading">{en ? copy.heading : '从入仓到出库'}</h2>
+    <div class="apparel-workroom__layout" data-footwear-tabs>
+      <div
+        role="tablist"
+        aria-label={en ? FOOTWEAR_ENGLISH_UI.fulfillment.tablist : '仓内作业阶段'}
+      >
+        {
+          stages.map(({ id, label }, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              id={`footwear-tab-${id}`}
+              data-footwear-stage={id}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              {label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="apparel-workroom__panels" data-apparel-scene="workroom">
+        {
+          stages.map(({ id, title, label, steps }) => (
+            <article id={`footwear-stage-${id}`} data-footwear-panel={id}>
+              <figure class="apparel-workroom__shot">
+                <img {...photographs[id]} loading="lazy" decoding="async" />
+                <figcaption>{label}</figcaption>
+              </figure>
+              <div class="apparel-workroom__details">
+                <h3>{title}</h3>
+                <ol>
+                  {steps.map(([, label, description]) => (
+                    <li>
+                      <strong>{label}</strong>
+                      <p>{description}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

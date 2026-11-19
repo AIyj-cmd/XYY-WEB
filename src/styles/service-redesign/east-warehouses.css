@@ -1,61 +1,79 @@
 .east-warehouses {
-  background: #fff;
+  background: #e6eef1;
 }
-.east-section__header {
+.east-warehouses__head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 0.3rem clamp(1.5rem, 5vw, 5rem);
   align-items: end;
+  margin-block-end: clamp(1.5rem, 3vw, 2.7rem);
 }
-.east-section__header > div {
-  max-width: 48rem;
+.east-warehouses__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block-start: 1rem;
+}
+.east-warehouses__jump a {
+  padding: 0.42rem 0.83rem;
+  background: #d0dfe6;
+  color: #123d56;
+  font-weight: 700;
+}
+.east-warehouses__jump a:hover {
+  background: #b7d3df;
+}
+.east-warehouses__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 0.73fr);
+  overflow: clip;
+}
+.east-warehouses__spread figure {
+  min-block-size: clamp(23rem, 38vw, 35rem);
+  background: #bfd0d9;
+}
+.east-warehouses__spread img {
+  object-position: 55% center;
 }
 .east-warehouses__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 2.5rem;
+  background: var(--east-navy);
+  color: #f8fbfc;
 }
 .east-warehouses__grid article {
-  min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 1.25rem;
-  background: #f0eeea;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  min-inline-size: 0;
+  padding: clamp(1.12rem, 2.5vw, 2.15rem) clamp(1.22rem, 3vw, 2.7rem);
 }
-.east-warehouses__grid article:hover {
-  background: #e9e5dd;
-  transform: translateY(-2px);
+.east-warehouses__grid article:nth-child(2) {
+  background: #1c4059;
 }
-.east-warehouses__grid p {
-  margin: 0;
-  color: #c74412;
-  font-size: 0.875rem;
-  font-weight: 800;
+.east-warehouses__grid article:nth-child(3) {
+  background: #244e67;
 }
-.east-warehouses__grid h3 {
-  margin: 0.6rem 0 1.5rem;
-  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+.east-story .east-warehouses__grid article p {
+  margin: 0 0 0.27rem;
+  color: #c4deed;
+  font-weight: 660;
 }
 .east-warehouses__grid address {
-  color: #625b54;
-  font-size: 0.95rem;
+  margin-block-start: 0.65rem;
+  color: #e4eef4;
+  font-size: 0.94rem;
   font-style: normal;
-  line-height: 1.75;
+  line-height: 1.53;
   overflow-wrap: anywhere;
 }
-@media (max-width: 900px) {
-  .east-warehouses__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.east-story .east-warehouses__note {
+  margin-block-start: 0.9rem;
+  font-size: 0.93rem;
 }
-@media (max-width: 600px) {
-  .east-section__header,
-  .east-warehouses__grid {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .east-warehouses__head,
+  .east-warehouses__spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .east-warehouses__spread figure {
+    min-block-size: 0;
+    aspect-ratio: 1.53;
   }
 }

@@ -1,38 +1,68 @@
 ---
+import { CASE_DETAILS } from '@/data/brand/case-details'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import '@/styles/service-footwear/apparel-cases.css'
 
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const en = locale === 'en'
+const copy = FOOTWEAR_STORY_EN.cases
+const cases = [
+  {
+    ...CASE_DETAILS['UR（Urban Revivo）'],
+    warehouseWork: '快时尚女装项目的运营记录覆盖商品入库、B2C 和 B2B 订单履约及退货处理。',
+    ...(en ? copy.ur : {}),
+  },
+  {
+    ...CASE_DETAILS['茵曼（Inman）'],
+    warehouseWork: '线上线下并行运营，采用全渠道一盘货仓储，统一多平台库存并协同发货。',
+    ...(en ? copy.inman : {}),
+  },
+]
 ---
 
-<section class="footwear-section footwear-supplement" aria-labelledby="footwear-womenswear-heading">
-  <header class="footwear-supplement__context">
-    <p class="footwear-section__label">女装仓配</p>
-    <h2 id="footwear-womenswear-heading">女装云仓：从新品入仓到退货回补</h2>
+<section class="apparel-cases apparel-shell" aria-labelledby="footwear-womenswear-heading">
+  <header>
+    <h2 id="footwear-womenswear-heading">{en ? copy.heading : '女装云仓'}</h2>
+    <div>
+      <p>
+        {
+          en
+            ? copy.introduction
+            : '新品按款色码建档和上架，同步衔接电商订单和门店补货。退货复核吊牌、污渍和缝线等细节，按品牌标准分级，合格品回补库存。'
+        }
+      </p>
+      <a class="apparel-link" href={en ? englishPathFor('/tuihuo-zhijian') : '/tuihuo-zhijian'}>
+        {en ? FOOTWEAR_ENGLISH_UI.returns.inspection : '退货质检'}
+      </a>
+    </div>
   </header>
-  <article>
-    <h3>款色码管理</h3>
-    <p>
-      按款式、颜色和尺码整理商品信息，入仓时核对货品与库存；订单拣配时再依据款色码识别商品，避免不同规格混淆。
-    </p>
-  </article>
-  <article>
-    <h3>上新与库存</h3>
-    <p>
-      女装仓储代发结合新品入仓和上架计划整理货品资料，完成建档与库存核对，再衔接电商订单和门店补货；不同渠道的库存安排按业务需求确认。
-    </p>
-  </article>
-  <article>
-    <h3>退货判定</h3>
-    <p>
-      退货回仓后拆包核对，检查污渍、吊牌、缝线等商品状态，按品牌确认规则分级；需要整理或修复的货品进入相应处理流程。
-    </p>
-  </article>
-  <article>
-    <h3>库存回补</h3>
-    <p>
-      符合品牌重新销售标准的商品按约定重新上架并更新库存；修复后的商品需再次质检，未达到标准的商品依品牌确认的去向分流。
-    </p>
-  </article>
-  <p class="footwear-supplement__context">
-    <a href="/cases/ur">UR 合作案例</a> · <a href="/cases/inman">茵曼合作案例</a> ·{' '}
-    <a href="/tuihuo-zhijian">退货质检</a>
-  </p>
+  <div class="apparel-cases__spread">
+    {
+      cases.map(({ slug, name, image, category, warehouseWork }) => (
+        <a
+          class="apparel-case"
+          href={`${en ? '/en' : ''}/cases/${slug}`}
+          aria-labelledby={`footwear-case-${slug}`}
+        >
+          <div class="apparel-case__image" data-apparel-scene="case">
+            <img src={image} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          </div>
+          <div class="apparel-case__caption">
+            <div>
+              <h3 id={`footwear-case-${slug}`}>{en ? `${name} case study` : `${name} 合作案例`}</h3>
+              <p>{category}</p>
+              <p>{warehouseWork}</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))
+    }
+  </div>
 </section>

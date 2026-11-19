@@ -1,168 +1,85 @@
-.south-warehouses {
-  border: 0;
-}
-
-.south-warehouses .redesign-shell {
+.south-warehouses__lead {
   display: grid;
-  grid-template-columns: minmax(20rem, 1fr) minmax(18rem, 0.8fr);
-  gap: 2rem clamp(2rem, 6vw, 7rem);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  gap: clamp(1.35rem, 5vw, 4.8rem);
+  align-items: center;
 }
-
-.south-warehouses .south-section__heading {
-  max-width: 52rem;
+.south-warehouses__lead p {
+  max-inline-size: 38rem;
+  color: var(--south-body);
 }
-
-.south-warehouses .redesign-kicker {
-  line-height: 1.75;
+.south-warehouses__cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1.15rem;
 }
-
-.south-warehouses .south-section__heading h2 {
-  margin: 0.55rem 0 0;
-  text-wrap: balance;
+.south-warehouses__cities a {
+  padding: 0.45rem 0.77rem;
+  color: #264d45;
+  background: #e1e9e1;
+  font-weight: 700;
 }
-
-.south-warehouses .south-section__heading > p:last-child {
-  line-height: 1.75;
-  text-wrap: pretty;
+.south-warehouses__cities a:hover {
+  background: #cbded1;
 }
-
-.south-network-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(8rem, 1fr));
-  gap: 1rem 2rem;
-  margin: 0;
+.south-warehouses__lead .south-warehouses__note {
+  font-size: 0.9rem;
 }
-
-.south-warehouses .south-network-stats .south-stat {
-  min-width: 0;
-  margin: 0;
-  line-height: 1.75;
+.south-warehouses__photo {
+  background: #d9e4e2;
 }
-
-.south-warehouses .south-network-stats .south-stat b {
-  display: block;
-  color: #c74412;
-  font-size: 1.2rem;
-  line-height: 1.75;
+.south-warehouses__photo img {
+  aspect-ratio: 1.73;
+  object-position: 55% center;
 }
-
-.south-warehouses .south-network-stats .south-stat span {
-  display: block;
-  line-height: 1.75;
-}
-
 .south-warehouse-list {
   display: grid;
-  grid-column: 1 / -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.5rem);
-  margin-top: clamp(0.5rem, 2vw, 1.5rem);
-  border: 0;
+  gap: clamp(0.85rem, 1.9vw, 1.55rem);
+  margin-block-start: clamp(1.35rem, 3.8vw, 3.25rem);
 }
-
 .south-warehouse-city {
-  min-width: 0;
-  border: 0;
-  border-radius: 1.125rem;
-  padding: clamp(1.5rem, 3vw, 2rem);
+  min-inline-size: 0;
+  padding: clamp(1.3rem, 3vw, 2.55rem);
   background: #f4f1ec;
-  box-shadow: none;
 }
-
-.south-warehouse-city h3 {
-  margin: 0;
-  color: #171717;
-  font-size: clamp(2.25rem, 2.7vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1;
+.south-story .south-warehouse-city h3 {
+  color: #24443d;
+  font-size: clamp(2.05rem, 1.22rem + 2.25vw, 3.25rem);
+  letter-spacing: -0.07em;
 }
-
 .south-warehouse-city__content {
-  min-width: 0;
-  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  min-inline-size: 0;
+  margin-block-start: clamp(1rem, 2vw, 1.55rem);
 }
-
 .south-warehouse-city ul {
   display: grid;
-  gap: 1.25rem;
-  margin: 0;
+  gap: 0.9rem;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
-
 .south-warehouse-city li {
   display: grid;
-  grid-template-columns: minmax(11rem, 0.43fr) minmax(0, 1fr);
-  gap: 0.5rem 1.25rem;
-  min-width: 0;
-  border: 0;
-  padding: 0;
+  grid-template-columns: minmax(7.6rem, 0.71fr) minmax(0, 1.29fr);
+  gap: 0.3rem 0.95rem;
+  min-inline-size: 0;
 }
-
-.south-warehouse-city li b,
-.south-warehouse-city li span,
-.south-city-service b,
-.south-city-service span {
-  display: block;
-}
-
 .south-warehouse-city li b {
-  color: #171717;
-  font-size: 1.1rem;
-  line-height: 1.45;
+  font-weight: 740;
 }
-
-.south-warehouse-city li span {
-  color: #625b54;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
+.south-warehouse-city li span,
+.south-city-service {
+  color: var(--south-body);
 }
-
-.south-warehouses .south-city-service[data-redesign-feature] {
-  margin: 1.75rem 0 0;
-  border: 0;
-  padding: 0;
-  color: #625b54;
-  line-height: 1.7;
+.south-story .south-city-service {
+  margin-block-start: 1.2rem;
 }
-
-.south-warehouses .south-city-service[data-redesign-feature] [data-feature-title] {
-  margin-bottom: 0;
-}
-
-.south-city-service span {
-  margin-top: 0.3rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 960px) {
-  .south-warehouses .redesign-shell {
-    grid-template-columns: 1fr;
-  }
-
-  .south-network-stats {
-    margin-top: 0.5rem;
-  }
-}
-
-@media (max-width: 760px) {
-  .south-warehouses .redesign-shell {
-    display: block;
-  }
-
-  .south-network-stats {
-    margin-top: 2rem;
-  }
-
-  .south-warehouse-list {
-    grid-template-columns: 1fr;
-    margin-top: 2rem;
-  }
-
+@media (max-width: 850px) {
+  .south-warehouses__lead,
+  .south-warehouse-list,
   .south-warehouse-city li {
-    grid-template-columns: 1fr;
-    gap: 0.3rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

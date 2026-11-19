@@ -1,9 +1,15 @@
 ---
 import type { FaqItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
+import type { SiteLocale } from '@/i18n/routes'
+import { englishClaim } from '@/i18n/claims'
+import { B2B_ENGLISH_SOURCE } from '@/i18n/service-sources-b2b'
 import '@/styles/service-redesign.css'
+import '@/styles/service-footwear.css'
+import '@/styles/service-footwear/apparel-story.css'
 import B2BAllocation from './B2BAllocation.astro'
 import B2BCta from './B2BCta.astro'
+import B2BEditorial from './B2BEditorial.astro'
 import B2BFaq from './B2BFaq.astro'
 import B2BHero from './B2BHero.astro'
 import B2BPreparation from './B2BPreparation.astro'
@@ -12,7 +18,7 @@ import B2BSystem from './B2BSystem.astro'
 import { B2B_PUBLIC_CONTENT_DESC } from './b2b-public-copy'
 import { hasRedesignContent } from './content-presence'
 import { groupB2bFeatures, groupB2bStats } from './b2b-content'
-import type { SiteLocale } from '@/i18n/routes'
+
 interface Props {
   content: ServicePageContent
   faqs: FaqItem[]
@@ -22,6 +28,8 @@ interface Props {
   editorial?: boolean
 }
 const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
+const en = locale === 'en'
+const reviewed = en ? Boolean(content.h1) : editorial
 const available = hasRedesignContent(content, faqs.length)
 const groups = groupB2bFeatures(content.features)
 const stats = groupB2bStats(content.stats)
@@ -32,131 +40,119 @@ const hasDistribution = Boolean(
 const hasReplenishment = Boolean(groups.replenishment.length || groups.transport.length)
 const hasSystem = Boolean(groups.inventory.length || groups.erp.length)
 const hasPreparation = Boolean(stats.partners.length || stats.cities.length || stats.fees.length)
-const hasKnownContent =
-  content.contentDesc === B2B_PUBLIC_CONTENT_DESC ||
-  content.contentDesc ===
-    'For apparel brands that need store replenishment, seasonal roll-outs or urgent transfers. Allocation by store SKU, mixed transport and ERP-coordinated replenishment follow the project plan.'
-const descInAllocation = hasKnownContent && hasDistribution
-const descInSystem = !descInAllocation && hasSystem
-const descInSupplement = Boolean(content.contentDesc && !descInAllocation && !descInSystem)
-const hasPrimaryContent = Boolean(
-  hasDistribution || hasReplenishment || hasSystem || hasPreparation
-)
+const hasReportedAccuracy =
+  hasDistribution &&
+  content.contentDesc === (en ? B2B_ENGLISH_SOURCE.english.contentDesc : B2B_PUBLIC_CONTENT_DESC)
+const reportedAccuracy = hasReportedAccuracy
+  ? en
+    ? `Reported dispatch accuracy: ${englishClaim('shippingAccuracy', 'service:b2b-mendian-cangpei')}`
+    : content.contentDesc
+  : ''
+const additionalContext = hasReportedAccuracy ? '' : content.contentDesc
+const hasPrimaryContent = hasDistribution || hasReplenishment || hasSystem || hasPreparation
 ---
 
 <article class:list={['b2b-page', { 'b2b-page--empty': !available }]} data-locale={locale}>
   {
     available ? (
       <>
-        {hasHero && (
-          <B2BHero
-            h1={content.h1}
-            h1sub={content.h1sub}
-            heroDesc={content.heroDesc}
-            {videoSrc}
-            {poster}
-            {locale}
-          />
-        )}
-        {hasDistribution && (
-          <B2BAllocation
-            allocation={groups.allocation}
-            labels={groups.labels}
-            accuracy={stats.accuracy}
-            contentDesc={descInAllocation ? content.contentDesc : ''}
-            {locale}
-          />
-        )}
-        {hasReplenishment && (
-          <B2BReplenishment
-            replenishment={groups.replenishment}
-            transport={groups.transport}
-            {locale}
-          />
-        )}
-        {hasSystem && (
-          <B2BSystem
-            inventory={groups.inventory}
-            erp={groups.erp}
-            contentDesc={descInSystem ? content.contentDesc : ''}
-            {locale}
-          />
-        )}
-        {hasPreparation && (
-          <B2BPreparation
-            partners={stats.partners}
-            cities={stats.cities}
-            fees={stats.fees}
-            {locale}
-          />
-        )}
-        {(groups.support.length || stats.support.length || descInSupplement) && (
-          <section class="b2b-supplement b2b-section">
-            <div class="redesign-shell">
-              <p class="redesign-kicker">
-                {locale === 'en' ? 'Additional service information' : '补充服务说明'}
-              </p>
-              {descInSupplement && <p>{content.contentDesc}</p>}
-              {groups.support.map(({ title, desc }) => (
-                <p data-redesign-feature>
-                  <b>{title}</b>
-                  {desc}
-                </p>
-              ))}
-              {stats.support.map(({ stat, label, sub }) => (
-                <p class="b2b-stat">
-                  <b>{stat}</b>
-                  <span>
-                    {label} · {sub}
-                  </span>
-                </p>
-              ))}
-            </div>
-          </section>
-        )}
-        {locale === 'zh-CN' && editorial && (
-          <section class="b2b-section" aria-labelledby="b2b-editorial-heading">
-            <div class="redesign-shell">
-              <header>
-                <p class="redesign-kicker">服务说明</p>
-                <h2 id="b2b-editorial-heading">经销商与加盟门店分货</h2>
-              </header>
-              <div class="b2b-distribution__objects">
-                <article class="b2b-object b2b-object--goods">
-                  <span class="b2b-object__number">01</span>
-                  <h3>门店清单与分货</h3>
-                  <p>
-                    品牌提供批发客户、经销商或加盟门店清单及各店货品需求，核对门店编号、款式、颜色、尺码与数量后组织分区拣货，适用于集中铺货与日常补货。
+        {hasHero && <B2BHero {content} {videoSrc} {poster} {locale} {reviewed} {hasDistribution} />}
+        <div class="b2b-story" data-service-detail-static>
+          {hasDistribution && (
+            <B2BAllocation
+              allocation={groups.allocation}
+              labels={groups.labels}
+              accuracy={stats.accuracy}
+              {reportedAccuracy}
+              {locale}
+            />
+          )}
+          {hasReplenishment && (
+            <B2BReplenishment
+              replenishment={groups.replenishment}
+              transport={groups.transport}
+              {locale}
+            />
+          )}
+          {hasSystem && (
+            <B2BSystem
+              inventory={groups.inventory}
+              erp={groups.erp}
+              contentDesc={additionalContext}
+              {locale}
+            />
+          )}
+          {(hasPreparation || (reviewed && hasPrimaryContent)) && (
+            <B2BPreparation
+              partners={stats.partners}
+              cities={stats.cities}
+              fees={stats.fees}
+              {locale}
+            />
+          )}
+          {(groups.support.length > 0 ||
+            stats.support.length > 0 ||
+            (!hasSystem && additionalContext)) && (
+            <section class="b2b-supplement b2b-section" aria-labelledby="b2b-supplement-heading">
+              <div class="apparel-shell">
+                <h2 id="b2b-supplement-heading">
+                  {en ? 'Additional service information' : '补充服务说明'}
+                </h2>
+                {!hasSystem && additionalContext && <p>{additionalContext}</p>}
+                {groups.support.map(({ title, desc }) => (
+                  <p data-redesign-feature>
+                    <b>{title}</b>
+                    <span>{desc}</span>
                   </p>
-                </article>
-                <article class="b2b-object b2b-object--carton">
-                  <span class="b2b-object__number">02</span>
-                  <h3>标签、装箱与发运</h3>
-                  <p>
-                    按品牌模板处理货架标签、商品条码和吊牌，外箱标识目的门店与箱号，随箱附商品明细。出库前对照门店、SKU、数量和箱号复核货品与收货信息，再结合货量和目的地安排运输。
+                ))}
+                {stats.support.map(({ stat, label, sub }) => (
+                  <p class="b2b-stat">
+                    <b>{stat}</b>
+                    <span>
+                      {label} · {sub}
+                    </span>
                   </p>
-                </article>
-                <article class="b2b-object b2b-object--note">
-                  <span class="b2b-object__number">03</span>
-                  <h3>补货指令与信息回传</h3>
-                  <p>
-                    门店补货可与品牌 ERP
-                    协同，接收补货指令、生成出库单并回传物流信息；线上订单与门店补货也可围绕统一库存安排。接口字段和联调范围按项目确定。
-                  </p>
-                </article>
+                ))}
               </div>
-            </div>
-          </section>
-        )}
+            </section>
+          )}
+          {reviewed && <B2BEditorial {locale} />}
+        </div>
         {faqs.length > 0 && <B2BFaq {faqs} {locale} />}
         {hasPrimaryContent && <B2BCta {locale} />}
       </>
     ) : (
       <section class="redesign-empty">
-        <h1 id="lp-h1">
-          {locale === 'en' ? 'Service content is currently unavailable.' : '服务内容暂不可用'}
-        </h1>
+        <h1 id="lp-h1">{en ? 'Service content is currently unavailable.' : '服务内容暂不可用'}</h1>
       </section>
     )
   }
 </article>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const scenes = document.querySelectorAll<HTMLElement>('.b2b-story [data-b2b-scene]')
+  if (scenes.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!motion.matches) return
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting || !(target instanceof HTMLElement)) continue
+          target.dataset.b2bPlaying = ''
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px -20px' }
+    )
+
+    const syncMotion = () => {
+      observer.disconnect()
+      for (const scene of scenes) {
+        if (!motion.matches) delete scene.dataset.b2bPlaying
+        else if (!scene.hasAttribute('data-b2b-playing')) observer.observe(scene)
+      }
+    }
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+  }
+</script>

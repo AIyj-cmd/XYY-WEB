@@ -204,7 +204,7 @@ test.describe('external report references', () => {
       await expect(page).toHaveURL(new RegExp(`${anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`))
       await expect(page.locator(`#${anchor.split('#')[1]}`)).toBeInViewport()
     }
-    for (const path of ['/en', '/en/about', '/en/returns-inspection']) {
+    for (const path of ['/en', '/en/about']) {
       const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
       expect(response?.status(), path).toBe(200)
       await expect(page.locator('.external-reports, .external-report-reference')).toHaveCount(0)

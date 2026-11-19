@@ -1,0 +1,166 @@
+---
+import type { ServicePageContent } from '@/lib/directus-content-queries'
+import type { SiteLocale } from '@/i18n/routes'
+import { FOOTWEAR_ENGLISH_STAT_LABELS } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import FootwearPanorama from './FootwearPanorama.astro'
+import FootwearWorkroom from './FootwearWorkroom.astro'
+import FootwearChannels from './FootwearChannels.astro'
+import FootwearPractice from './FootwearPractice.astro'
+import FootwearWomenswear from './FootwearWomenswear.astro'
+import FootwearEditorial from './FootwearEditorial.astro'
+import FootwearSupplement from './FootwearSupplement.astro'
+import type { FootwearFeatureGroups, FootwearStatGroups } from './content'
+import '@/styles/service-footwear/apparel-story.css'
+import '@/styles/service-footwear/apparel-story-motion.css'
+
+interface Props {
+  content: ServicePageContent
+  features: FootwearFeatureGroups
+  stats: FootwearStatGroups
+  full: boolean
+  locale: SiteLocale
+  editorial: boolean
+  hasHero: boolean
+  videoSrc: string
+  poster: string
+}
+
+const { content, features, stats, full, locale, editorial, hasHero, videoSrc, poster } = Astro.props
+const en = locale === 'en'
+const goods = FOOTWEAR_STORY_EN.goods
+const pickupLabel = en ? FOOTWEAR_ENGLISH_STAT_LABELS.揽收安排 : '揽收安排'
+const serviceMetrics = [
+  ...stats.partner,
+  ...stats.daily.filter(({ label }) => label !== pickupLabel),
+]
+const pickup = stats.daily.filter(({ label }) => label === pickupLabel)
+---
+
+<div class="apparel-body">
+  {
+    hasHero && (
+      <FootwearPanorama
+        {content}
+        {locale}
+        stats={serviceMetrics}
+        showActions={full}
+        {videoSrc}
+        {poster}
+      />
+    )
+  }
+  <div class="apparel-story" data-service-detail-static>
+    {
+      features.goods.length > 0 && (
+        <section class="apparel-materials apparel-shell" aria-labelledby="footwear-goods-heading">
+          <header>
+            <h2 id="footwear-goods-heading">
+              {en ? `${goods.heading[0]} ` : '一件货，'}
+              <span>{en ? goods.heading[1] : '从认准款色码开始'}</span>
+            </h2>
+          </header>
+          <div class="apparel-materials__spread">
+            <figure class="apparel-materials__garment" data-apparel-scene="materials">
+              <img
+                src="/images/services/apparel-story/garment-check.webp"
+                alt={en ? goods.garmentAlt : '新亦源工作人员在台面检查一件灰色上衣'}
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{en ? goods.garmentCaption : '服装质检'}</figcaption>
+            </figure>
+            <div class="apparel-materials__margin">
+              <figure data-apparel-scene="materials">
+                <img
+                  src="/images/services/apparel-story/shoe-check.webp"
+                  alt={en ? goods.shoeAlt : '质检人员拿起浅色鞋，在操作台核对商品'}
+                  width="880"
+                  height="495"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{en ? goods.shoeCaption : '鞋品质检'}</figcaption>
+              </figure>
+              <div class="apparel-feature-copy">
+                {features.goods.map(({ title, desc }) => (
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )
+    }
+    {full && <FootwearWorkroom {locale} />}
+    {
+      features.channels.length > 0 && (
+        <FootwearChannels features={features.channels} {locale} {full} {editorial} />
+      )
+    }
+    <FootwearPractice
+      features={features.daily}
+      {locale}
+      stats={[...pickup, ...(!hasHero ? serviceMetrics : [])]}
+      {full}
+    />
+    {
+      editorial && (
+        <>
+          <FootwearWomenswear {locale} />
+          <FootwearEditorial {locale} />
+        </>
+      )
+    }
+    {
+      (features.unknown.length > 0 ||
+        stats.unknown.length > 0 ||
+        (content.contentDesc && !full)) && (
+        <FootwearSupplement
+          features={features.unknown}
+          {locale}
+          stats={stats.unknown}
+          contentDesc={full ? '' : content.contentDesc}
+        />
+      )
+    }
+  </div>
+</div>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const targets = document
+    .querySelector('.apparel-body')
+    ?.querySelectorAll<HTMLElement>('[data-apparel-scene]')
+
+  if (targets?.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!motion.matches) return
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const target = entry.target as HTMLElement
+          target.dataset.apparelMotion = 'play'
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px 36px' }
+    )
+
+    const syncMotion = () => {
+      observer.disconnect()
+      targets.forEach((target) => {
+        if (!motion.matches) delete target.dataset.apparelMotion
+        else if (!target.dataset.apparelMotion) observer.observe(target)
+      })
+    }
+
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+  }
+</script>

@@ -1,23 +1,29 @@
-@media (max-width: 960px) {
-  .b2b-hero__grid,
-  .b2b-preparation__grid {
-    display: flex;
-    flex-direction: column;
+@media (max-width: 900px) {
+  .b2b-distribution__layout,
+  .b2b-system__layout,
+  .b2b-preparation__layout {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .b2b-hero__copy {
-    order: -1;
+  .b2b-distribution__layout figure {
+    min-block-size: 0;
+    aspect-ratio: 1.75;
   }
-  .b2b-hero__video {
-    border-radius: 1.5rem;
+}
+@media (max-width: 760px) {
+  .b2b-hero[data-locale='en'] .apparel-panorama h1 {
+    max-inline-size: none;
   }
-  .b2b-system__features {
-    grid-template-columns: 1fr;
+  .b2b-page[data-locale='en'] .b2b-cta a.conversion-cta__action {
+    margin-inline: 0;
+  }
+  .b2b-replenishment__scenarios,
+  .b2b-transport,
+  .b2b-preparation__terms,
+  .b2b-editorial__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
-  .b2b-page[data-locale='en'] .b2b-hero {
-    padding-top: 7rem;
-  }
   .b2b-page[data-locale='en'] .b2b-cta .conversion-cta__message {
     min-width: 0;
     max-width: 100%;
@@ -25,39 +31,12 @@
   .b2b-section {
     padding: 3.75rem 0;
   }
-  .b2b-page h2 {
+  .b2b-cta h2 {
     font-size: clamp(2rem, 9vw, 2.7rem);
   }
-  .b2b-hero h1 strong {
-    font-size: clamp(2.4rem, 10vw, 3.6rem);
-  }
-  .b2b-distribution__objects,
-  .b2b-replenishment__scenarios,
-  .b2b-system__inventory {
-    display: block;
-  }
-  .b2b-system__inventory strong,
-  .b2b-system__inventory span {
-    display: block;
-    margin: 0.8rem 0;
-  }
-  .b2b-distribution__objects article,
-  .b2b-replenishment__scenarios article {
-    margin-top: 1rem;
-  }
-  .b2b-object--carton {
-    transform: none;
-  }
-  .b2b-preparation ul {
-    grid-template-columns: 1fr;
-  }
-  .b2b-preparation__base .b2b-stat {
-    display: block;
-  }
 }
-
-@media (max-width: 760px) {
-  .b2b-page[data-locale='en'] .b2b-cta a.conversion-cta__action {
-    margin-inline: 0;
+@media (max-width: 440px) {
+  .b2b-preparation__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

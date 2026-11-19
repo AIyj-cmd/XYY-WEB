@@ -1,0 +1,109 @@
+.apparel-assurance {
+  padding-block: var(--apparel-space);
+  background: var(--apparel-sand);
+}
+.apparel-assurance__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.33fr) minmax(0, 0.67fr);
+  gap: 1.25rem var(--apparel-gap);
+  align-items: end;
+  margin-block-end: clamp(1.65rem, 4vw, 3.8rem);
+}
+.footwear-page .apparel-story .apparel-assurance__head h2 {
+  margin-block-end: 0;
+}
+.apparel-assurance__head dl,
+.apparel-assurance__head dd {
+  margin: 0;
+}
+.apparel-assurance__head dt {
+  color: var(--apparel-accent);
+  font-weight: 750;
+}
+.apparel-assurance__head dd {
+  margin-block-start: 0.35rem;
+  color: var(--apparel-body);
+}
+.apparel-assurance__head dd strong {
+  margin-inline-end: 0.4em;
+  color: var(--apparel-ink);
+}
+.apparel-assurance__report {
+  display: grid;
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 1.65rem var(--apparel-gap);
+}
+.apparel-assurance__report img {
+  aspect-ratio: 1.63;
+  object-fit: cover;
+}
+.apparel-returns {
+  padding-block: var(--apparel-space);
+  color: var(--apparel-white);
+  background: var(--apparel-film-ink);
+}
+.apparel-returns__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: end;
+  gap: 1.25rem var(--apparel-gap);
+  margin-block-end: clamp(1.8rem, 4.2vw, 4rem);
+}
+.footwear-page .apparel-story .apparel-returns__lead h2 {
+  max-inline-size: 9em;
+  margin-block-end: 0;
+}
+.apparel-returns__lead p {
+  max-inline-size: 31rem;
+  margin-block-end: 1rem;
+  color: var(--apparel-pale);
+}
+.apparel-returns__lead ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.apparel-body .apparel-returns .apparel-link {
+  color: var(--apparel-highlight);
+}
+.apparel-returns__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+.apparel-returns__pair figure:first-child {
+  margin-block-start: clamp(1.5rem, 5vw, 5rem);
+}
+.apparel-returns__pair img {
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  object-position: 70% center;
+}
+.apparel-returns__pair figure:first-child img {
+  object-position: right center;
+}
+.apparel-returns__pair figcaption {
+  color: var(--apparel-pale);
+}
+@media (max-width: 740px) {
+  .apparel-assurance__head,
+  .apparel-assurance__report,
+  .apparel-returns__lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 530px) {
+  .apparel-returns__pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .apparel-returns__pair figure:first-child {
+    inline-size: 82%;
+    margin-block-start: 0;
+  }
+}

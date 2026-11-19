@@ -1,0 +1,94 @@
+@media (prefers-reduced-motion: no-preference) {
+  .inspection-story figure[data-inspection-playing] {
+    overflow: clip;
+  }
+  .inspection-story [data-inspection-motion='unpack'][data-inspection-playing] img {
+    animation: inspection-unpack 1.35s cubic-bezier(0.22, 0.81, 0.28, 1) backwards;
+  }
+  .inspection-story [data-inspection-motion='grading'][data-inspection-playing] article::before,
+  .inspection-story [data-inspection-motion='grading'][data-inspection-playing] article strong {
+    transform-origin: center left;
+    animation: inspection-route 1s cubic-bezier(0.2, 0.74, 0.28, 1) var(--inspection-delay, 0ms)
+      backwards;
+  }
+  .inspection-story [data-inspection-motion='checks'][data-inspection-playing] img {
+    animation: inspection-aperture 1.4s cubic-bezier(0.22, 0.81, 0.28, 1) backwards;
+  }
+  .inspection-story [data-inspection-motion='evidence'][data-inspection-playing] img {
+    animation: inspection-pullback 1.55s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  .inspection-story [data-inspection-motion='intake'][data-inspection-playing] h3 {
+    animation: inspection-intake 1s cubic-bezier(0.24, 0.7, 0.28, 1) var(--inspection-delay, 0ms)
+      backwards;
+  }
+  .inspection-story [data-inspection-motion='intake'][data-inspection-playing] p {
+    animation: inspection-intake-copy 1s ease-out var(--inspection-delay, 0ms) backwards;
+  }
+  .inspection-story [data-inspection-motion='exceptions'][data-inspection-playing] article {
+    animation: inspection-handoff 1.1s cubic-bezier(0.24, 0.7, 0.28, 1) var(--inspection-delay, 0ms)
+      backwards;
+  }
+  .inspection-story [data-inspection-playing] article:nth-child(2) {
+    --inspection-delay: 145ms;
+  }
+  .inspection-story [data-inspection-playing] article:nth-child(3) {
+    --inspection-delay: 290ms;
+  }
+  .inspection-story [data-inspection-playing] article:nth-child(4) {
+    --inspection-delay: 435ms;
+  }
+  .inspection-story [data-inspection-playing] :is(article, p):focus-within {
+    animation: none;
+  }
+}
+
+@keyframes inspection-unpack {
+  from {
+    clip-path: polygon(0 0, 18% 0, 0 85%, 0 85%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes inspection-route {
+  from {
+    opacity: 0.25;
+    transform: perspective(40rem) rotateY(-68deg);
+  }
+  75% {
+    transform: perspective(40rem) rotateY(6deg);
+  }
+}
+@keyframes inspection-aperture {
+  from {
+    clip-path: circle(9% at 59% 53%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes inspection-pullback {
+  from {
+    transform: scale(1.85) translate(-9%, 12%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes inspection-intake {
+  from {
+    opacity: 0;
+    transform: translateY(5rem) scale(0.82);
+  }
+}
+@keyframes inspection-intake-copy {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes inspection-handoff {
+  from {
+    opacity: 0.1;
+    transform: translateX(-5rem);
+  }
+}

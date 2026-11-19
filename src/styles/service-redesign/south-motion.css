@@ -1,0 +1,71 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-south-scene='directory'][data-south-playing] img {
+    animation: south-directory-unfold 1.55s cubic-bezier(0.18, 0.78, 0.25, 1) backwards;
+  }
+  [data-south-scene='fulfilment'][data-south-playing] img {
+    animation: south-packing-rise 1.35s cubic-bezier(0.2, 0.76, 0.25, 1) backwards;
+  }
+  [data-south-scene='operations'][data-south-playing] article {
+    animation: south-operations-settle 1.24s cubic-bezier(0.2, 0.75, 0.25, 1) var(--south-delay, 0s)
+      backwards;
+  }
+  [data-south-scene='delivery'][data-south-playing] img {
+    animation: south-delivery-turn 1.48s cubic-bezier(0.23, 0.75, 0.24, 1) backwards;
+  }
+  [data-south-scene='planning'][data-south-playing] article {
+    animation: south-planning-strip 1.2s cubic-bezier(0.22, 0.74, 0.27, 1) var(--south-delay, 0s)
+      backwards;
+  }
+  [data-south-scene] article:nth-child(2) {
+    --south-delay: 0.14s;
+  }
+  [data-south-scene] article:nth-child(3) {
+    --south-delay: 0.27s;
+  }
+  [data-south-scene] article:nth-child(4) {
+    --south-delay: 0.39s;
+  }
+}
+@keyframes south-directory-unfold {
+  from {
+    clip-path: inset(43% 28% 43% 28%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes south-packing-rise {
+  from {
+    transform: translateY(98%);
+  }
+  78% {
+    transform: translateY(-2%);
+  }
+}
+@keyframes south-operations-settle {
+  from {
+    opacity: 0.12;
+    transform: translateX(-4.5rem) rotate(-9deg) scale(0.72);
+  }
+  72% {
+    transform: translateX(0) rotate(1.5deg) scale(1.04);
+  }
+}
+@keyframes south-delivery-turn {
+  from {
+    opacity: 0.3;
+    transform: rotateY(-77deg);
+  }
+  75% {
+    transform: rotateY(6deg);
+  }
+}
+@keyframes south-planning-strip {
+  from {
+    clip-path: inset(0 0 92% 0);
+    opacity: 0.3;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -9,7 +9,7 @@ test('south network restores its prior sections while keeping all warehouse addr
   await expect(page.locator('[aria-labelledby="south-editorial-heading"] article')).toHaveCount(3)
   await expect(page.locator('.south-page')).toHaveCount(1)
   await expect(page.locator('.south-hero h1')).toHaveCount(1)
-  const video = page.locator('.south-hero__video')
+  const video = page.locator('.south-hero video')
   await expect(video).toHaveAttribute('autoplay', '')
   await expect(video).toHaveAttribute('loop', '')
   await expect(video).toHaveAttribute('muted', '')
@@ -29,12 +29,12 @@ test('south network restores its prior sections while keeping all warehouse addr
   await expect(
     page.locator('.south-operation-flow, .south-return-flow, .south-preparation')
   ).toHaveCount(0)
-  await expect(page.locator('.south-faq details')).toHaveCount(5)
+  await expect(page.locator('.footwear-faq details')).toHaveCount(5)
   await expect(page.locator('[data-south-node], [data-south-record]')).toHaveCount(0)
   await expect(page.getByText(/主节点|制造协同|区域协同|平台协同/)).toHaveCount(0)
 
-  await page.locator('.south-faq details').first().locator('summary').press('Enter')
-  await expect(page.locator('.south-faq details').first()).toHaveAttribute('open', '')
+  await page.locator('.footwear-faq details').first().locator('summary').press('Enter')
+  await expect(page.locator('.footwear-faq details').first()).toHaveAttribute('open', '')
   const bottomContact = page.locator(
     'a[href="/contact?from=%2Fhuanan-xiefu-yuncang&entry=bottom#contact-form"]'
   )
@@ -69,7 +69,7 @@ test('south presentation keeps the public copy, lanes, and FAQ schema aligned', 
   )
   await expect(page.getByText('各仓退货质检', { exact: true })).toHaveCount(1)
 
-  const visibleAnswers = await page.locator('.south-faq details > p').allTextContents()
+  const visibleAnswers = await page.locator('.footwear-faq details > p').allTextContents()
   const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
     ''
   )
@@ -182,6 +182,7 @@ test.describe('south network redesign without JavaScript', () => {
     await expect(page.locator('.south-warehouse-city li')).toHaveCount(9)
     await expect(page.locator('[data-redesign-feature]')).toHaveCount(6)
     await expect(page.locator('[data-redesign-faq]')).toHaveCount(5)
+    await expect(page.locator('.south-hero video')).toHaveAttribute('controls', '')
     const heroLink = page.locator(
       'a[href="/contact?from=%2Fhuanan-xiefu-yuncang&entry=hero#contact-form"]'
     )
@@ -207,5 +208,5 @@ test('south network remains readable when modules are blocked', async ({ page })
   await page.goto('/huanan-xiefu-yuncang')
   expect(blockedRequests).toBeGreaterThan(0)
   await expect(page.locator('.south-warehouse-city li')).toHaveCount(9)
-  await expect(page.locator('.south-faq details')).toHaveCount(5)
+  await expect(page.locator('.footwear-faq details')).toHaveCount(5)
 })

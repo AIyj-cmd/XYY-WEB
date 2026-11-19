@@ -12,7 +12,8 @@ test('repair redesign keeps its six sections, source content, and links readable
   ).toHaveCount(3)
   await expect(page.locator('.repair-page')).toHaveCount(1)
   await expect(page.locator('main #lp-h1')).toHaveText('服装瑕疵修复与二次上架')
-  const video = page.locator('.repair-hero__video')
+  const video = page.locator('.repair-film video')
+  await expect(video.locator('source')).toHaveAttribute('src', /\/houzheng-xiufu\.mp4$/)
   await expect(video).toHaveAttribute('autoplay', '')
   await expect(video).toHaveAttribute('muted', '')
   await expect(video).toHaveAttribute('playsinline', '')
@@ -87,6 +88,7 @@ test.describe('repair redesign on mobile without JavaScript', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/houzheng-xiufu')
 
+    await expect(page.locator('.repair-film video')).toHaveAttribute('controls', '')
     await expect(page.locator('[data-redesign-feature]')).toHaveCount(6)
     await expect(page.locator('[data-repair-workshop-panel]')).toHaveCount(3)
     const workshopControls = page.locator('[data-repair-workshop-controls]')
@@ -159,28 +161,24 @@ test('English repair statistics keep long values and labels readable at desktop 
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/en/garment-care')
 
-    const rows = page.locator('.repair-verification__supporting > div')
-    await expect(rows).not.toHaveCount(0)
+    const rows = page.locator('.repair-film .apparel-panorama__proof > div')
+    await expect(rows).toHaveCount(4)
     const layout = await rows.evaluateAll((items) =>
       items.map((item) => {
-        const value = item.querySelector('dt')!
-        const label = item.querySelector('dd')!
+        const value = item.querySelector('dd')!
+        const label = item.querySelector('dt')!
         const valueBox = value.getBoundingClientRect()
         const labelBox = label.getBoundingClientRect()
         return {
-          valueRight: valueBox.right,
-          valueBottom: valueBox.bottom,
-          labelLeft: labelBox.left,
-          labelTop: labelBox.top,
+          valueTop: valueBox.top,
+          labelBottom: labelBox.bottom,
           labelWidth: labelBox.width,
         }
       })
     )
     for (const item of layout) {
-      if (width === 390) {
-        expect(item.labelTop).toBeGreaterThanOrEqual(item.valueBottom)
-        expect(item.labelWidth).toBeGreaterThan(220)
-      } else expect(item.valueRight).toBeLessThanOrEqual(item.labelLeft)
+      expect(item.valueTop).toBeGreaterThanOrEqual(item.labelBottom)
+      expect(item.labelWidth).toBeGreaterThan(width === 390 ? 135 : 175)
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width

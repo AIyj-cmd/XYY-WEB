@@ -16,6 +16,7 @@ const selectStage = (id: string) => {
   })
   panels.forEach((panel) => {
     panel.hidden = panel.dataset.footwearPanel !== id
+    if (panel.closest('.apparel-workroom')) panel.tabIndex = panel.hidden ? -1 : 0
   })
 }
 
@@ -40,6 +41,12 @@ tabs.forEach((tab, index) => {
 })
 
 if (root && tabs[0]) {
+  if (root.closest('.apparel-workroom')) {
+    panels.forEach((panel) => {
+      panel.setAttribute('role', 'tabpanel')
+      panel.setAttribute('aria-labelledby', `footwear-tab-${panel.dataset.footwearPanel}`)
+    })
+  }
   root.dataset.enhanced = 'true'
   setOrientation()
   orientationQuery.addEventListener('change', setOrientation)

@@ -1,0 +1,57 @@
+---
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { RETURNS_FOLLOWUP_ZH, RETURNS_STORY_EN } from '@/i18n/returns-story'
+
+interface Props {
+  locale: SiteLocale
+}
+
+const en = Astro.props.locale === 'en'
+const copy = en ? RETURNS_STORY_EN.followup : RETURNS_FOLLOWUP_ZH
+const livestreamPath = en ? englishPathFor('/zhibo-cangpei') : '/zhibo-cangpei'
+---
+
+<section class="inspection-followup__new" aria-labelledby="returns-new-goods-heading">
+  <div class="apparel-shell">
+    <header class="inspection-followup__heading">
+      <p class="returns-kicker">{copy.intakeLabel}</p>
+      <h2 id="returns-new-goods-heading">{copy.intakeHeading}</h2>
+    </header>
+    <div class="inspection-followup__grid" data-inspection-motion="intake">
+      {
+        copy.intake.map(([heading, description], index) => (
+          <article>
+            <h3>{heading}</h3>
+            <p>
+              {description}
+              {index === copy.intake.length - 1 && (
+                <>
+                  {en ? ' ' : ''}
+                  <a href={livestreamPath}>{copy.livestream}</a>
+                  {en ? '.' : '。'}
+                </>
+              )}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<section class="inspection-followup__exceptions" aria-labelledby="returns-exceptions-heading">
+  <div class="apparel-shell">
+    <header class="inspection-followup__heading">
+      <h2 id="returns-exceptions-heading">{copy.exceptionsHeading}</h2>
+    </header>
+    <div class="inspection-followup__grid" data-inspection-motion="exceptions">
+      {
+        copy.exceptions.map(([heading, description]) => (
+          <article>
+            <h3>{heading}</h3>
+            <p>{description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

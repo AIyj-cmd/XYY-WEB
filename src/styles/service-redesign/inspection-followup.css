@@ -1,0 +1,111 @@
+.inspection-hero .apparel-panorama__statement {
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .inspection-hero .apparel-panorama__copy {
+    max-inline-size: 35rem;
+  }
+}
+.inspection-hero .apparel-panorama__proof strong {
+  margin-block-end: 0;
+}
+.inspection-story .returns-evidence {
+  color: #f4f6f5;
+  background: var(--inspection-dark);
+}
+.inspection-story .returns-evidence h2 {
+  max-inline-size: 10em;
+  color: inherit;
+}
+.inspection-story .returns-evidence .returns-kicker {
+  color: #ffbb94;
+}
+.inspection-story .returns-evidence ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.15rem;
+  margin: 1.3rem 0 1.6rem;
+}
+.inspection-story .returns-evidence li {
+  padding: 0;
+  border: 0;
+  color: #ffbb94;
+}
+.inspection-story .returns-evidence li:not(:last-child)::after {
+  margin-inline-start: 1.15rem;
+  content: '→';
+}
+.inspection-story .returns-evidence [data-redesign-feature] span {
+  color: #d8e2e4;
+}
+.inspection-story .returns-evidence .inspection-evidence__context {
+  margin: 1rem 0 0;
+  color: #d8e2e4;
+  font-size: 0.9rem;
+}
+.inspection-evidence__photo {
+  align-self: center;
+}
+.inspection-evidence__photo img {
+  aspect-ratio: 1.22;
+  object-position: 44% center;
+}
+.inspection-followup__new,
+.inspection-followup__exceptions {
+  padding-block: var(--apparel-space);
+}
+.inspection-followup__new {
+  background: #f7f4ed;
+}
+.inspection-followup__new .apparel-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(1.25rem, 5.7vw, 6rem);
+}
+.inspection-followup__new .inspection-followup__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1rem, 4vw, 3.25rem);
+}
+.inspection-followup__exceptions {
+  background: #e6ebe3;
+}
+.inspection-followup__exceptions .inspection-followup__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem clamp(1.25rem, 3.5vw, 3.25rem);
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+.inspection-followup__grid h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 740;
+}
+.inspection-followup__grid p {
+  margin: 0;
+  color: #4b514a;
+}
+.inspection-followup__grid a {
+  color: var(--inspection-rust);
+  font-weight: 720;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.inspection-story .external-report-reference {
+  margin-block: 0;
+  padding-block: clamp(2.2rem, 5vw, 4.5rem);
+}
+@media (max-width: 760px) {
+  .inspection-followup__new .apparel-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspection-followup__exceptions .inspection-followup__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .inspection-followup__new .inspection-followup__grid,
+  .inspection-followup__exceptions .inspection-followup__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

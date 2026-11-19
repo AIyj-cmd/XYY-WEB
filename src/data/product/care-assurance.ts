@@ -1,30 +1,39 @@
-import { SERVICE_FACTS } from '@/lib/brand'
+import { getClaimText } from '@/lib/claims'
 
-export const ASSURANCE_POINTS = [
-  {
-    value: SERVICE_FACTS.inventoryAccuracy,
+export type AssuranceCopy = {
+  heading: readonly [string, string]
+  photoAlt: string
+  photoCaption: string
+  checkpoints: readonly { title: string; note: string }[]
+  inventory: { label: string; value: string; note: string }
+  pickup: { label: string; note: string }
+}
+
+export const CHINESE_ASSURANCE_COPY: AssuranceCopy = {
+  heading: ['从入仓到交付，', '每一步都有记录'],
+  photoAlt: '质检员在仓内工位核对服装标签',
+  photoCaption: '新亦源仓内质检工位',
+  checkpoints: [
+    {
+      title: '入库核对',
+      note: '对照到货清单，核对款色码、数量和货品状态，登记入库结果。',
+    },
+    {
+      title: '出库复核',
+      note: '按订单复核货品、数量和收货信息，留存出库与发运记录。',
+    },
+    {
+      title: '异常跟进',
+      note: '记录货品或订单差异，按项目约定反馈处理进度和结果。',
+    },
+  ],
+  inventory: {
     label: '库存准确率',
-    note: '数据准，货位与状态持续管理',
+    value: getClaimText('inventoryAccuracy', 'product'),
+    note: '持续核对仓内库存数量、货位和状态。',
   },
-  {
-    value: SERVICE_FACTS.sameDayPickup,
-    label: '日常订单揽收安排',
-    note: '以项目约定的订单规则执行',
+  pickup: {
+    label: '日常订单揽收',
+    note: `符合揽收条件的正向订单，${getClaimText('shippingSla', 'product')}。`,
   },
-  {
-    value: '合同约定',
-    label: '适用条件',
-    note: '具体以合作合同与订单条件为准',
-  },
-  { value: '全流程', label: '商品状态可追踪', note: '从入仓到交付，关键节点可追踪' },
-] as const
-
-export const ASSURANCE_MECHANISMS = [
-  { title: '标准流程作业', note: 'SOP规范执行，保持服务一致性', icon: 'standard' },
-  { title: '多重质检机制', note: '关键环节质检，降低错误风险', icon: 'check' },
-  { title: '系统记录留存', note: '全流程记录可查，追溯可回看', icon: 'record' },
-  { title: '异常快速响应', note: '异常识别与处置，及时闭环', icon: 'alert' },
-  { title: '持续改进优化', note: '基于数据与反馈，持续迭代', icon: 'improve' },
-] as const
-
-export type AssuranceIcon = (typeof ASSURANCE_MECHANISMS)[number]['icon']
+}

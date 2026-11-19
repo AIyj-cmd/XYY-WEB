@@ -1,119 +1,101 @@
 .south-page {
   overflow: clip;
   background: #fff;
-  color: #171717;
+  color: #1d2828;
 }
-
-.south-section {
-  padding: clamp(4.5rem, 9vw, 9rem) 0;
+.south-page [id] {
+  scroll-margin-top: 7rem;
 }
-
-.south-hero {
-  padding: max(7rem, 12vh) 0 clamp(4rem, 8vw, 8rem);
-  background: #f8f8f6;
+.south-page .south-hero .apparel-panorama h1 {
+  max-inline-size: min(9em, 66%);
+  font-size: clamp(2.72rem, 1.2rem + 6.15vw, 6.8rem);
 }
-
-.south-hero__grid {
-  display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: center;
+.south-page .south-hero[data-locale='en'] .apparel-panorama h1 {
+  max-inline-size: min(12em, 69%);
+  font-size: clamp(2.35rem, 1.05rem + 4.8vw, 5.6rem);
+  letter-spacing: -0.065em;
 }
-
-.south-hero h1,
-.south-section h2 {
-  margin: 0.6rem 0 1rem;
-  font-size: clamp(2.25rem, 4.5vw, 5.3rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
+.south-hero .apparel-panorama__statement {
   text-wrap: balance;
 }
-
-.south-hero h1 span {
-  display: block;
+.south-hero[data-locale='en'] .apparel-panorama__proof strong {
+  font-size: clamp(1.38rem, 0.92rem + 1.52vw, 2.52rem);
 }
-
-.south-hero h1 {
-  margin-bottom: 1.5rem;
+.south-story {
+  --south-ink: #1d2828;
+  --south-body: #4f5752;
+  --south-paper: #fbfaf5;
+  --south-dark: #233635;
+  --south-accent: #893f25;
+  background: var(--south-paper);
+  color: var(--south-ink);
 }
-
-.south-hero h1 span:first-child {
-  margin-bottom: 0.65rem;
-  font-size: 0.66em;
-  letter-spacing: -0.04em;
+.south-section {
+  padding-block: clamp(3.35rem, 6.9vw, 6.95rem);
+}
+.south-story h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.08rem, 1.2rem + 3.3vw, 4.55rem);
+  font-weight: 760;
+  letter-spacing: -0.061em;
   line-height: 1.1;
+  text-wrap: balance;
 }
-
-.south-hero h1 span + span {
-  color: #c74412;
-}
-
-.south-hero__cities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75em;
-  margin: 1.5rem 0;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: 800;
-  word-break: keep-all;
-}
-
-.south-hero__cities span {
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
-  background: #edede8;
-  font-size: 0.8em;
-}
-
-.south-hero__sub {
+.south-story h3 {
   margin: 0;
-  color: #484c4a;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: clamp(1.18rem, 0.99rem + 0.64vw, 1.58rem);
+  font-weight: 740;
+  line-height: 1.25;
 }
-
-.south-hero__intro {
-  border-left: 3px solid #deded8;
-  padding-left: 1.2rem;
+.south-story p {
+  margin: 0.72rem 0 0;
+  line-height: 1.72;
 }
-
-.south-hero p,
-.south-business p,
-.south-reference p,
-.south-faq p {
-  line-height: 1.75;
-}
-
-.south-hero__intro > p:not(.south-hero__sub) {
-  margin: 0.3125rem 0 0;
-  color: #626660;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  line-height: 1.8;
-}
-
-.south-hero__video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 2rem;
-  background: #171717;
+.south-story figure {
+  margin: 0;
   overflow: clip;
+}
+.south-story figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
   object-fit: cover;
 }
-
+.south-story [data-feature-title],
+.south-story [data-feature-description] {
+  display: block;
+}
+.south-story [data-feature-description] {
+  margin-block-start: 0.26rem;
+}
+.south-story-link {
+  display: inline-block;
+  margin-block-start: 1.1rem;
+  color: var(--south-accent);
+  font-weight: 720;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.south-story a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (min-width: 1120px) {
+  .south-hero[data-locale='en'] .apparel-panorama__copy {
+    max-inline-size: min(36rem, 63%);
+  }
+}
 @media (max-width: 760px) {
-  .south-hero__grid {
-    grid-template-columns: 1fr;
+  .south-page .south-hero .apparel-panorama h1,
+  .south-page .south-hero[data-locale='en'] .apparel-panorama h1 {
+    max-inline-size: 100%;
   }
-
-  .south-hero h1,
-  .south-section h2 {
-    font-size: clamp(2rem, 9vw, 3rem);
+  .south-hero .apparel-panorama .footwear-hero__video {
+    object-position: 55% center;
   }
-
-  .south-hero__video {
-    border-radius: 1.5rem;
+  .south-hero .apparel-panorama__proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.3rem;
   }
 }

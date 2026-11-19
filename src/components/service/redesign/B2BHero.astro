@@ -1,55 +1,41 @@
 ---
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
+import type { ServicePageContent } from '@/lib/directus-content-queries'
 import type { SiteLocale } from '@/i18n/routes'
+import { B2B_STORY } from '@/i18n/b2b-story'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
-import ContactLink from '@/components/conversion/ContactLink.astro'
+
 interface Props {
-  h1: string
-  h1sub: string
-  heroDesc: string
+  content: ServicePageContent
+  locale: SiteLocale
   videoSrc: string
   poster: string
-  locale?: SiteLocale
+  reviewed: boolean
+  hasDistribution: boolean
 }
-const { h1, h1sub, heroDesc, videoSrc, poster, locale = 'zh-CN' } = Astro.props
-const copy = REDESIGN_ENGLISH_UI.b2b
+const { content, locale, videoSrc, poster, reviewed, hasDistribution } = Astro.props
+const copy = B2B_STORY[locale]
+const heroContent = {
+  ...content,
+  h1: reviewed ? copy.title : content.h1,
+  h1sub: reviewed ? copy.statement : content.h1sub,
+  heroDesc: reviewed ? copy.summary : content.heroDesc,
+  breadcrumbLabel: content.breadcrumbLabel || copy.title,
+}
 ---
 
-<header class="b2b-hero">
-  <div class="redesign-shell b2b-hero__grid">
-    <div class="b2b-hero__copy">
-      <h1 id="lp-h1"><span>{h1}</span>{h1sub && <strong>{h1sub}</strong>}</h1>
-      {heroDesc && <p>{heroDesc}</p>}
-      {
-        h1sub && (
-          <p class="b2b-hero__scenarios">
-            <>
-              {(locale === 'en' ? copy.scenarios : ['连锁补货', '批发铺货', '加盟配送']).map(
-                (item) => (
-                  <span>{item}</span>
-                )
-              )}
-            </>
-          </p>
-        )
-      }
-      <ContactLink sourcePath={Astro.url.pathname} {locale} entry="hero" class="redesign-button">
-        {locale === 'en' ? copy.contact : '咨询门店仓配'}
-      </ContactLink>
-    </div>
-    <video
-      class="b2b-hero__video"
-      data-service-hero-media
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="auto"
-      width="1280"
-      height="720"
-      poster={poster}
-      aria-label={`${h1}${locale === 'en' ? ' service video' : '服务视频'}`}
-    >
-      <source src={videoSrc} type="video/mp4" />
-    </video>
-  </div>
-</header>
+<div class="b2b-hero footwear-page apparel-body" data-locale={locale}>
+  <FootwearPanorama
+    content={heroContent}
+    stats={[]}
+    showActions
+    {locale}
+    {videoSrc}
+    {poster}
+    copy={{
+      video: copy.film,
+      contact: locale === 'en' ? REDESIGN_ENGLISH_UI.b2b.contact : '咨询门店仓配',
+      jump: hasDistribution ? { href: '#b2b-distribution-heading', label: copy.jump } : undefined,
+    }}
+  />
+</div>

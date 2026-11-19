@@ -82,7 +82,19 @@ const articleSchema = {
 >
   <article>
     <CaseDetailHero detail={displayDetail} />
-    <CaseDetailOverview detail={displayDetail} summary={caseSummary} />
+    <CaseDetailOverview detail={displayDetail} summary={caseSummary}>
+      {
+        (slug === 'ur' || slug === 'inman') && (
+          <a
+            slot="related-service"
+            href="/xiefu-yuncang"
+            class="mt-6 inline-block font-bold text-blue-700 underline underline-offset-4 hover:text-blue-900"
+          >
+            了解鞋服云仓的仓储与订单代发服务
+          </a>
+        )
+      }
+    </CaseDetailOverview>
     <CaseDetailContact caseSlug={detail.slug} />
   </article>
 </Layout>

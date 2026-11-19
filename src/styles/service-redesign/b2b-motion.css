@@ -1,0 +1,76 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-b2b-scene='allocation'][data-b2b-playing] img {
+    animation: b2b-carton-reveal 1.55s cubic-bezier(0.2, 0.78, 0.22, 1) backwards;
+  }
+  [data-b2b-scene='delivery'][data-b2b-playing] img {
+    animation: b2b-dispatch-zoom 1.46s cubic-bezier(0.18, 0.76, 0.24, 1) backwards;
+  }
+  [data-b2b-scene='inventory'][data-b2b-playing] > div::before {
+    animation: b2b-inventory-connect 1.25s ease-out backwards;
+  }
+  [data-b2b-scene='inventory'][data-b2b-playing] span {
+    animation: b2b-inventory-appear 0.72s ease-out 0.49s backwards;
+  }
+  [data-b2b-scene='preparation'][data-b2b-playing] li {
+    animation: b2b-checklist-turn 1.21s cubic-bezier(0.2, 0.76, 0.24, 1) var(--b2b-delay, 0s)
+      backwards;
+  }
+  [data-b2b-scene='handoff'][data-b2b-playing] article {
+    animation: b2b-receiving-slide 1.21s cubic-bezier(0.2, 0.75, 0.28, 1) var(--b2b-delay, 0s)
+      backwards;
+  }
+  [data-b2b-scene] :is(article, li):nth-child(2) {
+    --b2b-delay: 0.16s;
+  }
+  [data-b2b-scene] :is(article, li):nth-child(3) {
+    --b2b-delay: 0.28s;
+  }
+  [data-b2b-scene] li:nth-child(4) {
+    --b2b-delay: 0.4s;
+  }
+}
+@keyframes b2b-carton-reveal {
+  from {
+    clip-path: polygon(50% 0, 51% 0, 53% 100%, 47% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes b2b-dispatch-zoom {
+  from {
+    transform: scale(1.72) translate(10%, -12%);
+  }
+  76% {
+    transform: scale(1.02) translate(-0.7%, 0.5%);
+  }
+}
+@keyframes b2b-inventory-connect {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes b2b-inventory-appear {
+  from {
+    transform: translateY(1.1rem);
+    opacity: 0;
+  }
+}
+@keyframes b2b-checklist-turn {
+  from {
+    opacity: 0;
+    transform: perspective(48rem) rotateX(-75deg) scale(0.85);
+  }
+  77% {
+    transform: perspective(48rem) rotateX(5deg) scale(1.015);
+  }
+}
+@keyframes b2b-receiving-slide {
+  from {
+    opacity: 0.18;
+    transform: translateX(-75%) skewX(8deg);
+  }
+  79% {
+    transform: translateX(1%) skewX(-1deg);
+  }
+}

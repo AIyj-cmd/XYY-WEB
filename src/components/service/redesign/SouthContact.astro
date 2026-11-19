@@ -1,0 +1,40 @@
+---
+import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
+import type { SiteLocale } from '@/i18n/routes'
+import { southUi } from './south-ui-copy'
+
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const copy = southUi(locale)
+---
+
+<ConversionCTA
+  className="south-contact"
+  headingId="south-contact-heading"
+  eyebrow={copy.eyebrow}
+  headingLines={[...copy.lines]}
+  description={copy.description}
+  actionLabel={copy.action}
+  preparationAriaLabel={locale === 'en' ? 'Information to prepare before consultation' : undefined}
+  preparationItems={copy.preparationItems}
+  secondaryLinks={[
+    ...(locale === 'zh-CN'
+      ? [
+          { href: '/xiefu-yuncang', label: '了解鞋服云仓' },
+          { href: '/tuihuo-zhijian', label: '了解退货质检' },
+        ]
+      : []),
+    {
+      href: locale === 'en' ? '/en/cases' : '/cases',
+      label: locale === 'en' ? 'View cases' : '查看合作案例',
+    },
+    {
+      href: locale === 'en' ? '/en/services' : '/product',
+      label: locale === 'en' ? 'Explore services' : '查看全部仓配服务',
+    },
+  ]}
+  reveal="service"
+/>

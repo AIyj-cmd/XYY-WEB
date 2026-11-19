@@ -1,87 +1,87 @@
 ---
-import type { CrossborderFeatureGroups, CrossborderStatGroups } from './crossborder-content'
-import type { SiteLocale } from '@/i18n/routes'
+import type { FeatureItem, StatItem } from '@/data/service'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { CROSSBORDER_STORY } from '@/i18n/crossborder-story'
 
 interface Props {
-  features: CrossborderFeatureGroups
-  stats: CrossborderStatGroups
-  locale?: SiteLocale
+  features: FeatureItem[]
+  timing: StatItem[]
+  locale: SiteLocale
 }
 
-const { features, stats, locale = 'zh-CN' } = Astro.props
+const { features, timing, locale } = Astro.props
+const en = locale === 'en'
+const copy = CROSSBORDER_STORY[locale].returns
 ---
 
 <section
   class="crossborder-return crossborder-section"
   aria-labelledby="crossborder-return-heading"
 >
-  <div class="redesign-shell">
-    <div>
-      <p class="redesign-kicker">
-        {locale === 'en' ? 'After return to the domestic warehouse' : '退回国内仓后'}
-      </p>
+  <div class="apparel-shell crossborder-return__layout">
+    <div class="crossborder-return__copy">
       <h2 id="crossborder-return-heading">
-        {locale === 'en' ? 'Processing begins at the domestic warehouse' : '从到达国内仓开始处理'}
+        {
+          typeof copy.title === 'string' ? (
+            copy.title
+          ) : (
+            <>
+              {copy.title[0]}
+              <br />
+              {copy.title[1]}
+            </>
+          )
+        }
       </h2>
       <p>
         {
-          locale === 'en'
-            ? 'After unpacking and receiving, orders and SKUs are checked and entered in WMS before project-specific inspection, grading, disposition and restocking.'
+          en
+            ? 'After unpacking and receiving, orders and SKUs are checked and entered in WMS. The warehouse then inspects, grades and routes items to the next step agreed for the project.'
             : '拆包入库后核对订单与 SKU 并录入 WMS，再按项目完成质检分级、处置和后续上架。'
         }
       </p>
+      <ol class="crossborder-return__steps">
+        {copy.actions.map((item) => <li>{item}</li>)}
+      </ol>
       {
-        features.returns.map(({ title, desc }) => (
+        features.map(({ title, desc }) => (
           <p data-redesign-feature>
-            <>
-              <b data-feature-title>{title}</b>
-              <span data-feature-description>{desc}</span>
-            </>
+            <b data-feature-title>{title}</b>
+            <span data-feature-description>{desc}</span>
           </p>
         ))
       }
       {
-        stats.warehouse.map(({ stat, label, sub }) => (
-          <p class="crossborder-stat">
-            <>
-              <b>{stat}</b>
-              <span>
-                {label} · {sub}
-              </span>
-            </>
-          </p>
-        ))
+        timing.length > 0 && (
+          <div class="crossborder-return__timing">
+            <p>
+              <>
+                <strong>{en ? 'Where the timing applies' : '仓内时效口径'}</strong>
+                <br />
+              </>
+              {en
+                ? 'The warehouse timing covers inspection and secondary handling after receipt in China. Responsibilities for transport, customs declaration and clearance follow the project contract.'
+                : '该时效从退件到达国内仓起算，涵盖质检与二次处理。跨境运输、报关和清关按项目合同另行约定。'}
+            </p>
+          </div>
+        )
       }
-      <p>
-        <strong>{locale === 'en' ? 'In-warehouse timing: ' : '仓内时效：'}</strong>{
-          locale === 'en'
-            ? 'inspection and secondary handling apply only to domestic warehouse processes; cross-border transport, customs declaration and clearance are excluded.'
-            : '质检与二次处理仅适用于国内仓内流程；跨境运输、报关和清关不计入。'
-        }
-      </p>
+      <a
+        class="crossborder-story-link"
+        href={en ? englishPathFor('/tuihuo-zhijian') : '/tuihuo-zhijian'}
+      >
+        {copy.link}
+      </a>
     </div>
-    <aside>
-      <p class="redesign-kicker">{locale === 'en' ? 'Urbanic public case' : 'Urbanic 公开案例'}</p>
-      <strong>{locale === 'en' ? 'Ten-million-item handling scale' : '千万件级处理规模'}</strong>
-      <p>
-        {
-          locale === 'en'
-            ? 'The case covers warehousing, inspection, packaging, putaway, inventory management and dispatch packing; figures follow the case material.'
-            : '案例覆盖仓储、质检、包装、上架、库存管理及发货打包；统计口径以案例资料为准。'
-        }
-      </p>
-      {
-        stats.caseStudy.map(({ stat, label, sub }) => (
-          <p class="crossborder-stat">
-            <>
-              <b>{stat}</b>
-              <span>
-                {label} · {sub}
-              </span>
-            </>
-          </p>
-        ))
-      }
-    </aside>
+    <figure class="crossborder-return__photo" data-crossborder-scene="returns">
+      <img
+        src="/images/services/return-inspection-operator.jpg"
+        alt={copy.alt}
+        width="1920"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
   </div>
 </section>

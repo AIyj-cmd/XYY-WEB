@@ -1,0 +1,36 @@
+---
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { EAST_STORY } from '@/i18n/east-story'
+
+interface Props {
+  locale: SiteLocale
+}
+const { locale } = Astro.props
+const copy = EAST_STORY[locale]
+---
+
+<section class="east-editorial east-section" aria-labelledby="east-editorial-heading">
+  <div class="apparel-shell east-editorial__layout">
+    <header>
+      <h2 id="east-editorial-heading">{copy.guide}</h2>
+      <a
+        class="east-story-link"
+        href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
+      >
+        {locale === 'en' ? 'Explore apparel fulfilment services' : '了解鞋服云仓服务'}
+      </a>
+    </header>
+    <div class="east-editorial__list" data-east-scene="plan">
+      {
+        copy.steps.map(([title, body]) => (
+          <article>
+            <>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

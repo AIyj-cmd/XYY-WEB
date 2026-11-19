@@ -1,79 +1,58 @@
 ---
 import type { LiveFeatureGroups, LiveStatGroups } from './live-content'
 import type { SiteLocale } from '@/i18n/routes'
-import { liveUi } from './live-ui-copy'
+import { LIVE_STORY } from '@/i18n/live-story'
 
 interface Props {
   groups: LiveFeatureGroups
   stats: LiveStatGroups
-  contentDesc: string
-  locale?: SiteLocale
+  context: string
+  locale: SiteLocale
+  reviewed: boolean
 }
-const { groups, stats, contentDesc, locale = 'zh-CN' } = Astro.props
-const copy = liveUi(locale)
-const sync = copy.sync
-const publicContentDesc = sync[2]
+const { groups, stats, context, locale, reviewed } = Astro.props
+const copy = LIVE_STORY[locale]
 const hasSync = groups.sync.length > 0 || stats.sync.length > 0
 ---
 
-{
-  hasSync ? (
-    <section class="live-sync live-section" aria-labelledby="live-sync-heading">
-      <div class="redesign-shell">
-        <div class="live-sync__grid">
-          <header class="live-section-heading">
-            <>
-              <p class="redesign-kicker">{sync[0]}</p>
-              <h2 id="live-sync-heading">{sync[1]}</h2>
-              <p>{publicContentDesc}</p>
-            </>
-          </header>
-          <div class="live-sync__blocks">
-            <article class="live-sync__orders">
-              <>
-                <b>{sync[3]}</b>
-                <p>{sync[4]}</p>
-              </>
-            </article>
-            <article class="live-sync__inventory">
-              <b>{sync[0]}</b>
-              {groups.sync.map(({ title, desc }) => (
-                <p data-redesign-feature>
-                  <>
-                    <b data-feature-title>{title}</b>
-                    <span data-feature-description>{desc}</span>
-                  </>
-                </p>
-              ))}
-              {stats.sync.map(({ stat, label, sub }) => (
-                <p class="live-stat">
-                  <>
-                    <b>{stat}</b>
-                    <span>
-                      {label} · {sub}
-                    </span>
-                  </>
-                </p>
-              ))}
-            </article>
-            <article class="live-sync__shipping">
-              <>
-                <b>{sync[5]}</b>
-                <p>{sync[6]}</p>
-              </>
-            </article>
-          </div>
+<section class="live-sync live-section" aria-labelledby="live-sync-heading">
+  <div class="apparel-shell live-sync__grid">
+    <header>
+      <h2 id="live-sync-heading">{copy.syncTitle}</h2>
+      {hasSync && <p>{copy.syncLead}</p>}
+      {context && <p>{context}</p>}
+    </header>
+    {
+      hasSync && (
+        <div class="live-sync__blocks" data-live-scene="sync">
+          <article>
+            <h3>{copy.syncInput[0]}</h3>
+            <p>{copy.syncInput[1]}</p>
+          </article>
+          <article class="live-sync__inventory">
+            <h3>{copy.syncCheck}</h3>
+            {groups.sync.map(({ title, desc }) => (
+              <p data-redesign-feature>
+                <b data-feature-title>{title}</b>
+                <span data-feature-description>{desc}</span>
+              </p>
+            ))}
+            {stats.sync.map(({ stat, label, sub }) => (
+              <div class="live-stat">
+                <span>{label}</span>
+                <b>{stat}</b>
+                <span>
+                  {reviewed && /库存准确率|Inventory accuracy/.test(label) ? copy.stockScope : sub}
+                </span>
+              </div>
+            ))}
+          </article>
+          <article>
+            <h3>{copy.syncOutput[0]}</h3>
+            <p>{copy.syncOutput[1]}</p>
+          </article>
         </div>
-        {contentDesc && contentDesc !== publicContentDesc && (
-          <p class="live-sync__context">{contentDesc}</p>
-        )}
-      </div>
-    </section>
-  ) : contentDesc ? (
-    <section class="live-context-section live-section">
-      <div class="redesign-shell">
-        <p class="live-sync__context">{contentDesc}</p>
-      </div>
-    </section>
-  ) : null
-}
+      )
+    }
+  </div>
+</section>

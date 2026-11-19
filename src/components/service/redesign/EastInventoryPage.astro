@@ -1,16 +1,19 @@
 ---
 import type { FaqItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
+import type { SiteLocale } from '@/i18n/routes'
 import '@/styles/service-redesign.css'
+import '@/styles/service-footwear.css'
+import '@/styles/service-footwear/apparel-story.css'
 import EastBusiness from './EastBusiness.astro'
 import EastCollaboration from './EastCollaboration.astro'
+import EastEditorial from './EastEditorial.astro'
 import EastFaqContact from './EastFaqContact.astro'
 import EastHero from './EastHero.astro'
 import EastServiceInfo from './EastServiceInfo.astro'
 import EastWarehouses from './EastWarehouses.astro'
 import { hasRedesignContent } from './content-presence'
 import { groupEastFeatures, groupEastStats } from './east-content'
-import type { SiteLocale } from '@/i18n/routes'
 import { eastUi } from './east-ui-copy'
 
 interface Props {
@@ -22,74 +25,79 @@ interface Props {
   editorial?: boolean
 }
 const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
-const copy = eastUi(locale)
 const available = hasRedesignContent(content, faqs.length)
 const groups = groupEastFeatures(content.features, locale)
 const stats = groupEastStats(content.stats, locale)
+const reviewed = locale === 'en' ? Boolean(content.h1) : editorial
 ---
 
 <article class:list={['east-page', { 'east-page--empty': !available }]} data-locale={locale}>
   {
     available ? (
       <>
-        <EastHero {content} {videoSrc} {poster} {locale} />
-        <EastWarehouses {groups} {stats} {locale} />
-        {(groups.b2c.length > 0 ||
-          groups.b2b.length > 0 ||
-          groups.returns.length > 0 ||
-          stats.channels.length > 0) && <EastBusiness {groups} {stats} {locale} />}
-        {groups.collaboration.length > 0 && <EastCollaboration {groups} {locale} />}
-        {(content.contentDesc ||
-          stats.warehouse.length > 0 ||
-          stats.fees.length > 0 ||
-          stats.other.length > 0) && (
-          <EastServiceInfo {stats} contentDesc={content.contentDesc} {locale} />
-        )}
-        {locale === 'zh-CN' && editorial && (
-          <section class="east-section" aria-labelledby="east-editorial-heading">
-            <div class="redesign-shell">
-              <header>
-                <p class="redesign-kicker">服务说明</p>
-                <h2 id="east-editorial-heading">华东服装仓储与代发</h2>
-              </header>
-              <div class="east-business__grid">
-                <article class="east-business__service">
-                  <span>01</span>
-                  <div class="east-business__feature">
-                    <h3>围绕华东市场布局库存</h3>
-                    <p>
-                      结合货源位置、货品和库存量、订单去向及门店补货节奏，评估上海青浦、昆山花桥和合肥联亚仓的使用安排。可先从单仓开始，也可结合订单分布评估多仓；入仓前确认仓容与作业范围。
-                    </p>
-                  </div>
-                </article>
-                <article class="east-business__service">
-                  <span>02</span>
-                  <div class="east-business__feature">
-                    <h3>兼顾电商与门店</h3>
-                    <p>
-                      华东仓承接平台订单发货，也可按门店整理货品，支持整件发货、拆零分拣与补货配送。订单渠道与目的地共同影响库存和发货安排。
-                    </p>
-                  </div>
-                </article>
-                <article class="east-business__service">
-                  <span>03</span>
-                  <div class="east-business__feature">
-                    <h3>退货与跨区域库存</h3>
-                    <p>
-                      各仓可处理退货质检，回仓路径结合启用仓点与货品情况安排；符合重新销售条件的商品按约定重新上架，需修复的商品另行安排。华东与华南库存可统一查看，按订单地区、库存和约定规则安排发货、补货与对账。仓内发货时间与承运商揽收、运输及送达时间分别核对。
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </section>
-        )}
+        <EastHero
+          {content}
+          stats={[...stats.network, ...stats.channels]}
+          {videoSrc}
+          {poster}
+          {locale}
+          {reviewed}
+        />
+        <div class="east-story" data-service-detail-static>
+          <EastWarehouses {groups} {locale} {reviewed} />
+          {(groups.b2c.length > 0 || groups.b2b.length > 0 || groups.returns.length > 0) && (
+            <EastBusiness {groups} {locale} />
+          )}
+          {groups.collaboration.length > 0 && <EastCollaboration {groups} {locale} {reviewed} />}
+          {(content.contentDesc ||
+            stats.warehouse.length > 0 ||
+            stats.fees.length > 0 ||
+            stats.other.length > 0) && (
+            <EastServiceInfo {stats} contentDesc={content.contentDesc} {locale} />
+          )}
+          {reviewed && <EastEditorial {locale} />}
+        </div>
         <EastFaqContact {faqs} {groups} {locale} />
       </>
     ) : (
       <section class="redesign-empty">
-        <h1 id="lp-h1">{copy.unavailable}</h1>
+        <h1 id="lp-h1">{eastUi(locale).unavailable}</h1>
       </section>
     )
   }
 </article>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const scenes = document.querySelectorAll<HTMLElement>(
+    '.east-hero .apparel-panorama__proof, .east-story [data-east-scene]'
+  )
+  if (scenes.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!motion.matches) return
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting || !(target instanceof HTMLElement)) continue
+          if (target.matches('.apparel-panorama__proof')) target.dataset.apparelMotion = 'play'
+          else target.dataset.eastPlaying = ''
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px -24px' }
+    )
+
+    const syncMotion = () => {
+      observer.disconnect()
+      for (const scene of scenes) {
+        if (!motion.matches) {
+          delete scene.dataset.eastPlaying
+          delete scene.dataset.apparelMotion
+        } else if (!scene.hasAttribute('data-east-playing') && !scene.dataset.apparelMotion) {
+          observer.observe(scene)
+        }
+      }
+    }
+    syncMotion()
+    motion.addEventListener('change', syncMotion)
+  }
+</script>

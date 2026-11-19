@@ -27,11 +27,12 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
   page,
 }) => {
   test.setTimeout(45_000)
-  const screenshotBase = 'output/playwright/xyy-20260916-05/luna'
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/b2b-mendian-cangpei')
 
-  const sections = page.locator('.b2b-page > header, .b2b-page > section')
+  const sections = page.locator(
+    '.b2b-page > .b2b-hero, .b2b-story > section, .b2b-page > .b2b-faq, .b2b-page > .b2b-cta'
+  )
   await expect(sections).toHaveCount(8)
   const sectionOrder = await sections.evaluateAll((nodes) =>
     nodes.map(
@@ -62,10 +63,12 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
   ])
   await expect(page.locator('[aria-labelledby="b2b-editorial-heading"] article')).toHaveCount(3)
   await expect(page.locator('.b2b-page h1')).toHaveCount(1)
-  await expect(page.locator('.b2b-hero h1 span')).toHaveText('B2B门店仓配')
-  await expect(page.locator('.b2b-hero h1 strong')).toHaveText('按店配好货，门店好收货。')
+  await expect(page.locator('.b2b-hero h1')).toHaveText('B2B门店仓配')
+  await expect(page.locator('.b2b-hero .apparel-panorama__statement')).toHaveText(
+    '按店分货、装箱与补货配送'
+  )
 
-  const video = page.locator('.b2b-hero__video')
+  const video = page.locator('.b2b-hero video')
   await expect(video).toHaveAttribute('autoplay', '')
   await expect(video).toHaveAttribute('loop', '')
   await expect(video).toHaveAttribute('muted', '')
@@ -129,7 +132,7 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
       return item as Record<string, unknown>
     })
     .find((item) => item?.['@type'] === 'Service')
-  expect(serviceSchema?.name).toBe(await page.locator('.b2b-hero h1 span').innerText())
+  expect(serviceSchema?.name).toBe(await page.locator('.b2b-hero h1').innerText())
   expect(serviceSchema?.description).toBe(
     await page.locator('meta[name="description"]').getAttribute('content')
   )
@@ -144,17 +147,15 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
   ]) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height })
     const geometry = await page.evaluate(() => {
-      const videoRect = document.querySelector('.b2b-hero__video')!.getBoundingClientRect()
-      const copyRect = document.querySelector('.b2b-hero__copy')!.getBoundingClientRect()
-      const videoStyle = getComputedStyle(document.querySelector('.b2b-hero__video')!)
+      const videoRect = document.querySelector('.b2b-hero video')!.getBoundingClientRect()
+      const copyRect = document.querySelector('.b2b-hero h1')!.getBoundingClientRect()
+      const videoStyle = getComputedStyle(document.querySelector('.b2b-hero video')!)
       return {
         width: innerWidth,
         scrollWidth: document.documentElement.scrollWidth,
         video: { x: videoRect.x, y: videoRect.y, width: videoRect.width, height: videoRect.height },
         copy: { x: copyRect.x, y: copyRect.y, width: copyRect.width, height: copyRect.height },
         radius: Number.parseFloat(videoStyle.borderTopLeftRadius),
-        scenariosDisplay: getComputedStyle(document.querySelector('.b2b-replenishment__scenarios')!)
-          .display,
         scenarioBoxes: [...document.querySelectorAll('.b2b-replenishment__scenarios article')].map(
           (node) => {
             const rect = node.getBoundingClientRect()
@@ -164,14 +165,12 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
       }
     })
     expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width)
-    expect(geometry.video.width / geometry.video.height).toBeCloseTo(16 / 9, 1)
-    expect(geometry.radius).toBeGreaterThan(0)
-    if (viewport.width === 1440) {
-      expect(geometry.video.x + geometry.video.width).toBeLessThanOrEqual(geometry.copy.x + 1)
-    } else {
-      expect(geometry.copy.y + geometry.copy.height).toBeLessThanOrEqual(geometry.video.y + 1)
-      expect(geometry.scenariosDisplay).toBe(viewport.width === 390 ? 'block' : 'grid')
-    }
+    expect(geometry.video.width).toBeGreaterThanOrEqual(geometry.width)
+    expect(geometry.radius).toBe(0)
+    expect(geometry.copy.y).toBeGreaterThan(geometry.video.y)
+    expect(geometry.copy.y + geometry.copy.height).toBeLessThan(
+      geometry.video.y + geometry.video.height
+    )
     for (let first = 0; first < geometry.scenarioBoxes.length; first += 1) {
       for (let second = first + 1; second < geometry.scenarioBoxes.length; second += 1) {
         const left = geometry.scenarioBoxes[first]
@@ -185,9 +184,6 @@ test('B2B redesign renders eight readable sections and preserves media, fees, an
       }
     }
     await expect(page.locator('.b2b-fee')).toBeVisible()
-    if (test.info().project.name === 'chromium') {
-      await page.screenshot({ path: `${screenshotBase}/b2b-${viewport.name}.png`, fullPage: true })
-    }
   }
 })
 
@@ -208,6 +204,7 @@ test.describe('B2B redesign without JavaScript', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/b2b-mendian-cangpei')
     await expect(page.locator('.b2b-page [data-redesign-feature]')).toHaveCount(6)
+    await expect(page.locator('.b2b-hero video')).toHaveAttribute('controls', '')
     await expect(page.locator('.b2b-faq details')).toHaveCount(5)
     const firstFaq = page.locator('.b2b-faq details').first()
     await firstFaq.locator('summary').focus()

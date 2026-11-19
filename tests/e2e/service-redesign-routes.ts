@@ -10,8 +10,8 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/tuihuo-zhijian',
     {
       page: '.returns-page',
-      video: '.returns-hero__media',
-      faq: '.returns-faq details',
+      video: '.apparel-panorama video',
+      faq: '.footwear-faq details',
       required: [['.returns-grades__table [role="listitem"]', 4]],
     },
   ],
@@ -19,8 +19,8 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/houzheng-xiufu',
     {
       page: '.repair-page',
-      video: '.repair-hero__video',
-      faq: '.repair-faq details',
+      video: '.repair-film video',
+      faq: '.footwear-faq details',
       required: [
         ['.repair-page [data-redesign-feature]', 6],
         ['.repair-workshop__zones span', 9],
@@ -31,8 +31,8 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/kuajing-yuncang',
     {
       page: '.crossborder-page',
-      video: '.crossborder-hero__video',
-      faq: '.crossborder-faq details',
+      video: '.crossborder-hero video',
+      faq: '.footwear-faq details',
       required: [['[data-redesign-feature]', 6]],
     },
   ],
@@ -40,8 +40,8 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/huanan-xiefu-yuncang',
     {
       page: '.south-page',
-      video: '.south-hero__video',
-      faq: '.south-faq details',
+      video: '.south-hero video',
+      faq: '.footwear-faq details',
       required: [
         ['.south-warehouse-city li', 9],
         ['.south-business .south-business__lanes article', 3],
@@ -53,8 +53,8 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/huadong-xiefu-yuncang',
     {
       page: '.east-page',
-      video: '.east-hero__video',
-      faq: '.east-faq details',
+      video: '.east-hero video',
+      faq: '.footwear-faq details',
       required: [
         ['.east-warehouses article', 3],
         ['.east-page [data-redesign-feature]', 6],
@@ -65,7 +65,7 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/zhibo-cangpei',
     {
       page: '.live-page',
-      video: '.live-hero__video',
+      video: '.live-hero video',
       faq: '.live-faq details',
       required: [
         ['.live-stages__list article', 3],
@@ -77,12 +77,12 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
     '/b2b-mendian-cangpei',
     {
       page: '.b2b-page',
-      video: '.b2b-hero__video',
+      video: '.b2b-hero video',
       faq: '.b2b-faq details',
       required: [
         ['.b2b-distribution .b2b-distribution__objects > article', 3],
         ['.b2b-page [data-redesign-feature]', 6],
-        ['.b2b-page > .b2b-section', 7],
+        ['.b2b-story > .b2b-section', 5],
       ],
     },
   ],

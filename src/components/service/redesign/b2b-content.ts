@@ -70,7 +70,8 @@ export function groupB2bStats(stats: readonly StatItem[]): B2bStatGroups {
     if (
       stat.label === '精准分货' ||
       stat.label === '发货准确率' ||
-      stat.label === 'Dispatch accuracy'
+      stat.label === 'Dispatch accuracy' ||
+      stat.label === 'Store allocation'
     )
       groups.accuracy.push(stat)
     else if (stat.label === '合作品牌' || stat.label === 'Partner brands')

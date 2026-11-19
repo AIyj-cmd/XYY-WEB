@@ -150,9 +150,10 @@ export const FOOTWEAR_ENGLISH_SOURCE: EnglishServiceSource = {
       description: `Apparel fulfilment coordinates inventory and orders across B2C, B2B and O2O. Reported single-warehouse peak: ${E('singleWarehousePeak')}; ${E('shippingSla')}.`,
       breadcrumbLabel: 'Apparel fulfilment',
       eyebrow: 'Apparel fulfilment · warehouse operations for apparel',
-      h1: 'Apparel fulfilment: one inventory pool across channels',
-      h1sub: 'Coordinated inventory for B2C, B2B and O2O',
-      heroDesc: `For apparel brands needing style-colour-size control, omnichannel dispatch and coordinated inventory. The reported partner-brand base is ${E('partnerBrands')} and the single-warehouse peak is ${E('singleWarehousePeak')}.`,
+      h1: 'Apparel fulfilment',
+      h1sub: 'Style, colour and size control across sales channels',
+      heroDesc:
+        'Receiving, inventory management, e-commerce dispatch, store replenishment and returns for apparel and footwear brands. The scope is agreed for each project.',
       imgSrc: '/w-footwear-cloud.webp',
       imgAlt: 'Apparel fulfilment warehouse operations',
       contentDesc: `For apparel brands managing high SKU counts, seasonal capacity and inventory across channels. RFID, electronic labels and automated sorting support agreed workflows; reported inventory accuracy is ${E('inventoryAccuracy')}.`,

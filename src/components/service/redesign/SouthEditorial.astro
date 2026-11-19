@@ -1,35 +1,35 @@
 ---
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { SOUTH_STORY } from '@/i18n/south-story'
 
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const copy = SOUTH_STORY[locale].guide
 ---
 
-<section class="south-section" aria-labelledby="south-editorial-heading">
-  <div class="redesign-shell">
+<section class="south-editorial south-section" aria-labelledby="south-editorial-heading">
+  <div class="apparel-shell south-editorial__layout">
     <header>
-      <p class="redesign-kicker">服务说明</p>
-      <h2 id="south-editorial-heading">华南服装仓储与代发</h2>
+      <h2 id="south-editorial-heading">{copy.title}</h2>
+      <a
+        class="south-story-link"
+        href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
+      >
+        {copy.link}
+      </a>
     </header>
-    <div class="south-business__lanes">
-      <article>
-        <span>01</span>
-        <h3>从货源和订单选仓</h3>
-        <p>
-          梳理工厂与品牌货源位置、货品种类、库存量和订单去向，再结合仓容与作业需求选择广州、东莞、佛山或肇庆仓点。可先评估单仓入库与发货；货源、订单或退货分布需要时，再评估多仓库存安排。
-        </p>
-      </article>
-      <article>
-        <span>02</span>
-        <h3>衔接华南货源</h3>
-        <p>
-          广州仓衔接珠三角鞋服品牌的电商与门店订单；东莞仓连接工厂和品牌货源；佛山仓服务周边鞋服货品存储与发货；肇庆仓支持鞋服货品入库、存储、发货与退货质检。
-        </p>
-      </article>
-      <article>
-        <span>03</span>
-        <h3>发货与退货衔接</h3>
-        <p>
-          库存可服务电商发货和门店补货，退货回仓路径结合启用仓点与货品情况安排。华南各仓具备质检能力，退货检查、分类后，符合重新销售条件的商品可按约定重新上架，需要修复的商品另行安排。仓内发货安排与承运商揽收、运输和送达时间需分别核对。
-        </p>
-      </article>
+    <div class="south-editorial__steps" data-south-scene="planning">
+      {
+        copy.steps.map(([title, text]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

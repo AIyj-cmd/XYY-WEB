@@ -24,7 +24,7 @@ test('live redesign controls, content, media, and responsive layout meet the acc
     await expect(page.locator(selector)).toHaveCount(1)
   }
 
-  const video = page.locator('.live-hero__video')
+  const video = page.locator('.live-hero video')
   await expect(video).toHaveCount(1)
   await expect(video).toHaveAttribute('autoplay', '')
   await expect(video).toHaveAttribute('loop', '')
@@ -86,7 +86,7 @@ test('live redesign controls, content, media, and responsive layout meet the acc
   await expect(panels.nth(1)).toBeVisible()
   await expect
     .poll(() => page.locator('html').getAttribute('data-live-stage-animation'))
-    .toBe('live-stage-fade:0.18s')
+    .toBe('live-stage-switch:0.62s')
 
   await tabs.nth(2).press('ArrowDown')
   await expect(tabs.nth(0)).toBeFocused()
@@ -121,39 +121,16 @@ test('live redesign controls, content, media, and responsive layout meet the acc
 
   await page.setViewportSize({ width: 768, height: 900 })
   await expect(tablist).toHaveAttribute('aria-orientation', 'vertical')
-  const tabletLayout = await page.evaluate(() => {
-    const style = (selector: string) => getComputedStyle(document.querySelector(selector)!)
-    const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
-    const groups = [...document.querySelectorAll('.live-mcn__groups > p')].map((group) => {
-      const title = group.querySelector('b')!
-      const description = group.querySelector('span')!
-      return {
-        titleDisplay: getComputedStyle(title).display,
-        descriptionDisplay: getComputedStyle(description).display,
-        titleBottom: title.getBoundingClientRect().bottom,
-        descriptionTop: description.getBoundingClientRect().top,
-      }
-    })
-    return {
-      heroColumns: style('.live-hero__grid').gridTemplateColumns.split(' ').length,
-      heroCopyBottom: box('.live-hero__copy').bottom,
-      videoTop: box('.live-hero__video').top,
-      inventoryColumns: style('.live-sync__grid').gridTemplateColumns.split(' ').length,
-      inventoryHeadingBottom: box('.live-sync__grid > header').bottom,
-      inventoryBlocksTop: box('.live-sync__blocks').top,
-      groups,
-    }
-  })
-  expect(tabletLayout.heroColumns).toBe(1)
-  expect(tabletLayout.videoTop).toBeGreaterThan(tabletLayout.heroCopyBottom)
-  expect(tabletLayout.inventoryColumns).toBe(1)
-  expect(tabletLayout.inventoryBlocksTop).toBeGreaterThan(tabletLayout.inventoryHeadingBottom)
-  expect(tabletLayout.groups).toHaveLength(4)
-  for (const group of tabletLayout.groups) {
-    expect(group.titleDisplay).toBe('block')
-    expect(group.descriptionDisplay).toBe('block')
-    expect(group.descriptionTop).toBeGreaterThanOrEqual(group.titleBottom)
-  }
+  const stage = page.locator('.live-hero .apparel-panorama__stage')
+  const titleBox = await stage.locator('h1').boundingBox()
+  const filmBox = await stage.locator('video').boundingBox()
+  expect(titleBox!.y).toBeGreaterThan(filmBox!.y)
+  expect(titleBox!.y + titleBox!.height).toBeLessThan(filmBox!.y + filmBox!.height)
+  const inventory = page.locator('.live-sync__grid')
+  const inventoryTitle = await inventory.locator('header').boundingBox()
+  const inventoryBlocks = await inventory.locator('.live-sync__blocks').boundingBox()
+  expect(inventoryBlocks!.y).toBeGreaterThan(inventoryTitle!.y + inventoryTitle!.height)
+  await expect(page.locator('.live-mcn__groups article h3')).toHaveCount(4)
 
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(tablist).toHaveAttribute('aria-orientation', 'horizontal')
@@ -211,6 +188,7 @@ test.describe('live redesign without JavaScript', () => {
     await expect(page.locator('.live-stages [role="tablist"]')).toBeHidden()
     await expect(page.locator('[data-redesign-feature]')).toHaveCount(6)
     await expect(page.locator('[data-redesign-faq]')).toHaveCount(7)
+    await expect(page.locator('.live-hero video')).toHaveAttribute('controls', '')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   })
 })

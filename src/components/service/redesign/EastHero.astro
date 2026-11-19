@@ -1,63 +1,42 @@
 ---
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
-import ContactLink from '@/components/conversion/ContactLink.astro'
+import type { StatItem } from '@/data/service'
 import type { SiteLocale } from '@/i18n/routes'
+import { EAST_STORY } from '@/i18n/east-story'
 import { eastUi } from './east-ui-copy'
 
 interface Props {
   content: ServicePageContent
+  stats: StatItem[]
   videoSrc: string
   poster: string
-  locale?: SiteLocale
+  locale: SiteLocale
+  reviewed: boolean
 }
-const { content, videoSrc, poster, locale = 'zh-CN' } = Astro.props
-const copy = eastUi(locale)
+const { content, stats, videoSrc, poster, locale, reviewed } = Astro.props
+const ui = eastUi(locale)
+const copy = EAST_STORY[locale]
+const hero = {
+  ...content,
+  h1sub: reviewed ? copy.locations : content.h1sub,
+  heroDesc: reviewed ? copy.summary : content.heroDesc,
+  breadcrumbLabel: content.breadcrumbLabel || ui.heroFallback,
+}
 ---
 
-<header class="east-hero">
-  <div class="redesign-shell">
-    <div class="east-hero__copy">
-      <div class="east-hero__title">
-        {content.eyebrow && <p class="redesign-kicker">{content.eyebrow}</p>}
-        <h1 id="lp-h1">
-          <span class="east-hero__service">{content.h1 || copy.heroFallback}</span>
-          <span class="east-hero__claim"
-            ><em>{copy.heroClaim[0]}</em><em>{copy.heroClaim[1]}</em></span
-          >
-        </h1>
-        <p class="east-hero__cities">
-          {
-            copy.cities.map((city) => (
-              <span>{locale === 'en' ? city : <a href={`#east-warehouse-${city}`}>{city}</a>}</span>
-            ))
-          }
-        </p>
-      </div>
-      <div class="east-hero__intro">
-        {content.h1sub && <p class="east-hero__sub">{content.h1sub}</p>}
-        {content.heroDesc && <p class="east-hero__description">{content.heroDesc}</p>}
-        <div class="east-hero__actions">
-          <ContactLink sourcePath={Astro.url.pathname} {locale} entry="hero" class="redesign-button"
-            >{copy.contact}</ContactLink
-          >
-          <a href="#east-warehouses-heading">{copy.warehouseLink}</a>
-        </div>
-      </div>
-    </div>
-    <video
-      class="east-hero__video"
-      data-service-hero-media
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="auto"
-      width="1280"
-      height="720"
-      poster={poster}
-      aria-label={`${content.h1 || copy.heroFallback} ${copy.serviceVideo}`}
-    >
-      <source src={videoSrc} type="video/mp4" />
-    </video>
-  </div>
-</header>
+<div class="east-hero footwear-page apparel-body" data-locale={locale}>
+  <FootwearPanorama
+    content={hero}
+    {stats}
+    showActions={Boolean(content.h1 || content.heroDesc || content.stats.length)}
+    {locale}
+    {videoSrc}
+    {poster}
+    copy={{
+      video: copy.film,
+      contact: ui.contact,
+      jump: { href: '#east-warehouses-heading', label: ui.warehouseLink },
+    }}
+  />
+</div>

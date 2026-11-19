@@ -1,0 +1,99 @@
+---
+import type { FeatureItem } from '@/data/service'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import '@/styles/service-footwear/apparel-channels.css'
+
+interface Props {
+  features: FeatureItem[]
+  full: boolean
+  locale: SiteLocale
+  editorial: boolean
+}
+
+const { features, full, locale, editorial } = Astro.props
+const en = locale === 'en'
+const copy = FOOTWEAR_STORY_EN.network
+const channels = en
+  ? FOOTWEAR_ENGLISH_UI.network.channels.map(({ label, title, desc }) => [label, title, desc])
+  : [
+      ['B2C', '电商订单', '汇集平台订单，核对库存后安排逐单发货。'],
+      ['B2B', '门店与批发', '按店补货、批量分货，匹配不同收货要求。'],
+      ['O2O', '线上线下协同', '衔接门店库存与线上订单，按项目确认范围。'],
+    ]
+---
+
+<section class="apparel-channels" aria-labelledby="footwear-network-heading">
+  <div class="apparel-shell">
+    <header class="apparel-channels__heading">
+      <h2 id="footwear-network-heading">
+        {
+          full
+            ? en
+              ? copy.heading
+              : '一盘库存，供多个渠道'
+            : en
+              ? copy.partialHeading
+              : '渠道与系统'
+        }
+      </h2>
+      {
+        editorial && (
+          <ul>
+            <li>
+              <a
+                class="apparel-link"
+                href={en ? englishPathFor('/huanan-xiefu-yuncang') : '/huanan-xiefu-yuncang'}
+              >
+                {en ? copy.south : '华南鞋服云仓'}
+              </a>
+            </li>
+            <li>
+              <a
+                class="apparel-link"
+                href={en ? englishPathFor('/huadong-xiefu-yuncang') : '/huadong-xiefu-yuncang'}
+              >
+                {en ? copy.east : '华东鞋服云仓'}
+              </a>
+            </li>
+          </ul>
+        )
+      }
+    </header>
+    {
+      full && (
+        <div class="apparel-channels__diagram">
+          <div class="apparel-channels__hub" data-apparel-scene="hub">
+            <strong>
+              {en ? copy.hub[0] : '同一盘'}
+              <br />
+              {en ? copy.hub[1] : '库存'}
+            </strong>
+          </div>
+          <dl class="apparel-channels__routes" data-apparel-scene="channel-trunk">
+            {channels.map(([code, title, description]) => (
+              <div data-apparel-scene="channel-route">
+                <dt>
+                  <b>{code}</b>
+                  {title}
+                </dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
+    <div class="apparel-feature-copy apparel-channels__features">
+      {
+        features.map(({ title, desc }) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

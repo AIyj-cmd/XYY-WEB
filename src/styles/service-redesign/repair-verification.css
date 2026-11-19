@@ -1,77 +1,54 @@
 .repair-verification {
-  background: #fff;
+  background: #273634;
+  color: #f6f4e9;
+}
+.repair-story .repair-verification .redesign-kicker {
+  color: var(--repair-highlight);
 }
 .repair-verification__layout {
-  align-items: start;
   display: grid;
-  gap: clamp(2.5rem, 7vw, 7rem);
-  grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 6vw, 5.75rem);
+  align-items: center;
+}
+.repair-verification__copy .repair-section__heading {
+  margin-block-end: clamp(1.3rem, 2.8vw, 2.35rem);
 }
 .repair-verification__success {
-  border-left: 3px solid #c74412;
-  padding-left: clamp(1.25rem, 3vw, 2.75rem);
+  overflow: clip;
 }
 .repair-verification__success strong {
   display: block;
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 0.95;
+  color: #ffc3a1;
+  font-size: clamp(4.15rem, 2.25rem + 7vw, 8.1rem);
+  font-weight: 720;
+  line-height: 0.96;
+  letter-spacing: -0.085em;
+  transform-origin: bottom left;
 }
 .repair-verification__success span {
   display: block;
-  font-weight: 800;
-  margin-top: 0.75rem;
+  margin-block-start: 0.45rem;
+  font-weight: 740;
 }
 .repair-verification__success p,
 .repair-verification__description {
+  max-inline-size: 43rem;
   margin: 0.55rem 0 0;
-}
-.repair-verification__supporting {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-}
-.repair-verification__supporting div {
-  border-top: 1px solid #171717;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
-  padding-top: 0.85rem;
-}
-.repair-verification__supporting dt {
-  min-width: 0;
-  font-size: clamp(1.8rem, 3vw, 2.75rem);
-  font-weight: 900;
-  line-height: 1;
-  overflow-wrap: anywhere;
-}
-.repair-verification__supporting dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.repair-verification__supporting strong,
-.repair-verification__supporting span {
-  display: block;
-}
-.repair-verification__supporting span {
-  color: #59544c;
-  line-height: 1.65;
-  margin-top: 0.2rem;
+  color: #d5dfd9;
 }
 .repair-verification__description {
-  max-width: 48rem;
-  padding-top: clamp(2rem, 4vw, 3rem);
+  margin-block-start: 1.25rem;
+}
+.repair-verification__photo img {
+  aspect-ratio: 1.3;
+  object-position: 56% center;
 }
 @media (max-width: 800px) {
   .repair-verification__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (max-width: 640px) {
-  .repair-verification__supporting div {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
+  .repair-verification__photo img {
+    aspect-ratio: 1.6;
   }
 }

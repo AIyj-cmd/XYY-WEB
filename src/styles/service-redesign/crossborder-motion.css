@@ -1,0 +1,64 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-crossborder-scene='handover'][data-crossborder-playing] img {
+    animation: crossborder-conveyor 1.55s cubic-bezier(0.19, 0.77, 0.25, 1) backwards;
+  }
+  [data-crossborder-scene='documents'][data-crossborder-playing] article {
+    animation: crossborder-sheet 1.25s cubic-bezier(0.19, 0.77, 0.25, 1)
+      var(--crossborder-sheet-delay, 0s) backwards;
+  }
+  [data-crossborder-scene='documents'] article:nth-child(2) {
+    --crossborder-sheet-delay: 0.18s;
+  }
+  [data-crossborder-scene='documents'] article:nth-child(3) {
+    --crossborder-sheet-delay: 0.36s;
+  }
+  [data-crossborder-scene='returns'][data-crossborder-playing] img {
+    animation: crossborder-return-open 1.45s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  }
+  [data-crossborder-scene='case'][data-crossborder-playing] strong {
+    animation: crossborder-case-extend 1.42s cubic-bezier(0.19, 0.79, 0.26, 1) backwards;
+  }
+  [data-crossborder-scene='preparation'][data-crossborder-playing] img {
+    animation: crossborder-warehouse-pullback 1.55s cubic-bezier(0.2, 0.77, 0.27, 1) backwards;
+  }
+}
+@keyframes crossborder-conveyor {
+  from {
+    transform: translateX(-101%);
+  }
+  80% {
+    transform: translateX(1.2%);
+  }
+}
+@keyframes crossborder-sheet {
+  from {
+    opacity: 0.2;
+    transform: perspective(42rem) translateY(3.5rem) rotateX(-63deg);
+  }
+  72% {
+    transform: perspective(42rem) rotateX(4deg);
+  }
+}
+@keyframes crossborder-return-open {
+  from {
+    clip-path: polygon(43% 0, 100% 0, 100% 17%, 0 75%, 0 52%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
+}
+@keyframes crossborder-case-extend {
+  from {
+    opacity: 0.14;
+    transform: scaleX(0.15) skewX(-17deg);
+  }
+  65% {
+    transform: scaleX(1.045) skewX(1deg);
+  }
+}
+@keyframes crossborder-warehouse-pullback {
+  from {
+    opacity: 0.25;
+    transform: scale(1.85) translate(-12%, 14%);
+  }
+}

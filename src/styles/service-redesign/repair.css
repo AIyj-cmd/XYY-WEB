@@ -1,126 +1,142 @@
-.repair-section {
-  padding: clamp(4.5rem, 8vw, 7rem) 0;
-}
-.repair-section h2,
-.repair-faq h2 {
-  margin: 0.65rem 0 1rem;
-  color: #151515;
-  font-size: clamp(2.5rem, 3.5vw, 3.25rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
-}
-.repair-hero h1 {
-  color: #151515;
-  font-size: clamp(4rem, 5.4vw, 5rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
-  margin: 0.65rem 0 1rem;
-  max-inline-size: 8em;
-  text-wrap: balance;
-}
-.repair-section h2,
-.repair-faq h2 {
-  text-wrap: balance;
-}
-.repair-faq h2 {
-  text-wrap: balance;
-}
-.repair-section p,
-.repair-directory article,
-.repair-faq p,
-.repair-faq summary {
-  font-size: 1rem;
-  line-height: 1.75;
-}
-.repair-hero {
-  padding: max(7rem, 12vh) 0 clamp(4.5rem, 8vw, 7rem);
-}
-.repair-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
-  gap: clamp(2rem, 5vw, 6rem);
-  align-items: end;
-}
-.repair-hero__video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #191919;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-}
-.repair-hero__subheading {
-  font-weight: 800;
-}
-.repair-hero__copy .redesign-button {
-  margin-top: 1.5rem;
-}
-.repair-directory__items {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid #d9d4cc;
-}
-.repair-directory article {
-  border-bottom: 1px solid #d9d4cc;
-  padding: 1.5rem clamp(1rem, 3vw, 3rem) 1.75rem 0;
-}
-.repair-directory article:nth-child(even) {
-  border-left: 1px solid #d9d4cc;
-  padding-left: clamp(1rem, 3vw, 3rem);
-  padding-right: 0;
-}
-.repair-directory__number {
-  color: #c74412;
-  font:
-    700 0.75rem/1 ui-monospace,
-    SFMono-Regular,
-    monospace;
-  letter-spacing: 0.1em;
-  margin: 0 0 1rem;
-}
-.repair-directory h3 {
-  margin: 0;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-}
-.repair-directory article p {
-  margin: 0.6rem 0 0;
-}
-.repair-directory__anchor {
-  color: #171717;
-  display: inline-flex;
-  font-weight: 800;
-  margin-top: 1.75rem;
-}
 .repair-page [id] {
   scroll-margin-top: 7rem;
 }
-@media (max-width: 800px) {
-  .repair-hero__grid {
-    grid-template-columns: 1fr;
-  }
+.repair-page .repair-film .apparel-panorama h1 {
+  max-inline-size: min(6em, 64%);
+  font-size: clamp(2.65rem, 1.2rem + 5.9vw, 6.5rem);
+  text-wrap: wrap;
 }
-@media (max-width: 640px) {
-  .repair-hero {
-    padding-top: 7rem;
+.repair-page .repair-film[data-locale='en'] .apparel-panorama h1 {
+  max-inline-size: min(13em, 69%);
+  font-size: clamp(2.3rem, 1.1rem + 4.55vw, 5.2rem);
+  letter-spacing: -0.064em;
+  text-wrap: balance;
+}
+.repair-film .apparel-panorama__statement {
+  text-wrap: balance;
+}
+.repair-film .apparel-panorama__proof {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.repair-film .apparel-panorama__proof > div:nth-child(4) {
+  --apparel-metric-delay: 0.49s;
+}
+.repair-film[data-locale='en'] .apparel-panorama__proof strong {
+  font-size: clamp(1.3rem, 0.88rem + 1.48vw, 2.25rem);
+}
+.repair-story {
+  --repair-paper: #f6f2eb;
+  --repair-ink: #222925;
+  --repair-body: #4d544f;
+  --repair-slate: #1b282a;
+  --repair-accent: #943b23;
+  --repair-highlight: #ffb28e;
+  background: var(--repair-paper);
+  color: var(--repair-ink);
+}
+.repair-story .repair-section {
+  padding-block: clamp(3.25rem, 6.7vw, 6.6rem);
+}
+.repair-story h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.1rem, 1.2rem + 3.3vw, 4.5rem);
+  font-weight: 760;
+  letter-spacing: -0.062em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.repair-story h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 0.96rem + 0.66vw, 1.55rem);
+  font-weight: 740;
+  line-height: 1.23;
+}
+.repair-story .redesign-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--repair-accent);
+}
+.repair-story :is(p, li > span) {
+  line-height: 1.7;
+}
+.repair-story .repair-section__heading > p:not(.redesign-kicker) {
+  max-inline-size: 34rem;
+  margin: 0.75rem 0 0;
+}
+.repair-story figure {
+  margin: 0;
+}
+.repair-story figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+.repair-story :is(a, button, [role='tabpanel']):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.repair-directory__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(1.55rem, 4vw, 4.2rem);
+}
+.repair-story .repair-directory__layout > header {
+  margin: 0;
+}
+.repair-directory__photo {
+  overflow: clip;
+  background: #bacbc6;
+}
+.repair-directory__photo img {
+  aspect-ratio: 1.77;
+  object-position: 72% 50%;
+}
+.repair-directory__items {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 3.2vw, 3.1rem) clamp(1.4rem, 4.25vw, 4rem);
+}
+.repair-directory__items p {
+  margin: 0.5rem 0 0;
+  color: var(--repair-body);
+}
+.repair-directory__anchor {
+  display: inline-block;
+  margin-block-start: 1.15rem;
+  color: var(--repair-accent);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+@media (max-width: 760px) {
+  .repair-page .repair-film .apparel-panorama h1 {
+    max-inline-size: min(6em, 100%);
   }
-  .repair-section h2,
-  .repair-faq h2 {
-    font-size: clamp(1.75rem, 8vw, 2.125rem);
+  .repair-page .repair-film[data-locale='en'] .apparel-panorama h1 {
+    max-inline-size: 100%;
   }
-  .repair-hero h1 {
-    font-size: clamp(2.25rem, 10vw, 2.625rem);
-    max-inline-size: 6.25em;
-    text-wrap: pretty;
+  .repair-film .apparel-panorama .footwear-hero__video {
+    object-position: 25% 50%;
+  }
+  .repair-film .apparel-panorama__proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.3rem;
+  }
+  .repair-film[data-locale='en'] .apparel-panorama__proof dt {
+    min-block-size: 3em;
+  }
+  .repair-directory__layout {
+    grid-template-columns: minmax(0, 1fr);
   }
   .repair-directory__items {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .repair-directory article,
-  .repair-directory article:nth-child(even) {
-    border-left: 0;
-    padding-left: 0;
-    padding-right: 0;
+}
+@media (max-width: 440px) {
+  .repair-directory__items {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

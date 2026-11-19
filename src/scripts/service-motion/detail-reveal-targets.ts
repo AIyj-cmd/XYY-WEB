@@ -18,7 +18,8 @@ export interface DetailRevealTarget {
 
 const candidateSelector = 'article, li, figure, video, img, h1, h2, h3, p'
 const structuralSelector = 'article, li, figure, video, img'
-const excludedSelector = '[hidden], [aria-hidden="true"], details, [role="tabpanel"]'
+const excludedSelector =
+  '[hidden], [aria-hidden="true"], details, [role="tabpanel"], [data-service-detail-static]'
 
 const isOuterPageContainer = (element: HTMLElement) =>
   element.matches('article') &&

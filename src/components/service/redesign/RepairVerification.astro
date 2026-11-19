@@ -2,66 +2,62 @@
 import type { StatItem } from '@/data/service'
 import type { SiteLocale } from '@/i18n/routes'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { REPAIR_STORY } from '@/i18n/repair-story'
 
 interface Props {
   contentDesc: string
   stats: readonly StatItem[]
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { contentDesc, stats, locale = 'zh-CN' } = Astro.props
+const { contentDesc, stats, locale } = Astro.props
 const successStats = stats.filter(
   ({ label }) => label.includes('修复成功率') || label === 'Repair success rate'
 )
-const supportingStats = stats.filter(
-  ({ label }) => !label.includes('修复成功率') && label !== 'Repair success rate'
-)
 const copy = REDESIGN_ENGLISH_UI.repair
+const story = REPAIR_STORY[locale]
+const heading = successStats.length
+  ? story.verificationHeading
+  : locale === 'en'
+    ? 'Repair and re-inspection standards'
+    : '修复与复检标准'
 ---
 
 <section class="repair-verification repair-section" aria-labelledby="repair-verification-heading">
-  <div class="redesign-shell">
-    <header class="repair-section__heading">
-      <p class="redesign-kicker">{locale === 'en' ? copy.verification : '数据与依据'}</p>
-      <h2 id="repair-verification-heading">
-        {locale === 'en' ? copy.verificationHeading : '修复结果，有明确的统计口径。'}
-      </h2>
-    </header>
-    <div class="repair-verification__layout">
+  <div class="apparel-shell repair-verification__layout">
+    <div class="repair-verification__copy">
+      <header class="repair-section__heading">
+        <p class="redesign-kicker">{locale === 'en' ? copy.verification : '数据与依据'}</p>
+        <h2 id="repair-verification-heading">{heading}</h2>
+      </header>
       {
         successStats.length > 0 && (
-          <div class="repair-verification__success">
-            {successStats.map(({ stat, label, sub }) => (
-              <>
+          <div class="repair-verification__success" data-repair-scene="verification">
+            {successStats.map(({ stat, label }) => (
+              <div>
                 <strong>{stat}</strong>
                 <span>{label}</span>
                 <p>
-                  {sub}
                   {locale === 'en'
-                    ? `. ${copy.verificationNote}`
-                    : '。指进入修复流程的商品中，经处理和二次质检后达到品牌约定上架等级的比例，不作为每批货保证。'}
+                    ? copy.verificationNote
+                    : '指进入修复流程的商品中，经处理和二次质检后达到品牌约定上架等级的比例，不作为每批货保证。'}
                 </p>
-              </>
+              </div>
             ))}
           </div>
         )
       }
-      {
-        supportingStats.length > 0 && (
-          <dl class="repair-verification__supporting">
-            {supportingStats.map(({ stat, label, sub }) => (
-              <div>
-                <dt>{stat}</dt>
-                <dd>
-                  <strong>{label}</strong>
-                  <span>{sub}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )
-      }
+      {contentDesc && <p class="repair-verification__description">{contentDesc}</p>}
     </div>
-    {contentDesc && <p class="repair-verification__description">{contentDesc}</p>}
+    <figure class="repair-verification__photo">
+      <img
+        src="/videos/warehouse-sections-20260911/05-refurbishment.webp"
+        alt={story.verificationPhoto}
+        width="854"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
   </div>
 </section>

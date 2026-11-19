@@ -1,9 +1,45 @@
 @import './repair-workshop.css';
 @import './repair-process.css';
 @import './repair-verification.css';
-@import './repair-faq.css';
+@import './repair-story-motion.css';
 
 .repair-section__heading {
-  max-width: 48rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  max-inline-size: 48rem;
+  margin-block-end: clamp(1.8rem, 3.5vw, 3rem);
+}
+.repair-editorial {
+  background: #e6ece8;
+}
+.repair-editorial__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(1.35rem, 4vw, 4rem);
+}
+.repair-editorial__layout > header {
+  grid-column: 1 / -1;
+}
+.repair-editorial__layout h2 {
+  margin: 0;
+}
+.repair-editorial__layout figure {
+  overflow: clip;
+  background: #cedad3;
+}
+.repair-editorial__layout figure img {
+  aspect-ratio: 1.22;
+  object-position: center;
+}
+.repair-editorial__copy {
+  display: grid;
+  gap: 1.15rem;
+}
+.repair-editorial__copy p {
+  margin: 0.4rem 0 0;
+  color: var(--repair-body);
+}
+@media (max-width: 800px) {
+  .repair-editorial__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

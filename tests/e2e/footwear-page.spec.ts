@@ -8,20 +8,17 @@ const knownFeatures = [
   '精细库存管控',
   '全程监控追溯',
 ]
-const viewports = [1440, 961, 960, 768, 390, 360]
+const viewports = [1440, 961, 960, 768, 390, 360, 320]
 
-test('footwear full page keeps twelve zones, content, metadata and hero video', async ({
+test('footwear redesign keeps the service content, metadata and bottom sections', async ({
   page,
 }) => {
   await page.goto('/xiefu-yuncang')
   await expect(page.locator('.footwear-page')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > section')).toHaveCount(12)
-  await expect(page.locator('.footwear-page > section').first()).toHaveClass(/footwear-hero/)
-  await expect(page.locator('.footwear-page > .footwear-goods')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > .footwear-network')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > .footwear-fulfillment')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > .footwear-assurance')).toHaveCount(1)
-  await expect(page.locator('.footwear-page > .footwear-returns')).toHaveCount(1)
+  await expect(page.locator('.apparel-body > section').first()).toHaveClass(/footwear-hero/)
+  for (const name of ['goods', 'network', 'fulfillment', 'assurance', 'returns']) {
+    await expect(page.locator(`[aria-labelledby="footwear-${name}-heading"]`)).toBeVisible()
+  }
   await expect(page.locator('.footwear-page > .footwear-faq')).toHaveCount(1)
   await expect(page.locator('.footwear-page > .footwear-cta')).toHaveCount(1)
   for (const id of [
@@ -42,12 +39,20 @@ test('footwear full page keeps twelve zones, content, metadata and hero video', 
       { exact: true }
     )
   ).toHaveCount(1)
-  await expect(
-    page.locator(
-      '.footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href="/tuihuo-zhijian"], .footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href="/houzheng-xiufu"], .footwear-page > :not([aria-labelledby="footwear-womenswear-heading"]) a[href^="/contact?from=%2Fxiefu-yuncang&entry="]'
-    )
-  ).toHaveCount(4)
-
+  const returns = page.locator('[aria-labelledby="footwear-returns-heading"]')
+  await expect(returns.getByRole('link', { name: '退货质检' })).toHaveAttribute(
+    'href',
+    '/tuihuo-zhijian'
+  )
+  await expect(returns.getByRole('link', { name: '商品整理与修复' })).toHaveAttribute(
+    'href',
+    '/houzheng-xiufu'
+  )
+  for (const entry of ['hero', 'bottom']) {
+    await expect(
+      page.locator(`a[href="/contact?from=%2Fxiefu-yuncang&entry=${entry}#contact-form"]`)
+    ).toHaveCount(1)
+  }
   await expect(
     page.locator('[aria-labelledby="footwear-womenswear-heading"] a[href="/tuihuo-zhijian"]')
   ).toHaveCount(1)
@@ -136,13 +141,11 @@ test('footwear stages support mouse, keyboard, focus and reduced motion boards',
   await tabs.nth(1).click()
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#footwear-stage-orders')).toBeVisible()
-  await expect(page.locator('#footwear-stage-orders .footwear-fulfillment__board')).toBeVisible()
   await expect(page.locator('#footwear-stage-orders li')).toHaveCount(2)
-  await expect(page.locator('#footwear-stage-orders svg')).toHaveCount(2)
   for (const text of [
-    '订单下发：',
+    '订单下发',
     '多平台实时同步，波次智能拆分。',
-    '拣货复核：',
+    '拣货复核',
     '电子标签引导，RFID防错复核。',
   ]) {
     await expect(page.locator('#footwear-stage-orders')).toContainText(text)
@@ -150,11 +153,11 @@ test('footwear stages support mouse, keyboard, focus and reduced motion boards',
   for (const id of ['inbound', 'orders', 'outbound']) {
     await page.locator(`#footwear-tab-${id}`).click()
     await expect(page.locator(`#footwear-stage-${id}`)).toBeVisible()
-    await expect(
-      page.locator(
-        `#footwear-stage-${id} video, #footwear-stage-${id} source, #footwear-stage-${id} img`
-      )
-    ).toHaveCount(0)
+    const photo = page.locator(`#footwear-stage-${id} img`)
+    await expect(photo).toBeVisible()
+    await expect
+      .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0)
   }
   await tabs.nth(1).click()
   await tabs.nth(1).press('ArrowRight')
@@ -166,9 +169,26 @@ test('footwear stages support mouse, keyboard, focus and reduced motion boards',
   await expect(tabs.nth(2)).toHaveAttribute('tabindex', '0')
   const outline = await tabs.nth(2).evaluate((x) => getComputedStyle(x).outlineStyle)
   expect(outline).toBe('solid')
+  await expect(page.locator('#footwear-stage-outbound')).toHaveAttribute('tabindex', '0')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await tabs.nth(0).click()
   await expect(page.locator('#footwear-stage-inbound')).toHaveCSS('animation-name', 'none')
+})
+
+test('warehouse video respects reduced motion and has a working playback control', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/xiefu-yuncang')
+  const video = page.locator('.footwear-hero__video')
+  const play = page.getByRole('button', { name: '播放视频' })
+  await expect(play).toBeVisible()
+  await expect(video).not.toHaveAttribute('autoplay', '')
+  await play.click()
+  await expect(page.getByRole('button', { name: '暂停视频' })).toBeVisible()
+  await page.getByRole('button', { name: '暂停视频' }).click()
+  await expect(play).toBeVisible()
+  expect(await video.evaluate((media: HTMLVideoElement) => media.paused)).toBe(true)
 })
 
 test.describe('footwear page without scripts', () => {
@@ -182,6 +202,7 @@ test.describe('footwear page without scripts', () => {
       await expect(page.locator(`#footwear-stage-${id}`)).toBeVisible()
     }
     await expect(page.locator('.footwear-faq summary')).toHaveCount(8)
-    await expect(page.locator('.footwear-returns a[href="/tuihuo-zhijian"]')).toBeVisible()
+    await expect(page.locator('.apparel-returns a[href="/tuihuo-zhijian"]')).toBeVisible()
+    await expect(page.locator('.footwear-hero__video')).toHaveAttribute('controls', '')
   })
 })

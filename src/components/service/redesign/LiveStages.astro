@@ -1,107 +1,116 @@
 ---
 import type { LiveFeatureGroups, LiveStatGroups } from './live-content'
 import type { SiteLocale } from '@/i18n/routes'
-import { liveUi } from './live-ui-copy'
+import { LIVE_STORY } from '@/i18n/live-story'
 
 interface Props {
   groups: LiveFeatureGroups
   stats: LiveStatGroups
-  locale?: SiteLocale
+  locale: SiteLocale
+  reviewed: boolean
 }
-const { groups, stats, locale = 'zh-CN' } = Astro.props
-const copy = liveUi(locale)
+const { groups, stats, locale, reviewed } = Astro.props
+const copy = LIVE_STORY[locale]
+const en = locale === 'en'
 const stages = [
   {
-    label: copy.stages[0][0],
-    title: copy.stages[0][1],
-    lead: copy.stages[0][2],
+    copy: copy.steps[0],
     features: groups.before,
     stageStats: stats.peak,
+    image: { src: '/w-apparel.webp', width: 1920, height: 1079 },
   },
   {
-    label: copy.stages[1][0],
-    title: copy.stages[1][1],
-    lead: copy.stages[1][2],
+    copy: copy.steps[1],
     features: groups.peak,
     stageStats: [],
+    image: { src: '/videos/footwear-detail-20260913/order-picking.jpg', width: 1280, height: 720 },
   },
   {
-    label: copy.stages[2][0],
-    title: copy.stages[2][1],
-    lead: copy.stages[2][2],
+    copy: copy.steps[2],
     features: groups.after,
     stageStats: stats.after,
+    image: { src: '/videos/warehouse-sections-20260911/06-packing.webp', width: 854, height: 480 },
   },
 ].filter(({ features, stageStats }) => features.length > 0 || stageStats.length > 0)
+
+const activity = (title: string, description: string) =>
+  reviewed && (title === '爆单弹性产能' || title === 'Flexible capacity for order peaks')
+    ? en
+      ? 'Staffing can be adjusted by the hour for major sessions. Packing materials and carrier plans are confirmed in advance.'
+      : '直播大场可按小时调配作业人员，并提前核对包材与承运安排。'
+    : description
 ---
 
-{
-  stages.length > 0 && (
-    <section class="live-stages live-section" aria-labelledby="live-stages-heading">
-      <div class="redesign-shell">
-        <header class="live-section-heading">
-          <p class="redesign-kicker">{copy.stagesKicker}</p>
-          <h2 id="live-stages-heading">{copy.stagesHeading}</h2>
-        </header>
-        <div class="live-stages__tabs" data-live-stages>
-          <div role="tablist" aria-label={copy.stagesLabel} aria-orientation="vertical">
-            {stages.map(({ label }, index) => (
-              <button
-                type="button"
-                role="tab"
-                id={`live-stage-tab-${index}`}
-                aria-controls={`live-stage-panel-${index}`}
-                aria-selected={index === 0 ? 'true' : 'false'}
-                tabindex={index === 0 ? 0 : -1}
-                data-live-stage-tab={index}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div class="live-stages__list">
-            {stages.map(({ label, title, lead, features, stageStats }, index) => (
-              <article
-                role="tabpanel"
-                id={`live-stage-panel-${index}`}
-                aria-labelledby={`live-stage-tab-${index}`}
-                data-live-stage-panel={index}
-              >
-                <p class="redesign-kicker">{label}</p>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{lead}</p>
-                  {features.map(({ title: featureTitle, desc }) => (
-                    <p data-redesign-feature>
-                      {featureTitle === desc ? (
-                        <b data-feature-title data-feature-description>
-                          {featureTitle}
-                        </b>
-                      ) : (
-                        <>
-                          <b data-feature-title>{featureTitle}</b>
-                          <span data-feature-description>{desc}</span>
-                        </>
-                      )}
-                    </p>
-                  ))}
-                  {stageStats.map(({ stat, label: statLabel, sub }) => (
-                    <p class="live-stat">
-                      <b>{stat}</b>
-                      <span>
-                        {statLabel} · {sub}
-                      </span>
-                    </p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+<section class="live-stages live-section" aria-labelledby="live-stages-heading">
+  <div class="apparel-shell">
+    <h2 id="live-stages-heading">{copy.stages}</h2>
+    <div class="live-stages__tabs" data-live-stages data-live-scene="stages">
+      <div role="tablist" aria-label={copy.stageLabel} aria-orientation="vertical">
+        {
+          stages.map(({ copy: [label] }, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`live-stage-tab-${index}`}
+              aria-controls={`live-stage-panel-${index}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+              data-live-stage-tab={index}
+            >
+              {label}
+            </button>
+          ))
+        }
       </div>
-    </section>
-  )
-}
+      <div class="live-stages__list">
+        {
+          stages.map(({ copy: [label, title, lead, alt], features, stageStats, image }, index) => (
+            <article
+              role="tabpanel"
+              id={`live-stage-panel-${index}`}
+              aria-labelledby={`live-stage-tab-${index}`}
+              data-live-stage-panel={index}
+            >
+              <figure>
+                <img {...image} {alt} loading="lazy" decoding="async" />
+              </figure>
+              <div class="live-stages__copy">
+                <p class="live-stages__label">{label}</p>
+                <h3>{title}</h3>
+                <p>{lead}</p>
+                {features.map(({ title: featureTitle, desc }) => (
+                  <p data-redesign-feature>
+                    {featureTitle === desc ? (
+                      <b data-feature-title data-feature-description>
+                        {featureTitle}
+                      </b>
+                    ) : (
+                      <>
+                        <b data-feature-title>{featureTitle}</b>
+                        <span data-feature-description>{activity(featureTitle, desc)}</span>
+                      </>
+                    )}
+                  </p>
+                ))}
+                {stageStats.map(({ stat, label: statLabel, sub }) => (
+                  <div class="live-stat">
+                    <span>{statLabel}</span>
+                    <b>{stat}</b>
+                    <span>
+                      {reviewed && /单仓峰值|Single-warehouse daily peak/.test(statLabel)
+                        ? copy.peakScope
+                        : sub}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
   import '@/scripts/service-redesign/live-stages'

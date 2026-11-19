@@ -1,0 +1,147 @@
+---
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
+import FootwearFitFaq from '@/components/service/footwear/FootwearFitFaq.astro'
+import ExternalReportReference from '@/components/evidence/ExternalReportReference.astro'
+import type { FaqItem } from '@/data/service'
+import type { ServicePageContent } from '@/lib/directus-content-queries'
+import type { SiteLocale } from '@/i18n/routes'
+import { RETURNS_STORY_EN } from '@/i18n/returns-story'
+import type { ReturnFeatureGroups } from './returns-content'
+import ReturnInspectionRecord from './ReturnInspectionRecord.astro'
+import ReturnGradeFlow from './ReturnGradeFlow.astro'
+import ReturnInspectionDetails from './ReturnInspectionDetails.astro'
+import ReturnInspectionFollowup from './ReturnInspectionFollowup.astro'
+import '@/styles/service-footwear.css'
+import '@/styles/service-footwear/apparel-story.css'
+import '@/styles/service-redesign/inspection-story.css'
+import '@/styles/service-redesign/inspection-followup.css'
+import '@/styles/service-redesign/inspection-motion.css'
+import '@/styles/service-redesign/inspection-english.css'
+
+interface Props {
+  content: ServicePageContent
+  features: ReturnFeatureGroups
+  faqs: FaqItem[]
+  videoSrc: string
+  poster: string
+  locale: SiteLocale
+  editorial: boolean
+}
+
+const { content, features, faqs, videoSrc, poster, locale, editorial } = Astro.props
+const en = locale === 'en'
+const copy = RETURNS_STORY_EN
+const hasHero = Boolean(content.h1 || content.h1sub || content.heroDesc || content.stats.length)
+const hasGrades = features.grade.length > 0
+const { grade, ...details } = features
+const hasDetails = Object.values(details).some((items) => items.length > 0)
+const summary = en
+  ? copy.hero.description
+  : '从拆包核对、质检分级到修复分流和二次上架，按品牌确认的标准处理每一件退货。'
+const heroContent = {
+  ...content,
+  breadcrumbLabel: en && !hasHero ? 'Returns inspection' : content.breadcrumbLabel,
+  heroDesc: editorial && content.heroDesc ? summary : content.heroDesc,
+}
+---
+
+<div class="footwear-page apparel-body inspection-hero" data-locale={locale}>
+  <FootwearPanorama
+    content={heroContent}
+    stats={content.stats}
+    {locale}
+    showActions={hasHero}
+    {videoSrc}
+    {poster}
+    copy={{
+      video: en ? copy.hero.video : '新亦源服装退货质检实拍',
+      contact: en ? copy.hero.contact : '沟通退货质检方案',
+      jump: hasGrades
+        ? { href: '#returns-grade-heading', label: en ? copy.hero.gradeLink : '查看分级处置' }
+        : undefined,
+    }}
+  />
+</div>
+<div class="inspection-story" data-locale={locale} data-service-detail-static>
+  {content.contentDesc && <ReturnInspectionRecord context={content.contentDesc} {locale} />}
+  {hasGrades && <ReturnGradeFlow features={grade} {locale} />}
+  {
+    hasDetails && (
+      <ReturnInspectionDetails
+        {...details}
+        {locale}
+        context={editorial ? content.heroDesc : undefined}
+      />
+    )
+  }
+  {
+    editorial && (
+      <div class="inspection-followup">
+        <ReturnInspectionFollowup {locale} />
+      </div>
+    )
+  }
+  {
+    (!en || editorial) && (
+      <ExternalReportReference
+        reportId="quality-training"
+        placement="service"
+        translation={en ? copy.report : undefined}
+      />
+    )
+  }
+</div>
+{
+  faqs.length > 0 && (
+    <div class="footwear-page" data-service-detail-static>
+      <FootwearFitFaq
+        {faqs}
+        {locale}
+        introduction={{
+          headingId: 'returns-faq-heading',
+          heading: en ? copy.faq.heading : '退货质检怎么做？',
+          description: en ? copy.faq.description : '展开查看质检标准、货品处置和二次上架安排。',
+        }}
+      />
+    </div>
+  )
+}
+
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const targets = document.querySelectorAll<HTMLElement>(
+    '.inspection-hero .apparel-panorama__proof, .inspection-story [data-inspection-motion]'
+  )
+
+  if (targets.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!preference.matches) return
+        for (const { target, isIntersecting } of entries) {
+          if (!(target instanceof HTMLElement) || !isIntersecting) continue
+          if (target.matches('.apparel-panorama__proof')) target.dataset.apparelMotion = 'play'
+          else target.dataset.inspectionPlaying = ''
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px -20px' }
+    )
+
+    const sync = () => {
+      observer.disconnect()
+      for (const target of targets) {
+        if (preference.matches) {
+          if (!target.hasAttribute('data-inspection-playing') && !target.dataset.apparelMotion) {
+            observer.observe(target)
+          }
+        } else {
+          delete target.dataset.inspectionPlaying
+          delete target.dataset.apparelMotion
+        }
+      }
+    }
+
+    sync()
+    preference.addEventListener('change', sync)
+  }
+</script>

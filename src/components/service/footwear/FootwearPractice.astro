@@ -1,0 +1,141 @@
+---
+import type { FeatureItem, StatItem } from '@/data/service'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { FOOTWEAR_ENGLISH_FEATURE_TITLES, FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import '@/styles/service-footwear/apparel-practice.css'
+
+interface Props {
+  features: FeatureItem[]
+  stats: StatItem[]
+  full: boolean
+  locale: SiteLocale
+}
+
+const { features, stats, full, locale } = Astro.props
+const en = locale === 'en'
+const copy = FOOTWEAR_STORY_EN.practice
+const preparationTitle = en ? FOOTWEAR_ENGLISH_FEATURE_TITLES.弹性产能机制 : '弹性产能机制'
+---
+
+{
+  (features.length > 0 || stats.length > 0) && (
+    <section class="apparel-assurance" aria-labelledby="footwear-assurance-heading">
+      <div class="apparel-shell">
+        <header class="apparel-assurance__head">
+          <h2 id="footwear-assurance-heading">{en ? copy.heading : '日常发货与大促准备'}</h2>
+          {stats.length > 0 && (
+            <dl>
+              {stats.map(({ stat, label, sub }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>
+                    {stat && !sub?.includes(stat) && <strong>{stat}</strong>}
+                    {sub}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </header>
+        <div class="apparel-assurance__report">
+          <figure data-apparel-scene="dispatch">
+            <img
+              src="/images/services/warehouse-fulfillment-actual.webp"
+              alt={en ? copy.dispatchAlt : '新亦源仓内输送线上的包裹和分拣工位'}
+              width="1701"
+              height="956"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{en ? copy.dispatchCaption : '出库输送与分拣作业'}</figcaption>
+          </figure>
+          {features.length > 0 && (
+            <div class="apparel-feature-copy">
+              {features.map(({ title, desc }) => (
+                <div>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                  {title === preparationTitle && (
+                    <a
+                      class="apparel-link inline-block mt-3"
+                      href={
+                        en
+                          ? `${englishPathFor('/supply-chain-whitepapers/')}#issues`
+                          : '/supply-chain-whitepapers/13/#section-3'
+                      }
+                    >
+                      {en ? copy.whitepaper : '阅读服装品牌大促仓储风控白皮书'}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+{
+  full && (
+    <section class="apparel-returns" aria-labelledby="footwear-returns-heading">
+      <div class="apparel-shell">
+        <div class="apparel-returns__lead">
+          <h2 id="footwear-returns-heading">
+            {en ? copy.returnsHeading : '退回来的货，怎么回到库存'}
+          </h2>
+          <div>
+            <p>
+              {en
+                ? copy.returnsDescription
+                : '退回商品先核对、质检，再按品牌约定分级。符合销售标准的商品重新上架，需整理或修复的商品经复检后再确认去向。'}
+            </p>
+            <ul>
+              <li>
+                <a
+                  class="apparel-link"
+                  href={en ? englishPathFor('/tuihuo-zhijian') : '/tuihuo-zhijian'}
+                >
+                  {en ? FOOTWEAR_ENGLISH_UI.returns.inspection : '退货质检'}
+                </a>
+              </li>
+              <li>
+                <a
+                  class="apparel-link"
+                  href={en ? englishPathFor('/houzheng-xiufu') : '/houzheng-xiufu'}
+                >
+                  {en ? FOOTWEAR_ENGLISH_UI.returns.care : '商品整理与修复'}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="apparel-returns__pair">
+          <figure data-apparel-scene="returns">
+            <img
+              src="/images/services/apparel-story/returns-inspection.webp"
+              alt={en ? copy.inspectionAlt : '新亦源质检人员在操作台展开服装，核对商品状态'}
+              width="1120"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{en ? copy.inspectionCaption : '核对和质检'}</figcaption>
+          </figure>
+          <figure data-apparel-scene="returns">
+            <img
+              src="/images/services/product-care-ironing-20260821.webp"
+              alt={en ? copy.careAlt : '新亦源工作人员使用熨斗整理服装面料'}
+              width="2400"
+              height="1186"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{en ? copy.careCaption : '后整作业'}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}

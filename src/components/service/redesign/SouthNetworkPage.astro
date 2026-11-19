@@ -1,18 +1,21 @@
 ---
 import type { FaqItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
-import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
-import ContactLink from '@/components/conversion/ContactLink.astro'
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
+import FootwearFitFaq from '@/components/service/footwear/FootwearFitFaq.astro'
 import type { SiteLocale } from '@/i18n/routes'
+import { SOUTH_STORY } from '@/i18n/south-story'
 import '@/styles/service-redesign.css'
+import '@/styles/service-footwear.css'
+import '@/styles/service-footwear/apparel-story.css'
+import SouthContact from './SouthContact.astro'
 import SouthReference from './SouthReference.astro'
 import SouthBusiness from './SouthBusiness.astro'
 import SouthEditorial from './SouthEditorial.astro'
+import SouthNetworkNodes from './SouthNetworkNodes.astro'
 import { hasRedesignContent } from './content-presence'
 import { groupSouthFeatures, groupSouthStats, summarizeSouthHeroDescription } from './south-content'
-import SouthNetworkNodes from './SouthNetworkNodes.astro'
 import { southUi } from './south-ui-copy'
-import SouthFaq from './SouthFaq.astro'
 
 interface Props {
   content: ServicePageContent
@@ -26,121 +29,62 @@ const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } =
 const available = hasRedesignContent(content, faqs.length)
 const groups = groupSouthFeatures(content.features, locale)
 const stats = groupSouthStats(content.stats, locale)
-const copy = southUi(locale)
+const copy = SOUTH_STORY[locale]
+const reviewed = locale === 'en' ? Boolean(content.h1) : editorial
+const hasHero = Boolean(content.h1 || content.h1sub || content.heroDesc || content.stats.length)
+const hasOperations = Boolean(content.features.length || content.stats.length)
+const heroContent = {
+  ...content,
+  h1: reviewed ? copy.title : content.h1,
+  h1sub: reviewed ? copy.statement : content.h1sub,
+  heroDesc: reviewed ? copy.summary : summarizeSouthHeroDescription(content.heroDesc),
+  breadcrumbLabel: content.breadcrumbLabel || copy.title,
+}
 ---
 
 <article class:list={['south-page', { 'south-page--empty': !available }]} data-locale={locale}>
   {
     available ? (
       <>
-        <header class="south-hero">
-          <div class="redesign-shell south-hero__grid">
-            <>
-              <div>
-                <p class="redesign-kicker">{content.h1 || content.breadcrumbLabel}</p>
-                <h1 id="lp-h1">
-                  <>
-                    <span>
-                      {locale === 'en' ? 'South China apparel fulfilment' : '华南鞋服云仓'}
-                    </span>
-                    <span>
-                      {locale === 'en'
-                        ? 'Place stock and orders in the right warehouse'
-                        : '把货源与订单放进合适仓库'}
-                    </span>
-                  </>
-                </h1>
-                <p class="south-hero__cities">
-                  <>
-                    <span>
-                      {locale === 'en' ? 'Guangzhou' : <a href="#south-warehouse-广州">广州</a>}
-                    </span>
-                    <span>
-                      {locale === 'en' ? 'Dongguan' : <a href="#south-warehouse-东莞">东莞</a>}
-                    </span>
-                    <span>
-                      {locale === 'en' ? 'Foshan' : <a href="#south-warehouse-佛山">佛山</a>}
-                    </span>
-                    <span>
-                      {locale === 'en' ? 'Zhaoqing' : <a href="#south-warehouse-肇庆">肇庆</a>}
-                    </span>
-                  </>
-                </p>
-                {(content.h1sub || content.heroDesc) && (
-                  <div class="south-hero__intro">
-                    {content.h1sub && <p class="south-hero__sub">{content.h1sub}</p>}
-                    {content.heroDesc && (
-                      <p>
-                        {locale === 'en'
-                          ? content.heroDesc
-                          : summarizeSouthHeroDescription(content.heroDesc)}
-                      </p>
-                    )}
-                  </div>
-                )}
-                <div class="mt-6">
-                  <ContactLink
-                    sourcePath={Astro.url.pathname}
-                    {locale}
-                    entry="hero"
-                    class="redesign-button"
-                  >
-                    {locale === 'en' ? 'Discuss South China fulfilment' : '咨询华南仓配服务'}
-                  </ContactLink>
-                </div>
-              </div>
-              <video
-                class="south-hero__video"
-                data-service-hero-media
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="auto"
-                width="1280"
-                height="720"
-                poster={poster}
-                aria-label={`${content.h1}${locale === 'en' ? ' service video' : '服务视频'}`}
-              >
-                <source src={videoSrc} type="video/mp4" />
-              </video>
-            </>
+        <div class="south-hero footwear-page apparel-body" data-locale={locale}>
+          <FootwearPanorama
+            content={heroContent}
+            stats={[...stats.network, ...stats.channels]}
+            showActions={hasHero}
+            {locale}
+            {videoSrc}
+            {poster}
+            copy={{
+              video: copy.film,
+              contact: southUi(locale).action,
+              jump: hasOperations
+                ? { href: '#south-warehouses-heading', label: copy.jump }
+                : undefined,
+            }}
+          />
+        </div>
+        <div class="south-story" data-service-detail-static>
+          {hasOperations && <SouthNetworkNodes {groups} {locale} />}
+          {hasOperations && <SouthBusiness {groups} {locale} />}
+          {(content.contentDesc || stats.warehouse.length > 0 || stats.other.length > 0) && (
+            <SouthReference {content} {stats} {locale} />
+          )}
+          {reviewed && <SouthEditorial {locale} />}
+        </div>
+        {faqs.length > 0 && (
+          <div class="footwear-page" data-service-detail-static>
+            <FootwearFitFaq
+              {faqs}
+              {locale}
+              introduction={{
+                headingId: 'south-faq-heading',
+                heading: copy.faq,
+                description: copy.faqDescription,
+              }}
+            />
           </div>
-        </header>
-        <SouthNetworkNodes {groups} {stats} {locale} />
-        <SouthBusiness {groups} {stats} {locale} />
-        <SouthReference {content} {stats} {locale} />
-        {locale === 'zh-CN' && editorial && <SouthEditorial />}
-        <SouthFaq {faqs} {locale} />
-        <ConversionCTA
-          className="south-contact"
-          headingId="south-contact-heading"
-          eyebrow={copy.eyebrow}
-          headingLines={[...copy.lines]}
-          description={copy.description}
-          actionLabel={copy.action}
-          preparationAriaLabel={
-            locale === 'en' ? 'Information to prepare before consultation' : undefined
-          }
-          preparationItems={copy.preparationItems}
-          secondaryLinks={[
-            ...(locale === 'zh-CN'
-              ? [
-                  { href: '/xiefu-yuncang', label: '了解鞋服云仓' },
-                  { href: '/tuihuo-zhijian', label: '了解退货质检' },
-                ]
-              : []),
-            {
-              href: locale === 'en' ? '/en/cases' : '/cases',
-              label: locale === 'en' ? 'View cases' : '查看合作案例',
-            },
-            {
-              href: locale === 'en' ? '/en/services' : '/product',
-              label: locale === 'en' ? 'Explore services' : '查看全部仓配服务',
-            },
-          ]}
-          reveal="service"
-        />
+        )}
+        <SouthContact {locale} />
       </>
     ) : (
       <section class="redesign-empty">
@@ -151,3 +95,39 @@ const copy = southUi(locale)
     )
   }
 </article>
+
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const scenes = document.querySelectorAll<HTMLElement>(
+    '.south-hero .apparel-panorama__proof, .south-story [data-south-scene]'
+  )
+
+  if (scenes.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!preference.matches) return
+        for (const { target, isIntersecting } of entries) {
+          if (!(target instanceof HTMLElement) || !isIntersecting) continue
+          if (target.matches('.apparel-panorama__proof')) target.dataset.apparelMotion = 'play'
+          else target.dataset.southPlaying = ''
+          observer.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px -20px' }
+    )
+
+    const sync = () => {
+      observer.disconnect()
+      for (const scene of scenes) {
+        if (!preference.matches) {
+          delete scene.dataset.apparelMotion
+          delete scene.dataset.southPlaying
+        } else if (!scene.dataset.apparelMotion && !scene.hasAttribute('data-south-playing')) {
+          observer.observe(scene)
+        }
+      }
+    }
+    sync()
+    preference.addEventListener('change', sync)
+  }
+</script>

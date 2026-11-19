@@ -1,0 +1,199 @@
+/* Hallmark custom design: a warehouse film opening with bold titles and a full-width image. */
+:root {
+  --apparel-film-ink: #13191e;
+  --apparel-film-scrim: 12 18 24;
+  --apparel-film-copy: #eef0ed;
+}
+.footwear-page .apparel-panorama {
+  background: var(--apparel-paper);
+}
+.apparel-panorama__stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  overflow: clip;
+  padding-block: calc(7rem + var(--language-suggestion-visible-height, 0px)) 3rem;
+}
+.apparel-panorama__stage--video {
+  min-block-size: 38rem;
+  min-block-size: clamp(38rem, 84svh, 58rem);
+  padding-block-end: clamp(5.25rem, 9vw, 8rem);
+  background: var(--apparel-film-ink);
+  color: var(--apparel-white);
+}
+.apparel-panorama__stage--video::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(var(--apparel-film-scrim) / 0.55), transparent 25%),
+    linear-gradient(
+      90deg,
+      rgb(var(--apparel-film-scrim) / 0.94),
+      rgb(var(--apparel-film-scrim) / 0.84) 36%,
+      rgb(var(--apparel-film-scrim) / 0.72) 57%,
+      rgb(var(--apparel-film-scrim) / 0.15) 82%,
+      transparent
+    );
+  pointer-events: none;
+  content: '';
+}
+.apparel-panorama__film {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  margin: 0;
+}
+.apparel-panorama .footwear-hero__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 58% 48%;
+  color: var(--apparel-white);
+  background: var(--apparel-film-ink);
+}
+.apparel-panorama__intro nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-block-end: clamp(1rem, 2.4vw, 1.9rem);
+  color: inherit;
+}
+.apparel-panorama__intro nav :where(a, span) {
+  color: inherit;
+  font-size: 0.87rem;
+}
+.apparel-panorama__intro nav a:hover {
+  text-decoration: underline;
+}
+.footwear-page .apparel-panorama h1 {
+  max-inline-size: min(10em, 63%);
+  margin: 0 0 clamp(0.9rem, 2vw, 1.6rem);
+  color: inherit;
+  font-size: clamp(3rem, 0.9rem + 7.7vw, 7.5rem);
+  font-weight: 770;
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.footwear-page[data-locale='en'] .apparel-panorama h1 {
+  font-size: clamp(2.8rem, 1.1rem + 5.65vw, 6.5rem);
+  letter-spacing: -0.065em;
+}
+.apparel-panorama__copy {
+  max-inline-size: min(31rem, 58%);
+}
+.apparel-panorama__copy > p {
+  margin: 0;
+  color: var(--apparel-body);
+}
+.apparel-panorama__stage--video .apparel-panorama__copy > p {
+  color: var(--apparel-film-copy);
+}
+.apparel-panorama__copy > .apparel-panorama__statement {
+  margin-block-end: 0.6rem;
+  font-size: clamp(1.15rem, 0.95rem + 1.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.apparel-panorama__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  margin-block-start: clamp(1.2rem, 2vw, 1.75rem);
+}
+.apparel-body .apparel-panorama__stage--video .apparel-action {
+  color: var(--apparel-film-ink);
+  background: var(--apparel-highlight);
+}
+.apparel-body .apparel-panorama__stage--video .apparel-action:hover {
+  background: var(--apparel-white);
+}
+.apparel-body .apparel-panorama__stage--video .apparel-link {
+  color: var(--apparel-white);
+}
+.apparel-body .apparel-panorama__stage--video .apparel-action:focus-visible {
+  outline-color: var(--apparel-white);
+}
+.apparel-panorama__controls {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(1.1rem, 3vw, 2.6rem);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.apparel-panorama__controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 99rem;
+  background: var(--apparel-film-ink);
+  color: var(--apparel-white);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.apparel-panorama__controls button[hidden] {
+  display: none;
+}
+.apparel-panorama__controls button:hover {
+  background: var(--apparel-white);
+  color: var(--apparel-film-ink);
+}
+.apparel-panorama__controls button span {
+  font-size: 0.82rem;
+}
+.apparel-panorama__control-icon {
+  inline-size: 0;
+  block-size: 0;
+  border: 0.31rem solid transparent;
+  border-inline-start: 0.48rem solid currentColor;
+  border-inline-end: 0;
+}
+.apparel-panorama__controls button[data-playing='true'] .apparel-panorama__control-icon {
+  inline-size: 0.51rem;
+  block-size: 0.65rem;
+  border: 0;
+  border-inline: 0.16rem solid currentColor;
+}
+@media (max-width: 760px) {
+  .apparel-panorama__stage--video {
+    padding-block-start: max(14.5rem, calc(9rem + var(--language-suggestion-visible-height, 0px)));
+    padding-block-end: 5rem;
+  }
+  .apparel-panorama__stage--video::before {
+    background: linear-gradient(rgb(var(--apparel-film-scrim) / 0.65), transparent 35%);
+  }
+  .apparel-panorama__stage--video .apparel-panorama__intro {
+    position: relative;
+    isolation: isolate;
+  }
+  .apparel-panorama__stage--video .apparel-panorama__intro::before {
+    position: absolute;
+    z-index: -1;
+    inset: -4.4rem 0 -5rem;
+    background: linear-gradient(
+      transparent,
+      rgb(var(--apparel-film-scrim) / 0.83) 4.4rem,
+      rgb(var(--apparel-film-scrim) / 0.98)
+    );
+    pointer-events: none;
+    content: '';
+  }
+  .footwear-page .apparel-panorama h1,
+  .apparel-panorama__copy {
+    max-inline-size: none;
+  }
+  .apparel-panorama .footwear-hero__video {
+    object-position: 64% center;
+  }
+}

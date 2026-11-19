@@ -1,12 +1,13 @@
 ---
 import type { SiteLocale } from '@/i18n/routes'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { RETURNS_STORY_EN } from '@/i18n/returns-story'
 interface Props {
   context: string
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { context, locale = 'zh-CN' } = Astro.props
+const { context, locale } = Astro.props
 
 const fields = [
   ['商品信息', '款号、颜色、尺码与退件来源'],
@@ -16,7 +17,9 @@ const fields = [
   ['处置记录', '上架、修复、隔离或其他确认去向'],
 ]
 const copy = REDESIGN_ENGLISH_UI.returns
+const story = RETURNS_STORY_EN.record
 const displayFields = locale === 'en' ? copy.fields : fields
+const note = locale === 'en' ? copy.recordNote : '记录内容与判定口径按品牌要求确认。'
 ---
 
 <section class="returns-section returns-record" aria-labelledby="returns-record-heading">
@@ -24,10 +27,21 @@ const displayFields = locale === 'en' ? copy.fields : fields
     <header class="returns-section__heading">
       <p class="returns-kicker">{locale === 'en' ? copy.record : '检验记录'}</p>
       <h2 id="returns-record-heading">
-        {locale === 'en' ? copy.recordHeading : '一份记录，把检查和处置连起来'}
+        {locale === 'en' ? story.heading : '退回来的商品，下一步有依据'}
       </h2>
       {context && <p>{context}</p>}
     </header>
+    <figure class="inspection-record__photo" data-inspection-motion="unpack">
+      <img
+        src="/images/services/inspection-unpack.webp"
+        alt={locale === 'en' ? story.photoAlt : '质检人员在拆包台查看退回的深色服装'}
+        width="1800"
+        height="1013"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{locale === 'en' ? story.caption : '退件拆包与货品核对'}</figcaption>
+    </figure>
     <div
       class="returns-record__sheet"
       aria-label={locale === 'en' ? 'Inspection record field example' : '质检记录字段示意'}
@@ -43,9 +57,7 @@ const displayFields = locale === 'en' ? copy.fields : fields
           </article>
         ))
       }
+      <p class="returns-record__note">{note}</p>
     </div>
-    <p class="returns-record__note">
-      {locale === 'en' ? copy.recordNote : '记录内容与判定口径按品牌要求确认。'}
-    </p>
   </div>
 </section>

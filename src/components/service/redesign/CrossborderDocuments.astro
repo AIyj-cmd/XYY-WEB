@@ -1,105 +1,105 @@
 ---
-import type { CrossborderFeatureGroups, CrossborderStatGroups } from './crossborder-content'
 import type { SiteLocale } from '@/i18n/routes'
+import type { CrossborderFeatureGroups } from './crossborder-content'
 
 interface Props {
   features: CrossborderFeatureGroups
-  stats: CrossborderStatGroups
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { features, stats, locale = 'zh-CN' } = Astro.props
+const { features, locale } = Astro.props
+const en = locale === 'en'
+const sheets = [
+  {
+    title: en ? 'Label template' : '标签模板',
+    className: 'crossborder-documents__label',
+    rows: en
+      ? [
+          ['Template confirmation', 'Confirmed by brand'],
+          ['Target platform', 'Project requirements'],
+          ['Label fields', 'Checked against template'],
+        ]
+      : [
+          ['模板确认', '品牌确认'],
+          ['目标平台', '项目要求'],
+          ['标签项', '按模板核对'],
+        ],
+    features: features.labeling,
+  },
+  {
+    title: en ? 'Packing specification' : '包装要求',
+    className: 'crossborder-documents__packaging',
+    rows: en
+      ? [
+          ['Materials', 'Confirmed by project'],
+          ['Packing method', 'Applied to specification'],
+          ['Handover requirements', 'Reviewed before dispatch'],
+        ]
+      : [
+          ['包材', '按项目确认'],
+          ['包装方式', '按规范执行'],
+          ['交接要求', '出仓前复核'],
+        ],
+    features: [],
+  },
+  {
+    title: en ? 'Inspection record' : '质检记录',
+    className: 'crossborder-documents__quality',
+    rows: en
+      ? [
+          ['Sampling standard', 'Project agreement'],
+          ['Result record', 'Retained by project'],
+          ['Review point', 'Confirmed before dispatch'],
+        ]
+      : [
+          ['抽检标准', '项目约定'],
+          ['结果记录', '按项目留存'],
+          ['复核节点', '出仓前确认'],
+        ],
+    features: features.quality,
+  },
+]
 ---
 
 <section
   class="crossborder-documents crossborder-section"
   aria-labelledby="crossborder-documents-heading"
 >
-  <div class="redesign-shell">
+  <div class="apparel-shell">
     <header>
-      <p class="redesign-kicker">
-        {locale === 'en' ? 'Three pre-dispatch structures' : '出仓前的三种结构示意'}
-      </p>
       <h2 id="crossborder-documents-heading">
-        {locale === 'en' ? 'Labels, packaging and inspection records' : '标签、包装与质检记录'}
+        {en ? 'What to check before dispatch' : '出仓前的三项核对'}
       </h2>
       <p>
         {
-          locale === 'en'
-            ? 'These field structures are illustrative only, not customs documents or live barcodes.'
-            : '以下为字段结构示意，不是报关资料或真实条码。'
+          en
+            ? 'These are example warehouse fields. Live barcodes follow the approved brand template. The project contract assigns responsibility for customs documents.'
+            : '以下为仓内核对的示例字段。实际条码按品牌确认的模板处理，报关文件由合同约定的责任方负责。'
         }
       </p>
     </header>
-    <div class="crossborder-documents__grid">
-      <article class="crossborder-documents__label">
-        <strong>{locale === 'en' ? 'Label template' : '标签模板'}</strong>
-        <dl>
-          <dt>{locale === 'en' ? 'Template confirmation' : '模板确认'}</dt><dd>
-            {locale === 'en' ? 'Confirmed by brand' : '品牌确认'}
-          </dd><dt>{locale === 'en' ? 'Target platform' : '目标平台'}</dt><dd>
-            {locale === 'en' ? 'Project requirements' : '项目要求'}
-          </dd><dt>{locale === 'en' ? 'Label fields' : '标签项'}</dt><dd>
-            {locale === 'en' ? 'Checked against template' : '按模板核对'}
-          </dd>
-        </dl>
-        {
-          features.labeling.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <>
+    <div class="crossborder-documents__grid" data-crossborder-scene="documents">
+      {
+        sheets.map(({ title, className, rows, features }) => (
+          <article class={className}>
+            <h3>{title}</h3>
+            <dl>
+              {rows.map(([term, value]) => (
+                <div>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {features.map(({ title, desc }) => (
+              <p data-redesign-feature>
                 <b data-feature-title>{title}</b>
                 <span data-feature-description>{desc}</span>
-              </>
-            </p>
-          ))
-        }
-      </article>
-      <article class="crossborder-documents__packaging">
-        <strong>{locale === 'en' ? 'Packaging requirements' : '包装要求'}</strong>
-        <dl>
-          <dt>{locale === 'en' ? 'Materials' : '包材'}</dt><dd>
-            {locale === 'en' ? 'Confirmed by project' : '按项目确认'}
-          </dd><dt>{locale === 'en' ? 'Packaging requirements' : '包装要求'}</dt><dd>
-            {locale === 'en' ? 'Applied to specification' : '按规范执行'}
-          </dd><dt>{locale === 'en' ? 'Handover requirements' : '交接要求'}</dt><dd>
-            {locale === 'en' ? 'Reviewed before dispatch' : '出仓前复核'}
-          </dd>
-        </dl>
-      </article>
-      <article class="crossborder-documents__quality">
-        <strong>{locale === 'en' ? 'Inspection record' : '质检记录'}</strong>
-        <dl>
-          <dt>{locale === 'en' ? 'Sampling standard' : '抽检标准'}</dt><dd>
-            {locale === 'en' ? 'Project agreement' : '项目约定'}
-          </dd><dt>{locale === 'en' ? 'Result record' : '结果记录'}</dt><dd>
-            {locale === 'en' ? 'Retained by project' : '按项目留存'}
-          </dd><dt>{locale === 'en' ? 'Review point' : '复核节点'}</dt><dd>
-            {locale === 'en' ? 'Confirmed before dispatch' : '出仓前确认'}
-          </dd>
-        </dl>
-        {
-          features.quality.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <>
-                <b data-feature-title>{title}</b>
-                <span data-feature-description>{desc}</span>
-              </>
-            </p>
-          ))
-        }
-        {
-          stats.quality.map(({ stat, label, sub }) => (
-            <p class="crossborder-stat">
-              <>
-                <b>{stat}</b>
-                <span>
-                  {label} · {sub}
-                </span>
-              </>
-            </p>
-          ))
-        }
-      </article>
+              </p>
+            ))}
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

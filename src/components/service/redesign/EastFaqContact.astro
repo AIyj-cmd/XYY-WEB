@@ -1,5 +1,7 @@
 ---
 import type { FaqItem } from '@/data/service'
+import FootwearFitFaq from '@/components/service/footwear/FootwearFitFaq.astro'
+import { EAST_STORY } from '@/i18n/east-story'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import type { EastFeatureGroups } from './east-content'
 import type { SiteLocale } from '@/i18n/routes'
@@ -16,21 +18,17 @@ const copy = eastUi(locale)
 
 {
   faqs.length > 0 && (
-    <section class="east-faq east-section" aria-labelledby="east-faq-heading">
-      <div class="redesign-shell">
-        {faqs.length > 0 && (
-          <div>
-            <h2 id="east-faq-heading">{copy.faqHeading}</h2>
-            {faqs.map(({ q, a }) => (
-              <details data-redesign-faq>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+    <div class="footwear-page" data-service-detail-static>
+      <FootwearFitFaq
+        {faqs}
+        {locale}
+        introduction={{
+          headingId: 'east-faq-heading',
+          heading: EAST_STORY[locale].faqHeading,
+          description: EAST_STORY[locale].faqDescription,
+        }}
+      />
+    </div>
   )
 }
 <ConversionCTA

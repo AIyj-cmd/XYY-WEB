@@ -4,13 +4,14 @@ import { CLAIM_TEXT } from '@/lib/claims'
 import { englishClaim } from '@/i18n/claims'
 import type { SiteLocale } from '@/i18n/routes'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { RETURNS_STORY_EN } from '@/i18n/returns-story'
 
 interface Props {
   features: FeatureItem[]
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { features, locale = 'zh-CN' } = Astro.props
+const { features, locale } = Astro.props
 
 const grades = [
   [
@@ -43,6 +44,7 @@ const grades = [
   ],
 ]
 const copy = REDESIGN_ENGLISH_UI.returns
+const story = RETURNS_STORY_EN.grades
 const displayGrades = locale === 'en' ? copy.grades : grades
 const turnaround =
   locale === 'en'
@@ -69,6 +71,17 @@ const turnaround =
         ))
       }
     </header>
+    <figure class="inspection-grades__photo">
+      <img
+        src="/images/services/inspection-sort.webp"
+        alt={locale === 'en' ? story.photoAlt : '质检区内成排摆放的黄色分拣周转筐'}
+        width="1800"
+        height="1007"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{locale === 'en' ? story.caption : '质检后的货品按确认规则分流'}</figcaption>
+    </figure>
     <p class="returns-grades__rule">
       {locale === 'en' ? copy.rule : '以下为处置示例；具体判定条件和处置方式按品牌确认标准执行。'}
     </p>
@@ -76,6 +89,7 @@ const turnaround =
       class="returns-grades__table"
       role="list"
       aria-label={locale === 'en' ? 'Four-grade inspection examples' : '四级质检处置示例'}
+      data-inspection-motion="grading"
     >
       {
         displayGrades.map(([grade, label, definition, cases, action]) => (

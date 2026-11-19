@@ -1,0 +1,40 @@
+---
+import type { StatItem } from '@/data/service'
+import type { SiteLocale } from '@/i18n/routes'
+import { CROSSBORDER_STORY } from '@/i18n/crossborder-story'
+
+interface Props {
+  stats: StatItem[]
+  context: string
+  locale: SiteLocale
+}
+
+const { stats, context, locale } = Astro.props
+const copy = CROSSBORDER_STORY[locale].caseStudy
+---
+
+<section class="crossborder-case crossborder-section" aria-labelledby="crossborder-case-heading">
+  <div class="apparel-shell crossborder-case__layout">
+    <header>
+      <p class="redesign-kicker">{copy.label}</p>
+      <h2 id="crossborder-case-heading">Urbanic</h2>
+      <p>{copy.scope}</p>
+      {context && <p>{context}</p>}
+    </header>
+    <dl class="crossborder-case__metrics" data-crossborder-scene="case">
+      {
+        stats.map(({ stat, label, sub }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <>
+                <strong>{stat}</strong>
+                <span>{sub}</span>
+              </>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

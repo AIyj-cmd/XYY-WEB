@@ -1,0 +1,45 @@
+.apparel-panorama__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.9rem, 4vw, 3rem);
+  inline-size: 100%;
+  margin: 0;
+  padding: 1.35rem max(var(--apparel-gutter), calc((100% - var(--apparel-measure)) / 2)) 1.55rem;
+  background: var(--apparel-film-ink);
+  color: var(--apparel-white);
+}
+.apparel-panorama__proof > div {
+  flex: 1 1 5rem;
+  min-inline-size: 0;
+}
+.apparel-panorama__proof > div:nth-child(3) {
+  flex-basis: 7.5rem;
+}
+.apparel-panorama__proof dt {
+  margin-block-end: 0.25rem;
+  color: var(--apparel-pale);
+  font-size: 0.85rem;
+}
+.apparel-panorama__proof dd {
+  margin: 0;
+}
+.apparel-panorama__proof strong {
+  display: block;
+  font-size: clamp(1.4rem, 1rem + 1.7vw, 2.85rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 690;
+  letter-spacing: -0.065em;
+  line-height: 1.15;
+}
+.apparel-panorama__proof small {
+  display: block;
+  margin-block-start: 0.35rem;
+  color: var(--apparel-pale);
+  line-height: 1.4;
+}
+
+@media (max-width: 540px) {
+  .footwear-page[data-locale='en'] .apparel-panorama__proof dt {
+    min-block-size: 3em;
+  }
+}

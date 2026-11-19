@@ -1,40 +1,34 @@
 ---
 import type { FaqItem } from '@/data/service'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
+import FootwearFitFaq from '@/components/service/footwear/FootwearFitFaq.astro'
 import type { SiteLocale } from '@/i18n/routes'
-import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { REPAIR_STORY } from '@/i18n/repair-story'
 
 interface Props {
   faqs: FaqItem[]
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { faqs, locale = 'zh-CN' } = Astro.props
-const copy = REDESIGN_ENGLISH_UI.repair
+const { faqs, locale } = Astro.props
+const copy = REPAIR_STORY[locale]
 ---
 
-<section class="repair-faq" aria-labelledby="repair-faq-heading">
-  <div class="redesign-shell">
-    <header class="repair-faq__heading">
-      <p class="redesign-kicker">{locale === 'en' ? copy.faq : 'FAQ 与咨询'}</p>
-      <h2 id="repair-faq-heading">
-        {locale === 'en' ? copy.faqHeading : '评估之前，先把这些信息准备好。'}
-      </h2>
-    </header>
-    <div class="repair-faq__layout">
-      <div class="repair-faq__questions">
-        {
-          faqs.map(({ q, a }) => (
-            <details data-redesign-faq>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))
-        }
-      </div>
+{
+  faqs.length > 0 && (
+    <div class="footwear-page" data-service-detail-static>
+      <FootwearFitFaq
+        {faqs}
+        {locale}
+        introduction={{
+          headingId: 'repair-faq-heading',
+          heading: copy.faq,
+          description: copy.faqDescription,
+        }}
+      />
     </div>
-  </div>
-</section>
+  )
+}
 <ConversionCTA
   className="repair-cta"
   headingId="repair-contact-heading"

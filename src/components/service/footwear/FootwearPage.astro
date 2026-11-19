@@ -4,17 +4,9 @@ import type { ServicePageContent } from '@/lib/directus-content-queries'
 import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
 import type { SiteLocale } from '@/i18n/routes'
 import { groupFootwearFeatures, groupFootwearStats } from './content'
-import FootwearWomenswear from './FootwearWomenswear.astro'
-import FootwearEditorial from './FootwearEditorial.astro'
-import FootwearAssurance from './FootwearAssurance.astro'
+import FootwearStory from './FootwearStory.astro'
 import FootwearFitFaq from './FootwearFitFaq.astro'
-import FootwearFulfillment from './FootwearFulfillment.astro'
-import FootwearGoods from './FootwearGoods.astro'
-import FootwearHero from './FootwearHero.astro'
-import FootwearNetwork from './FootwearNetwork.astro'
-import FootwearReturns from './FootwearReturns.astro'
 import FootwearCta from './FootwearCta.astro'
-import FootwearSupplement from './FootwearSupplement.astro'
 import '@/styles/service-footwear.css'
 
 interface Props {
@@ -47,9 +39,6 @@ const standardFeatureTitles = new Set(
 )
 const hasStandardBusiness = standardFeatureTitles.size === 6
 const hasCta = hasStandardBusiness
-const pills = (
-  locale === 'en' ? FOOTWEAR_ENGLISH_UI.page.pills : ['款色码管理', '全渠道发货', '退货回库']
-).filter(() => hasStandardBusiness)
 ---
 
 <article
@@ -57,54 +46,22 @@ const pills = (
   data-locale={locale}
 >
   {
-    hasHero && (
-      <FootwearHero
+    available && (
+      <FootwearStory
         {content}
-        partners={stats.partner}
-        pillars={pills}
-        showActions={hasStandardBusiness}
-        showVideo={Boolean(content.h1 || content.heroDesc)}
+        {features}
+        {stats}
+        {locale}
+        editorial={locale === 'en' ? hasStandardBusiness : editorial}
+        full={hasStandardBusiness}
+        {hasHero}
         videoSrc={overviewVideo}
         poster={overviewPoster}
-        {available}
-        {locale}
       />
     )
   }
-  {
-    available && (
-      <>
-        {features.goods.length > 0 && <FootwearGoods features={features.goods} {locale} />}
-        {locale === 'zh-CN' && editorial && <FootwearWomenswear />}
-        {features.channels.length > 0 && (
-          <FootwearNetwork
-            features={features.channels}
-            full={hasStandardBusiness}
-            {locale}
-            {editorial}
-          />
-        )}
-        {hasStandardBusiness && <FootwearFulfillment {locale} />}
-        {locale === 'zh-CN' && editorial && <FootwearEditorial />}
-        {(features.daily.length > 0 || stats.daily.length > 0) && (
-          <FootwearAssurance stats={stats.daily} features={features.daily} {locale} />
-        )}
-        {hasStandardBusiness && <FootwearReturns {locale} />}
-        {(features.unknown.length > 0 ||
-          stats.unknown.length > 0 ||
-          (content.contentDesc && !hasCta)) && (
-          <FootwearSupplement
-            features={features.unknown}
-            stats={stats.unknown}
-            contentDesc={hasCta ? '' : content.contentDesc}
-            {locale}
-          />
-        )}
-        {faqs.length > 0 && <FootwearFitFaq {faqs} {locale} />}
-        {hasCta && <FootwearCta contentDesc={content.contentDesc} {locale} />}
-      </>
-    )
-  }
+  {faqs.length > 0 && <FootwearFitFaq {faqs} {locale} />}
+  {hasCta && <FootwearCta contentDesc={content.contentDesc} {locale} />}
   {
     !available && (
       <section class="footwear-empty">

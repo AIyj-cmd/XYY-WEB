@@ -1,0 +1,119 @@
+.apparel-cases {
+  padding-block: var(--apparel-space);
+}
+.apparel-cases header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.1rem var(--apparel-gap);
+  align-items: end;
+  margin-block-end: clamp(1.65rem, 4vw, 3.5rem);
+}
+.footwear-page .apparel-story .apparel-cases h2 {
+  margin-block-end: 0;
+}
+.apparel-cases header p,
+.apparel-case__caption p,
+.apparel-fieldnotes p {
+  color: var(--apparel-body);
+}
+.apparel-cases header p {
+  max-inline-size: 31rem;
+  margin-block-end: 0.65rem;
+}
+.apparel-cases__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: start;
+  gap: 1.8rem clamp(1.5rem, 4vw, 3.6rem);
+}
+.apparel-case {
+  display: block;
+  color: var(--apparel-ink);
+}
+.apparel-case:nth-child(2) {
+  margin-block-start: clamp(2rem, 6vw, 6.2rem);
+}
+.apparel-case__image {
+  overflow: clip;
+  background: var(--apparel-sand);
+}
+.apparel-case__image img {
+  aspect-ratio: 1.39;
+  object-fit: cover;
+  object-position: center;
+}
+.apparel-case__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding-block-start: 0.9rem;
+}
+.footwear-page .apparel-case__caption h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.04rem + 0.95vw, 2.1rem);
+  font-weight: 730;
+}
+.apparel-case__caption p {
+  margin: 0.22rem 0 0;
+}
+.apparel-case__caption span {
+  color: var(--apparel-accent);
+  font-size: 1.55rem;
+  line-height: 1.45;
+}
+.apparel-case:hover h3,
+.apparel-case:focus-visible h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.23em;
+}
+.apparel-fieldnotes {
+  padding-block: var(--apparel-space);
+  background: var(--apparel-sand);
+}
+.apparel-fieldnotes__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 1.5rem var(--apparel-gap);
+}
+.apparel-fieldnotes__list {
+  display: grid;
+  gap: 1.6rem;
+}
+.footwear-page .apparel-fieldnotes h3 {
+  margin-block-end: 0.35rem;
+  font-size: clamp(1.08rem, 0.95rem + 0.55vw, 1.4rem);
+  font-weight: 730;
+}
+.apparel-fieldnotes p {
+  max-inline-size: 36rem;
+  margin: 0;
+}
+.apparel-fieldnotes__checklist {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 0.95rem;
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+.apparel-fieldnotes__checklist li::marker {
+  color: var(--apparel-accent);
+  font-weight: 730;
+}
+.apparel-fieldnotes__checklist strong {
+  display: block;
+  margin-block-end: 0.15rem;
+}
+@media (max-width: 720px) {
+  .apparel-cases header,
+  .apparel-cases__spread,
+  .apparel-fieldnotes__shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apparel-case:nth-child(2) {
+    inline-size: 88%;
+    justify-self: end;
+    margin-block-start: 0;
+  }
+}

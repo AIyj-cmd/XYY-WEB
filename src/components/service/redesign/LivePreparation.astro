@@ -1,0 +1,74 @@
+---
+import { localizedCasePath } from '@/i18n/case-routes'
+import type { SiteLocale } from '@/i18n/routes'
+import { LIVE_STORY } from '@/i18n/live-story'
+
+interface Props {
+  locale: SiteLocale
+}
+const { locale } = Astro.props
+const copy = LIVE_STORY[locale]
+const examples = [
+  {
+    slug: 'xingmian',
+    image: '/media/seo-v1/xingmian-w800-527e48b58b15.webp',
+    width: 800,
+    height: 533,
+  },
+  {
+    slug: 'romi-studio',
+    image: '/media/seo-v1/romi-studio-w800-ad5d3e4befc5.webp',
+    width: 800,
+    height: 533,
+  },
+]
+---
+
+<section class="live-preparation live-section" aria-labelledby="live-preparation-heading">
+  <div class="apparel-shell live-preparation__layout">
+    <h2 id="live-preparation-heading">{copy.prepTitle}</h2>
+    <ul class="live-preparation__list" data-live-scene="planning">
+      {
+        copy.prepItems.map(([label, text]) => (
+          <li>
+            <>
+              <h3>{label}</h3>
+              <p>{text}</p>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="live-cases live-section" aria-labelledby="live-collaboration-heading">
+  <div class="apparel-shell">
+    <header>
+      <h2 id="live-collaboration-heading">{copy.casesTitle}</h2>
+      <p>{copy.casesLead}</p>
+    </header>
+    <div class="live-cases__grid" data-live-scene="examples">
+      {
+        examples.map(({ slug, image, width, height }, index) => {
+          const [name, description] = copy.cases[index]
+          return (
+            <article>
+              <figure>
+                <img src={image} alt="" {width} {height} loading="lazy" decoding="async" />
+              </figure>
+              <div>
+                <h3>
+                  <a class="live-story-link" href={localizedCasePath({ slug }, locale)}>
+                    {name}
+                  </a>
+                </h3>
+                <p>{description}</p>
+              </div>
+            </article>
+          )
+        })
+      }
+    </div>
+  </div>
+</section>

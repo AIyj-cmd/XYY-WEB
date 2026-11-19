@@ -1,0 +1,141 @@
+.apparel-channels {
+  --apparel-route-ink: #6e331e;
+  --apparel-route-wire: rgb(110 51 30 / 0.52);
+  padding-block: var(--apparel-space);
+  background: var(--apparel-copper-paper);
+  color: var(--apparel-film-ink);
+}
+.apparel-channels__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.8rem 3rem;
+  margin-block-end: clamp(2.25rem, 5vw, 4rem);
+}
+.footwear-page .apparel-story .apparel-channels__heading h2 {
+  margin-block-end: 0;
+}
+.apparel-channels__heading ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.apparel-body .apparel-channels .apparel-link {
+  color: var(--apparel-route-ink);
+}
+.apparel-channels__diagram {
+  --apparel-route-gap: clamp(2rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: var(--apparel-route-gap);
+}
+.apparel-channels__hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  aspect-ratio: 1;
+  inline-size: min(16.5rem, 100%);
+  border: 1px solid var(--apparel-route-ink);
+  border-radius: 50%;
+  color: var(--apparel-film-ink);
+  text-align: center;
+}
+.apparel-channels__hub::after {
+  position: absolute;
+  inset: 50% auto auto 100%;
+  inline-size: var(--apparel-route-gap);
+  border-block-start: 1px solid var(--apparel-route-wire);
+  content: '';
+}
+.apparel-channels__hub strong {
+  font-size: clamp(1.65rem, 1.05rem + 2.4vw, 3.35rem);
+  letter-spacing: -0.063em;
+  line-height: 1;
+}
+.apparel-channels__routes {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  margin: 0;
+  padding-inline-start: clamp(1rem, 3vw, 2.75rem);
+}
+.apparel-channels__routes::before {
+  position: absolute;
+  inset: 1.35rem auto 1.35rem 0;
+  border-inline-start: 1px solid var(--apparel-route-wire);
+  content: '';
+}
+.apparel-channels__routes > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.2rem 1.2rem;
+}
+.apparel-channels__routes > div::before {
+  position: absolute;
+  top: 1.35rem;
+  inset-inline-end: 100%;
+  inline-size: clamp(1rem, 3vw, 2.75rem);
+  border-block-start: 1px solid var(--apparel-route-wire);
+  content: '';
+}
+.apparel-channels__routes dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
+  font-weight: 710;
+}
+.apparel-channels__routes b {
+  min-inline-size: 2.25em;
+  color: var(--apparel-route-ink);
+  font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.65rem);
+  font-weight: 760;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.apparel-channels__routes dd {
+  margin: 0;
+  color: var(--apparel-film-ink);
+  line-height: 1.6;
+}
+.apparel-channels__features {
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: clamp(1.3rem, 5vw, 4rem);
+  margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
+}
+.apparel-channels__features p {
+  color: var(--apparel-film-ink);
+}
+@media (max-width: 920px) {
+  .apparel-channels__routes > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .apparel-channels__diagram {
+    --apparel-route-gap: 1.35rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apparel-channels__hub {
+    justify-self: start;
+    inline-size: 7.4rem;
+  }
+  .apparel-channels__hub::after {
+    inset: 100% auto auto 50%;
+    inline-size: 0;
+    block-size: calc(var(--apparel-route-gap) + 1.35rem);
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--apparel-route-wire);
+  }
+  .apparel-channels__routes {
+    margin-inline-start: 3.7rem;
+  }
+}

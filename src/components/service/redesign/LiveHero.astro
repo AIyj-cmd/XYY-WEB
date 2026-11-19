@@ -1,66 +1,41 @@
 ---
+import FootwearPanorama from '@/components/service/footwear/FootwearPanorama.astro'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
-import ContactLink from '@/components/conversion/ContactLink.astro'
 import type { SiteLocale } from '@/i18n/routes'
+import { LIVE_STORY } from '@/i18n/live-story'
 import { liveUi } from './live-ui-copy'
 
 interface Props {
   content: ServicePageContent
   videoSrc: string
   poster: string
-  locale?: SiteLocale
+  locale: SiteLocale
+  reviewed: boolean
+  hasStages: boolean
 }
-
-const { content, videoSrc, poster, locale = 'zh-CN' } = Astro.props
-const copy = liveUi(locale)
-const hasCopy = content.h1 || content.h1sub || content.heroDesc
+const { content, videoSrc, poster, locale, reviewed, hasStages } = Astro.props
+const copy = LIVE_STORY[locale]
+const hero = {
+  ...content,
+  h1: reviewed ? copy.title : content.h1,
+  h1sub: reviewed ? copy.statement : content.h1sub,
+  heroDesc: reviewed ? copy.summary : content.heroDesc,
+  breadcrumbLabel: content.breadcrumbLabel || copy.title,
+}
 ---
 
-<header class="live-hero">
-  <div class="redesign-shell live-hero__grid">
-    {
-      hasCopy && (
-        <div class="live-hero__copy">
-          {content.h1 && (
-            <h1 id="lp-h1">
-              <span>{content.h1}</span>
-              {content.h1sub && <em>{content.h1sub}</em>}
-            </h1>
-          )}
-          {!content.h1 && content.h1sub && <p class="live-hero__statement">{content.h1sub}</p>}
-          {content.heroDesc && <p class="live-hero__description">{content.heroDesc}</p>}
-          <p class="live-hero__scenes" aria-label={copy.scenesLabel}>
-            <>
-              {copy.scenes.map((scene) => (
-                <span>{scene}</span>
-              ))}
-            </>
-          </p>
-          <ContactLink
-            sourcePath={Astro.url.pathname}
-            {locale}
-            entry="hero"
-            class="redesign-button"
-          >
-            {copy.contact}
-          </ContactLink>
-        </div>
-      )
-    }
-    <video
-      class="live-hero__video"
-      data-service-hero-media
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="auto"
-      width="1280"
-      height="720"
-      poster={poster}
-      aria-label={`${content.h1 || content.breadcrumbLabel} ${copy.serviceVideo}`}
-    >
-      <source src={videoSrc} type="video/mp4" />
-    </video>
-  </div>
-</header>
+<div class="live-hero footwear-page apparel-body" data-locale={locale}>
+  <FootwearPanorama
+    content={hero}
+    stats={[]}
+    showActions
+    {locale}
+    {videoSrc}
+    {poster}
+    copy={{
+      video: copy.film,
+      contact: liveUi(locale).contact,
+      jump: hasStages ? { href: '#live-stages-heading', label: copy.jump } : undefined,
+    }}
+  />
+</div>

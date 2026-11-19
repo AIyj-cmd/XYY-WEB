@@ -1,0 +1,162 @@
+---
+import ContactLink from '@/components/conversion/ContactLink.astro'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
+import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
+import type { StatItem } from '@/data/service'
+import type { ServicePageContent } from '@/lib/directus-content-queries'
+import '@/styles/service-footwear/panorama.css'
+import '@/styles/service-footwear/panorama-motion.css'
+import '@/styles/service-footwear/panorama-proof.css'
+
+interface Props {
+  content: ServicePageContent
+  stats: readonly StatItem[]
+  showActions: boolean
+  locale: SiteLocale
+  videoSrc: string
+  poster: string
+  copy?: {
+    video: string
+    contact: string
+    jump?: { href: string; label: string }
+  }
+}
+
+const { content, stats, locale, showActions, videoSrc, poster, copy } = Astro.props
+const en = locale === 'en'
+const hero = FOOTWEAR_STORY_EN.hero
+const playLabel = en ? hero.play : '播放视频'
+const pauseLabel = en ? hero.pause : '暂停视频'
+const showVideo = Boolean(content.h1 || content.heroDesc)
+const description = content.heroDesc || content.description
+const jump = copy
+  ? copy.jump
+  : { href: '#footwear-fulfillment', label: en ? hero.operations : '看看仓内作业' }
+---
+
+<section class="footwear-hero apparel-panorama" aria-labelledby="lp-h1">
+  <div
+    class:list={['apparel-panorama__stage', { 'apparel-panorama__stage--video': showVideo }]}
+    data-apparel-film={showVideo || undefined}
+    data-service-detail-static
+  >
+    {
+      showVideo && (
+        <figure class="apparel-panorama__film">
+          <link rel="preload" as="image" href={poster} fetchpriority="high" />
+          <video
+            class="footwear-hero__video"
+            controls
+            loop
+            muted
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+            {poster}
+            aria-labelledby="apparel-film-caption"
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+          <figcaption id="apparel-film-caption" class="sr-only">
+            {copy?.video ?? (en ? hero.video : '新亦源鞋服仓内实拍')}
+          </figcaption>
+        </figure>
+      )
+    }
+    <div class="apparel-panorama__intro">
+      <div class="apparel-shell">
+        <nav aria-label={en ? hero.location : '当前位置'}>
+          <a href={en ? englishPathFor('/product') : '/product'}
+            >{en ? FOOTWEAR_ENGLISH_UI.hero.crumb : '仓配服务'}</a
+          ><span aria-hidden="true">/</span><span aria-current="page"
+            >{content.breadcrumbLabel}</span
+          >
+        </nav>
+        <h1 id="lp-h1" class="footwear-hero__service">{content.h1 || content.breadcrumbLabel}</h1>
+        <div class="apparel-panorama__copy">
+          {content.h1sub && <p class="apparel-panorama__statement">{content.h1sub}</p>}
+          {description && <p>{description}</p>}
+          {
+            showActions && (
+              <div class="apparel-panorama__actions">
+                <ContactLink {locale} entry="hero" class="apparel-action">
+                  {copy?.contact ?? (en ? hero.contact : '咨询仓配方案')}
+                </ContactLink>
+                {jump && (
+                  <a class="apparel-link" href={jump.href}>
+                    {jump.label}
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+    {
+      showVideo && (
+        <div class="apparel-shell apparel-panorama__controls">
+          <button type="button" data-play-label={playLabel} data-pause-label={pauseLabel} hidden>
+            <span class="apparel-panorama__control-icon" aria-hidden="true" />
+            <span data-film-label>{playLabel}</span>
+          </button>
+        </div>
+      )
+    }
+  </div>
+  {
+    stats.length > 0 && (
+      <dl class="apparel-panorama__proof" data-apparel-scene="metrics">
+        {stats.map(({ stat, label, sub }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <strong>{stat}</strong>
+              {sub && <small>{sub}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</section>
+
+<script>
+  const film = document.querySelector('[data-apparel-film]')
+  const video = film?.querySelector('video')
+  const button = film?.querySelector('button')
+  const label = button?.querySelector('[data-film-label]')
+
+  const playLabel = button?.dataset.playLabel
+  const pauseLabel = button?.dataset.pauseLabel
+
+  if (video && button && label && playLabel && pauseLabel) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncButton = () => {
+      button.dataset.playing = String(!video.paused)
+      label.textContent = video.paused ? playLabel : pauseLabel
+    }
+    const play = () => video.play().catch(syncButton)
+
+    video.addEventListener('play', syncButton)
+    video.addEventListener('pause', syncButton)
+    button.addEventListener('click', () => {
+      if (video.paused) void play()
+      else video.pause()
+    })
+    motion.addEventListener('change', () => {
+      video.autoplay = !motion.matches
+      if (motion.matches) video.pause()
+    })
+
+    video.controls = false
+    button.hidden = false
+    syncButton()
+    if (!motion.matches) {
+      video.autoplay = true
+      void play()
+    }
+  }
+</script>

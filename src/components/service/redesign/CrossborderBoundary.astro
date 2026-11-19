@@ -1,99 +1,78 @@
 ---
-import type { CrossborderFeatureGroups, CrossborderStatGroups } from './crossborder-content'
 import type { SiteLocale } from '@/i18n/routes'
+import { CROSSBORDER_STORY } from '@/i18n/crossborder-story'
+import type { CrossborderFeatureGroups } from './crossborder-content'
 
 interface Props {
   features: CrossborderFeatureGroups
-  stats: CrossborderStatGroups
-  locale?: SiteLocale
+  locale: SiteLocale
 }
 
-const { features, stats, locale = 'zh-CN' } = Astro.props
+const { features, locale } = Astro.props
+const en = locale === 'en'
+const copy = CROSSBORDER_STORY[locale].boundary
+const stages = [
+  {
+    title: en ? 'Brand and factory' : '品牌与工厂',
+    desc: en
+      ? 'Confirm stock, production and project specifications.'
+      : '备货生产，确认商品与项目资料。',
+    className: undefined,
+    features: [],
+  },
+  {
+    title: en ? 'Domestic warehouse' : '国内仓内作业',
+    desc: en ? 'Storage, inspection, relabelling and repacking.' : '仓储、项目质检、换标换包装。',
+    className: 'crossborder-boundary__warehouse',
+    features: features.warehouse,
+  },
+  {
+    title: en ? 'Logistics handover' : '按项目交接物流',
+    desc: en
+      ? 'Plan onward movement with the logistics provider for the destination market or warehouse.'
+      : '按方案衔接目标市场消费者或海外仓接收方。',
+    className: 'crossborder-boundary__external',
+    features: features.logistics,
+  },
+]
 ---
 
 <section
   class="crossborder-boundary crossborder-section"
   aria-labelledby="crossborder-boundary-heading"
 >
-  <div class="redesign-shell">
-    <header>
-      <p class="redesign-kicker">
-        {locale === 'en' ? 'Domestic warehouse and external handover' : '国内仓内与外部交接'}
-      </p>
-      <h2 id="crossborder-boundary-heading">
-        {locale === 'en' ? 'From brand inputs to project handover' : '从品牌输入，到按项目交接'}
-      </h2>
-    </header>
+  <div class="apparel-shell">
+    <div class="crossborder-boundary__lead">
+      <header>
+        <h2 id="crossborder-boundary-heading">{copy.title}</h2>
+        <p>{copy.desc}</p>
+      </header>
+      <figure class="crossborder-boundary__photo" data-crossborder-scene="handover">
+        <img
+          src="/images/services/warehouse-fulfillment-actual.webp"
+          alt={copy.alt}
+          width="1701"
+          height="956"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
     <div class="crossborder-boundary__track">
-      <article>
-        <strong>{locale === 'en' ? 'Brand / factory inputs' : '品牌 / 工厂输入'}</strong>
-        <span
-          >{
-            locale === 'en'
-              ? 'Stock preparation, production and project information confirmed'
-              : '备货生产与项目资料确认'
-          }</span
-        >
-      </article>
-      <article class="crossborder-boundary__warehouse">
-        <strong>{locale === 'en' ? 'Domestic warehouse operations' : '国内仓内作业'}</strong>
-        <span
-          >{
-            locale === 'en'
-              ? 'Storage, project inspection, relabelling and repacking'
-              : '仓储、项目质检、换标换包装'
-          }</span
-        >
-        {
-          features.warehouse.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <>
+      {
+        stages.map(({ title, desc, className, features }) => (
+          <article class={className}>
+            <h3>{title}</h3>
+            <p>{desc}</p>
+            {features.map(({ title, desc }) => (
+              <p data-redesign-feature>
                 <b data-feature-title>{title}</b>
                 <span data-feature-description>{desc}</span>
-              </>
-            </p>
-          ))
-        }
-      </article>
-      <article class="crossborder-boundary__external">
-        <strong>{locale === 'en' ? 'Project logistics handover' : '按项目交接物流资源'}</strong>
-        <span
-          >{
-            locale === 'en'
-              ? 'External logistics connect to destination-market customers or overseas warehouse recipients'
-              : '外部物流衔接目标国消费者或海外仓接收方'
-          }</span
-        >
-        {
-          features.logistics.map(({ title, desc }) => (
-            <p data-redesign-feature>
-              <>
-                <b data-feature-title>{title}</b>
-                <span data-feature-description>{desc}</span>
-              </>
-            </p>
-          ))
-        }
-        {
-          stats.logistics.map(({ stat, label, sub }) => (
-            <p class="crossborder-stat">
-              <>
-                <b>{stat}</b>
-                <span>
-                  {label} · {sub}
-                </span>
-              </>
-            </p>
-          ))
-        }
-        <small
-          >{
-            locale === 'en'
-              ? 'Transport, customs declaration and clearance responsibilities are defined by contract.'
-              : '运输、报关和清关责任以合同约定为准。'
-          }</small
-        >
-      </article>
+              </p>
+            ))}
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

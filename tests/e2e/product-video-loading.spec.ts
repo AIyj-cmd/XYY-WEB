@@ -136,9 +136,7 @@ test.describe('product video media without JavaScript', () => {
       await expect(video).toHaveAttribute('poster', /\.(?:jpg|webp)$/)
     }
     await expect(page.locator('[data-product-video-copy]')).toHaveCount(8)
-    await expect(page.locator('#assurance')).toContainText(
-      '让服务可以被看见、被复核，也被持续改进。'
-    )
+    await expect(page.locator('#assurance')).toContainText(/从入仓到交付，\s*每一步都有记录/)
   })
 })
 

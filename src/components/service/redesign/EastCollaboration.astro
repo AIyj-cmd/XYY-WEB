@@ -1,61 +1,52 @@
 ---
-import type { EastFeatureGroups } from './east-content'
-import type { SiteLocale } from '@/i18n/routes'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { EAST_STORY } from '@/i18n/east-story'
 import { eastUi } from './east-ui-copy'
+import type { EastFeatureGroups } from './east-content'
 
 interface Props {
   groups: EastFeatureGroups
-  locale?: SiteLocale
+  locale: SiteLocale
+  reviewed: boolean
 }
-const { groups, locale = 'zh-CN' } = Astro.props
-const copy = eastUi(locale)
+const { groups, locale, reviewed } = Astro.props
+const copy = EAST_STORY[locale]
 const [primary, ...other] = groups.collaboration
-const items = copy.collaborationItems
+const items = eastUi(locale).collaborationItems
+const heading = reviewed ? copy.inventory : primary.title
 ---
 
 <section class="east-collaboration east-section" aria-labelledby="east-collaboration-heading">
-  <div class="redesign-shell east-collaboration__layout">
-    <header>
-      {
-        primary ? (
-          <div data-redesign-feature>
-            <h2 id="east-collaboration-heading" data-feature-title>
-              {primary.title}
-            </h2>
-            <p data-feature-description>{primary.desc}</p>
-          </div>
-        ) : (
-          <>
-            <>
-              <h2 id="east-collaboration-heading">{copy.collaborationFallbackHeading}</h2>
-              <p>{copy.collaborationFallbackDesc}</p>
-            </>
-          </>
-        )
-      }
-      {
-        other.map(({ title, desc }) => (
-          <p class="east-feature" data-redesign-feature>
-            <>
-              <b data-feature-title>{title}</b>
-              <span data-feature-description>{desc}</span>
-            </>
-          </p>
-        ))
-      }
+  <div class="apparel-shell">
+    <header data-redesign-feature>
+      <h2 id="east-collaboration-heading" data-feature-title>
+        {typeof heading === 'string' ? heading : heading.map((phrase) => <span>{phrase}</span>)}
+      </h2>
+      <p data-feature-description>{primary.desc}</p>
     </header>
-    <div class="east-collaboration__items">
+    <div class="east-collaboration__items" data-east-scene="inventory">
       {
-        items.map(([title, desc], index) => (
+        items.map(([title, desc]) => (
           <article>
-            <>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </>
+            <h3>{title}</h3>
+            <p>{desc}</p>
           </article>
         ))
       }
     </div>
+    {
+      other.map(({ title, desc }) => (
+        <div class="east-entry" data-redesign-feature>
+          <h3 data-feature-title>{title}</h3>
+          <p data-feature-description>{desc}</p>
+        </div>
+      ))
+    }
+    <a
+      class="east-story-link"
+      href={locale === 'en' ? englishPathFor('/huanan-xiefu-yuncang') : '/huanan-xiefu-yuncang'}
+    >
+      {copy.inventoryLink}
+    </a>
   </div>
 </section>

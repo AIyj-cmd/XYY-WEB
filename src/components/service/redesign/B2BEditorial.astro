@@ -1,0 +1,40 @@
+---
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { B2B_STORY } from '@/i18n/b2b-story'
+
+interface Props {
+  locale: SiteLocale
+}
+const { locale } = Astro.props
+const copy = B2B_STORY[locale]
+---
+
+<section class="b2b-editorial b2b-section" aria-labelledby="b2b-editorial-heading">
+  <div class="apparel-shell">
+    <h2 id="b2b-editorial-heading">
+      {
+        typeof copy.handoffTitle === 'string'
+          ? copy.handoffTitle
+          : copy.handoffTitle.map((phrase) => <span>{phrase}</span>)
+      }
+    </h2>
+    <div class="b2b-editorial__list" data-b2b-scene="handoff">
+      {
+        copy.handoff.map(([title, description]) => (
+          <article>
+            <>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+    <a
+      class="b2b-story-link"
+      href={locale === 'en' ? englishPathFor('/huadong-xiefu-yuncang') : '/huadong-xiefu-yuncang'}
+    >
+      {locale === 'en' ? 'Explore East China fulfilment' : '查看华东鞋服云仓'}
+    </a>
+  </div>
+</section>

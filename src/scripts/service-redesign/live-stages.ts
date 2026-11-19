@@ -26,7 +26,7 @@ if (stages) {
         .getAnimations()
         .find(
           (candidate): candidate is CSSAnimation =>
-            candidate instanceof CSSAnimation && candidate.animationName === 'live-stage-fade'
+            candidate instanceof CSSAnimation && candidate.animationName === 'live-stage-switch'
         )
       if (!animation) return finish()
       void animation.finished.then(finish, finish)
@@ -42,6 +42,7 @@ if (stages) {
     panels.forEach((panel, panelIndex) => {
       const active = panelIndex === index
       panel.hidden = !active
+      panel.tabIndex = active ? 0 : -1
       if (active) {
         animateStage(panel)
       }

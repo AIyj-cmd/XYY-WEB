@@ -36,12 +36,12 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
 
     await expect(page.locator('[aria-labelledby="east-editorial-heading"] article')).toHaveCount(3)
     await expect(page.locator('.east-page')).toHaveCount(1)
-    await expect(page.locator('.east-hero__video')).toHaveCount(1)
+    await expect(page.locator('.east-hero video')).toHaveCount(1)
     await expect(page.locator('.east-warehouses article')).toHaveCount(3)
     await expect(page.locator('.east-business .east-business__service')).toHaveCount(3)
     await expect(page.locator('.east-collaboration__items article')).toHaveCount(3)
     await expect(page.locator('.east-service-info__grid article')).toHaveCount(2)
-    await expect(page.locator('.east-faq details')).toHaveCount(5)
+    await expect(page.locator('.footwear-faq details')).toHaveCount(5)
     await expect(page.locator('.east-page [data-redesign-feature]')).toHaveCount(6)
 
     await expect(page.locator('#lp-h1')).toContainText('华东鞋服云仓')
@@ -54,7 +54,7 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
     await expect(contactLink).toHaveCount(1)
     await expect(contactLink).toHaveAccessibleName(/咨询华东仓配/)
     for (const section of await page
-      .locator('.east-page > :not([aria-labelledby="east-editorial-heading"])')
+      .locator('.east-story > :not([aria-labelledby="east-editorial-heading"])')
       .all()) {
       await expect(section).not.toContainText(bannedCopy)
     }
@@ -63,7 +63,7 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
     )
 
     const facts = await page.locator('.east-page').evaluate((root) => {
-      const nodes = Array.from(root.querySelectorAll<HTMLElement>('*'))
+      const nodes = Array.from(root.querySelectorAll<HTMLElement>('.east-story *'))
       const borders = nodes.filter((node) => {
         const style = getComputedStyle(node)
         return [
@@ -99,7 +99,7 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
       await page.locator('meta[name="description"]').getAttribute('content')
     )
     expect(faq?.mainEntity).toHaveLength(5)
-    const visibleFaq = await page.locator('.east-faq details').evaluateAll((details) =>
+    const visibleFaq = await page.locator('.footwear-faq details').evaluateAll((details) =>
       details.map((detail) => ({
         q: detail.querySelector('summary')?.textContent?.trim(),
         a: detail.querySelector('p')?.textContent?.trim(),
@@ -112,7 +112,7 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
       }))
     ).toEqual(visibleFaq)
 
-    const video = page.locator('.east-hero__video')
+    const video = page.locator('.east-hero video')
     await expect(video).toHaveAttribute('autoplay', '')
     await expect(video).toHaveAttribute('loop', '')
     await expect(video).toHaveAttribute('muted', '')
@@ -130,7 +130,7 @@ test('east inventory redesign renders seven areas, three warehouses, and public 
     expect(after.paused).toBe(false)
     expect(after.muted).toBe(true)
 
-    const summary = page.locator('.east-faq details summary').first()
+    const summary = page.locator('.footwear-faq details summary').first()
     await summary.focus()
     await page.keyboard.press('Enter')
     await expect(summary.locator('..')).toHaveAttribute('open', '')
@@ -147,6 +147,7 @@ test.describe('east inventory redesign without JavaScript', () => {
     await expect(page.locator('.east-warehouses address')).toHaveText(addressTexts)
     await expect(page.locator('.east-page [data-redesign-feature]')).toHaveCount(6)
     await expect(page.locator('[data-redesign-faq]')).toHaveCount(5)
+    await expect(page.locator('.east-hero video')).toHaveAttribute('controls', '')
     const contactCta = page.locator('.east-contact[data-conversion-cta]')
     await expect(contactCta).toHaveCount(1)
     const contactLink = contactCta.locator(

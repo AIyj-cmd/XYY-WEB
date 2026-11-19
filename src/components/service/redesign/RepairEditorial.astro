@@ -1,0 +1,39 @@
+---
+import type { SiteLocale } from '@/i18n/routes'
+import { REPAIR_STORY } from '@/i18n/repair-story'
+
+interface Props {
+  locale: SiteLocale
+}
+
+const { locale } = Astro.props
+const copy = REPAIR_STORY[locale]
+---
+
+<section class="repair-section repair-editorial" aria-labelledby="repair-editorial-heading">
+  <div class="apparel-shell repair-editorial__layout">
+    <header>
+      <h2 id="repair-editorial-heading">{copy.editorialHeading}</h2>
+    </header>
+    <figure data-repair-scene="finishing">
+      <img
+        src="/images/services/product-care-packaging-20260821.webp"
+        alt={copy.editorialPhoto}
+        width="1200"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div class="repair-process__outcomes repair-editorial__copy">
+      {
+        copy.editorial.map(([heading, text]) => (
+          <div>
+            <h3>{heading}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

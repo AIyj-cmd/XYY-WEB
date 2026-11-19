@@ -131,17 +131,20 @@ test('product page presents eight muted videos and a static assurance section in
   await expect(assurance).toBeVisible()
   await expect(assurance.locator('video')).toHaveCount(0)
   await expect(assurance.getByRole('heading', { level: 2 })).toHaveText(
-    '让服务可以被看见、被复核，也被持续改进。'
+    /从入仓到交付，\s*每一步都有记录/
   )
-  await expect(assurance.locator('.assurance-grid article')).toHaveCount(4)
-  await expect(assurance.locator('.assurance-grid strong')).toHaveText([
-    getClaimText('inventoryAccuracy', 'product'),
-    '当日推单、当日揽收',
-    '合同约定',
-    '全流程',
+  await expect(assurance.locator('.assurance-photo img')).toHaveCount(1)
+  await expect(assurance.locator('.assurance-checkpoints h3')).toHaveText([
+    '入库核对',
+    '出库复核',
+    '异常跟进',
   ])
-  await expect(assurance.locator('.assurance-mechanisms__list article')).toHaveCount(5)
-  await expect(assurance.locator('.assurance-mechanisms__list article svg')).toHaveCount(5)
+  await expect(assurance.locator('.assurance-facts__value')).toHaveText(
+    getClaimText('inventoryAccuracy', 'product')
+  )
+  await expect(assurance.locator('.assurance-facts__pickup')).toContainText(
+    getClaimText('shippingSla', 'product')
+  )
   await expect(page.getByRole('navigation', { name: '页面分区导航' })).toBeVisible()
   await expect(page.getByRole('button', { name: '上一个区域' })).toBeDisabled()
   await expect(page.getByRole('button', { name: '下一个区域' })).toBeEnabled()

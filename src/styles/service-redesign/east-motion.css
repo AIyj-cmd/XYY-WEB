@@ -1,0 +1,73 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-east-scene='directory'][data-east-playing] img {
+    animation: east-diagonal-reveal 1.5s cubic-bezier(0.19, 0.77, 0.2, 1) backwards;
+  }
+  [data-east-scene='services'][data-east-playing] img {
+    animation: east-photo-zoom-out 1.55s cubic-bezier(0.19, 0.77, 0.2, 1) backwards;
+  }
+  [data-east-scene='inventory'][data-east-playing] article::before {
+    animation: east-stock-sweep 1.2s ease-out var(--east-delay, 0s) backwards;
+  }
+  [data-east-scene='arrangements'][data-east-playing] article {
+    animation: east-paper-drop 1.24s cubic-bezier(0.2, 0.72, 0.28, 1) var(--east-delay, 0s)
+      backwards;
+  }
+  [data-east-scene='plan'][data-east-playing] article {
+    animation: east-plan-slide 1.16s cubic-bezier(0.19, 0.78, 0.24, 1) var(--east-delay, 0s)
+      backwards;
+  }
+  [data-east-scene] article:nth-child(2) {
+    --east-delay: 0.18s;
+  }
+  [data-east-scene] article:nth-child(3) {
+    --east-delay: 0.33s;
+  }
+}
+@keyframes east-diagonal-reveal {
+  from {
+    clip-path: polygon(0 0, 9% 0, 0 18%, 0 18%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes east-photo-zoom-out {
+  from {
+    transform: scale(1.82);
+  }
+  76% {
+    transform: scale(1.025);
+  }
+}
+@keyframes east-stock-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  55% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+  }
+}
+@keyframes east-paper-drop {
+  from {
+    opacity: 0.16;
+    transform: perspective(38rem) rotateX(-70deg) translateY(-33%);
+  }
+  75% {
+    transform: perspective(38rem) rotateX(6deg);
+  }
+}
+@keyframes east-plan-slide {
+  from {
+    opacity: 0.2;
+    transform: translateX(65%);
+  }
+  73% {
+    transform: translateX(-1.2%);
+  }
+}

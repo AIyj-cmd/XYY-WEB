@@ -37,7 +37,9 @@ if (workshop) {
       if (active && moveFocus) tab.focus()
     })
     panels.forEach((panel, panelIndex) => {
-      panel.hidden = panelIndex !== index
+      const active = panelIndex === index
+      panel.hidden = !active
+      panel.tabIndex = active ? 0 : -1
     })
   }
 

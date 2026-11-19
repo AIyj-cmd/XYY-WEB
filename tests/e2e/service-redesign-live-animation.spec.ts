@@ -27,7 +27,7 @@ test('live stage animation survives a delayed first frame and clears only the cu
   await expect(panels.nth(1)).toBeVisible()
   await expect
     .poll(() => page.locator('html').getAttribute('data-live-stage-animation'))
-    .toBe('live-stage-fade')
+    .toBe('live-stage-switch')
   await expect.poll(() => panels.nth(1).getAttribute('data-live-stage-entering')).toBeNull()
 
   await page.emulateMedia({ reducedMotion: 'reduce' })

@@ -1,50 +1,72 @@
 ---
-import type { EastFeatureGroups, EastStatGroups } from './east-content'
-import type { SiteLocale } from '@/i18n/routes'
-import { eastUi } from './east-ui-copy'
+import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { EAST_STORY } from '@/i18n/east-story'
+import type { EastFeatureGroups } from './east-content'
 
 interface Props {
   groups: EastFeatureGroups
-  stats: EastStatGroups
-  locale?: SiteLocale
+  locale: SiteLocale
 }
-const { groups, stats, locale = 'zh-CN' } = Astro.props
-const copy = eastUi(locale)
+const { groups, locale } = Astro.props
+const copy = EAST_STORY[locale]
 const services = [
-  { features: groups.b2c, stats: stats.channels, primary: true },
-  { features: groups.b2b, stats: [] },
-  { features: groups.returns, stats: [] },
-].filter(({ features, stats }) => features.length > 0 || stats.length > 0)
+  {
+    features: groups.b2c,
+    photo: '/videos/footwear-detail-20260913/outbound-packing.jpg',
+    alt: copy.businessPhotos[0],
+    width: 1280,
+    height: 720,
+  },
+  {
+    features: groups.b2b,
+    photo: '/videos/service-detail-heroes-clean-20260913/b2b-mendian-cangpei.jpg',
+    alt: copy.businessPhotos[1],
+    width: 1280,
+    height: 720,
+  },
+  {
+    features: groups.returns,
+    photo: '/images/services/inspection-workbench.webp',
+    alt: copy.businessPhotos[2],
+    width: 1599,
+    height: 1026,
+    link: locale === 'en' ? englishPathFor('/tuihuo-zhijian') : '/tuihuo-zhijian',
+  },
+].filter(({ features }) => features.length)
 ---
 
 <section class="east-business east-section" aria-labelledby="east-business-heading">
-  <div class="redesign-shell">
-    <header>
-      <p class="redesign-kicker">{copy.businessKicker}</p><h2 id="east-business-heading">
-        {copy.businessHeading}
-      </h2>
-    </header>
-    <div class="east-business__grid">
+  <div class="apparel-shell">
+    <h2 id="east-business-heading">
       {
-        services.map(({ features, stats: serviceStats, primary }, index) => (
-          <article
-            class:list={['east-business__service', { 'east-business__service--primary': primary }]}
-          >
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            {features.map(({ title, desc }) => (
-              <div class="east-business__feature" data-redesign-feature>
-                <h3 data-feature-title>{title}</h3>
-                <p data-feature-description>{desc}</p>
-              </div>
-            ))}
-            {serviceStats.map(({ stat, label, sub }) => (
-              <p class="east-stat">
-                <b>{stat}</b>
-                <span>
-                  {label} · {sub}
-                </span>
-              </p>
-            ))}
+        typeof copy.business === 'string'
+          ? copy.business
+          : copy.business.map((phrase) => <span>{phrase}</span>)
+      }
+    </h2>
+    <div
+      class:list={['east-business__grid', { 'east-business__grid--partial': services.length < 3 }]}
+      data-east-scene="services"
+    >
+      {
+        services.map(({ features, photo, alt, width, height, link }) => (
+          <article class="east-business__service">
+            <figure>
+              <img src={photo} {alt} {width} {height} loading="lazy" decoding="async" />
+            </figure>
+            <div class="east-business__caption">
+              {features.map(({ title, desc }) => (
+                <div data-redesign-feature>
+                  <h3 data-feature-title>{title}</h3>
+                  <p data-feature-description>{desc}</p>
+                </div>
+              ))}
+              {link && (
+                <a class="east-story-link" href={link}>
+                  {copy.returnsLink}
+                </a>
+              )}
+            </div>
           </article>
         ))
       }

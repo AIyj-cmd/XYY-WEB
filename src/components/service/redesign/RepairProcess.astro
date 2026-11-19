@@ -2,6 +2,7 @@
 import { REPAIR_WORK_ORDER_FLOW } from '@/data/service/repair-workshop'
 import type { SiteLocale } from '@/i18n/routes'
 import { REDESIGN_ENGLISH_UI } from '@/i18n/redesign-ui'
+import { REPAIR_STORY } from '@/i18n/repair-story'
 interface Props {
   locale?: SiteLocale
 }
@@ -14,18 +15,16 @@ const flow =
 ---
 
 <section class="repair-process repair-section" aria-labelledby="repair-process-heading">
-  <div class="redesign-shell">
+  <div class="apparel-shell">
     <header class="repair-section__heading">
       <p class="redesign-kicker">{locale === 'en' ? copy.process : '从评估到交付'}</p>
-      <h2 id="repair-process-heading">
-        {locale === 'en' ? copy.processHeading : '修复完成之后，还要通过品牌标准。'}
-      </h2>
+      <h2 id="repair-process-heading">{REPAIR_STORY[locale].processHeading}</h2>
     </header>
-    <ol class="repair-process__steps">
+    <ol class="repair-process__steps" data-repair-scene="process">
       {
         flow.map(({ num, title, desc }) => (
           <li>
-            <p>{num}</p>
+            <p aria-hidden="true">{num}</p>
             <h3>{title}</h3>
             <span>{desc}</span>
           </li>

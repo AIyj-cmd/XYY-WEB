@@ -1,194 +1,139 @@
-.south-page [data-redesign-feature] {
-  margin-top: 1rem;
-  border-top: 1px solid #d9d4cc;
-  padding-top: 0.8rem;
-  line-height: 1.7;
+.south-business {
+  background: #e6ede7;
 }
-
-.south-page [data-redesign-feature] [data-feature-title] {
-  display: block;
-  margin-bottom: 0.3rem;
+.south-business__heading {
+  max-inline-size: 56rem;
+  margin-block-end: clamp(1.4rem, 3.5vw, 2.7rem);
 }
-
+.south-business__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  gap: clamp(1.55rem, 5vw, 5.15rem);
+  align-items: start;
+}
+.south-business__photo {
+  background: #c2d6ce;
+}
+.south-business__photo img {
+  aspect-ratio: 1.23;
+  object-position: 48% center;
+}
 .south-business__lanes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 5rem);
-  margin-top: 3rem;
-  border: 0;
+  gap: 1.2rem;
 }
-
-.south-business__lanes article {
-  min-width: 0;
-  padding: 0;
-  border: 0;
+.south-business__lanes p,
+.south-business__support p {
+  color: var(--south-body);
 }
-
-.south-business__lanes > article > span {
-  color: #c74412;
-  font-family: ui-monospace, monospace;
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  font-weight: 900;
-  line-height: 1;
+.south-story .south-business__lanes p {
+  margin-block-start: 0.45rem;
 }
-
-.south-business__lanes h3 {
-  margin: 1.25rem 0 0;
-  font-size: clamp(1.45rem, 2vw, 2rem);
-  font-weight: 900;
-}
-
-.south-business .south-business__lanes [data-redesign-feature],
-.south-business .south-business__support [data-redesign-feature] {
-  border: 0;
-  padding: 0;
-}
-
 .south-business__support {
-  max-width: 58rem;
-  margin-top: 3rem;
+  margin-block-start: 1.1rem;
 }
-
 .south-confirm {
+  background: #ede2d2;
+}
+.south-confirm h2 span {
+  display: inline-block;
+}
+.south-confirm__layout,
+.south-editorial__layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(2rem, 5vw, 6rem);
-  margin-top: clamp(4rem, 8vw, 8rem);
-  border: 0;
-  border-radius: 1.125rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background: #f4f1ec;
-  box-shadow: none;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(1.3rem, 5.5vw, 6.4rem);
+  align-items: start;
 }
-
-.south-confirm h2 {
-  margin: 0.55rem 0 0;
-  font-size: clamp(1.8rem, 3vw, 3rem);
-  line-height: 1.12;
-}
-
 .south-confirm__rows {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  border: 0;
+  gap: clamp(1.2rem, 3.1vw, 3rem);
 }
-
-.south-confirm article {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  grid-template-areas:
-    'number title'
-    '. description'
-    '. signal';
-  gap: 0.35rem 0.85rem;
-  align-items: start;
-  padding: 0;
-  border: 0;
+.south-confirm__rows h3 {
+  color: #693c26;
 }
-
-.south-confirm article span {
-  grid-area: number;
-  color: #c74412;
-  font-family: ui-monospace, monospace;
-  font-weight: 900;
+.south-confirm__rows p {
+  color: #5a5047;
 }
-
-.south-confirm h3 {
-  grid-area: title;
-  margin: 0;
-  font-size: 1rem;
-}
-
-.south-confirm p {
-  grid-area: description;
-  margin: 0;
-}
-
-.south-confirm small {
-  grid-area: signal;
-  margin: 0;
-  color: #625b54;
-}
-
-.south-stat b {
-  display: block;
-  color: #c74412;
-  font-size: 1.25rem;
-}
-
-.south-stat span {
-  display: block;
-}
-
 .south-reference {
-  background: #f4f1ec;
+  color: #f6f5ee;
+  background: var(--south-dark);
 }
-
-.south-reference > div > div {
+.south-reference__layout {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.11fr) minmax(0, 0.89fr);
+  gap: clamp(1.45rem, 5vw, 5rem);
+  align-items: center;
 }
-
-.south-faq > .redesign-shell > div {
-  max-width: 56rem;
+.south-reference__layout h2 {
+  max-inline-size: 14em;
 }
-
-.south-faq details {
-  border-top: 1px solid #d9d4cc;
-  padding: 1rem 0;
+.south-reference__timing {
+  display: grid;
+  gap: 0.85rem;
+  margin-block-start: 1.3rem;
 }
-
-.south-faq summary {
-  cursor: pointer;
-  font-weight: 800;
+.south-reference__timing > div,
+.south-reference__timing > dl {
+  padding: clamp(1rem, 2.3vw, 1.85rem);
+  background: #314740;
 }
-
-.south-faq footer {
-  max-width: 44rem;
-  margin-top: 8rem;
+.south-reference__timing h3 {
+  color: #b7ecd6;
 }
-
-.south-faq footer p:last-child {
-  display: flex;
-  gap: 1.25rem;
+.south-reference__timing p {
+  color: #e4eee7;
 }
-
-.south-faq a:not(.redesign-button) {
-  color: #171717;
+.south-reference__timing dl {
+  margin: 0;
 }
-
-@media (max-width: 760px) {
-  .south-reference > div > div {
-    grid-template-columns: 1fr;
+.south-reference__timing dl div + div {
+  margin-block-start: 0.85rem;
+}
+.south-reference__timing dd {
+  margin: 0.35rem 0 0;
+}
+.south-reference__photo {
+  background: #3c4f49;
+  perspective: 56rem;
+}
+.south-reference__photo img {
+  aspect-ratio: 1.31;
+  object-position: 46% center;
+  transform-origin: left center;
+}
+.south-editorial {
+  background: #f6f4eb;
+}
+.south-editorial__steps {
+  display: grid;
+  gap: 0.9rem;
+}
+.south-editorial__steps article {
+  padding: clamp(1.05rem, 2.2vw, 1.8rem);
+  background: #e9e9da;
+}
+.south-editorial__steps article:nth-child(even) {
+  background: #e3e9df;
+}
+.south-editorial__steps p {
+  color: var(--south-body);
+}
+@media (max-width: 850px) {
+  .south-business__spread,
+  .south-confirm__layout,
+  .south-reference__layout,
+  .south-editorial__layout {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .south-confirm {
-    display: block;
+  .south-reference__photo img,
+  .south-business__photo img {
+    aspect-ratio: 1.6;
   }
-
-  .south-business__lanes,
+}
+@media (max-width: 460px) {
   .south-confirm__rows {
-    grid-template-columns: 1fr;
-  }
-
-  .south-confirm__rows {
-    margin-top: 2rem;
-  }
-
-  .south-confirm article {
-    display: block;
-  }
-
-  .south-confirm article span {
-    display: block;
-    margin-bottom: 0.75rem;
-  }
-
-  .south-confirm article p,
-  .south-confirm article small {
-    display: block;
-    margin-top: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

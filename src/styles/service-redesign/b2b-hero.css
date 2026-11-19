@@ -6,82 +6,113 @@
 .b2b-section {
   padding: clamp(4.5rem, 8vw, 7rem) 0;
 }
-.b2b-page h1,
-.b2b-page h2 {
+.b2b-cta h2 {
   letter-spacing: -0.055em;
   line-height: 1.08;
   margin: 0.45rem 0 1rem;
   text-wrap: balance;
-}
-.b2b-page h2 {
   font-size: clamp(2.2rem, 4.2vw, 4.4rem);
   font-weight: 900;
 }
-.b2b-page h3 {
+.b2b-cta h3 {
   font-size: clamp(1.3rem, 2vw, 1.9rem);
   margin: 0 0 0.7rem;
 }
-.b2b-page p {
+.b2b-cta p {
   line-height: 1.8;
 }
-.b2b-page [data-redesign-feature] {
-  line-height: 1.75;
-  margin: 1rem 0 0;
+.b2b-cta .redesign-shell {
+  margin-inline: auto;
+  max-width: 56rem;
+  text-align: center;
 }
-.b2b-page [data-redesign-feature] b {
-  display: block;
-  margin-bottom: 0.25rem;
+.b2b-cta a:not(.redesign-button) {
+  color: inherit;
+  margin: 0 0.6rem;
 }
-.b2b-hero {
-  background: #f8f8f6;
-  padding: clamp(4rem, 9vw, 7rem) 0;
+.b2b-hero .apparel-panorama__copy > p {
+  line-height: 1.65;
 }
-.b2b-hero__grid {
-  align-items: center;
-  display: grid;
-  gap: clamp(2rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+.b2b-hero[data-locale='en'] .apparel-panorama h1 {
+  max-inline-size: min(11em, 68%);
 }
-.b2b-hero__video {
-  aspect-ratio: 16 / 9;
-  border-radius: 2rem;
-  display: block;
-  grid-column: 1;
-  grid-row: 1;
-  object-fit: cover;
-  width: 100%;
+.b2b-story {
+  --b2b-ink: #1e2b2a;
+  --b2b-muted: #4c5951;
+  --b2b-olive: #4d6038;
+  --b2b-dark: #1e3434;
+  color: var(--b2b-ink);
 }
-.b2b-hero__copy {
-  grid-column: 2;
-  grid-row: 1;
+.b2b-story .b2b-section {
+  padding-block: clamp(3.3rem, 6.75vw, 7.15rem);
 }
-.b2b-hero h1 span,
-.b2b-hero h1 strong {
-  display: block;
+.b2b-story [id] {
+  scroll-margin-top: 7rem;
 }
-.b2b-hero h1 span {
-  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+.b2b-story h2 {
+  margin: 0 0 1.12rem;
+  font-size: clamp(2rem, 1.14rem + 3.2vw, 4.55rem);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
-.b2b-hero h1 strong {
-  font-size: clamp(3rem, 5vw, 5.2rem);
-  font-weight: 900;
-  margin-top: 0.55rem;
-}
-.b2b-hero__scenarios {
-  color: #68655f;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.b2b-hero__scenarios span {
-  background: #efede8;
-  border-radius: 999px;
+.b2b-story h2 > span {
   display: inline-block;
-  margin: 0 0.35rem 0.35rem 0;
-  padding: 0.25rem 0.65rem;
 }
-.b2b-hero .redesign-button {
-  margin-top: 1rem;
+.b2b-story h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 0.98rem + 0.67vw, 1.63rem);
+  font-weight: 740;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.b2b-story p {
+  margin: 0.68rem 0 0;
+  color: var(--b2b-muted);
+  line-height: 1.72;
+}
+.b2b-story figure {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: clip;
+}
+.b2b-story figure img {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.b2b-story [data-redesign-feature] b,
+.b2b-story [data-redesign-feature] span {
+  display: block;
+}
+.b2b-story [data-redesign-feature] span {
+  margin-block-start: 0.24rem;
+}
+.b2b-story-link {
+  display: inline-block;
+  margin-block-start: 1.1rem;
+  color: #37512d;
+  font-weight: 730;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.b2b-story-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.b2b-stat {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.b2b-stat b {
+  color: var(--b2b-olive);
+  font-size: clamp(1.25rem, 1.02rem + 0.9vw, 1.94rem);
+  line-height: 1.15;
+}
+.b2b-stat span {
+  font-size: 0.92rem;
+  line-height: 1.5;
 }

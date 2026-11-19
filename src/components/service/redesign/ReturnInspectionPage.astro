@@ -2,12 +2,8 @@
 import type { FaqItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
 import { groupReturnFeatures, hasReturnContent } from './returns-content'
-import ReturnGradeFlow from './ReturnGradeFlow.astro'
-import ReturnInspectionDetails from './ReturnInspectionDetails.astro'
-import ReturnInspectionFaq from './ReturnInspectionFaq.astro'
-import ReturnInspectionHero from './ReturnInspectionHero.astro'
-import ReturnInspectionRecord from './ReturnInspectionRecord.astro'
-import ExternalReportReference from '@/components/evidence/ExternalReportReference.astro'
+import ReturnInspectionContact from './ReturnInspectionContact.astro'
+import ReturnInspectionStory from './ReturnInspectionStory.astro'
 import type { SiteLocale } from '@/i18n/routes'
 import '@/styles/service-redesign.css'
 
@@ -23,123 +19,24 @@ interface Props {
 const { content, faqs, videoSrc, poster, locale = 'zh-CN', editorial = false } = Astro.props
 const available = hasReturnContent(content, faqs.length)
 const features = groupReturnFeatures(content.features)
-const hasChecks = features.apparel.length || features.footwear.length || features.rules.length
-const hasEvidence =
-  features.evidence.length ||
-  features.repair.length ||
-  features.other.length ||
-  content.stats.length
+// The English service resolver exposes the heading only for a reviewed source snapshot.
+const showEditorial = locale === 'en' ? Boolean(content.h1) : editorial
 ---
 
 <article class:list={['returns-page', { 'returns-page--empty': !available }]}>
   {
     available ? (
       <>
-        <ReturnInspectionHero
-          serviceName={content.h1 || content.breadcrumbLabel}
-          tagline={
-            locale === 'en'
-              ? 'Every returned item has an evidenced next step.'
-              : '退回来的商品，下一步有依据'
-          }
-          subheading={content.h1sub}
-          description={content.heroDesc}
-          hasGrades={features.grade.length > 0}
+        <ReturnInspectionStory
+          {content}
+          {features}
+          {faqs}
           {videoSrc}
           {poster}
           {locale}
+          editorial={showEditorial}
         />
-        {content.contentDesc && <ReturnInspectionRecord context={content.contentDesc} {locale} />}
-        {features.grade.length > 0 && <ReturnGradeFlow features={features.grade} {locale} />}
-        {(hasChecks || hasEvidence) && (
-          <ReturnInspectionDetails
-            apparel={features.apparel}
-            footwear={features.footwear}
-            rules={features.rules}
-            evidence={features.evidence}
-            repair={features.repair}
-            other={features.other}
-            stats={content.stats}
-            {locale}
-          />
-        )}
-        {locale === 'zh-CN' && (
-          <ExternalReportReference reportId="quality-training" placement="service" />
-        )}
-        {locale === 'zh-CN' && editorial && (
-          <section class="returns-section" aria-labelledby="returns-new-goods-heading">
-            <div class="returns-shell">
-              <header class="returns-section__heading">
-                <p class="returns-kicker">入仓与退货</p>
-                <h2 id="returns-new-goods-heading">新货入仓质检</h2>
-              </header>
-              <div class="returns-checks__grid">
-                <article>
-                  <h3>入仓核对与标准</h3>
-                  <p>
-                    新货到仓后核对货品与品牌提供的资料和批次样品，按确认的验货范围、缺陷分类和判定规则安排全检或抽检；与售后退件的检查重点有所不同。
-                  </p>
-                </article>
-                <article>
-                  <h3>服装与鞋类检查</h3>
-                  <p>
-                    服装可检查吊牌、缝线、污损、变色和配饰，并对样比对批次色差、尺码和标识；鞋类关注大小脚、色差、溢胶、开胶和脏污等状态。
-                  </p>
-                </article>
-                <article>
-                  <h3>结果分流与留证</h3>
-                  <p>
-                    检查结果按品牌标准确认去向，异常货品按约定隔离、退回或处理；可结合项目要求保留拍照或拆包视频记录，供后续核对。
-                  </p>
-                </article>
-                <article>
-                  <h3>退货与库存回补</h3>
-                  <p>
-                    女装及鞋类退货回仓后还需拆包核对、质检分级；符合重新销售标准的商品按约定回补库存。直播退货衔接可参考
-                    <a href="/zhibo-cangpei">直播电商仓配</a>。
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
-        )}
-        {locale === 'zh-CN' && editorial && (
-          <section class="returns-section" aria-labelledby="returns-exceptions-heading">
-            <div class="returns-shell">
-              <header class="returns-section__heading">
-                <h2 id="returns-exceptions-heading">退货异常核对与分流</h2>
-              </header>
-              <div class="returns-checks__grid">
-                <article>
-                  <h3>检查商品状态</h3>
-                  <p>
-                    退回的不同尺码商品分别检查，记录穿着痕迹、吊牌、污渍和配件的实际状态，按品牌确认的规则判定。
-                  </p>
-                </article>
-                <article>
-                  <h3>核对订单与货品</h3>
-                  <p>
-                    拆包时核对订单、SKU
-                    和数量，发现少件、破损或其他异常时记录；需要隔离的货品按品牌确认方案隔离、退回或处理。
-                  </p>
-                </article>
-                <article>
-                  <h3>确认货品去向</h3>
-                  <p>
-                    按检查结果区分可售、待修和待确认货品，依据品牌标准安排上架、修复或其他处置，并更新库存状态。
-                  </p>
-                </article>
-                <article>
-                  <h3>与品牌客服协同</h3>
-                  <p>
-                    按项目要求保留订单信息、检查照片、拆包视频和处理记录，供品牌客服核对异常及平台退货争议时使用。
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
-        )}
-        <ReturnInspectionFaq {faqs} {locale} />
+        <ReturnInspectionContact {locale} />
       </>
     ) : (
       <section class="returns-empty">

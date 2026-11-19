@@ -14,8 +14,8 @@ const sourceStats = [
 const englishStats = [
   {
     stat: E('returnInspectionAnnual'),
-    label: 'Annual returns-inspection volume',
-    sub: 'Company operating statistic',
+    label: 'Annual returns inspected',
+    sub: 'Company operating data',
   },
   {
     stat: E('recognizableAnomalies'),
@@ -25,7 +25,7 @@ const englishStats = [
   { stat: E('returnTurnaround'), label: 'Inspection and re-listing', sub: 'Overall workflow' },
   {
     stat: 'AQL 1.0–6.5',
-    label: 'Inspection execution range',
+    label: 'AQL sampling range',
     sub: 'QC team working with Guangdong Testing Institute',
   },
 ]
@@ -151,7 +151,7 @@ export const RETURNS_ENGLISH_SOURCE: EnglishServiceSource = {
       eyebrow:
         'Apparel returns inspection · QC team working with Guangdong Testing Institute · AQL 1.0–6.5',
       h1: 'Apparel returns inspection and re-listing',
-      h1sub: `${E('recognizableAnomalies')} of apparel anomalies with A, B+, B- and C routing`,
+      h1sub: `${E('recognizableAnomalies')} of issues, with four-grade routing`,
       heroDesc: `The service covers unpacking checks, inspection grading, repair routing and re-listing. The annual returns-inspection volume is ${E('returnInspectionAnnual')}; project standards and handling conditions are confirmed with each brand.`,
       imgSrc: '/w-return-inspection.webp',
       imgAlt: 'Returns inspection by a specialist QC team',

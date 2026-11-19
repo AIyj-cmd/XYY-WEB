@@ -1,45 +1,93 @@
 ---
 import type { ServicePageContent } from '@/lib/directus-content-queries'
 import type { SiteLocale } from '@/i18n/routes'
+import { CLAIM_TEXT } from '@/lib/claims'
+import { englishClaim } from '@/i18n/claims'
+import { SOUTH_STORY } from '@/i18n/south-story'
 import type { SouthStatGroups } from './south-content'
+
 interface Props {
   content: ServicePageContent
   stats: SouthStatGroups
   locale: SiteLocale
 }
+
 const { content, stats, locale } = Astro.props
+const copy = SOUTH_STORY[locale].timing
+const pickup =
+  locale === 'en'
+    ? `${englishClaim('shippingSla', 'service:huanan-xiefu-yuncang')}.`
+    : `正向订单${CLAIM_TEXT.shippingSla}。`
+const hasPickupPrefix = content.contentDesc.startsWith(pickup)
+const delivery = hasPickupPrefix ? content.contentDesc.slice(pickup.length).trim() : ''
+const reviewedPickup =
+  locale === 'en'
+    ? { stat: 'Same-day', sub: 'Same-day collection, subject to the contract' }
+    : { stat: '当日推单', sub: '当日揽收，具体以合同约定为准' }
+const visibleStats = [
+  ...stats.warehouse.filter(
+    ({ stat, sub }) =>
+      !hasPickupPrefix || stat !== reviewedPickup.stat || sub !== reviewedPickup.sub
+  ),
+  ...stats.other,
+]
 ---
 
 <section class="south-reference south-section" aria-labelledby="south-reference-heading">
-  <div class="redesign-shell">
-    <>
+  <div class="apparel-shell south-reference__layout">
+    <div>
       <header>
-        <>
-          <p class="redesign-kicker">
-            {locale === 'en' ? 'Dispatch and delivery' : '发货与配送'}
-          </p>
-          <h2 id="south-reference-heading">
-            {
-              locale === 'en'
-                ? 'When orders dispatch and when they arrive'
-                : '什么时候发出，多久可以送达'
-            }
-          </h2>
-        </>
+        <h2 id="south-reference-heading">{copy.title}</h2>
       </header>
-      <div>
-        {content.contentDesc && <p>{content.contentDesc}</p>}
+      <div class="south-reference__timing">
         {
-          stats.warehouse.concat(stats.other).map(({ stat, label, sub }) => (
-            <p class="south-stat">
-              <b>{stat}</b>
-              <span>
-                {label} · {sub}
-              </span>
-            </p>
-          ))
+          hasPickupPrefix ? (
+            <>
+              <div>
+                <h3>{copy.pickup}</h3>
+                <p>{pickup}</p>
+              </div>
+              {delivery && (
+                <div>
+                  <h3>{copy.delivery}</h3>
+                  <p>{delivery}</p>
+                </div>
+              )}
+            </>
+          ) : (
+            content.contentDesc && (
+              <div>
+                <h3>{copy.project}</h3>
+                <p>{content.contentDesc}</p>
+              </div>
+            )
+          )
+        }
+        {
+          visibleStats.length > 0 && (
+            <dl>
+              {visibleStats.map(({ stat, label, sub }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>
+                    <strong>{stat}</strong> {sub}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )
         }
       </div>
-    </>
+    </div>
+    <figure class="south-reference__photo" data-south-scene="delivery">
+      <img
+        src="/videos/warehouse-services-20260913/order-distribution.jpg"
+        alt={copy.photo}
+        width="854"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
   </div>
 </section>

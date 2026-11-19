@@ -96,6 +96,7 @@ test('unknown Chinese news is a true noindex 404 with an encoded self canonical'
 test('return inspection H1 text stays complete in Chinese and English at target widths', async ({
   page,
 }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const cases = [
     ['/tuihuo-zhijian', '服装退货质检与二次上架服务', 'zh'],
     ['/en/returns-inspection', 'Apparel returns inspection and re-listing', 'en'],
@@ -103,7 +104,7 @@ test('return inspection H1 text stays complete in Chinese and English at target 
   for (const [path, expected, locale] of cases) {
     for (const width of [1440, 390, 360]) {
       await page.setViewportSize({ width, height: width >= 768 ? 900 : 844 })
-      await page.goto(path)
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
       await page.evaluate(() => document.fonts.ready)
       await expect(page.locator('h1')).toHaveText(expected)
       await expect
@@ -125,7 +126,7 @@ test('return inspection H1 text stays complete in Chinese and English at target 
 
 test('English apparel pickup card uses the contract-limited same-day wording', async ({ page }) => {
   await page.goto('/en/apparel-fulfillment')
-  const pickupCard = page.locator('.footwear-assurance article').first()
+  const pickupCard = page.locator('.apparel-assurance__head dl')
   await expect(pickupCard).toContainText('Pickup arrangement')
   await expect(pickupCard).toContainText(
     'Orders submitted on the same day are collected the same day, subject to the agreed contract'
