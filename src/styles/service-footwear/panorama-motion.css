@@ -6,20 +6,12 @@
   .apparel-panorama__stage--video .footwear-hero__video {
     animation: apparel-film-settle 2.65s cubic-bezier(0.22, 0.78, 0.25, 1) backwards;
   }
-  .apparel-panorama__stage--video :is(nav, h1, .apparel-panorama__copy > *) {
-    animation: apparel-title-rise 1.16s cubic-bezier(0.2, 0.76, 0.27, 1) 0.24s backwards;
-  }
-  .apparel-panorama__stage--video h1 {
-    animation-delay: 0.39s;
+  /* Keep link targets steady from pointer down through release. */
+  .apparel-panorama__stage--video :is(h1, .apparel-panorama__copy > p) {
+    animation: apparel-title-rise 1.16s cubic-bezier(0.2, 0.76, 0.27, 1) 0.39s backwards;
   }
   .apparel-panorama__stage--video .apparel-panorama__copy > p {
     animation-delay: 0.55s;
-  }
-  .apparel-panorama__stage--video .apparel-panorama__actions {
-    animation-delay: 0.72s;
-  }
-  .apparel-panorama__stage--video :is(nav, .apparel-panorama__actions):focus-within {
-    animation: none;
   }
   .apparel-panorama__proof[data-apparel-motion='play'] dd {
     overflow: clip;
