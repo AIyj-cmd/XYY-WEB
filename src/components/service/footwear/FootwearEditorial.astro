@@ -41,9 +41,21 @@ const checklist = en
         </h3>
         <p>
           {
-            en
-              ? copy.dropshipping.description
-              : '品牌准备自有货品与款色码清单，仓内完成建档、库存管理和按单拣配。门店补货和退货质检可按合作约定一并纳入作业范围。'
+            en ? (
+              <>
+                {copy.dropshipping.description} Brands coordinating multi-channel inventory can also
+                connect <a href="/en/digital-operations">digital order and inventory sync</a>,{' '}
+                <a href="/en/cross-border-fulfillment">cross-border apparel fulfilment</a>, and{' '}
+                <a href="/en/livestream-fulfillment">livestream campaign fulfilment</a>.
+              </>
+            ) : (
+              <>
+                品牌准备自有货品与款色码清单，仓内完成建档、库存管理和按单拣配。
+                <a href="/b2b-mendian-cangpei">门店补货仓配</a>、
+                <a href="/tuihuo-zhijian">退货质检</a>及
+                <a href="/wuliu-shuzihua">OTD 物流数字化中台协同</a>可按合作约定一并纳入作业范围。
+              </>
+            )
           }
         </p>
       </section>

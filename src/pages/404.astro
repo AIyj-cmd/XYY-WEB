@@ -4,7 +4,12 @@ import Layout from '@/layouts/Layout.astro'
 import '@/styles/not-found.css'
 ---
 
-<Layout title="页面未找到 404" description="抱歉，您访问的页面不存在。" noIndex={true}>
+<Layout
+  title="页面未找到 404"
+  description="抱歉，您访问的页面不存在。"
+  noIndex={true}
+  omitCanonical={true}
+>
   <section class="min-h-screen flex flex-col items-center justify-center px-6 py-24 bg-white">
     <!-- 大号装饰数字 -->
     <div class="relative mb-6 select-none" aria-hidden="true">

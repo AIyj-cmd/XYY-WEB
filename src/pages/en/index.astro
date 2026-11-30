@@ -15,7 +15,12 @@ import { englishClaim } from '@/i18n/claims'
 import { createEnglishHomeCaseDetails, translateCases } from '@/i18n/cases'
 import { translateHomeFaqs, translateHomeServices, translateHomeStats } from '@/i18n/home-content'
 import { getEnglishSiteSettings } from '@/i18n/site-settings'
-import { createFaqSchema, createOrganizationSchema } from '@/lib/seo'
+import {
+  ORGANIZATION_ID,
+  createBreadcrumbSchema,
+  createFaqSchema,
+  createOrganizationSchema,
+} from '@/lib/seo'
 import '@/styles/english-cases.css'
 
 const [statsSource, servicesSource, casesSource, faqsSource, siteSettings, homepageCopy] =
@@ -44,12 +49,22 @@ const homeClaims = {
   coveredCities: englishClaim('coveredCities', 'home'),
 }
 const orgSchema = createOrganizationSchema()
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${BRAND.url}/en#website`,
+  name: BRAND.englishName,
+  url: `${BRAND.url}/en`,
+  inLanguage: 'en',
+  publisher: { '@id': ORGANIZATION_ID },
+}
+const breadcrumbSchema = createBreadcrumbSchema([{ name: 'Home', path: '/en' }])
 ---
 
 <EnglishLayout
-  title="Apparel fulfilment in China"
+  title="Apparel Supply Chain in China"
   description="XINYIYUAN Supply Chain provides apparel warehousing, quality inspection, fulfilment and returns operations for brands doing business in China."
-  jsonLd={[orgSchema, createFaqSchema(faqs)]}
+  jsonLd={[orgSchema, webSiteSchema, breadcrumbSchema, createFaqSchema(faqs)]}
   {siteSettings}
 >
   <HomeHero image={HOME_IMAGES.hero} {...homeClaims} locale="en" {homepageCopy} />

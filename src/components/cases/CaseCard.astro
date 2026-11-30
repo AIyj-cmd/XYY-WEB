@@ -2,6 +2,7 @@
 import type { Case } from '@/lib/directus'
 import { getCaseDescription, getCaseStats, getLocalizedCasePath } from './case-display'
 import type { SiteLocale } from '@/i18n/routes'
+import { caseImage } from '@/lib/site-images'
 
 interface Props {
   item: Case
@@ -30,7 +31,7 @@ const stats = getCaseStats(item, 3)
           locale === 'en' ? `View ${item.label} case details` : `查看${item.label}案例详情`
         }
       >
-        <img src={item.img} alt="" loading="lazy" decoding="async" />
+        <img {...caseImage(item.img)} alt="" loading="lazy" decoding="async" />
         <div class="case-card__body">
           <p class="case-card__meta">
             <>
@@ -63,7 +64,7 @@ const stats = getCaseStats(item, 3)
       </a>
     ) : (
       <div class="case-card__surface">
-        <img src={item.img} alt="" loading="lazy" decoding="async" />
+        <img {...caseImage(item.img)} alt="" loading="lazy" decoding="async" />
         <div class="case-card__body">
           <p class="case-card__meta">
             <>

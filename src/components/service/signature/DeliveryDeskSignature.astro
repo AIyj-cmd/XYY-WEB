@@ -2,6 +2,7 @@
 import type { FeatureItem, StatItem } from '@/data/service'
 import { smartShippingCopy } from '@/i18n/smart-shipping'
 import type { SiteLocale } from '@/i18n/routes'
+import { siteImage } from '@/lib/site-images'
 
 interface Props {
   contentDesc: string
@@ -21,11 +22,10 @@ const english = smartShippingCopy(locale)
       <b>{english?.delivery.consoleLabel ?? '运单管理 / 实际系统界面'}</b>
     </div>
     <img
-      src="/yundao-logistics-list.png"
+      {...siteImage('/yundao-logistics-list.png', '(max-width: 900px) calc(100vw - 2rem), 760px')}
       alt={english?.delivery.imageAlt ?? '运到智能寄件平台运单管理界面'}
       loading="lazy"
-      width="926"
-      height="490"
+      decoding="async"
     />
     <figcaption>
       {english?.delivery.caption ?? '承运商、来源平台、运输状态和最后跟踪时间集中查询'}

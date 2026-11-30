@@ -93,3 +93,7 @@ export function newsCategoryHref(locale: NewsCategoryLocale, category: string) {
   const params = new URLSearchParams(locale === 'en' ? { category } : { cat: category })
   return `${locale === 'en' ? '/en/news' : '/news'}?${params}`
 }
+
+export function visibleEnglishCategoryKeys(keys: readonly string[], active?: string) {
+  return keys.filter((key) => Boolean(getNewsCategoryPageForCategory('en', key)) || active === key)
+}

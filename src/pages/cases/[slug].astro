@@ -71,12 +71,22 @@ const articleSchema = {
   author: { '@id': ORGANIZATION_ID },
   publisher: { '@id': ORGANIZATION_ID },
 }
+const RELATED_SERVICES: Record<string, { href: string; label: string }> = {
+  ur: { href: '/xiefu-yuncang', label: '了解鞋服云仓的仓储与订单代发服务' },
+  inman: { href: '/xiefu-yuncang', label: '了解鞋服云仓的仓储与订单代发服务' },
+  'romi-studio': { href: '/zhibo-cangpei', label: '了解直播电商与大促爆发仓配服务' },
+  meiyi: { href: '/b2b-mendian-cangpei', label: '了解全渠道 B2B 门店仓配与补货方案' },
+  maxrieny: { href: '/wuliu-shuzihua', label: '了解 OTD 物流数字化中台与系统协同' },
+  xingmian: { href: '/yundao-zhineng-jijian', label: '了解运到智能寄件与企业快递管理平台' },
+}
+const relatedService = RELATED_SERVICES[detail.slug]
 ---
 
 <Layout
   title={pageTitle}
   description={pageDescription}
   ogImage={imageUrl}
+  ogType="article"
   jsonLd={[breadcrumbSchema, articleSchema]}
   {localePair}
 >
@@ -84,13 +94,13 @@ const articleSchema = {
     <CaseDetailHero detail={displayDetail} />
     <CaseDetailOverview detail={displayDetail} summary={caseSummary}>
       {
-        (slug === 'ur' || slug === 'inman') && (
+        relatedService && (
           <a
             slot="related-service"
-            href="/xiefu-yuncang"
+            href={relatedService.href}
             class="mt-6 inline-block font-bold text-blue-700 underline underline-offset-4 hover:text-blue-900"
           >
-            了解鞋服云仓的仓储与订单代发服务
+            {relatedService.label}
           </a>
         )
       }

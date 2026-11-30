@@ -26,6 +26,8 @@ const english = {
     linksHeading: 'Explore next',
     links: [
       { href: '/en/services', label: 'Services overview' },
+      { href: '/en/digital-operations', label: 'OTD digital operations platform' },
+      { href: '/en/retail-distribution', label: 'B2B retail store distribution' },
       { href: '/en/cases', label: 'Selected cases' },
       { href: '/en/contact', label: 'Contact the team' },
     ],

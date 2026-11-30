@@ -2,6 +2,7 @@
 import { DIGITAL_OPERATIONS_ENGLISH } from '@/i18n/digital-operations'
 import type { SiteLocale } from '@/i18n/routes'
 import ContactLink from '@/components/conversion/ContactLink.astro'
+import { siteImage } from '@/lib/site-images'
 
 interface Props {
   locale?: SiteLocale
@@ -19,8 +20,7 @@ const english = locale === 'en' ? DIGITAL_OPERATIONS_ENGLISH : undefined
         {
           english ? (
             <>
-              {english.hero.heading[0]}
-              <br />
+              {english.hero.heading[0]} <br />
               {english.hero.heading[1]}
             </>
           ) : (
@@ -51,10 +51,11 @@ const english = locale === 'en' ? DIGITAL_OPERATIONS_ENGLISH : undefined
     </header>
     <figure class="digital-hero__screen">
       <img
-        src="/w-fulfill-system-dashboard.png"
+        {...siteImage(
+          '/w-fulfill-system-dashboard.png',
+          '(max-width: 960px) calc(100vw - 2rem), 680px'
+        )}
         alt={english?.hero.imageAlt ?? '新亦源物流服务中台订单履约数据看板'}
-        width="979"
-        height="511"
         fetchpriority="high"
       />
       <figcaption>

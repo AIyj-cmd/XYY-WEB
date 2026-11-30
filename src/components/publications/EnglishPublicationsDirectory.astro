@@ -40,13 +40,30 @@ const [latest, ...archive] = whitepapers
                 </span>
                 <span class="text-xs text-gray-400">{latest.sourcePublishedLabel}</span>
               </div>
-              <h3 class="mb-3 text-2xl font-black text-navy-800">{latest.title}</h3>
+              <h3 class="mb-3 text-2xl font-black text-navy-800">
+                <a
+                  href={`/supply-chain-whitepapers/${latest.issue}/`}
+                  class="transition-colors hover:text-brand-orange"
+                >
+                  {latest.title}
+                </a>
+              </h3>
               <p class="mb-6 leading-relaxed text-gray-500">{latest.description}</p>
               <div class="flex flex-wrap gap-4 text-sm font-semibold">
-                <a class="text-brand-orange" href={`/supply-chain-whitepapers/${latest.issue}/`}>
+                <a
+                  class="text-brand-orange"
+                  href={`/supply-chain-whitepapers/${latest.issue}/`}
+                  aria-label={`Read original Chinese article (Issue ${latest.issue}: ${latest.title})`}
+                >
                   Read original Chinese article
                 </a>
-                <a href={latest.sourcePdf} target="_blank" rel="noopener" class="text-navy-700">
+                <a
+                  href={latest.sourcePdf}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-navy-700"
+                  aria-label={`Open original Chinese PDF (Issue ${latest.issue}: ${latest.title})`}
+                >
                   Open original Chinese PDF
                 </a>
               </div>
@@ -81,13 +98,30 @@ const [latest, ...archive] = whitepapers
                   Issue {issue.issue}
                 </span>
                 <p class="mt-2 text-xs text-gray-400">{issue.sourcePublishedLabel}</p>
-                <h3 class="mb-2 mt-2 text-base font-black text-navy-800">{issue.title}</h3>
+                <h3 class="mb-2 mt-2 text-base font-black text-navy-800">
+                  <a
+                    href={`/supply-chain-whitepapers/${issue.issue}/`}
+                    class="transition-colors hover:text-brand-orange"
+                  >
+                    {issue.title}
+                  </a>
+                </h3>
                 <p class="flex-1 text-xs leading-relaxed text-gray-500">{issue.description}</p>
                 <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold">
-                  <a class="text-brand-orange" href={`/supply-chain-whitepapers/${issue.issue}/`}>
+                  <a
+                    class="text-brand-orange"
+                    href={`/supply-chain-whitepapers/${issue.issue}/`}
+                    aria-label={`Read Chinese article (Issue ${issue.issue}: ${issue.title})`}
+                  >
                     Read Chinese article
                   </a>
-                  <a href={issue.sourcePdf} target="_blank" rel="noopener" class="text-navy-700">
+                  <a
+                    href={issue.sourcePdf}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-navy-700"
+                    aria-label={`Chinese PDF (Issue ${issue.issue}: ${issue.title})`}
+                  >
                     Chinese PDF
                   </a>
                 </div>

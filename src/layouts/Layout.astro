@@ -15,8 +15,11 @@ interface Props {
   description: string
   canonical?: string
   ogImage?: string
+  ogType?: 'website' | 'article'
+  preloadImage?: string
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
+  omitCanonical?: boolean
   siteSettings?: typeof DEFAULT_SITE_SETTINGS
   showFooter?: boolean
   showFloatingContact?: boolean
@@ -29,8 +32,11 @@ const {
   description,
   canonical = new URL(Astro.url.pathname, BRAND.url).href,
   ogImage,
+  ogType,
+  preloadImage,
   jsonLd,
   noIndex = false,
+  omitCanonical = false,
   siteSettings: providedSiteSettings,
   showFooter = true,
   showFloatingContact = true,
@@ -50,8 +56,11 @@ const enableAnalytics =
       {description}
       {canonical}
       {ogImage}
+      {ogType}
+      {preloadImage}
       {jsonLd}
       {noIndex}
+      {omitCanonical}
       {locale}
       {localePair}
     />

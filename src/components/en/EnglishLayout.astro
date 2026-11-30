@@ -9,8 +9,11 @@ interface Props {
   description: string
   canonical?: string
   ogImage?: string
+  ogType?: 'website' | 'article'
+  preloadImage?: string
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
+  omitCanonical?: boolean
   siteSettings?: Omit<SiteSettingsRecord, 'id' | 'status' | 'key'>
   showFooter?: boolean
   showFloatingContact?: boolean
@@ -22,8 +25,11 @@ const {
   description,
   canonical,
   ogImage,
+  ogType,
+  preloadImage,
   jsonLd,
   noIndex,
+  omitCanonical,
   siteSettings,
   showFooter,
   showFloatingContact,
@@ -37,8 +43,11 @@ const resolvedSettings = siteSettings ?? (await getEnglishSiteSettings())
   {description}
   {canonical}
   {ogImage}
+  {ogType}
+  {preloadImage}
   {jsonLd}
   {noIndex}
+  {omitCanonical}
   siteSettings={resolvedSettings}
   {showFooter}
   {showFloatingContact}

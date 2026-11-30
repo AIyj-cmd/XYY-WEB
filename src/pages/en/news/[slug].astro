@@ -22,7 +22,20 @@ const unavailableCanonical = new URL(
 ).href
 
 const related = article
-  ? (await getPublishedEnglishNews(4, 1)).filter((item) => item.slug !== article.slug).slice(0, 3)
+  ? (() => {
+      const seen = new Set([article.slug])
+      return (sameCategory: (typeof article)[], recent: (typeof article)[]) =>
+        [...sameCategory, ...recent]
+          .filter((item) => {
+            if (seen.has(item.slug)) return false
+            seen.add(item.slug)
+            return true
+          })
+          .slice(0, 3)
+    })()(
+      await getPublishedEnglishNews(6, 1, article.categoryKey),
+      await getPublishedEnglishNews(6, 1)
+    )
   : []
 const metadata = article ? englishNewsSeoMetadata(article) : undefined
 const page = article
@@ -43,7 +56,12 @@ const page = article
             dateModified: article.date_updated ?? article.published_at,
             inLanguage: 'en',
             author: { '@type': 'Organization', name: 'XINYIYUAN Supply Chain', url: BRAND.url },
-            publisher: { '@type': 'Organization', name: 'XINYIYUAN Supply Chain', url: BRAND.url },
+            publisher: {
+              '@type': 'Organization',
+              name: 'XINYIYUAN Supply Chain',
+              url: BRAND.url,
+              logo: { '@type': 'ImageObject', url: `${BRAND.url}/logo.png` },
+            },
             url: `${BRAND.url}${path}`,
             mainEntityOfPage: { '@type': 'WebPage', '@id': `${BRAND.url}${path}` },
             ...(image && { image }),
@@ -66,6 +84,7 @@ const page = article
       description={metadata!.description}
       canonical={`${BRAND.url}${page.path}`}
       ogImage={page.image}
+      ogType="article"
       jsonLd={page.schemas}
       localePair={chineseArticle ? [`/news/${article.slug}`, page.path] : undefined}
     >

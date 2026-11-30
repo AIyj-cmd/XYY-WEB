@@ -99,12 +99,17 @@ const schemas = serviceSchemas(
   hideClassicFaqSchema ? [] : visibleFaqs
 )
 const heroMedia = getServiceHeroMedia(slug)
+const preloadImage =
+  slug === 'xiefu-yuncang' && presentation === 'footwear'
+    ? '/videos/service-detail-heroes-clean-20260913/xiefu-yuncang.jpg'
+    : heroMedia?.poster
 ---
 
 <Layout
   title={metadata.title}
   description={metadata.description}
   canonical={seo.absoluteUrl(localizedPath)}
+  {preloadImage}
   jsonLd={schemas}
   locale={locale}
   siteSettings={locale === 'en' ? await getEnglishSiteSettings() : undefined}

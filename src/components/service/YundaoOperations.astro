@@ -2,6 +2,7 @@
 import '@/styles/yundao-operations.css'
 import { smartShippingCopy } from '@/i18n/smart-shipping'
 import type { SiteLocale } from '@/i18n/routes'
+import { siteImage } from '@/lib/site-images'
 
 interface Props {
   locale?: SiteLocale
@@ -62,11 +63,10 @@ const scenarios = english?.operations.scenarios.items ?? SCENARIOS
     <div class="yd-interface">
       <figure class="yd-interface__main">
         <img
-          src="/yundao-order-list.png"
+          {...siteImage('/yundao-order-list.png', '(max-width: 900px) calc(100vw - 2rem), 620px')}
           alt={english?.operations.figures[1][0] ?? '运到智能寄件平台订单信息界面'}
           loading="lazy"
-          width="926"
-          height="490"
+          decoding="async"
         />
         <figcaption>
           <span>01</span><strong
@@ -77,11 +77,10 @@ const scenarios = english?.operations.scenarios.items ?? SCENARIOS
       <div class="yd-interface__side">
         <figure>
           <img
-            src="/yundao-alerts.png"
+            {...siteImage('/yundao-alerts.png', '(max-width: 900px) calc(100vw - 2rem), 360px')}
             alt={english?.operations.figures[1][1] ?? '运到智能寄件平台发货预警界面'}
             loading="lazy"
-            width="543"
-            height="451"
+            decoding="async"
           />
           <figcaption>
             <span>02</span><strong
@@ -91,11 +90,10 @@ const scenarios = english?.operations.scenarios.items ?? SCENARIOS
         </figure>
         <figure>
           <img
-            src="/yundao-report.png"
+            {...siteImage('/yundao-report.png', '(max-width: 900px) calc(100vw - 2rem), 360px')}
             alt={english?.operations.figures[1][2] ?? '运到智能寄件平台统计报表界面'}
             loading="lazy"
-            width="570"
-            height="472"
+            decoding="async"
           />
           <figcaption>
             <span>03</span><strong

@@ -8,6 +8,7 @@ import { CASE_FALLBACKS } from '@/data/cases'
 import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { getCasesResolution, getSiteSettings } from '@/lib/directus'
 import { getCaseContactKey } from '@/lib/conversion/contact-source'
+import { createBreadcrumbSchema } from '@/lib/seo'
 
 const settings = await getSiteSettings(DEFAULT_SITE_SETTINGS)
 const caseKey = getCaseContactKey(Astro.url)
@@ -17,36 +18,44 @@ const caseContext = selectedCase
   ? { label: selectedCase.label, scenario: selectedCase.category || selectedCase.details }
   : undefined
 
+const headquartersAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: settings.headquarters_address,
+  addressLocality: '广州市黄埔区',
+  addressRegion: '广东省',
+  postalCode: '510700',
+  addressCountry: 'CN',
+}
+
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': `${BRAND.url}/#localbusiness`,
   name: BRAND.fullName,
   url: BRAND.url,
+  image: `${BRAND.url}/logo.png`,
   telephone: [settings.phone],
+  address: headquartersAddress,
   location: [
     {
       '@type': 'Place',
       name: '华南总部（广州）',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: settings.headquarters_address,
-        addressLocality: '广州市黄埔区',
-        addressRegion: '广东省',
-        postalCode: '510700',
-        addressCountry: 'CN',
-      },
+      address: headquartersAddress,
       geo: { '@type': 'GeoCoordinates', latitude: 23.12, longitude: 113.48 },
     },
   ],
 }
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: '首页', path: '/' },
+  { name: '联系我们', path: '/contact' },
+])
 ---
 
 <Layout
   title="联系新亦源｜咨询鞋服云仓与仓配合作"
   description="联系新亦源，咨询鞋服云仓、仓配合作、退货质检、瑕疵修复与物流数字化方案。可提交品类、SKU、订单规模和渠道需求，由业务团队结合合同方案沟通。"
   canonical={`${BRAND.url}/contact`}
-  jsonLd={localBusinessSchema}
+  jsonLd={[localBusinessSchema, breadcrumbSchema]}
   siteSettings={settings}
 >
   <ContactHero />

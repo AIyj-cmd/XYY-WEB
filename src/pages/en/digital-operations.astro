@@ -33,6 +33,69 @@ const serviceSchema = createServiceSchema({
   <LogisticsDigitalHero locale="en" />
   <LogisticsDigitalModules modules={copy.modulesList} locale="en" />
   <LogisticsDigitalChain steps={copy.chainSteps} locale="en" />
+  <section class="digital-guide" aria-labelledby="en-digital-integration-heading">
+    <div class="digital-shell">
+      <p class="digital-kicker">{copy.integration.kicker}</p>
+      <h2 id="en-digital-integration-heading">{copy.integration.heading}</h2>
+      <ol>
+        {
+          copy.integration.steps.map(([num, title, text], index) => (
+            <li>
+              <span>{num}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>
+                  {text}
+                  {index === 0 && (
+                    <>
+                      {' '}
+                      For store replenishment and ERP alignment, see{' '}
+                      <a href="/en/retail-distribution">B2B store restocking and distribution</a>.
+                    </>
+                  )}
+                  {index === 2 && (
+                    <>
+                      {' '}
+                      For multi-store carrier booking and waybill tracking, see the{' '}
+                      <a href="/en/smart-shipping">Yundao smart shipping platform</a>.
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <section class="digital-guide" aria-labelledby="en-digital-exceptions-heading">
+    <div class="digital-shell">
+      <p class="digital-kicker">{copy.exceptions.kicker}</p>
+      <h2 id="en-digital-exceptions-heading">{copy.exceptions.heading}</h2>
+      <ol>
+        {
+          copy.exceptions.steps.map(([num, title, text], index) => (
+            <li>
+              <span>{num}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>
+                  {text}
+                  {index === 2 && (
+                    <>
+                      {' '}
+                      Learn more about{' '}
+                      <a href="/en/returns-inspection">apparel returns inspection</a>.
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
   <LogisticsDigitalProof locale="en" />
 </EnglishLayout>
 

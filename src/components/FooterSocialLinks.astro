@@ -34,8 +34,7 @@ const copy =
         wechatQrAlt: '新亦源微信公众号二维码',
         close: '关闭二维码',
       }
-const xiaohongshuHref =
-  'https://www.xiaohongshu.com/user/profile/6182ae3e0000000021028953?xsec_token=ABukKYNwdYyG452Krb7fyPnpw8msuPVcQ6VZXHkxBLAv0=&xsec_source=pc_search'
+const xiaohongshuHref = 'https://www.xiaohongshu.com/user/profile/6182ae3e0000000021028953'
 const douyinHref = 'https://v.douyin.com/yR8AriGCppo/'
 const wechatPopoverId = 'wechat-qr-popover'
 ---
@@ -129,7 +128,9 @@ const wechatPopoverId = 'wechat-qr-popover'
     >
       <div class="wechat-qr-popover__card">
         <div class="wechat-qr-popover__heading">
-          <h2 id={`${wechatPopoverId}-title`}>{copy.wechatDialogTitle}</h2>
+          <p class="wechat-qr-popover__title" id={`${wechatPopoverId}-title`}>
+            {copy.wechatDialogTitle}
+          </p>
           <button
             class="wechat-qr-popover__close"
             type="button"

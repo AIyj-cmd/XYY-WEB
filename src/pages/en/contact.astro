@@ -3,37 +3,47 @@ import EnglishLayout from '@/components/en/EnglishLayout.astro'
 import EnglishContact from '@/components/en/EnglishContact.astro'
 import { BRAND } from '@/lib/brand'
 import { getEnglishSiteSettings } from '@/i18n/site-settings'
+import { createBreadcrumbSchema } from '@/lib/seo'
 
 const settings = await getEnglishSiteSettings()
+const headquartersAddress = settings.headquarters_address
+  ? {
+      '@type': 'PostalAddress',
+      streetAddress: settings.headquarters_address,
+      addressCountry: 'CN',
+    }
+  : undefined
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': `${BRAND.url}/#localbusiness`,
   name: 'Guangzhou XINYIYUAN Supply Chain Management Co., Ltd.',
   url: `${BRAND.url}/en/contact`,
+  image: `${BRAND.url}/logo.png`,
   ...(settings.phone ? { telephone: [settings.phone] } : {}),
-  ...(settings.headquarters_address
+  ...(headquartersAddress
     ? {
+        address: headquartersAddress,
         location: [
           {
             '@type': 'Place',
             name: settings.headquarters_label || 'Guangzhou headquarters',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: settings.headquarters_address,
-              addressCountry: 'CN',
-            },
+            address: headquartersAddress,
           },
         ],
       }
     : {}),
 }
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', path: '/en' },
+  { name: 'Contact', path: '/en/contact' },
+])
 ---
 
 <EnglishLayout
-  title="Contact"
+  title="Contact Apparel Fulfilment Team"
   description="Contact XINYIYUAN Supply Chain to discuss apparel fulfilment operations in China."
-  jsonLd={localBusinessSchema}
+  jsonLd={[localBusinessSchema, breadcrumbSchema]}
   siteSettings={settings}><EnglishContact {settings} /></EnglishLayout
 >
 

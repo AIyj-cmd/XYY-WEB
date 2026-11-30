@@ -15,7 +15,7 @@ import {
   translateAboutOverview,
 } from '@/i18n/about-content'
 import { getEnglishSiteSettings } from '@/i18n/site-settings'
-import { createFaqSchema, createOrganizationSchema } from '@/lib/seo'
+import { createBreadcrumbSchema, createFaqSchema, createOrganizationSchema } from '@/lib/seo'
 import {
   getAboutContent,
   getAboutHistory,
@@ -47,13 +47,18 @@ const overview = translateAboutOverview(about.overview)
 const historyItems = translateAboutHistory(history)
 const honorItems = translateAboutHonors(honors)
 const faqs = translateAboutFaqs(sourceFaqs)
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', path: '/en' },
+  { name: 'About', path: '/en/about' },
+])
 const orgSchema = createOrganizationSchema()
-const schemas = [orgSchema, ...(faqs.length > 0 ? [createFaqSchema(faqs)] : [])]
+const schemas = [breadcrumbSchema, orgSchema, ...(faqs.length > 0 ? [createFaqSchema(faqs)] : [])]
 ---
 
 <EnglishLayout
   title="About XINYIYUAN Supply Chain | Apparel Fulfilment in China"
   description="Learn about XINYIYUAN Supply Chain in Guangzhou, China: apparel warehousing, quality inspection, fulfilment and returns operations."
+  preloadImage="/introduce-poster.webp"
   jsonLd={schemas}
   siteSettings={settings}
   showFloatingContact={false}

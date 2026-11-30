@@ -6,6 +6,7 @@ import {
   getDirectusAssetUrl,
   getEnglishNewsArticle,
   getNewsArticle,
+  getNewsByCategory,
   getPublishedNews,
 } from '@/lib/directus'
 import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
@@ -24,7 +25,17 @@ const localePair = englishArticle
   : undefined
 
 const related = article
-  ? (await getPublishedNews(3, 1)).filter((item) => item.slug !== article.slug).slice(0, 3)
+  ? (() => {
+      const seen = new Set([article.slug])
+      return (sameCategory: (typeof article)[], recent: (typeof article)[]) =>
+        [...sameCategory, ...recent]
+          .filter((item) => {
+            if (seen.has(item.slug)) return false
+            seen.add(item.slug)
+            return true
+          })
+          .slice(0, 3)
+    })()(await getNewsByCategory(article.category, 6), await getPublishedNews(6, 1))
   : []
 const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content) : ''
 
@@ -70,6 +81,7 @@ const breadcrumbSchema = article && {
       description={article.summary}
       canonical={`${BRAND.url}/news/${article.slug}`}
       ogImage={article.cover_image ? getDirectusAssetUrl(article.cover_image) : undefined}
+      ogType="article"
       jsonLd={[articleSchema!, breadcrumbSchema!]}
       {localePair}
     >

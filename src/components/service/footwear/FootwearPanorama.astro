@@ -44,7 +44,6 @@ const jump = copy
     {
       showVideo && (
         <figure class="apparel-panorama__film">
-          <link rel="preload" as="image" href={poster} fetchpriority="high" />
           <video
             class="footwear-hero__video"
             controls
@@ -155,8 +154,18 @@ const jump = copy
     button.hidden = false
     syncButton()
     if (!motion.matches) {
-      video.autoplay = true
-      void play()
+      const start = () => {
+        if (motion.matches) return
+        video.autoplay = true
+        void play()
+      }
+      const schedule = () => {
+        if (typeof window.requestIdleCallback === 'function')
+          window.requestIdleCallback(start, { timeout: 600 })
+        else setTimeout(start, 200)
+      }
+      if (document.readyState === 'complete') schedule()
+      else window.addEventListener('load', schedule, { once: true })
     }
   }
 </script>

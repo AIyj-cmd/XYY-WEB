@@ -23,7 +23,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
   '4': [
     {
       sectionTitle: '第三季度签约喜讯：又一批服装标杆客户选择了新亦源云仓',
-      href: '/cases/',
+      href: '/cases',
       label: '合作案例',
     },
     {
@@ -142,7 +142,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
       href: '/xiefu-yuncang',
       label: '鞋服云仓服务',
     },
-    { sectionTitle: '邦宝与新亦源云仓战略合作开仓仪式', href: '/cases/', label: '合作案例' },
+    { sectionTitle: '邦宝与新亦源云仓战略合作开仓仪式', href: '/cases', label: '合作案例' },
   ],
   '14': issue14RelatedNotes,
 }

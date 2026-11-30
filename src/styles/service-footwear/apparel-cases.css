@@ -90,6 +90,12 @@
   max-inline-size: 36rem;
   margin: 0;
 }
+.apparel-fieldnotes p a {
+  color: var(--apparel-ink, #0a1a33);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .apparel-fieldnotes__checklist {
   display: grid;
   gap: 0.75rem;

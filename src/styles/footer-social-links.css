@@ -78,16 +78,18 @@
   gap: 1rem;
 }
 
-.wechat-qr-popover h2,
 .wechat-qr-popover p {
   margin: 0;
 }
 
-.wechat-qr-popover h2 {
+.wechat-qr-popover__title {
+  color: #0a1a33;
   font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.wechat-qr-popover p {
+.wechat-qr-popover p:not(.wechat-qr-popover__title) {
   margin-top: 0.5rem;
   color: #475569;
   font-size: 0.875rem;

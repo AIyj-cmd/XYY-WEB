@@ -56,7 +56,14 @@ const dataGap = locale === 'en' ? ' ' : ''
     <p class="hero-eyebrow">{heroCopy.eyebrow}</p>
     <p class="hero-brand-kw hl">{heroCopy.brand}</p>
     <h1 id="hero-heading" class="hero-title" aria-label={heroCopy.titleAria}>
-      {heroCopy.title.map((line) => <strong class="hl">{line}</strong>)}
+      {
+        heroCopy.title.map((line, index) => (
+          <>
+            {index > 0 && locale === 'en' && ' '}
+            <strong class="hl">{line}</strong>
+          </>
+        ))
+      }
     </h1>
     <p class="hero-sub hl">{heroCopy.subtitle}</p>
     <p class="hero-data hl">

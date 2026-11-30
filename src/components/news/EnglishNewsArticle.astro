@@ -27,25 +27,21 @@ const content = rewriteNewsRichTextAssets(article.content)
   </div>
 </nav>
 
-<article class="bg-white py-12" itemscope itemtype="https://schema.org/NewsArticle">
+<article class="bg-white py-12">
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
     <header class="mb-8">
       <div class="mb-4 flex flex-wrap items-center gap-3">
-        <span
-          class="rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-brand-orange"
-          itemprop="articleSection">{article.category}</span
-        >
-        <time class="text-sm text-gray-400" datetime={article.published_at} itemprop="datePublished"
-          >{formatEnglishNewsDate(article.published_at)}</time
-        >
+        <span class="rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-brand-orange">
+          {article.category}
+        </span>
+        <time class="text-sm text-gray-400" datetime={article.published_at}>
+          {formatEnglishNewsDate(article.published_at)}
+        </time>
       </div>
-      <h1 class="text-3xl font-black leading-tight text-navy-900 lg:text-5xl" itemprop="headline">
+      <h1 class="text-3xl font-black leading-tight text-navy-900 lg:text-5xl">
         {article.title}
       </h1>
-      <p
-        class="mt-5 border-l-4 border-brand-orange pl-5 text-lg leading-relaxed text-gray-600"
-        itemprop="description"
-      >
+      <p class="mt-5 border-l-4 border-brand-orange pl-5 text-lg leading-relaxed text-gray-600">
         {article.summary}
       </p>
     </header>
@@ -55,15 +51,11 @@ const content = rewriteNewsRichTextAssets(article.content)
       set:html={content}
     />
     <footer class="mt-12 border-t border-gray-100 pt-8">
-      <p
-        class="text-sm font-semibold text-gray-800"
-        itemprop="author"
-        itemscope
-        itemtype="https://schema.org/Organization"
-      >
-        <span itemprop="name">XINYIYUAN Supply Chain editorial team</span>
+      <p class="text-sm font-semibold text-gray-800">XINYIYUAN Supply Chain</p>
+      <p class="mt-1 text-xs text-gray-500">
+        Updated {formatEnglishNewsDate(article.date_updated ?? article.published_at)} · Reviewed for publication
+        by XINYIYUAN Supply Chain.
       </p>
-      <p class="mt-1 text-xs text-gray-500">Reviewed for publication by XINYIYUAN Supply Chain.</p>
     </footer>
   </div>
 </article>

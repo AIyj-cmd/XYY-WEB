@@ -1,6 +1,14 @@
 ---
-import { ENGLISH_NEWS_CATEGORIES, formatEnglishNewsDate } from '@/lib/news-english'
-import { newsCategoryHref, type NewsCategoryPage } from '@/lib/news-categories'
+import {
+  ENGLISH_NEWS_CATEGORIES,
+  formatEnglishNewsDate,
+  type EnglishNewsCategory,
+} from '@/lib/news-english'
+import {
+  newsCategoryHref,
+  visibleEnglishCategoryKeys,
+  type NewsCategoryPage,
+} from '@/lib/news-categories'
 import { getDirectusAssetUrl, type EnglishNewsArticle } from '@/lib/directus'
 import { cmsImageSrcSet } from '@/lib/cms-image'
 import EnglishNewsResearchLibrary from './EnglishNewsResearchLibrary.astro'
@@ -8,7 +16,7 @@ import NewsHeroImage from './NewsHeroImage.astro'
 
 interface Props {
   articles: EnglishNewsArticle[]
-  category?: keyof typeof ENGLISH_NEWS_CATEGORIES
+  category?: EnglishNewsCategory
   totalCount: number
   viewAllHref?: string
   categoryPage?: NewsCategoryPage
@@ -16,6 +24,12 @@ interface Props {
 
 const { articles, category, totalCount, viewAllHref, categoryPage } = Astro.props
 const heroTitle = categoryPage?.heroTitle ?? ['Industry insights.', 'Apparel operations.']
+const categoryKeys = visibleEnglishCategoryKeys(
+  Object.keys(ENGLISH_NEWS_CATEGORIES),
+  category
+) as EnglishNewsCategory[]
+const pill = (active: boolean) =>
+  `shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${active ? 'bg-navy-800 text-white' : 'text-gray-600 hover:bg-gray-100 hover:text-navy-800'}`
 const intro =
   categoryPage?.intro ??
   'Explore industry trends and practical perspectives on apparel fulfilment, quality management and returns.'
@@ -35,37 +49,19 @@ const intro =
   <div class="news-hero__content relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <p class="news-hero__eyebrow">Industry &amp; operations</p>
     <h1 id="insights-heading" class="news-hero__title">
-      <span>{heroTitle[0]}</span><span>{heroTitle[1]}</span>
+      <span>{heroTitle[0]}</span>{' '}<span>{heroTitle[1]}</span>
     </h1>
-    <p class="news-hero__description text-blue-100">
-      {intro}
-    </p>
+    <p class="news-hero__description text-blue-100">{intro}</p>
   </div>
 </section>
 <nav class="border-b border-gray-100 bg-white" aria-label="Insight categories">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="no-scrollbar flex gap-2 overflow-x-auto py-5">
-      <a
-        href="/en/news"
-        class:list={[
-          'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-          !category
-            ? 'bg-navy-800 text-white'
-            : 'text-gray-600 hover:bg-gray-100 hover:text-navy-800',
-        ]}>All insights</a
-      >
+      <a href="/en/news" class={pill(!category)}>All insights</a>
       {
-        Object.entries(ENGLISH_NEWS_CATEGORIES).map(([key, item]) => (
-          <a
-            href={newsCategoryHref('en', key)}
-            class:list={[
-              'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-              category === key
-                ? 'bg-navy-800 text-white'
-                : 'text-gray-600 hover:bg-gray-100 hover:text-navy-800',
-            ]}
-          >
-            {item.label}
+        categoryKeys.map((key) => (
+          <a href={newsCategoryHref('en', key)} class={pill(category === key)}>
+            {ENGLISH_NEWS_CATEGORIES[key].label}
           </a>
         ))
       }

@@ -42,13 +42,30 @@ const [latest, ...archive] = whitepapers
                 </span>
                 <span class="text-xs text-gray-400">{latest.sourcePublishedLabel}</span>
               </div>
-              <h3 class="text-2xl font-black text-navy-800 mb-3">{latest.title}</h3>
+              <h3 class="text-2xl font-black text-navy-800 mb-3">
+                <a
+                  href={`/supply-chain-whitepapers/${latest.issue}/`}
+                  class="hover:text-brand-orange transition-colors"
+                >
+                  {latest.title}
+                </a>
+              </h3>
               <p class="text-gray-500 leading-relaxed mb-6">{latest.description}</p>
               <div class="flex flex-wrap gap-4 text-sm font-semibold">
-                <a class="text-brand-orange" href={`/supply-chain-whitepapers/${latest.issue}/`}>
+                <a
+                  class="text-brand-orange"
+                  href={`/supply-chain-whitepapers/${latest.issue}/`}
+                  aria-label={`阅读白皮书：第${latest.issue}期 ${latest.title}`}
+                >
                   阅读白皮书
                 </a>
-                <a href={latest.sourcePdf} target="_blank" rel="noopener" class="text-navy-700">
+                <a
+                  href={latest.sourcePdf}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-navy-700"
+                  aria-label={`阅读 PDF 原版：第${latest.issue}期 ${latest.title}`}
+                >
                   阅读 PDF 原版
                 </a>
               </div>
@@ -74,13 +91,30 @@ const [latest, ...archive] = whitepapers
               <span class="text-[11px] font-bold text-brand-orange bg-orange-50 px-2 py-0.5 rounded-full self-start">
                 第{issue.issue}期
               </span>
-              <h3 class="text-base font-black text-navy-800 mt-2 mb-2">{issue.title}</h3>
+              <h3 class="text-base font-black text-navy-800 mt-2 mb-2">
+                <a
+                  href={`/supply-chain-whitepapers/${issue.issue}/`}
+                  class="hover:text-brand-orange transition-colors"
+                >
+                  {issue.title}
+                </a>
+              </h3>
               <p class="text-xs text-gray-500 leading-relaxed flex-1">{issue.description}</p>
               <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs font-semibold">
-                <a class="text-brand-orange" href={`/supply-chain-whitepapers/${issue.issue}/`}>
+                <a
+                  class="text-brand-orange"
+                  href={`/supply-chain-whitepapers/${issue.issue}/`}
+                  aria-label={`阅读白皮书：第${issue.issue}期 ${issue.title}`}
+                >
                   阅读白皮书
                 </a>
-                <a href={issue.sourcePdf} target="_blank" rel="noopener" class="text-navy-700">
+                <a
+                  href={issue.sourcePdf}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-navy-700"
+                  aria-label={`阅读 PDF 原版：第${issue.issue}期 ${issue.title}`}
+                >
                   阅读 PDF 原版
                 </a>
               </div>

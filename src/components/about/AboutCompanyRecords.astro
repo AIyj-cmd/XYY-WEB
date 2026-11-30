@@ -41,7 +41,9 @@ const milestones = history.toSorted((a, b) => a.year.localeCompare(b.year, 'en',
                     { 'company-history__image--brand': img === '/logo.png' },
                   ]}
                   src={img}
-                  alt=""
+                  alt={en ? `${year} ${subtitle}` : `${year}年 ${subtitle}`}
+                  width="1280"
+                  height="720"
                   loading="lazy"
                   decoding="async"
                 />
@@ -68,7 +70,9 @@ const milestones = history.toSorted((a, b) => a.year.localeCompare(b.year, 'en',
                 <img
                   class="company-record-image company-record-image--certificate"
                   src={image}
-                  alt=""
+                  alt={en ? `${title} certificate` : `${title}荣誉证书`}
+                  width="1200"
+                  height="900"
                   loading="lazy"
                   decoding="async"
                 />

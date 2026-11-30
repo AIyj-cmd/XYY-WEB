@@ -2,22 +2,35 @@
 import WhitepaperArticle from '@/components/publications/WhitepaperArticle.astro'
 import { getWhitepaper } from '@/data/whitepapers'
 import { BRAND } from '@/lib/brand'
+import { ORGANIZATION_ID } from '@/lib/seo'
 import Layout from '@/layouts/Layout.astro'
 
 const article = getWhitepaper(Astro.params.issue)
 if (!article) return new Response(null, { status: 404 })
 
 const articlePath = `/supply-chain-whitepapers/${article.issue}/`
+const coverUrl = `${BRAND.url}/senlinqikan/covers/${article.issue}.jpg`
+const pageTitle =
+  article.title.length > 17
+    ? `${article.title}｜白皮书｜新亦源`
+    : `${article.title}｜供应链白皮书｜新亦源`
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${BRAND.url}${articlePath}`,
   headline: article.title,
   description: article.description,
+  image: coverUrl,
   inLanguage: 'zh-CN',
   url: `${BRAND.url}${articlePath}`,
   mainEntityOfPage: { '@type': 'WebPage', '@id': `${BRAND.url}${articlePath}` },
-  publisher: { '@type': 'Organization', name: BRAND.name, url: BRAND.url },
+  publisher: {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: BRAND.name,
+    url: BRAND.url,
+    logo: { '@type': 'ImageObject', url: `${BRAND.url}/logo.png` },
+  },
 }
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -41,9 +54,11 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title={`${article.title}｜供应链白皮书｜新亦源`}
+  title={pageTitle}
   description={article.description}
   canonical={`${BRAND.url}${articlePath}`}
+  ogImage={coverUrl}
+  ogType="article"
   jsonLd={[articleSchema, breadcrumbSchema]}
 >
   <WhitepaperArticle {article} />

@@ -5,7 +5,7 @@ import { getWhitepaperRelatedNotes } from '@/data/whitepapers/related'
 import { expectedRelatedTopics } from './helpers/whitepaper-related-topics'
 
 const implementedTargets = new Set([
-  '/cases/',
+  '/cases',
   '/huadong-xiefu-yuncang',
   '/kuajing-yuncang',
   '/tuihuo-zhijian',

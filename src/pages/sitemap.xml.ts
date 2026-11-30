@@ -48,33 +48,63 @@ const ENGLISH_STATIC_PAGES = [
   '/en/supply-chain-whitepapers',
   '/en/contact',
   '/en/privacy',
-].map((url) => ({ url, priority: url === '/en' ? '0.8' : '0.6', changefreq: 'monthly' }))
+].map((url) => ({
+  url,
+  priority: url === '/en' ? '0.8' : url === '/en/privacy' ? '0.3' : '0.6',
+  changefreq: url === '/en/privacy' ? 'yearly' : 'monthly',
+}))
+
+function formatUrlEntry(entry: {
+  loc: string
+  lastmod?: string | null
+  changefreq: string
+  priority: string
+}) {
+  return [
+    '  <url>',
+    `    <loc>${entry.loc}</loc>`,
+    ...(entry.lastmod ? [`    <lastmod>${entry.lastmod}</lastmod>`] : []),
+    `    <changefreq>${entry.changefreq}</changefreq>`,
+    `    <priority>${entry.priority}</priority>`,
+    '  </url>',
+  ].join('\n')
+}
+
+function latestLastmod(
+  items: Array<{ published_at?: string | null; date_updated?: string | null }>
+) {
+  return items
+    .map((item) => newsSitemapLastmod(item))
+    .filter((value): value is string => Boolean(value))
+    .sort()
+    .at(-1)
+}
 
 export const GET: APIRoute = async () => {
-  const staticEntries = [...STATIC_PAGES, ...ENGLISH_STATIC_PAGES]
-    .map(
-      ({ url, priority, changefreq }) =>
-        `  <url>
-    <loc>${BRAND.url}${url}</loc>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`
-    )
-    .join('\n')
-
   const [cases, news, englishNews] = await Promise.all([
     getCases(CASE_FALLBACKS),
     getPublishedNews(500, 1),
     getPublishedEnglishNews(500, 1),
   ])
+  const staticEntries = [...STATIC_PAGES, ...ENGLISH_STATIC_PAGES]
+    .map(({ url, priority, changefreq }) =>
+      formatUrlEntry({
+        loc: `${BRAND.url}${url}`,
+        changefreq,
+        priority,
+      })
+    )
+    .join('\n')
+
   const caseEntries = cases
     .filter((item) => item.slug)
-    .map(
-      (item) => `  <url>
-    <loc>${BRAND.url}/cases/${encodeURIComponent(item.slug!)}</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>`
+    .map((item) =>
+      formatUrlEntry({
+        loc: `${BRAND.url}/cases/${encodeURIComponent(item.slug!)}`,
+        lastmod: newsSitemapLastmod({ date_updated: item.date_updated }),
+        changefreq: 'monthly',
+        priority: '0.75',
+      })
     )
     .join('\n')
   const englishCaseEntries = translateCases(cases, 'cases')
@@ -82,58 +112,59 @@ export const GET: APIRoute = async () => {
       const path = localizedCasePath(item, 'en')
       return path
         ? [
-            `  <url>
-    <loc>${BRAND.url}${path}</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>`,
+            formatUrlEntry({
+              loc: `${BRAND.url}${path}`,
+              lastmod: newsSitemapLastmod({ date_updated: item.date_updated }),
+              changefreq: 'monthly',
+              priority: '0.6',
+            }),
           ]
         : []
     })
     .join('\n')
 
   const newsEntries = news
-    .map((article) => {
-      const lastmod = newsSitemapLastmod(article)
-      return `  <url>
-    <loc>${BRAND.url}/news/${encodeURIComponent(article.slug)}</loc>
-    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>`
-    })
-    .join('\n')
-  const englishNewsEntries = englishNews
-    .map((article) => {
-      const lastmod = newsSitemapLastmod(article)
-      return `  <url>
-    <loc>${BRAND.url}/en/news/${encodeURIComponent(article.slug)}</loc>
-    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>`
-    })
-    .join('\n')
-  const newsCategoryEntries = NEWS_CATEGORY_PAGES.filter((page) =>
-    page.locale === 'zh-CN'
-      ? news.some((article) => article.category === page.category)
-      : englishNews.some((article) => article.categoryKey === page.category)
-  )
-    .map(
-      (page) => `  <url>
-    <loc>${BRAND.url}${page.path}</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.55</priority>
-  </url>`
+    .map((article) =>
+      formatUrlEntry({
+        loc: `${BRAND.url}/news/${encodeURIComponent(article.slug)}`,
+        lastmod: newsSitemapLastmod(article),
+        changefreq: 'monthly',
+        priority: '0.6',
+      })
     )
     .join('\n')
+  const englishNewsEntries = englishNews
+    .map((article) =>
+      formatUrlEntry({
+        loc: `${BRAND.url}/en/news/${encodeURIComponent(article.slug)}`,
+        lastmod: newsSitemapLastmod(article),
+        changefreq: 'monthly',
+        priority: '0.6',
+      })
+    )
+    .join('\n')
+  const newsCategoryEntries = NEWS_CATEGORY_PAGES.flatMap((page) => {
+    const matching =
+      page.locale === 'zh-CN'
+        ? news.filter((article) => article.category === page.category)
+        : englishNews.filter((article) => article.categoryKey === page.category)
+    if (!matching.length) return []
+    return [
+      formatUrlEntry({
+        loc: `${BRAND.url}${page.path}`,
+        lastmod: latestLastmod(matching),
+        changefreq: 'monthly',
+        priority: '0.55',
+      }),
+    ]
+  }).join('\n')
   const whitepaperEntries = getWhitepapers()
-    .map(
-      (article) => `  <url>
-    <loc>${BRAND.url}/supply-chain-whitepapers/${encodeURIComponent(article.issue)}/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`
+    .map((article) =>
+      formatUrlEntry({
+        loc: `${BRAND.url}/supply-chain-whitepapers/${encodeURIComponent(article.issue)}/`,
+        changefreq: 'monthly',
+        priority: '0.7',
+      })
     )
     .join('\n')
 

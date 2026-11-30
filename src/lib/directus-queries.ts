@@ -154,6 +154,7 @@ export async function getCasesResolution(fallback: readonly Case[] = []): Promis
         'tags',
         'img',
         'image_file',
+        'date_updated',
       ],
     })
     return { source: 'cms', items: resolveCases(cases) }

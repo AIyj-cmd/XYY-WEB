@@ -9,7 +9,7 @@ export const expectedRelatedTopics: Record<string, readonly (readonly [string, s
     ['全国智通算法快递平台', '/yundao-zhineng-jijian'],
   ],
   '4': [
-    ['第三季度签约喜讯：又一批服装标杆客户选择了新亦源云仓', '/cases/'],
+    ['第三季度签约喜讯：又一批服装标杆客户选择了新亦源云仓', '/cases'],
     ['连锁企业全场景寄件解决方案：SAAS｜企业快递管理平台', '/yundao-zhineng-jijian'],
     ['遇见物流人：浅谈鞋服云仓6S管理', '/xiefu-yuncang'],
   ],
@@ -50,7 +50,7 @@ export const expectedRelatedTopics: Record<string, readonly (readonly [string, s
   '13': [
     ['从“爆单”到“崩盘”？——智能云仓时代下服装品牌大促仓储核心风控与战略升级', '/zhibo-cangpei'],
     ['从大阅兵到冠军仓：以整齐如一，铸就云仓标杆', '/xiefu-yuncang'],
-    ['邦宝与新亦源云仓战略合作开仓仪式', '/cases/'],
+    ['邦宝与新亦源云仓战略合作开仓仪式', '/cases'],
   ],
   '14': [
     ['新亦源鞋服云仓加速国际化布局：携手跨境服装品牌，共筑全球供应链新生态', '/kuajing-yuncang'],

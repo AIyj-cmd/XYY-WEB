@@ -25,7 +25,10 @@ const remainingLogos = logos.slice(12)
             <img
               src={`/logos/imgi_${number}_default.png`}
               alt={en ? 'Partner brand logo' : `${CASE_LOGO_BRANDS[number]} 合作品牌 logo`}
+              width="112"
+              height="48"
               loading="lazy"
+              decoding="async"
             />
           </div>
         ))
@@ -43,7 +46,10 @@ const remainingLogos = logos.slice(12)
               <img
                 src={`/logos/imgi_${number}_default.png`}
                 alt={en ? 'Partner brand logo' : `${CASE_LOGO_BRANDS[number]} 合作品牌 logo`}
+                width="112"
+                height="48"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           ))

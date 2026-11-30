@@ -10,32 +10,21 @@ interface Props {
 const { article, sanitizedContent } = Astro.props
 ---
 
-<article class="py-12 bg-white" itemscope itemtype="https://schema.org/NewsArticle">
+<article class="py-12 bg-white">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <header class="mb-8">
       <div class="flex items-center gap-3 mb-4">
-        <span
-          class="text-xs font-bold text-brand-orange bg-orange-50 px-3 py-1.5 rounded-full"
-          itemprop="articleSection">{article.category}</span
-        >
-        <time
-          class="text-sm text-gray-400"
-          datetime={article.published_at}
-          itemprop="datePublished"
-        >
+        <span class="text-xs font-bold text-brand-orange bg-orange-50 px-3 py-1.5 rounded-full">
+          {article.category}
+        </span>
+        <time class="text-sm text-gray-400" datetime={article.published_at}>
           {formatDate(article.published_at)}
         </time>
       </div>
-      <h1
-        class="text-3xl lg:text-4xl font-black text-navy-900 leading-tight mb-5"
-        itemprop="headline"
-      >
+      <h1 class="text-3xl lg:text-4xl font-black text-navy-900 leading-tight mb-5">
         {article.title}
       </h1>
-      <p
-        class="text-lg text-gray-600 leading-relaxed border-l-4 border-brand-orange pl-5 italic"
-        itemprop="description"
-      >
+      <p class="text-lg text-gray-600 leading-relaxed border-l-4 border-brand-orange pl-5 italic">
         {article.summary}
       </p>
     </header>
@@ -54,15 +43,8 @@ const { article, sanitizedContent } = Astro.props
           <span class="text-brand-orange font-black text-sm">新</span>
         </div>
         <div>
-          <p
-            class="text-sm font-semibold text-gray-800"
-            itemprop="author"
-            itemscope
-            itemtype="https://schema.org/Organization"
-          >
-            <span itemprop="name">{BRAND.fullName}</span>
-          </p>
-          <p class="text-xs text-gray-400">鞋服云仓专业服务商 · 深耕15年</p>
+          <p class="text-sm font-semibold text-gray-800">{BRAND.fullName}</p>
+          <p class="text-xs text-gray-400">鞋服云仓专业服务商 · 始于{BRAND.founded}年</p>
         </div>
       </div>
       <dl

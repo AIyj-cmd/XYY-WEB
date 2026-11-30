@@ -1,6 +1,7 @@
 ---
 import type { CaseDetail } from '@/data/brand/case-details'
 import type { SiteLocale } from '@/i18n/routes'
+import { siteImage } from '@/lib/site-images'
 
 interface Props {
   detail: CaseDetail
@@ -14,7 +15,7 @@ const casesPath = en ? '/en/cases' : '/cases'
 
 <header class="relative isolate overflow-hidden bg-[#0a1a33] py-20 lg:py-28">
   <img
-    src={detail.image}
+    {...siteImage(detail.image, '100vw')}
     alt={en ? `${detail.fullName} operations case` : `${detail.fullName}合作案例业务场景`}
     class="absolute inset-0 -z-20 h-full w-full object-cover opacity-45"
     fetchpriority="high"

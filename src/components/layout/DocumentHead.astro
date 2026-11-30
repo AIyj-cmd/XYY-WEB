@@ -10,8 +10,11 @@ interface Props {
   description: string
   canonical: string
   ogImage?: string
+  ogType?: 'website' | 'article'
+  preloadImage?: string
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
+  omitCanonical?: boolean
   locale?: SiteLocale
   localePair?: LocalePair
 }
@@ -21,8 +24,11 @@ const {
   description,
   canonical,
   ogImage,
+  ogType = 'website',
+  preloadImage,
   jsonLd,
   noIndex = false,
+  omitCanonical = false,
   locale = 'zh-CN',
   localePair,
 } = Astro.props
@@ -51,10 +57,14 @@ const sharingImage = shareImage(ogImage, locale)
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 {noIndex && <meta name="robots" content="noindex,nofollow" />}
-<link rel="canonical" href={canonical} />
-{alternate && <link rel="alternate" hreflang={locale === 'en' ? 'en' : 'zh-CN'} href={canonical} />}
+{!omitCanonical && <link rel="canonical" href={canonical} />}
 {
-  alternate && (
+  !omitCanonical && alternate && (
+    <link rel="alternate" hreflang={locale === 'en' ? 'en' : 'zh-CN'} href={canonical} />
+  )
+}
+{
+  !omitCanonical && alternate && (
     <link
       rel="alternate"
       hreflang={locale === 'en' ? 'zh-CN' : 'en'}
@@ -63,12 +73,14 @@ const sharingImage = shareImage(ogImage, locale)
   )
 }
 {
-  alternate && (
+  !omitCanonical && alternate && (
     <link rel="alternate" hreflang="x-default" href={new URL(routePair[0], BRAND.url).href} />
   )
 }
 
-<meta property="og:type" content="website" />
+{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={locale === 'en' ? 'XINYIYUAN Supply Chain' : BRAND.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

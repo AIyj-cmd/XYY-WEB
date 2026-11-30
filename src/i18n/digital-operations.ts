@@ -83,4 +83,56 @@ export const DIGITAL_OPERATIONS_ENGLISH = {
       'Waybill, tracking, delivery and exception results return to the business flow.',
     ],
   ],
+  integration: {
+    kicker: 'SYSTEMS INTEGRATION',
+    heading: 'ERP, WMS and order-inventory connection',
+    steps: [
+      [
+        '01',
+        'Map operating flows and data fields',
+        'Confirm e-commerce, mini-program and retail store restocking scenarios alongside existing ERP, WMS or OMS versions and the order, SKU, stock and channel fields to exchange.',
+      ],
+      [
+        '02',
+        'Confirm interfaces and joint testing',
+        'Drawing on prior ERP connection experience such as Jushuitan and Baison E3, verify specific software versions, Qimen, EDI, API or project-specific interfaces, and test order intake, warehouse status and dispatch callbacks end to end.',
+      ],
+      [
+        '03',
+        'Track dispatch callbacks and exceptions',
+        'Monitor waybills, carrier tracking, delivery confirmation and exceptions with traceable handling records. Stock alerts and replenishment triggers can be scoped during project review.',
+      ],
+    ],
+  },
+  exceptions: {
+    kicker: 'OPERATING CHECKS',
+    heading: 'Order, inventory and logistics exception checks',
+    steps: [
+      [
+        '01',
+        'Verify order arrival in the warehouse',
+        'Cross-check order source, ID, SKU and quantity against warehouse receipt records after import to isolate missed, duplicated or mismatched orders across channels.',
+      ],
+      [
+        '02',
+        'Reconcile stock and cycle-count variances',
+        'Compare saleable stock, physical goods and pending units alongside return restocking entries, aligning WMS, RFID counts and brand spreadsheets before tracing gaps.',
+      ],
+      [
+        '03',
+        'Match returns records to original orders',
+        'Link returns receiving, grading and relisting entries back to original orders so saleable stock, repair items, shortages and damaged units remain auditable.',
+      ],
+      [
+        '04',
+        'Separate dispatch from carrier pickup',
+        'A generated waybill number does not confirm carrier collection: check waybill creation, warehouse handover, carrier pickup and transit scans before escalating delays.',
+      ],
+      [
+        '05',
+        'Define reporting metrics by project',
+        'Document exception categories, throughput and productivity definitions needed for operational reporting so measurement scope is confirmed during onboarding.',
+      ],
+    ],
+  },
 } as const
