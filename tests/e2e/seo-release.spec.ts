@@ -21,6 +21,7 @@ const standardEnglishPaths = [
   '/en/supply-chain-whitepapers',
   '/en/contact',
   '/en/privacy',
+  '/en/tools/loss-calculator',
   ...['ur', 'maxrieny', 'xingmian', 'meiyi', 'romi-studio', 'inman'].map(
     (slug) => `/en/cases/${slug}`
   ),
@@ -115,7 +116,7 @@ test.describe('SEO release cache and English pages', () => {
       .filter((path) => path === '/en' || path.startsWith('/en/'))
       .sort()
     expect(actual).toEqual([...standardEnglishPaths].sort())
-    expect(actual).toHaveLength(24)
+    expect(actual).toHaveLength(25)
     expect(violations).toEqual([])
   })
 

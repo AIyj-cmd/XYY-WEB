@@ -54,6 +54,10 @@
   font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
+.site-footer:lang(zh) a[href='/tools/loss-calculator'] {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
 .site-footer .footer-navigation-link {
   font-size: 1rem;
   line-height: 1.75;

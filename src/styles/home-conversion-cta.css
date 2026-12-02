@@ -2,6 +2,10 @@ section.conversion-cta.home-conversion-cta {
   padding-block: clamp(3.75rem, 6vw, 5.5rem);
 }
 
+.home-conversion-cta:lang(zh) a[href='/tools/loss-calculator'] {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
 .home-conversion-cta .conversion-cta__inner {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2.5rem, 5vw, 4.75rem);
