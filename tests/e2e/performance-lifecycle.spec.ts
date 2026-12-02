@@ -77,6 +77,8 @@ for (const beforeLoad of [true, false]) {
       if (!beforeLoad) {
         harness.releaseImage()
         await page.waitForLoadState('load')
+        expect((await harness.state()).idleTimeouts).toEqual([])
+        await harness.interact()
         await expect.poll(async () => (await harness.state()).idleTimeouts).toEqual([3500])
       }
       await lifecycleEvent(page, 'pagehide', true)
@@ -86,6 +88,9 @@ for (const beforeLoad of [true, false]) {
       await page.waitForLoadState('load')
       await lifecycleEvent(page, 'pageshow', true)
       await lifecycleEvent(page, 'pageshow', true)
+      expect((await harness.state()).idleTimeouts).toEqual([])
+      expect(harness.requests.recorder).toBe(0)
+      await harness.interact()
       await expect.poll(async () => (await harness.state()).idleTimeouts).toEqual([3500])
       expect(harness.requests.recorder).toBe(0)
       await harness.flushIdle()
@@ -105,16 +110,24 @@ for (const beforeLoad of [true, false]) {
 
 for (const event of ['pagehide', 'astro:before-swap'] as const) {
   test(`compiled recorder permanently cleans pending work on ${event}`, async ({ page }) => {
+    await page.clock.install({ time: new Date(2026, 0, 1) })
+    await page.clock.pauseAt(new Date(2026, 0, 1))
     const app = await startRecorderApp()
     const harness = await recorderHarness(page, app.url)
     try {
       await harness.navigate()
       harness.releaseImage()
       await page.waitForLoadState('load')
+      await harness.interact()
+      expect((await harness.state()).idleTimeouts).toEqual([3500])
       await lifecycleEvent(page, event)
+      expect((await harness.state()).idleTimeouts).toEqual([])
       await harness.flushIdle()
       await lifecycleEvent(page, 'pageshow', true)
+      await harness.interact()
+      await page.clock.runFor(8001)
       await harness.flushIdle()
+      expect((await harness.state()).idleTimeouts).toEqual([])
       expect(harness.requests.recorder).toBe(0)
       expect(harness.requests.blocked).toEqual([])
     } finally {

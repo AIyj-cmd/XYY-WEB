@@ -23,7 +23,7 @@ export function assertRecorderResponseStatus(status: number) {
 declare global {
   interface Window {
     __performanceRecorderProbe: {
-      idle: Array<{ callback: IdleRequestCallback; timeout?: number }>
+      idle: Array<{ id: number; callback: IdleRequestCallback; timeout?: number }>
       loadAt: number
       analyticsRuns: number
       recorderRuns: number
@@ -43,7 +43,7 @@ export async function recorderHarness(page: Page, localOrigin: string, idleSuppo
   })
   await page.addInitScript((supported) => {
     const probe = {
-      idle: [] as Array<{ callback: IdleRequestCallback; timeout?: number }>,
+      idle: [] as Array<{ id: number; callback: IdleRequestCallback; timeout?: number }>,
       loadAt: 0,
       analyticsRuns: 0,
       recorderRuns: 0,
@@ -57,16 +57,23 @@ export async function recorderHarness(page: Page, localOrigin: string, idleSuppo
       },
       { once: true }
     )
+    let nextIdleId = 0
     Object.defineProperty(window, 'requestIdleCallback', {
       configurable: true,
       value: supported
         ? (callback: IdleRequestCallback, options?: IdleRequestOptions) => {
-            probe.idle.push({ callback, timeout: options?.timeout })
-            return probe.idle.length
+            const id = ++nextIdleId
+            probe.idle.push({ id, callback, timeout: options?.timeout })
+            return id
           }
         : undefined,
     })
-    Object.defineProperty(window, 'cancelIdleCallback', { configurable: true, value: () => {} })
+    Object.defineProperty(window, 'cancelIdleCallback', {
+      configurable: true,
+      value: (id: number) => {
+        probe.idle = probe.idle.filter((task) => task.id !== id)
+      },
+    })
   }, idleSupported)
   await page.context().routeWebSocket('**/*', (socket) => {
     requests.blocked.push(`WS ${socket.url()}`)
@@ -137,6 +144,9 @@ export async function recorderHarness(page: Page, localOrigin: string, idleSuppo
     releaseImage,
     async navigate() {
       await page.goto(virtualOrigin, { waitUntil: 'domcontentloaded' })
+    },
+    async interact() {
+      await page.evaluate(() => window.dispatchEvent(new Event('pointerdown')))
     },
     async flushIdle() {
       await page.evaluate(() => {

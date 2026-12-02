@@ -49,6 +49,8 @@ for (const idleSupported of [true, false]) {
   test(`recorder waits for load and ${idleSupported ? 'idle' : 'timer fallback'} while ordinary analytics remains deferred`, async ({
     page,
   }) => {
+    await page.clock.install({ time: new Date(2026, 0, 1) })
+    await page.clock.pauseAt(new Date(2026, 0, 1))
     const app = await startRecorderApp()
     const harness = await recorderHarness(page, app.url, idleSupported)
     const errors: string[] = []
@@ -71,10 +73,17 @@ for (const idleSupported of [true, false]) {
       await expect(page.locator('script[src="https://8.138.148.179/recorder.js"]')).toHaveCount(0)
       harness.releaseImage()
       await page.waitForLoadState('load')
+      expect((await harness.state()).idleTimeouts).toEqual([])
+      expect(harness.requests.recorder).toBe(0)
+      await harness.interact()
       if (idleSupported) {
         await expect.poll(async () => (await harness.state()).idleTimeouts).toEqual([3500])
         expect(harness.requests.recorder).toBe(0)
         await harness.flushIdle()
+      } else {
+        await page.clock.runFor(199)
+        expect(harness.requests.recorder).toBe(0)
+        await page.clock.runFor(1)
       }
       await expect.poll(async () => (await harness.state()).recorderRuns).toBe(1)
       const loaded = await harness.state()
@@ -90,3 +99,34 @@ for (const idleSupported of [true, false]) {
     }
   })
 }
+
+test('recorder schedules idle only after the eight-second interaction fallback', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date(2026, 0, 1) })
+  await page.clock.pauseAt(new Date(2026, 0, 1))
+  const app = await startRecorderApp()
+  const harness = await recorderHarness(page, app.url)
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  try {
+    await harness.navigate()
+    harness.releaseImage()
+    await page.waitForLoadState('load')
+    await page.clock.runFor(7999)
+    expect((await harness.state()).idleTimeouts).toEqual([])
+    expect(harness.requests.recorder).toBe(0)
+    await page.clock.runFor(1)
+    expect((await harness.state()).idleTimeouts).toEqual([3500])
+    expect(harness.requests.recorder).toBe(0)
+    await harness.flushIdle()
+    await expect.poll(async () => (await harness.state()).recorderRuns).toBe(1)
+    expect((await harness.state()).analyticsRuns).toBe(1)
+    expect(harness.requests.recorder).toBe(1)
+    expect(harness.requests.blocked).toEqual([])
+    expect(errors).toEqual([])
+  } finally {
+    harness.releaseImage()
+    await app.close()
+  }
+})
