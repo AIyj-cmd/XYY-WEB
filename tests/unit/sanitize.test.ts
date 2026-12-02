@@ -11,11 +11,34 @@ describe('sanitizeRichText', () => {
     expect(html).not.toContain('<script')
   })
 
-  it('keeps safe links and adds rel protections', () => {
-    const html = sanitizeRichText('<a href="https://example.com" target="_blank">链接</a>')
+  it('keeps safe links and adds rel protections only to external links', () => {
+    const external = sanitizeRichText('<a href="https://example.com" target="_blank">链接</a>')
+    expect(external).toContain('href="https://example.com"')
+    expect(external).toContain('rel="noopener noreferrer nofollow"')
 
-    expect(html).toContain('href="https://example.com"')
-    expect(html).toContain('rel="noopener noreferrer nofollow"')
+    const relativeInternal = sanitizeRichText(
+      '<a href="/xiefu-yuncang" rel="nofollow">鞋服云仓</a>'
+    )
+    expect(relativeInternal).toBe('<a href="/xiefu-yuncang">鞋服云仓</a>')
+
+    const absoluteInternal = sanitizeRichText(
+      '<a href="https://56xyy.com/kuajing-yuncang" target="_blank">跨境云仓</a>'
+    )
+    expect(absoluteInternal).toContain('href="https://56xyy.com/kuajing-yuncang"')
+    expect(absoluteInternal).toContain('rel="noopener noreferrer"')
+    expect(absoluteInternal).not.toContain('nofollow')
+
+    const protocolRelative = sanitizeRichText('<a href="//evil.example/path">外链</a>')
+    expect(protocolRelative).toContain('rel="noopener noreferrer nofollow"')
+  })
+
+  it('promotes skipped h3 section headings to h2 when rich text contains no h2', () => {
+    const skipped = sanitizeRichText('<h3>一、回顾2026</h3><h4>明细</h4><p>正文</p>')
+    expect(skipped).toContain('<h2>一、回顾2026</h2>')
+    expect(skipped).toContain('<h3>明细</h3>')
+
+    const structured = sanitizeRichText('<h2>一、总览</h2><h3>细节</h3>')
+    expect(structured).toContain('<h2>一、总览</h2><h3>细节</h3>')
   })
 
   it('keeps approved rich-text structure and safe links', () => {

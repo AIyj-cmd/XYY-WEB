@@ -1,0 +1,97 @@
+---
+import EnglishLayout from '@/components/en/EnglishLayout.astro'
+import EnglishNewsLanding from '@/components/news/EnglishNewsLanding.astro'
+import { BRAND } from '@/lib/brand'
+import { getPublishedEnglishNews } from '@/lib/directus'
+import { getNewsCategoryPage } from '@/lib/news-categories'
+import type { EnglishNewsCategory } from '@/lib/news-english'
+import { parseNewsPageParam, sliceNewsPage } from '@/lib/news-pagination'
+import { createBreadcrumbSchema } from '@/lib/seo'
+import '@/styles/news.css'
+
+const page = getNewsCategoryPage('en', Astro.params.category ?? '')
+const pageNumber = parseNewsPageParam(Astro.params.page)
+if (page && pageNumber === 1) return Astro.redirect(page.path, 301)
+
+const allArticles =
+  page && pageNumber
+    ? await getPublishedEnglishNews(500, 1, page.category as EnglishNewsCategory)
+    : []
+const paged = page && pageNumber ? sliceNewsPage(allArticles, pageNumber) : null
+const valid = Boolean(page && paged?.valid)
+if (!valid) Astro.response.status = 404
+
+const categoryName = page?.category === 'industry-news' ? 'Industry news' : 'XINYIYUAN news'
+const path = valid ? `${page!.path}/page/${paged!.currentPage}` : ''
+const schemas = valid
+  ? [
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/en' },
+        { name: 'Insights', path: '/en/news' },
+        { name: categoryName, path: page!.path },
+        { name: `Page ${paged!.currentPage}`, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${BRAND.url}${path}`,
+        name: `${page!.title} - Page ${paged!.currentPage}`,
+        description: page!.description,
+        url: `${BRAND.url}${path}`,
+        inLanguage: 'en',
+      },
+    ]
+  : []
+---
+
+{
+  valid && page && paged ? (
+    <EnglishLayout
+      title={`${categoryName} - Page ${paged.currentPage}`}
+      description={`Page ${paged.currentPage} of ${categoryName}: ${page.description}`}
+      canonical={`${BRAND.url}${path}`}
+      omitHreflang
+      jsonLd={schemas}
+    >
+      <EnglishNewsLanding
+        articles={paged.items}
+        category={page.category as EnglishNewsCategory}
+        totalCount={paged.totalCount}
+        pagination={{
+          basePath: page.path,
+          currentPage: paged.currentPage,
+          totalPages: paged.totalPages,
+        }}
+        categoryPage={page}
+      />
+    </EnglishLayout>
+  ) : (
+    <EnglishLayout
+      title="Category page not found"
+      description="The requested news category page number does not exist."
+      noIndex
+      omitCanonical
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">Category page not found</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            This news category archive page does not exist.
+          </p>
+          <a
+            href="/en/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            Back to insights
+          </a>
+        </div>
+      </section>
+    </EnglishLayout>
+  )
+}
+
+<script>
+  import '@/scripts/news-list-motion'
+</script>

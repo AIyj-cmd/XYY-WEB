@@ -11,6 +11,7 @@ import { getNewsCategoryPageForCategory } from '@/lib/news-categories'
 import { createFaqSchema } from '@/lib/seo'
 import { NEWS_FAQS } from '@/data/news'
 import { normalizeNewsFaqs } from '@/lib/news-faq'
+import { NEWS_PAGE_SIZE, totalNewsPages } from '@/lib/news-pagination'
 import '@/styles/news.css'
 
 const requestedCategory = Astro.url.searchParams.get('cat') ?? ''
@@ -25,10 +26,14 @@ if (categoryPage) {
 }
 const showAll = Astro.url.searchParams.get('all') === '1'
 const allArticles = category
-  ? await getNewsByCategory(category, 100)
-  : await getPublishedNews(100, 1)
-const hasMore = allArticles.length > 10
-const articles = showAll ? allArticles : allArticles.slice(0, 10)
+  ? await getNewsByCategory(category, 500)
+  : await getPublishedNews(500, 1)
+const hasMore = allArticles.length > NEWS_PAGE_SIZE
+const articles = showAll ? allArticles : allArticles.slice(0, NEWS_PAGE_SIZE)
+const pagination =
+  !showAll && !category && hasMore
+    ? { basePath: '/news', currentPage: 1, totalPages: totalNewsPages(allArticles.length) }
+    : undefined
 const viewAllHref =
   !showAll && hasMore
     ? category
@@ -61,12 +66,13 @@ const faqSchema = createFaqSchema(faqs)
 <Layout
   title="鞋服仓配百科｜卖家指南与新亦源动态｜新亦源"
   description="新亦源鞋服仓配百科与行业内容中心，持续发布鞋服云仓运营、退货质检、瑕疵修复、直播大促履约与物流数字化实践指南，助力品牌提升供应链效率。"
+  omitHreflang={showAll}
   jsonLd={[breadcrumbSchema, pageSchema, faqSchema]}
 >
   <NewsLandingIntro {category} />
   {
     articles.length ? (
-      <NewsGrid {articles} totalCount={allArticles.length} {viewAllHref} />
+      <NewsGrid {articles} totalCount={allArticles.length} {viewAllHref} {pagination} />
     ) : (
       <NewsEmptyState {category} />
     )

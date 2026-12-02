@@ -20,7 +20,8 @@ export const NEWS_CATEGORY_PAGES: readonly NewsCategoryPage[] = [
     slug: 'xinyiyuan-news',
     path: '/news/category/xinyiyuan-news',
     title: '新亦源动态｜鞋服仓配服务与品牌资讯｜新亦源',
-    description: '关注新亦源鞋服仓配服务、团队实践与品牌动态，了解供应链运营的最新进展。',
+    description:
+      '关注广州新亦源鞋服云仓仓网拓展、行业展会论坛、团队培训与品牌客户合作动态，及时了解鞋服供应链与数智仓配实践进展。',
     heroTitle: ['新亦源动态', '鞋服供应链实践'],
     intro: '记录新亦源在鞋服仓配、退货质检与供应链协同中的服务实践和品牌动态。',
     counterpartPath: '/en/news/category/xinyiyuan-news',
@@ -32,7 +33,8 @@ export const NEWS_CATEGORY_PAGES: readonly NewsCategoryPage[] = [
     slug: 'seller-guides',
     path: '/news/category/seller-guides',
     title: '卖家指南｜鞋服仓配百科｜新亦源',
-    description: '了解鞋服仓配、退货质检、物流协同与供应链运营实践。',
+    description:
+      '面向鞋服品牌与电商团队的实务指南，涵盖云仓选型验收、退货质检分级、大促弹性履约、多仓协同与 ERP 系统对接经验。',
     heroTitle: ['卖家指南', '读懂鞋服仓配'],
     intro: '围绕鞋服仓配、退货质检和物流协同，分享行业观察与运营实践。',
   },

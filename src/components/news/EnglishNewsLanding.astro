@@ -11,18 +11,21 @@ import {
 } from '@/lib/news-categories'
 import { getDirectusAssetUrl, type EnglishNewsArticle } from '@/lib/directus'
 import { cmsImageSrcSet } from '@/lib/cms-image'
+import type { NewsPaginationInfo } from '@/lib/news-pagination'
 import EnglishNewsResearchLibrary from './EnglishNewsResearchLibrary.astro'
 import NewsHeroImage from './NewsHeroImage.astro'
+import NewsPagination from './NewsPagination.astro'
 
 interface Props {
   articles: EnglishNewsArticle[]
   category?: EnglishNewsCategory
   totalCount: number
   viewAllHref?: string
+  pagination?: NewsPaginationInfo
   categoryPage?: NewsCategoryPage
 }
 
-const { articles, category, totalCount, viewAllHref, categoryPage } = Astro.props
+const { articles, category, totalCount, viewAllHref, pagination, categoryPage } = Astro.props
 const heroTitle = categoryPage?.heroTitle ?? ['Industry insights.', 'Apparel operations.']
 const categoryKeys = visibleEnglishCategoryKeys(
   Object.keys(ENGLISH_NEWS_CATEGORIES),
@@ -159,6 +162,7 @@ const intro =
         </div>
       )
     }
+    {pagination && <NewsPagination {...pagination} locale="en" />}
     {
       viewAllHref && (
         <div class="mt-9 flex justify-center">

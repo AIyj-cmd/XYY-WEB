@@ -18,10 +18,14 @@ interface RecorderEnvironment {
   window?: RecorderWindow
   document?: RecorderDocument
   onError?: (message: string) => void
+  deferUntilInteraction?: boolean
+  interactionFallbackMs?: number
 }
 
 const RECORDER_URL = 'https://8.138.148.179/recorder.js'
 const RECORDER_SELECTOR = `script[src="${RECORDER_URL}"]`
+const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const
+const DEFAULT_INTERACTION_FALLBACK_MS = 8000
 const pending = new WeakMap<RecorderDocument, () => void>()
 
 export function scheduleRecorder(environment: RecorderEnvironment = {}): () => void {
@@ -32,10 +36,14 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
   if (page.querySelector(RECORDER_SELECTOR)) return () => {}
 
   const reportError = environment.onError ?? ((message: string) => console.error(message))
+  const deferUntilInteraction = environment.deferUntilInteraction ?? false
+  const interactionFallbackMs = environment.interactionFallbackMs ?? DEFAULT_INTERACTION_FALLBACK_MS
   let disposed = false
   let suspended = false
   let loaded = page.readyState === 'complete'
   let scheduled = false
+  let waitingInteraction = false
+  let fallbackHandle: number | undefined
   let idleHandle: number | undefined
   let timerHandle: number | undefined
   let script: HTMLScriptElement | undefined
@@ -48,13 +56,27 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
     script = page.createElement('script')
     script.src = RECORDER_URL
     script.defer = true
+    ;(script as HTMLScriptElement & { fetchPriority?: string }).fetchPriority = 'low'
     script.dataset.websiteId = '807dbc95-9572-47e3-b149-7383e8237b32'
     script.addEventListener('error', onScriptError, { once: true })
     page.head.append(script)
   }
 
-  const onLoad = () => {
-    loaded = true
+  const clearInteractionWait = () => {
+    if (waitingInteraction) {
+      for (const eventName of INTERACTION_EVENTS) {
+        browser.removeEventListener(eventName, onInteraction)
+      }
+      waitingInteraction = false
+    }
+    if (fallbackHandle !== undefined) {
+      browser.clearTimeout(fallbackHandle)
+      fallbackHandle = undefined
+    }
+  }
+
+  const scheduleIdle = () => {
+    clearInteractionWait()
     if (disposed || suspended || scheduled || script || page.querySelector(RECORDER_SELECTOR))
       return
     scheduled = true
@@ -65,8 +87,33 @@ export function scheduleRecorder(environment: RecorderEnvironment = {}): () => v
     }
   }
 
+  const onInteraction = () => scheduleIdle()
+
+  const onLoad = () => {
+    loaded = true
+    if (
+      disposed ||
+      suspended ||
+      scheduled ||
+      waitingInteraction ||
+      script ||
+      page.querySelector(RECORDER_SELECTOR)
+    )
+      return
+    if (!deferUntilInteraction) {
+      scheduleIdle()
+      return
+    }
+    waitingInteraction = true
+    for (const eventName of INTERACTION_EVENTS) {
+      browser.addEventListener(eventName, onInteraction, { once: true, passive: true })
+    }
+    fallbackHandle = browser.setTimeout(scheduleIdle, interactionFallbackMs)
+  }
+
   const cancelPending = () => {
     browser.removeEventListener('load', onLoad)
+    clearInteractionWait()
     if (idleHandle !== undefined) browser.cancelIdleCallback?.(idleHandle)
     if (timerHandle !== undefined) browser.clearTimeout(timerHandle)
     idleHandle = timerHandle = undefined

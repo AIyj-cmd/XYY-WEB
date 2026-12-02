@@ -20,6 +20,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
   omitCanonical?: boolean
+  omitHreflang?: boolean
   siteSettings?: typeof DEFAULT_SITE_SETTINGS
   showFooter?: boolean
   showFloatingContact?: boolean
@@ -37,6 +38,7 @@ const {
   jsonLd,
   noIndex = false,
   omitCanonical = false,
+  omitHreflang = false,
   siteSettings: providedSiteSettings,
   showFooter = true,
   showFloatingContact = true,
@@ -61,6 +63,7 @@ const enableAnalytics =
       {jsonLd}
       {noIndex}
       {omitCanonical}
+      {omitHreflang}
       {locale}
       {localePair}
     />
@@ -69,6 +72,7 @@ const enableAnalytics =
         <script
           is:inline
           defer
+          fetchpriority="low"
           src="https://8.138.148.179/script.js"
           data-website-id="807dbc95-9572-47e3-b149-7383e8237b32"
           data-domains="56xyy.com,www.56xyy.com"
@@ -101,6 +105,6 @@ const enableAnalytics =
     ) &&
     !document.querySelector('script[src="https://8.138.148.179/recorder.js"]')
   ) {
-    scheduleRecorder()
+    scheduleRecorder({ deferUntilInteraction: true })
   }
 </script>

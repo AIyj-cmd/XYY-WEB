@@ -140,3 +140,12 @@
 .b2b-editorial__list article:nth-child(3) {
   background: #e5e6dc;
 }
+.b2b-editorial__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-block-start: 1.1rem;
+}
+.b2b-editorial__links .b2b-story-link {
+  margin-block-start: 0;
+}

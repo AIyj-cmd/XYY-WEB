@@ -1,0 +1,88 @@
+---
+import EnglishLayout from '@/components/en/EnglishLayout.astro'
+import EnglishNewsLanding from '@/components/news/EnglishNewsLanding.astro'
+import { BRAND } from '@/lib/brand'
+import { getPublishedEnglishNews } from '@/lib/directus'
+import { parseNewsPageParam, sliceNewsPage } from '@/lib/news-pagination'
+import { createBreadcrumbSchema } from '@/lib/seo'
+import '@/styles/news.css'
+
+const pageNumber = parseNewsPageParam(Astro.params.page)
+if (pageNumber === 1) return Astro.redirect('/en/news', 301)
+
+const allArticles = pageNumber ? await getPublishedEnglishNews(500, 1) : []
+const paged = pageNumber ? sliceNewsPage(allArticles, pageNumber) : null
+const valid = Boolean(paged?.valid)
+if (!valid) Astro.response.status = 404
+
+const path = valid ? `/en/news/page/${paged!.currentPage}` : ''
+const schemas = valid
+  ? [
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/en' },
+        { name: 'Insights', path: '/en/news' },
+        { name: `Page ${paged!.currentPage}`, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${BRAND.url}${path}`,
+        name: `XINYIYUAN insights - Page ${paged!.currentPage}`,
+        description:
+          'Archive of English insights on apparel warehousing, returns inspection and supply-chain operations.',
+        url: `${BRAND.url}${path}`,
+        inLanguage: 'en',
+      },
+    ]
+  : []
+---
+
+{
+  valid && paged ? (
+    <EnglishLayout
+      title={`Apparel fulfilment insights - Page ${paged.currentPage}`}
+      description={`Browse page ${paged.currentPage} of XINYIYUAN English insights on apparel warehousing, returns inspection and supply-chain operations.`}
+      canonical={`${BRAND.url}${path}`}
+      omitHreflang
+      jsonLd={schemas}
+    >
+      <EnglishNewsLanding
+        articles={paged.items}
+        totalCount={paged.totalCount}
+        pagination={{
+          basePath: '/en/news',
+          currentPage: paged.currentPage,
+          totalPages: paged.totalPages,
+        }}
+      />
+    </EnglishLayout>
+  ) : (
+    <EnglishLayout
+      title="Insights page not found"
+      description="The requested English insights page number does not exist."
+      noIndex
+      omitCanonical
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">Page not found</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            This insights archive page does not exist.
+          </p>
+          <a
+            href="/en/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            Back to insights
+          </a>
+        </div>
+      </section>
+    </EnglishLayout>
+  )
+}
+
+<script>
+  import '@/scripts/news-list-motion'
+</script>

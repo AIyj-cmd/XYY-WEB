@@ -14,18 +14,27 @@ const copy = SOUTH_STORY[locale].guide
   <div class="apparel-shell south-editorial__layout">
     <header>
       <h2 id="south-editorial-heading">{copy.title}</h2>
-      <a
-        class="south-story-link"
-        href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
-      >
-        {copy.link}
-      </a>
-      <a
-        class="south-story-link"
-        href={locale === 'en' ? '/en/cross-border-fulfillment' : '/kuajing-yuncang'}
-      >
-        {locale === 'en' ? 'Cross-border fulfilment from South China' : '了解华南跨境鞋服云仓'}
-      </a>
+      <div class="south-editorial__links">
+        <a
+          class="south-story-link"
+          href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
+        >
+          {copy.link}
+        </a>
+        <a
+          class="south-story-link"
+          href={locale === 'en' ? '/en/cross-border-fulfillment' : '/kuajing-yuncang'}
+        >
+          {locale === 'en' ? 'Cross-border fulfilment from South China' : '了解华南跨境鞋服云仓'}
+        </a>
+        <a class="south-story-link" href={locale === 'en' ? '/en/cases/meiyi' : '/cases/meiyi'}>
+          {
+            locale === 'en'
+              ? 'MEIYI South China apparel warehousing case'
+              : '美宜华南大批量服饰仓储案例'
+          }
+        </a>
+      </div>
     </header>
     <div class="south-editorial__steps" data-south-scene="planning">
       {

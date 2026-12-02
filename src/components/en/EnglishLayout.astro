@@ -14,6 +14,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
   omitCanonical?: boolean
+  omitHreflang?: boolean
   siteSettings?: Omit<SiteSettingsRecord, 'id' | 'status' | 'key'>
   showFooter?: boolean
   showFloatingContact?: boolean
@@ -30,6 +31,7 @@ const {
   jsonLd,
   noIndex,
   omitCanonical,
+  omitHreflang,
   siteSettings,
   showFooter,
   showFloatingContact,
@@ -48,6 +50,7 @@ const resolvedSettings = siteSettings ?? (await getEnglishSiteSettings())
   {jsonLd}
   {noIndex}
   {omitCanonical}
+  {omitHreflang}
   siteSettings={resolvedSettings}
   {showFooter}
   {showFloatingContact}

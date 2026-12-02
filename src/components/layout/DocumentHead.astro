@@ -15,6 +15,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noIndex?: boolean
   omitCanonical?: boolean
+  omitHreflang?: boolean
   locale?: SiteLocale
   localePair?: LocalePair
 }
@@ -29,6 +30,7 @@ const {
   jsonLd,
   noIndex = false,
   omitCanonical = false,
+  omitHreflang = false,
   locale = 'zh-CN',
   localePair,
 } = Astro.props
@@ -39,7 +41,9 @@ const fullTitle =
       : `${title} | XINYIYUAN Supply Chain`
     : title.includes('新亦源')
       ? title
-      : `${title} - ${BRAND.name}`
+      : title.length > 22
+        ? `${title}｜新亦源`
+        : `${title} - ${BRAND.name}`
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 const pathname = new URL(canonical).pathname.replace(/\/$/, '') || '/'
 const routePair =
@@ -59,12 +63,12 @@ const sharingImage = shareImage(ogImage, locale)
 {noIndex && <meta name="robots" content="noindex,nofollow" />}
 {!omitCanonical && <link rel="canonical" href={canonical} />}
 {
-  !omitCanonical && alternate && (
+  !omitCanonical && !omitHreflang && alternate && (
     <link rel="alternate" hreflang={locale === 'en' ? 'en' : 'zh-CN'} href={canonical} />
   )
 }
 {
-  !omitCanonical && alternate && (
+  !omitCanonical && !omitHreflang && alternate && (
     <link
       rel="alternate"
       hreflang={locale === 'en' ? 'zh-CN' : 'en'}
@@ -73,7 +77,7 @@ const sharingImage = shareImage(ogImage, locale)
   )
 }
 {
-  !omitCanonical && alternate && (
+  !omitCanonical && !omitHreflang && alternate && (
     <link rel="alternate" hreflang="x-default" href={new URL(routePair[0], BRAND.url).href} />
   )
 }

@@ -87,6 +87,16 @@
 .east-editorial {
   background: #dce9ea;
 }
+.east-editorial__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-block-start: 1rem;
+}
+.east-editorial__links .east-story-link {
+  margin-block-start: 0;
+}
 .east-editorial__layout {
   display: grid;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);

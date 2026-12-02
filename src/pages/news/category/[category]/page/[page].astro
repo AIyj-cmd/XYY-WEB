@@ -1,0 +1,99 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import NewsGrid from '@/components/news/NewsGrid.astro'
+import NewsLandingIntro from '@/components/news/NewsLandingIntro.astro'
+import { BRAND } from '@/lib/brand'
+import { getNewsByCategory } from '@/lib/directus'
+import { getNewsCategoryPage, LEGACY_SELLER_GUIDE_SLUGS } from '@/lib/news-categories'
+import { parseNewsPageParam, sliceNewsPage } from '@/lib/news-pagination'
+import { createBreadcrumbSchema } from '@/lib/seo'
+import '@/styles/news.css'
+
+const slug = Astro.params.category ?? ''
+const pageNumber = parseNewsPageParam(Astro.params.page)
+if (LEGACY_SELLER_GUIDE_SLUGS.includes(slug) && pageNumber) {
+  return Astro.redirect(
+    pageNumber === 1
+      ? '/news/category/seller-guides'
+      : `/news/category/seller-guides/page/${pageNumber}`,
+    301
+  )
+}
+const page = getNewsCategoryPage('zh-CN', slug)
+if (page && pageNumber === 1) return Astro.redirect(page.path, 301)
+
+const allArticles = page && pageNumber ? await getNewsByCategory(page.category, 500) : []
+const paged = page && pageNumber ? sliceNewsPage(allArticles, pageNumber) : null
+const valid = Boolean(page && paged?.valid)
+if (!valid) Astro.response.status = 404
+
+const path = valid ? `${page!.path}/page/${paged!.currentPage}` : ''
+const schemas = valid
+  ? [
+      createBreadcrumbSchema([
+        { name: '首页', path: '/' },
+        { name: '鞋服仓配百科', path: '/news' },
+        { name: page!.category, path: page!.path },
+        { name: `第 ${paged!.currentPage} 页`, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${BRAND.url}${path}`,
+        name: `${page!.category} 第${paged!.currentPage}页`,
+        description: page!.description,
+        url: `${BRAND.url}${path}`,
+        inLanguage: 'zh-CN',
+      },
+    ]
+  : []
+---
+
+{
+  valid && page && paged ? (
+    <Layout
+      title={`${page.category} 第${paged.currentPage}页｜鞋服仓配百科｜新亦源`}
+      description={`浏览${page.category}第 ${paged.currentPage} 页：${page.description}`}
+      canonical={`${BRAND.url}${path}`}
+      omitHreflang
+      jsonLd={schemas}
+    >
+      <NewsLandingIntro category={page.category} categoryPage={page} />
+      <NewsGrid
+        articles={paged.items}
+        totalCount={paged.totalCount}
+        pagination={{
+          basePath: page.path,
+          currentPage: paged.currentPage,
+          totalPages: paged.totalPages,
+        }}
+      />
+    </Layout>
+  ) : (
+    <Layout
+      title="新闻分类页码未找到｜新亦源"
+      description="您访问的新闻分类分页不存在或暂无公开内容。"
+      noIndex
+      omitCanonical
+      showFloatingContact={false}
+    >
+      <section class="bg-gray-50 px-4 pb-16 pt-32 text-center">
+        <div class="mx-auto max-w-xl rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-orange">404</p>
+          <h1 class="mt-3 text-3xl font-black text-navy-800">分类分页未找到</h1>
+          <p class="mt-4 leading-relaxed text-gray-600">您访问的新闻分类页码不存在。</p>
+          <a
+            href="/news"
+            class="mt-7 inline-flex rounded-xl bg-navy-800 px-6 py-3 text-sm font-bold text-white"
+          >
+            返回鞋服仓配百科
+          </a>
+        </div>
+      </section>
+    </Layout>
+  )
+}
+
+<script>
+  import '@/scripts/news-list-motion'
+</script>

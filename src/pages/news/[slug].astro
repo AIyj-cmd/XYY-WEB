@@ -10,6 +10,7 @@ import {
   getPublishedNews,
 } from '@/lib/directus'
 import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
+import { summarizeMetaDescription } from '@/lib/news-pagination'
 import '@/styles/news.css'
 
 const { slug } = Astro.params as { slug: string }
@@ -78,7 +79,7 @@ const breadcrumbSchema = article && {
   article ? (
     <Layout
       title={article.title}
-      description={article.summary}
+      description={summarizeMetaDescription(article.summary)}
       canonical={`${BRAND.url}/news/${article.slug}`}
       ogImage={article.cover_image ? getDirectusAssetUrl(article.cover_image) : undefined}
       ogType="article"

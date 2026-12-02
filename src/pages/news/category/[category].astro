@@ -12,6 +12,7 @@ import type { EnglishNewsCategory } from '@/lib/news-english'
 import { createBreadcrumbSchema } from '@/lib/seo'
 import { NEWS_FAQS } from '@/data/news'
 import { normalizeNewsFaqs } from '@/lib/news-faq'
+import { NEWS_PAGE_SIZE, totalNewsPages } from '@/lib/news-pagination'
 import '@/styles/news.css'
 
 if (LEGACY_SELLER_GUIDE_SLUGS.includes(Astro.params.category ?? '')) {
@@ -19,12 +20,17 @@ if (LEGACY_SELLER_GUIDE_SLUGS.includes(Astro.params.category ?? '')) {
 }
 const page = getNewsCategoryPage('zh-CN', Astro.params.category ?? '')
 const showAll = Astro.url.searchParams.get('all') === '1'
-const allArticles = page ? await getNewsByCategory(page.category, 100) : []
+const allArticles = page ? await getNewsByCategory(page.category, 500) : []
 const unavailable = !page || !allArticles.length
 if (unavailable) Astro.response.status = 404
 
-const articles = showAll ? allArticles : allArticles.slice(0, 10)
-const viewAllHref = !showAll && allArticles.length > 10 && page ? `${page.path}?all=1` : undefined
+const articles = showAll ? allArticles : allArticles.slice(0, NEWS_PAGE_SIZE)
+const viewAllHref =
+  !showAll && allArticles.length > NEWS_PAGE_SIZE && page ? `${page.path}?all=1` : undefined
+const pagination =
+  !showAll && allArticles.length > NEWS_PAGE_SIZE && page
+    ? { basePath: page.path, currentPage: 1, totalPages: totalNewsPages(allArticles.length) }
+    : undefined
 const pairedArticles = page?.counterpartCategory
   ? await getPublishedEnglishNews(1, 1, page.counterpartCategory as EnglishNewsCategory)
   : []
@@ -61,12 +67,13 @@ const unavailableCanonical = new URL(
       title={page.title}
       description={page.description}
       canonical={`${BRAND.url}${page.path}`}
+      omitHreflang={showAll}
       jsonLd={[breadcrumbSchema!, pageSchema!]}
       {localePair}
     >
       <NewsLandingIntro category={page.category} categoryPage={page} />
       {articles.length ? (
-        <NewsGrid {articles} totalCount={allArticles.length} {viewAllHref} />
+        <NewsGrid {articles} totalCount={allArticles.length} {viewAllHref} {pagination} />
       ) : (
         <NewsEmptyState category={page.category} />
       )}

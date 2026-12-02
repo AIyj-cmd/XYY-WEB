@@ -1,0 +1,60 @@
+---
+import { newsPagePath } from '@/lib/news-pagination'
+import type { SiteLocale } from '@/i18n/routes'
+
+interface Props {
+  basePath: string
+  currentPage: number
+  totalPages: number
+  locale?: SiteLocale
+}
+
+const { basePath, currentPage, totalPages, locale = 'zh-CN' } = Astro.props
+const en = locale === 'en'
+const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
+const linkBase =
+  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
+---
+
+{
+  totalPages > 1 && (
+    <nav
+      class="mt-9 flex flex-wrap items-center justify-center gap-2"
+      aria-label={en ? 'Pagination' : '分页导航'}
+    >
+      {currentPage > 1 && (
+        <a
+          href={newsPagePath(basePath, currentPage - 1)}
+          rel="prev"
+          class={`${linkBase} border-gray-200 bg-white text-navy-800 hover:border-navy-300 hover:bg-navy-50`}
+        >
+          {en ? 'Previous' : '上一页'}
+        </a>
+      )}
+      {pages.map((page) =>
+        page === currentPage ? (
+          <span aria-current="page" class={`${linkBase} border-navy-800 bg-navy-800 text-white`}>
+            {page}
+          </span>
+        ) : (
+          <a
+            href={newsPagePath(basePath, page)}
+            aria-label={en ? `Page ${page}` : `第 ${page} 页`}
+            class={`${linkBase} border-gray-200 bg-white text-gray-700 hover:border-navy-300 hover:text-navy-800`}
+          >
+            {page}
+          </a>
+        )
+      )}
+      {currentPage < totalPages && (
+        <a
+          href={newsPagePath(basePath, currentPage + 1)}
+          rel="next"
+          class={`${linkBase} border-gray-200 bg-white text-navy-800 hover:border-navy-300 hover:bg-navy-50`}
+        >
+          {en ? 'Next' : '下一页'}
+        </a>
+      )}
+    </nav>
+  )
+}

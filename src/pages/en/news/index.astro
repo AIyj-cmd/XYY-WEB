@@ -5,6 +5,7 @@ import { BRAND } from '@/lib/brand'
 import { getPublishedEnglishNews } from '@/lib/directus'
 import { ENGLISH_NEWS_CATEGORIES, type EnglishNewsCategory } from '@/lib/news-english'
 import { getNewsCategoryPageForCategory } from '@/lib/news-categories'
+import { NEWS_PAGE_SIZE, totalNewsPages } from '@/lib/news-pagination'
 import { createBreadcrumbSchema } from '@/lib/seo'
 import '@/styles/news.css'
 
@@ -19,8 +20,12 @@ if (categoryPage) {
   return Astro.redirect(`${categoryPage.path}${params.size ? `?${params}` : ''}`, 301)
 }
 const showAll = Astro.url.searchParams.get('all') === '1'
-const allArticles = await getPublishedEnglishNews(100, 1, category)
-const articles = showAll ? allArticles : allArticles.slice(0, 10)
+const allArticles = await getPublishedEnglishNews(500, 1, category)
+const articles = showAll ? allArticles : allArticles.slice(0, NEWS_PAGE_SIZE)
+const pagination =
+  !showAll && !category && allArticles.length > NEWS_PAGE_SIZE
+    ? { basePath: '/en/news', currentPage: 1, totalPages: totalNewsPages(allArticles.length) }
+    : undefined
 const viewAllHref =
   !showAll && allArticles.length > 10
     ? `/en/news?${new URLSearchParams({ ...(category ? { category } : {}), all: '1' })}`
@@ -45,10 +50,17 @@ const pageSchema = {
   title="Apparel fulfilment insights"
   description="Selected English insights on apparel warehousing, returns inspection and supply-chain operations."
   canonical={`${BRAND.url}${path}`}
+  omitHreflang={showAll || Boolean(category)}
   jsonLd={[breadcrumbSchema, pageSchema]}
   localePair={['/news', path]}
 >
-  <EnglishNewsLanding {articles} {category} totalCount={allArticles.length} {viewAllHref} />
+  <EnglishNewsLanding
+    {articles}
+    {category}
+    totalCount={allArticles.length}
+    {viewAllHref}
+    {pagination}
+  />
 </EnglishLayout>
 
 <script>

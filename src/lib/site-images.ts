@@ -30,6 +30,13 @@ export function caseImage(source: string) {
   )
 }
 
+export function caseCardImage(source: string) {
+  return siteImage(
+    source,
+    '(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 2rem), calc(33.33vw - 2rem)'
+  )
+}
+
 export function shareImage(source: string | undefined, locale: SiteLocale) {
   if (source) return { src: source, width: undefined, height: undefined }
   const card = manifest.shareCards[locale]

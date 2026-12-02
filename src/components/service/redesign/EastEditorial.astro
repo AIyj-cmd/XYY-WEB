@@ -13,12 +13,24 @@ const copy = EAST_STORY[locale]
   <div class="apparel-shell east-editorial__layout">
     <header>
       <h2 id="east-editorial-heading">{copy.guide}</h2>
-      <a
-        class="east-story-link"
-        href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
-      >
-        {locale === 'en' ? 'Explore apparel fulfilment services' : '了解鞋服云仓服务'}
-      </a>
+      <div class="east-editorial__links">
+        <a
+          class="east-story-link"
+          href={locale === 'en' ? englishPathFor('/xiefu-yuncang') : '/xiefu-yuncang'}
+        >
+          {locale === 'en' ? 'Explore apparel fulfilment services' : '了解鞋服云仓服务'}
+        </a>
+        <a
+          class="east-story-link"
+          href={locale === 'en' ? '/en/cases/maxrieny' : '/cases/maxrieny'}
+        >
+          {
+            locale === 'en'
+              ? 'MAXRIENY designer womenswear fulfilment case'
+              : 'MAXRIENY 设计师女装仓配案例'
+          }
+        </a>
+      </div>
     </header>
     <div class="east-editorial__list" data-east-scene="plan">
       {

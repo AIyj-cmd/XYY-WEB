@@ -21,9 +21,41 @@ const allowedTags = sanitizeHtml.defaults.allowedTags.concat([
 ])
 
 const transformImage = sanitizeHtml.simpleTransform('img', { loading: 'lazy' }, true)
+const INTERNAL_ORIGIN = /^https:\/\/(?:www\.)?56xyy\.com(?:\/|$|\?|#)/i
+const PROMOTE_HEADING = { h3: 'h2', h4: 'h3', h5: 'h4', h6: 'h5' }
+
+function isInternalHref(href) {
+  if (typeof href !== 'string') return false
+  const value = href.trim()
+  if (!value) return false
+  if (value.startsWith('#')) return true
+  if (value.startsWith('/') && !value.startsWith('//')) return true
+  return INTERNAL_ORIGIN.test(value)
+}
+
+function transformAnchor(tagName, attribs) {
+  if (isInternalHref(attribs.href)) {
+    const rest = { ...attribs }
+    if (rest.target === '_blank') rest.rel = 'noopener noreferrer'
+    else delete rest.rel
+    return { tagName, attribs: rest }
+  }
+  return { tagName, attribs: { ...attribs, rel: 'noopener noreferrer nofollow' } }
+}
 
 export function sanitizeRichText(input, options = {}) {
-  return sanitizeHtml(input || '', {
+  const sourceHtml = input || ''
+  const shouldPromoteHeadings = /<h[3-6]\b/i.test(sourceHtml) && !/<h2\b/i.test(sourceHtml)
+  const headingTransforms = shouldPromoteHeadings
+    ? Object.fromEntries(
+        Object.entries(PROMOTE_HEADING).map(([from, to]) => [
+          from,
+          (_tagName, attribs) => ({ tagName: to, attribs }),
+        ])
+      )
+    : {}
+
+  return sanitizeHtml(sourceHtml, {
     allowedTags,
     allowedAttributes: {
       a: ['href', 'name', 'target', 'rel'],
@@ -32,7 +64,8 @@ export function sanitizeRichText(input, options = {}) {
     },
     allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     transformTags: {
-      a: sanitizeHtml.simpleTransform('a', { rel: 'noopener noreferrer nofollow' }, true),
+      ...headingTransforms,
+      a: transformAnchor,
       img: (tagName, attribs) => {
         const transformed = transformImage(tagName, attribs)
         const source = transformed.attribs.src

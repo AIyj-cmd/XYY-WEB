@@ -1,14 +1,17 @@
 ---
 import { cmsImageSrcSet } from '@/lib/cms-image'
 import { formatDate, getDirectusAssetUrl, type NewsArticle } from '@/lib/directus'
+import type { NewsPaginationInfo } from '@/lib/news-pagination'
+import NewsPagination from './NewsPagination.astro'
 
 interface Props {
   articles: NewsArticle[]
   totalCount?: number
   viewAllHref?: string
+  pagination?: NewsPaginationInfo
 }
 
-const { articles, totalCount = articles.length, viewAllHref } = Astro.props
+const { articles, totalCount = articles.length, viewAllHref, pagination } = Astro.props
 ---
 
 <section class="bg-gray-50 py-14 lg:py-16" aria-labelledby="news-list-heading">
@@ -88,6 +91,7 @@ const { articles, totalCount = articles.length, viewAllHref } = Astro.props
         ))
       }
     </div>
+    {pagination && <NewsPagination {...pagination} locale="zh-CN" />}
     {
       viewAllHref && (
         <div class="mt-9 flex justify-center">
