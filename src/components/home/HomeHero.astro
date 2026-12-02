@@ -1,7 +1,7 @@
 ---
 import '@/styles/home-hero.css'
 import { homeUi } from '@/i18n/home-ui'
-import type { SiteLocale } from '@/i18n/routes'
+import { calculatorLinks, type SiteLocale } from '@/i18n/routes'
 import type { HomepageCopy } from '@/lib/homepage-copy'
 import { siteImage } from '@/lib/site-images'
 
@@ -38,6 +38,11 @@ const heroCopy = homepageCopy
       services: homepageCopy.hero.servicesLabel,
     }
   : copy.hero
+// Existing published homepages may still carry the previous default button text.
+const oldButtonText = locale === 'en' ? /^Explore services(?:\s*→)?$/i : /^了解服务(?:\s*→)?$/
+const secondaryLabel = oldButtonText.test(heroCopy.services.trim())
+  ? copy.hero.services
+  : heroCopy.services
 const dataGap = locale === 'en' ? ' ' : ''
 ---
 
@@ -82,8 +87,8 @@ const dataGap = locale === 'en' ? ' ' : ''
             </a>
           )}
           {heroCopy.services && (
-            <a href={locale === 'en' ? '/en/services' : '/product'} class="btn-ghost">
-              {heroCopy.services}
+            <a href={calculatorLinks[locale].href} class="btn-ghost">
+              {secondaryLabel}
             </a>
           )}
         </div>

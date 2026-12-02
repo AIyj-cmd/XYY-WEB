@@ -24,6 +24,7 @@ interface Props {
   siteSettings?: typeof DEFAULT_SITE_SETTINGS
   showFooter?: boolean
   showFloatingContact?: boolean
+  enableRecording?: boolean
   locale?: SiteLocale
   localePair?: LocalePair
 }
@@ -42,6 +43,7 @@ const {
   siteSettings: providedSiteSettings,
   showFooter = true,
   showFloatingContact = true,
+  enableRecording = true,
   locale = 'zh-CN',
   localePair,
 } = Astro.props
@@ -80,7 +82,10 @@ const enableAnalytics =
       )
     }
   </head>
-  <body class="bg-white text-gray-900 font-sans antialiased">
+  <body
+    class="bg-white text-gray-900 font-sans antialiased"
+    data-no-recording={!enableRecording || undefined}
+  >
     <Header {locale} {localePair} />
     <main>
       <slot />
@@ -100,6 +105,7 @@ const enableAnalytics =
   if (
     import.meta.env.PROD &&
     ['56xyy.com', 'www.56xyy.com'].includes(window.location.hostname) &&
+    !document.body.hasAttribute('data-no-recording') &&
     document.querySelector(
       'script[src="https://8.138.148.179/script.js"][data-website-id="807dbc95-9572-47e3-b149-7383e8237b32"]'
     ) &&

@@ -1,0 +1,58 @@
+---
+import type { SiteLocale } from '../../i18n/routes'
+import { calculatorInputs } from '../../i18n/calculator-inputs'
+
+interface Props {
+  locale?: SiteLocale
+  field: {
+    key: string
+    label: string
+    unit: string
+    min: number
+    max: number
+    value: number
+    slider: boolean
+  }
+}
+const { field, locale = 'zh-CN' } = Astro.props
+const copy = calculatorInputs(locale)
+---
+
+<div class="calculator__field" data-field={field.key}>
+  <div class="calculator__field-head">
+    <label for={field.key}>{field.label}</label>
+    <div class="calculator__number">
+      <input
+        id={field.key}
+        name={field.key}
+        type="number"
+        min={field.min}
+        max={field.max}
+        step={['warehouseArea', 'aov', 'returnRate'].includes(field.key) ? 'any' : '1'}
+        value={field.value}
+        required
+        aria-describedby={`${field.key}-hint`}
+      />
+      <span>{field.unit}</span>
+    </div>
+  </div>
+  {
+    field.slider && (
+      <input
+        type="range"
+        min={field.min}
+        max={field.max}
+        step="1"
+        value={field.value}
+        data-range={field.key}
+        aria-label={`${field.label} ${copy.slider}`}
+      />
+    )
+  }
+  <p class="calculator__field-hint" id={`${field.key}-hint`}>
+    {copy.range}{locale === 'en' ? ' ' : '：'}{field.min.toLocaleString(locale)} – {
+      field.max.toLocaleString(locale)
+    }
+    {locale === 'en' && field.unit !== '%' ? ' ' : ''}{field.unit}
+  </p>
+</div>

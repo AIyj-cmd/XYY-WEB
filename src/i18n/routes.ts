@@ -1,5 +1,10 @@
 export type SiteLocale = 'zh-CN' | 'en'
 
+export const calculatorLinks = {
+  'zh-CN': { href: '/tools/loss-calculator', label: '仓配损耗测算' },
+  en: { href: '/en/tools/loss-calculator', label: 'Warehouse loss calculator' },
+} as const
+
 export const normalizePath = (path: string) => path.replace(/\/$/, '') || '/'
 
 export const ENGLISH_ROUTES = [
@@ -20,6 +25,7 @@ export const ENGLISH_ROUTES = [
   ['/news', '/en/news'],
   ['/supply-chain-whitepapers/', '/en/supply-chain-whitepapers'],
   ['/contact', '/en/contact'],
+  [calculatorLinks['zh-CN'].href, calculatorLinks.en.href],
   ['/privacy', '/en/privacy'],
 ] as const
 

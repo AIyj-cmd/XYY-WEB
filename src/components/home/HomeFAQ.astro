@@ -3,7 +3,7 @@ import '@/styles/home-faq.css'
 import '@/styles/home-conversion-cta.css'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import { homeUi } from '@/i18n/home-ui'
-import type { SiteLocale } from '@/i18n/routes'
+import { calculatorLinks, type SiteLocale } from '@/i18n/routes'
 import type { HomepageCopy } from '@/lib/homepage-copy'
 
 interface FaqItem {
@@ -91,6 +91,12 @@ const ctaCopy = homepageCopy
       description={ctaCopy.description}
       actionLabel={ctaCopy.action}
       actionHref={locale === 'en' ? '/en/contact' : '/contact'}
+      secondaryLinks={[
+        {
+          href: calculatorLinks[locale].href,
+          label: locale === 'en' ? 'Estimate warehouse losses' : '先测算仓配损耗',
+        },
+      ]}
       preparationTitle={ctaCopy.preparationTitle}
       preparationItems={ctaCopy.preparation.map(([label, detail]) => ({ label, detail }))}
       condition={ctaCopy.condition}

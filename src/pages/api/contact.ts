@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 
+import { validateCalculatorLead } from '@/lib/contact/calculator-lead'
 import { contactJson, MAX_CONTACT_BODY_BYTES, readContactJson } from '@/lib/contact/http'
 import {
   getContactRequesterId,
@@ -39,7 +40,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const parsed = await readContactJson(request)
     if (parsed.error) return parsed.error
 
-    const validated = validateContactBody(parsed.body)
+    const validated =
+      parsed.body.leadSource === 'website_calculator'
+        ? validateCalculatorLead(parsed.body)
+        : validateContactBody(parsed.body)
     if ('honeypot' in validated) return contactJson({ success: true })
     if ('error' in validated)
       return contactJson({ error: validated.error, code: 'validation_failed' }, 400)

@@ -1,0 +1,20 @@
+---
+import Calculator from '@/components/calculator/Calculator.astro'
+import Layout from '@/layouts/Layout.astro'
+import { createBreadcrumbSchema } from '@/lib/seo'
+
+const breadcrumbs = createBreadcrumbSchema([
+  { name: '首页', path: '/' },
+  { name: '鞋服仓配损耗测算', path: '/tools/loss-calculator' },
+])
+---
+
+<Layout
+  title="鞋服仓配损耗测算｜自建仓成本与退货贬值｜新亦源"
+  description="输入订单量、仓库面积或退货处理天数，估算自建仓年度成本、云仓参考区间与退货延迟上架的货值损耗。可先查看结果，再申请人工核价。"
+  jsonLd={breadcrumbs}
+  showFloatingContact={false}
+  enableRecording={false}
+>
+  <Calculator />
+</Layout>

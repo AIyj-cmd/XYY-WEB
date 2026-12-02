@@ -1,0 +1,173 @@
+---
+import { resultCopy } from '../../i18n/calculator-results'
+import type { SiteLocale } from '../../i18n/routes'
+import benchmarks from '../../lib/calculator/benchmarks.json'
+import { calculatorDefaults, calculateCalculator } from '../../lib/calculator/model'
+import { formatMoneyRange } from '../../lib/calculator/display'
+const { locale = 'zh-CN' } = Astro.props as { locale?: SiteLocale }
+const en = locale === 'en'
+const peakDays = benchmarks.warehouse.peakDaysPerYear
+const peakCost = benchmarks.warehouse.peakExtraCostPerOrder
+const dailyRate = benchmarks.returnDepreciation.dailyRate
+const defaultResult = calculateCalculator(
+  'self_warehouse_vs_cloud',
+  calculatorDefaults.self_warehouse_vs_cloud
+)
+const chartMax = Math.max(
+  defaultResult.selfWarehouseAnnualCost.max,
+  defaultResult.cloudAnnualCost.max
+)
+---
+
+<div class="calculator__results">
+  <p class="calculator__step">{en ? 'Estimated results' : '参考结果'}</p>
+  <div data-results="self_warehouse_vs_cloud">
+    <h2>{en ? 'Annual cost estimate' : '年度成本参考'}</h2><p class="calculator__hint">
+      {resultCopy[locale].intro}
+    </p>
+    <div class="calculator__highlight">
+      <span>{en ? 'Potential annual cost reduction' : '年度潜在可优化空间'}</span><strong
+        data-output="annualSavings">{formatMoneyRange(defaultResult.annualSavings, locale)}</strong
+      ><small
+        >{
+          en
+            ? 'The model shows potential savings when outsourcing costs less than running your own warehouse.'
+            : '仅在自建仓估算高于云仓参考时显示正值；不代表实际节省。'
+        }</small
+      >
+    </div>
+    <div
+      class="calculator__chart"
+      aria-label={en
+        ? 'Annual cost comparison (bars show the upper end of each range)'
+        : '年度成本对比（图条按区间上限绘制）'}
+    >
+      <div>
+        <span>{en ? 'In-house warehousing' : '自建仓综合成本'}</span><strong
+          data-output="selfWarehouseAnnualCost"
+          >{formatMoneyRange(defaultResult.selfWarehouseAnnualCost, locale)}</strong
+        ><i
+          ><b
+            data-bar="selfWarehouseAnnualCost"
+            style={`transform: scaleX(${defaultResult.selfWarehouseAnnualCost.max / chartMax})`}
+          ></b></i
+        >
+      </div><div>
+        <span>{en ? 'Outsourced fulfilment' : '云仓弹性模式'}</span><strong
+          data-output="cloudAnnualCost"
+          >{formatMoneyRange(defaultResult.cloudAnnualCost, locale)}</strong
+        ><i
+          ><b
+            data-bar="cloudAnnualCost"
+            style={`transform: scaleX(${defaultResult.cloudAnnualCost.max / chartMax})`}></b></i
+        >
+      </div>
+    </div>
+    <p class="calculator__field-hint">
+      {en ? 'Bars show the upper end of each cost range.' : '图条按各成本区间上限绘制。'}
+    </p>
+    <h3>{en ? 'Estimated hidden costs' : '隐性成本参考'}</h3>
+    <dl class="calculator__breakdown">
+      <div>
+        <dt>{en ? 'Unused space' : '场地空置'}</dt><dd data-output="idleCost">
+          {formatMoneyRange(defaultResult.idleCost, locale)}
+        </dd>
+      </div>
+      <div>
+        <dt>{en ? 'Excess permanent staffing' : '固定人员冗余'}</dt><dd
+          data-output="staffRedundancyCost"
+        >
+          {formatMoneyRange(defaultResult.staffRedundancyCost, locale)}
+        </dd>
+      </div>
+      <div>
+        <dt>{en ? 'Temporary peak-season labour' : '大促临时用工'}</dt><dd data-output="peakCost">
+          {formatMoneyRange(defaultResult.peakCost, locale)}
+        </dd>
+      </div>
+      <div>
+        <dt>{en ? 'Shipping errors and omissions' : '错漏发损耗'}</dt><dd data-output="errorCost">
+          {formatMoneyRange(defaultResult.errorCost, locale)}
+        </dd>
+      </div>
+    </dl>
+    <p class="calculator__detail">
+      {resultCopy[locale].breakdownNote}
+    </p>
+    <details class="calculator__detail">
+      <summary>{en ? 'View peak-season cost assumptions' : '查看大促临时费用假设'}</summary><p>
+        {
+          en
+            ? `The model assumes ${peakDays.min}–${peakDays.max} peak days each year and an extra ${peakCost.min}–${peakCost.max} CNY for each order above normal volume.`
+            : `按峰值额外订单量、大促 ${peakDays.min}–${peakDays.max} 天及每单额外费用 ${peakCost.min}–${peakCost.max} 元估算。`
+        }
+      </p>
+    </details>
+  </div>
+  <div data-results="return_depreciation" hidden>
+    <h2>{en ? 'Returns turnaround estimate' : '退货周转参考'}</h2><p class="calculator__hint">
+      {resultCopy[locale].returnsIntro}
+    </p>
+    <div class="calculator__highlight">
+      <span
+        >{
+          en
+            ? 'Stock value you could preserve each year by restocking sooner'
+            : '缩短处理周期后，全年可能少损失的货值'
+        }</span
+      ><strong data-output="annualDepreciation"></strong>
+      <small
+        >{
+          en
+            ? 'The annual estimate uses 12 months at the order and return volumes you entered.'
+            : '假设每月订单及退货情况相同，按月度贬值损耗乘以 12 个月估算。'
+        }</small
+      >
+    </div>
+    <div
+      class="calculator__chart"
+      aria-label={en ? 'Returns processing time comparison' : '退货处理周期对比'}
+    >
+      <div>
+        <span>{en ? 'Current processing time' : '当前处理周期'}</span><strong
+          data-output="currentProcessDays"></strong><i><b data-bar="currentProcessDays"></b></i>
+      </div><div>
+        <span>{en ? 'Reference processing time' : '参考处理周期'}</span><strong
+          data-output="referenceDays"></strong><i><b data-bar="referenceDays"></b></i>
+      </div>
+    </div>
+    <p class="calculator__detail">
+      {en ? 'Estimated monthly depreciation loss: ' : '每月潜在贬值损耗参考：'}<strong
+        data-output="monthlyDepreciation"></strong>{
+        en
+          ? `. The model assumes that returns lose ${dailyRate.min * 100}% to ${dailyRate.max * 100}% of their value per extra day. Turnaround depends on product condition, inspection and restocking.`
+          : `。假设每多等待一天，退货货值贬值 ${dailyRate.min * 100}% 至 ${dailyRate.max * 100}%。实际周转受商品状况、质检及上架流程影响。`
+      }
+    </p>
+  </div>
+  <p class="calculator__error" data-calculator-error role="status" hidden>
+    {
+      en
+        ? 'Check your inputs and their permitted ranges to view the results.'
+        : '请检查输入内容和范围后查看结果。'
+    }
+  </p>
+  <p class="calculator__disclaimer">
+    <strong>{en ? 'About this estimate: ' : '测算说明：'}</strong>{resultCopy[locale].disclaimer}
+  </p>
+  <div class="calculator__cta">
+    <button type="button" data-open-calculator-lead disabled
+      >{
+        en
+          ? 'Request a free tailored quote and cost-reduction plan'
+          : '免费获取《专属精准核价与降本方案》'
+      }
+    </button><p>
+      {
+        en
+          ? 'Our team will assess hanging storage and returns inspection needs alongside your volumes.'
+          : '人工校准挂装与退货质检需求，结合业务量核算。'
+      }
+    </p>
+  </div>
+</div>

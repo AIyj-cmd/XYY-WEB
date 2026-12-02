@@ -26,6 +26,7 @@ const STATIC_PAGES = [
   { url: '/news', priority: '0.6', changefreq: 'monthly' },
   { url: '/supply-chain-whitepapers/', priority: '0.75', changefreq: 'monthly' },
   { url: '/contact', priority: '0.7', changefreq: 'monthly' },
+  { url: '/tools/loss-calculator', priority: '0.7', changefreq: 'monthly' },
   { url: '/privacy', priority: '0.3', changefreq: 'yearly' },
 ]
 
@@ -47,6 +48,7 @@ const ENGLISH_STATIC_PAGES = [
   '/en/news',
   '/en/supply-chain-whitepapers',
   '/en/contact',
+  '/en/tools/loss-calculator',
   '/en/privacy',
 ].map((url) => ({
   url,

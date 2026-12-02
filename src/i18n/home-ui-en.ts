@@ -13,7 +13,7 @@ export const homeUiEn = {
       'Warehousing, inspection, inventory, order fulfilment and returns handling for apparel brands across connected channels.',
     data: ['direct-operated warehouse space', 'partner brands', 'stores served', 'cities covered'],
     contact: 'Discuss your operation',
-    services: 'Explore services →',
+    services: 'Estimate warehouse losses →',
   },
   stats: {
     tag: 'OPERATIONS AT A GLANCE',

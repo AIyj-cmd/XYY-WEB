@@ -1,7 +1,12 @@
 ---
 import { BRAND, FOOTER_SERVICE_LINKS, NAV_LINKS } from '@/lib/brand'
 import type { SiteSettingsRecord } from '@/lib/directus'
-import { ENGLISH_NAVIGATION, ENGLISH_SERVICE_LINKS, type SiteLocale } from '@/i18n/routes'
+import {
+  calculatorLinks,
+  ENGLISH_NAVIGATION,
+  ENGLISH_SERVICE_LINKS,
+  type SiteLocale,
+} from '@/i18n/routes'
 import { shellCopy } from '@/i18n/shell'
 import FooterSocialLinks from '@/components/FooterSocialLinks.astro'
 import { siteImage } from '@/lib/site-images'
@@ -14,7 +19,7 @@ interface Props {
 
 const { settings, locale = 'zh-CN' } = Astro.props
 const copy = shellCopy(locale)
-const navLinks = locale === 'en' ? ENGLISH_NAVIGATION : NAV_LINKS
+const navLinks = [...(locale === 'en' ? ENGLISH_NAVIGATION : NAV_LINKS), calculatorLinks[locale]]
 const serviceLinks = locale === 'en' ? ENGLISH_SERVICE_LINKS : FOOTER_SERVICE_LINKS
 const homePath = locale === 'en' ? '/en' : '/'
 const privacyPath = locale === 'en' ? '/en/privacy' : '/privacy'
@@ -23,9 +28,7 @@ const newsFont = "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaH
 
 <footer class="site-footer border-t border-slate-200 pt-10 pb-6 text-navy-700">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Main grid -->
     <div class="footer-main mb-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Brand column -->
       <div class="lg:col-span-1">
         <a href={homePath} class="inline-block mb-5" aria-label={copy.home}>
           <img
@@ -50,7 +53,6 @@ const newsFont = "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaH
         </div>
       </div>
 
-      <!-- Products -->
       <div>
         <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-900">
           {copy.services}
@@ -71,7 +73,6 @@ const newsFont = "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaH
         </ul>
       </div>
 
-      <!-- Navigation -->
       <div>
         <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-900">
           {copy.quick}
@@ -93,7 +94,6 @@ const newsFont = "font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaH
         </ul>
       </div>
 
-      <!-- Contact -->
       <div>
         <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-900">
           {copy.contact}

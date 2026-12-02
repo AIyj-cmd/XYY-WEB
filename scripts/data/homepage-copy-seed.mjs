@@ -6,7 +6,7 @@ export const HOMEPAGE_COPY_SEED = {
   zh_hero_subtitle:
     '专注规模型鞋服品牌的仓配一体化解决方案，提供入库质检、库存管理、订单履约、退货处理与二次上架服务。',
   zh_hero_contact_label: '获取仓配方案',
-  zh_hero_services_label: '了解服务 →',
+  zh_hero_services_label: '仓配损耗测算 →',
   zh_cta_heading_first: '让仓配方案',
   zh_cta_heading_second: '贴合你的业务',
   zh_cta_description:
@@ -17,7 +17,7 @@ export const HOMEPAGE_COPY_SEED = {
   en_hero_subtitle:
     'Warehousing, inspection, inventory, order fulfilment and returns handling for apparel brands across connected channels.',
   en_hero_contact_label: 'Discuss your operation',
-  en_hero_services_label: 'Explore services →',
+  en_hero_services_label: 'Estimate warehouse losses →',
   en_cta_heading_first: 'Shape a fulfilment plan',
   en_cta_heading_second: 'around your operation',
   en_cta_description:

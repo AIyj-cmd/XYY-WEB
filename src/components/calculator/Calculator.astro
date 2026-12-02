@@ -1,0 +1,145 @@
+---
+import type { SiteLocale } from '../../i18n/routes'
+import { calculatorInputs } from '../../i18n/calculator-inputs'
+import LeadDialog from './LeadDialog.astro'
+import CalculatorField from './CalculatorField.astro'
+import CalculatorResults from './CalculatorResults.astro'
+import { calculatorDefaults, calculatorOptions } from '../../lib/calculator/model'
+import '../../styles/calculator.css'
+import '../../styles/calculator-results.css'
+
+interface Props {
+  locale?: SiteLocale
+}
+const { locale = 'zh-CN' } = Astro.props
+const copy = calculatorInputs(locale)
+const warehouseFields = ['dailyOrders', 'warehouseArea', 'staffCount'] as const
+const returnFields = ['monthlyOrders', 'aov', 'returnRate', 'currentProcessDays'] as const
+---
+
+<section class="calculator" data-calculator data-locale={locale}>
+  <div class="calculator__intro">
+    <h1>{copy.title}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <fieldset class="calculator__switch">
+    <legend>{copy.tool}</legend>
+    <label
+      ><input type="radio" name="calculatorTool" value="self_warehouse_vs_cloud" checked /><span
+        >{copy.warehouseTool}</span
+      ></label
+    >
+    <label
+      ><input type="radio" name="calculatorTool" value="return_depreciation" /><span
+        >{copy.returnTool}</span
+      ></label
+    >
+  </fieldset>
+  <div class="calculator__layout">
+    <div class="calculator__inputs">
+      <div data-input-panel="self_warehouse_vs_cloud">
+        <p class="calculator__step">{copy.step}</p><h2>{copy.warehouseTitle}</h2><p
+          class="calculator__hint"
+        >
+          {copy.warehouseHint}
+        </p>
+        <fieldset class="calculator__choices">
+          <legend>{copy.category}</legend><div>
+            {
+              calculatorOptions.categories.map((value) => (
+                <label>
+                  <>
+                    <input
+                      type="radio"
+                      name="category"
+                      value={value}
+                      checked={value === calculatorDefaults.self_warehouse_vs_cloud.category}
+                    />
+                    <span>{copy.categories[value]}</span>
+                  </>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <p class="calculator__field-hint">{copy.categoryHint}</p>
+        {
+          warehouseFields.map((key) => (
+            <CalculatorField
+              locale={locale}
+              field={{
+                key,
+                label: copy.fields[key][0],
+                unit: copy.fields[key][1],
+                slider: key !== 'staffCount',
+                ...calculatorOptions.ranges[key],
+                value: calculatorDefaults.self_warehouse_vs_cloud[key],
+              }}
+            />
+          ))
+        }
+
+        <fieldset class="calculator__choices">
+          <legend>{copy.peak}</legend><div>
+            {
+              calculatorOptions.peakRatios.map((value) => (
+                <label>
+                  <>
+                    <input
+                      type="radio"
+                      name="peakRatio"
+                      value={value}
+                      checked={value === calculatorDefaults.self_warehouse_vs_cloud.peakRatio}
+                    />
+                    <span>
+                      {locale === 'en'
+                        ? value === 5
+                          ? '5× or more'
+                          : `${value}×`
+                        : value === 5
+                          ? '5 倍以上'
+                          : `${value} 倍`}
+                    </span>
+                  </>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <p class="calculator__field-hint">{copy.peakHint}</p>
+      </div>
+      <div data-input-panel="return_depreciation" hidden>
+        <p class="calculator__step">{copy.step}</p><h2>{copy.returnTitle}</h2><p
+          class="calculator__hint"
+        >
+          {copy.returnHint}
+        </p>
+        {
+          returnFields.map((key) => (
+            <CalculatorField
+              locale={locale}
+              field={{
+                key,
+                label: copy.fields[key][0],
+                unit: copy.fields[key][1],
+                slider: key !== 'aov',
+                ...calculatorOptions.ranges[key],
+                value: calculatorDefaults.return_depreciation[key],
+              }}
+            />
+          ))
+        }
+      </div>
+    </div>
+    <CalculatorResults locale={locale} />
+  </div>
+  <noscript
+    ><p class="calculator__noscript">
+      {copy.noscript}
+    </p></noscript
+  >
+</section>
+<LeadDialog locale={locale} />
+<script>
+  import '../../scripts/calculator-page'
+</script>

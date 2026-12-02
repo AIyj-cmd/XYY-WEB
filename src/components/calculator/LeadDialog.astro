@@ -1,0 +1,65 @@
+---
+import ContactPrivacyConsent from '@/components/contact/ContactPrivacyConsent.astro'
+import type { SiteLocale } from '@/i18n/routes'
+import { calculatorLeadOptions } from '@/lib/calculator/lead-options'
+import '@/styles/calculator-lead.css'
+
+const { locale = 'zh-CN' } = Astro.props as { locale?: SiteLocale }
+const english = locale === 'en'
+---
+
+<dialog
+  id="calculator-lead-dialog"
+  class="calculator-lead"
+  aria-labelledby="calculator-lead-title"
+  lang={locale}
+  data-locale={locale}
+>
+  <div class="calculator-lead__heading">
+    <h2 id="calculator-lead-title">{english ? 'Get a tailored proposal' : '免费获取专属方案'}</h2>
+    <button type="button" data-lead-close aria-label={english ? 'Close' : '关闭'}>×</button>
+  </div>
+  <p>
+    {
+      english
+        ? 'Submit your estimate and our business team will discuss your requirements with you.'
+        : '提交测算参数，商务团队将结合您的实际需求沟通。'
+    }
+  </p>
+  <form id="calculator-lead-form" method="post">
+    <label
+      >{english ? 'Contact name' : '联系人称呼'}
+      <input name="name" required maxlength="80" autocomplete="name" autofocus /></label
+    >
+    <label
+      >{english ? 'Phone number or WeChat ID' : '手机号或微信号'}
+      <input name="phoneOrWechat" required maxlength="40" autocomplete="off" /></label
+    >
+    <label
+      >{english ? 'Brand or company name (optional)' : '品牌或公司名称（选填）'}
+      <input name="company" maxlength="120" autocomplete="organization" /></label
+    >
+    <fieldset>
+      <legend>{english ? 'Additional requirements (optional)' : '额外需求（选填）'}</legend>
+      {
+        calculatorLeadOptions.map(({ value, en }) => (
+          <label class="calculator-lead__check">
+            <input type="checkbox" name="extraTags" value={value} /> {english ? en : value}
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="calculator-lead__trap" aria-hidden="true">
+      <label
+        >{english ? 'Website' : '网站'}
+        <input name="website" tabindex="-1" autocomplete="off" /></label
+      >
+    </div>
+    <ContactPrivacyConsent locale={locale} />
+    <button class="calculator-lead__submit" type="submit"
+      >{english ? 'Submit enquiry' : '提交咨询'}</button
+    >
+    <p data-lead-result role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script src="../../scripts/calculator-lead.ts"></script>

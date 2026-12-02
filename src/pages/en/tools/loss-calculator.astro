@@ -1,0 +1,21 @@
+---
+import Calculator from '@/components/calculator/Calculator.astro'
+import EnglishLayout from '@/components/en/EnglishLayout.astro'
+import { calculatorLinks } from '@/i18n/routes'
+import { createBreadcrumbSchema } from '@/lib/seo'
+
+const breadcrumbs = createBreadcrumbSchema([
+  { name: 'Home', path: '/en' },
+  { name: calculatorLinks.en.label, path: calculatorLinks.en.href },
+])
+---
+
+<EnglishLayout
+  title="Warehouse loss calculator for apparel brands"
+  description="Compare in-house warehousing costs with outsourced fulfilment and estimate how much returned stock may lose in value while waiting to go back on sale. All figures are in CNY."
+  jsonLd={breadcrumbs}
+  showFloatingContact={false}
+  enableRecording={false}
+>
+  <Calculator locale="en" />
+</EnglishLayout>

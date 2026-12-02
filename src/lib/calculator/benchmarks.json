@@ -1,0 +1,22 @@
+{
+  "warehouse": {
+    "rentPerSqmMonth": { "min": 30, "max": 40 },
+    "idleRatio": { "min": 0.3, "max": 0.4 },
+    "staffMonthlyCost": { "min": 6000, "max": 7000 },
+    "staffRedundancyRatio": { "min": 0.1, "max": 0.2 },
+    "peakDaysPerYear": { "min": 15, "max": 30 },
+    "peakExtraCostPerOrder": { "min": 0.3, "max": 0.6 },
+    "errorRate": { "min": 0.003, "max": 0.005 },
+    "errorLossPerOrder": { "min": 25, "max": 35 },
+    "cloudUnitCostTiers": [
+      { "maxDailyOrders": 500, "min": 5.2, "max": 6.5 },
+      { "maxDailyOrders": 2000, "min": 4.2, "max": 5.5 },
+      { "maxDailyOrders": 10000, "min": 3.5, "max": 4.6 },
+      { "maxDailyOrders": 50000, "min": 3, "max": 4 }
+    ]
+  },
+  "returnDepreciation": {
+    "referenceProcessDays": 1,
+    "dailyRate": { "min": 0.006, "max": 0.01 }
+  }
+}
