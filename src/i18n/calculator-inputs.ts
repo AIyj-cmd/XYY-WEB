@@ -9,9 +9,11 @@ const copy = {
     returnTool: '退货上架损耗评估',
     step: '业务参数',
     warehouseTitle: '了解您的仓库',
-    warehouseHint: '调整以下参数，结果会实时变化。',
+    warehouseHint:
+      '示例仓库为大促提前租下较大场地。填入您的实际面积、人员和单量，可重新比较两种模式。',
     category: '主营品类',
-    categoryHint: '品类供人工核价参考，不影响当前模型计算。',
+    categoryHint:
+      '品类旁的倍数是作业难度的示例假设，以女装为基准，仅用于估算自建仓大促期间的临时作业费用。',
     peak: '大促 / 旺季峰值倍数',
     peakHint: '选择 5 倍以上时，模型按 5 倍计算。',
     returnTitle: '了解您的退货周转',
@@ -46,9 +48,11 @@ const copy = {
     returnTool: 'Returns depreciation',
     step: 'Business details',
     warehouseTitle: 'About your warehouse',
-    warehouseHint: 'Adjust the inputs below to update your results instantly.',
+    warehouseHint:
+      'This example warehouse rents extra space ahead of peak season. Enter your own floor area, staffing and order volume to compare costs.',
     category: 'Main product category',
-    categoryHint: 'Category is used for a manual quotation and does not affect this calculation.',
+    categoryHint:
+      'The multiplier beside each category is an illustrative handling assumption. It adjusts temporary peak-season labour costs for an in-house warehouse, using womenswear as the baseline.',
     peak: 'Peak season order multiple',
     peakHint: 'For 5× or more, the model uses 5×.',
     returnTitle: 'About your returns process',

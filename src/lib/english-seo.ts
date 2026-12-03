@@ -100,9 +100,9 @@ const reviewedServiceMetadata: Record<string, EnglishSeoMetadata> = {
       'Coordinate B2C, B2B and O2O apparel inventory and orders in China, with fulfilment timing subject to the agreed contract.',
   },
   'kuajing-yuncang': {
-    title: 'Cross-Border Apparel Fulfilment',
+    title: 'China-Based Apparel Fulfillment',
     description:
-      'Domestic warehousing, inspection, relabelling, repacking and returns preparation for cross-border apparel projects in China.',
+      'China-based apparel warehousing, export prep, QC inspection, relabeling, repacking and returns handling for DTC and marketplace brands.',
   },
   'huanan-xiefu-yuncang': {
     title: 'South China Apparel Fulfilment',

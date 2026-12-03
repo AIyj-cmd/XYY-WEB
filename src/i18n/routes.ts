@@ -52,13 +52,13 @@ export const ENGLISH_NAVIGATION = [
 ] as const
 
 export const ENGLISH_SERVICE_LINKS = [
-  { href: '/en/apparel-fulfillment', label: 'Apparel fulfilment' },
+  { href: '/en/apparel-fulfillment', label: 'Apparel fulfillment' },
   { href: '/en/returns-inspection', label: 'Returns inspection' },
   { href: '/en/garment-care', label: 'Garment care' },
-  { href: '/en/cross-border-fulfillment', label: 'Cross-border warehouse operations' },
-  { href: '/en/south-china-fulfillment', label: 'South China apparel fulfilment' },
-  { href: '/en/east-china-fulfillment', label: 'East China apparel fulfilment' },
-  { href: '/en/livestream-fulfillment', label: 'Livestream commerce fulfilment' },
+  { href: '/en/cross-border-fulfillment', label: 'Cross-border fulfillment' },
+  { href: '/en/south-china-fulfillment', label: 'South China apparel fulfillment' },
+  { href: '/en/east-china-fulfillment', label: 'East China apparel fulfillment' },
+  { href: '/en/livestream-fulfillment', label: 'Livestream commerce fulfillment' },
   { href: '/en/retail-distribution', label: 'B2B store distribution' },
 ] as const
 

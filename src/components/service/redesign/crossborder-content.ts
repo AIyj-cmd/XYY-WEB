@@ -68,7 +68,9 @@ export function groupCrossborderStats(
           ? 'caseStudy'
           : label.includes('国内仓') ||
               (english &&
-                (label.includes('domestic warehouse') || label.includes('returns processing')))
+                (label.includes('domestic warehouse') ||
+                  label.includes('origin (china)') ||
+                  label.includes('returns processing')))
             ? 'warehouse'
             : label.includes('qc') || (english && label.includes('quality'))
               ? 'quality'

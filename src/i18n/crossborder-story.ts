@@ -45,22 +45,23 @@ export const CROSSBORDER_STORY = {
     },
   },
   en: {
-    title: 'Cross-border apparel fulfilment',
-    breadcrumb: 'Cross-border fulfilment',
+    title: 'China-Based Apparel Fulfillment & Export Prep',
+    breadcrumb: 'Cross-border fulfillment',
     film: 'Apparel packing at a XINYIYUAN warehouse workstation',
-    statement: 'Domestic warehousing, inspection, relabelling and repacking',
+    statement: 'China-based warehousing, QC inspection, relabeling and export prep',
     summary:
-      'From our Guangzhou hub, we prepare stock, pack goods for dispatch and handle returns in China. Logistics handover is agreed for each project.',
+      'From our Guangzhou origin hub, we handle China-based stock prep, export packing and returns for Shopify, TikTok Shop, Amazon FBA and WooCommerce apparel brands. Carrier handover is agreed for each project.',
     jump: 'View the warehouse workflow',
-    faq: 'How does cross-border fulfilment work?',
-    faqDescription: 'Explore platforms, labelling requirements, returns and the published case.',
+    faq: 'How does cross-border fulfillment work?',
+    faqDescription:
+      'Explore supported platforms, labeling requirements, DDP carrier handover, returns and the published case.',
     boundary: {
-      title: 'From domestic stock to logistics handover',
-      desc: 'The brand confirms product and handling requirements. The domestic warehouse completes the agreed work and hands parcels over to the logistics provider.',
+      title: 'From China origin stock to international handover',
+      desc: 'Your brand confirms product and handling specifications. Our China-based warehouse completes storage, QC, relabeling and export prep, then hands parcels over to dedicated DDP direct lines or express carriers.',
       alt: 'Packed parcels on a conveyor at a XINYIYUAN warehouse in China',
     },
     returns: {
-      title: 'Inspection starts when returns reach the domestic warehouse',
+      title: 'Inspection starts when returns reach our China warehouse',
       alt: 'A warehouse inspector checks and folds a blue garment on a workbench',
       actions: [
         'Unpack and receive',
@@ -68,7 +69,7 @@ export const CROSSBORDER_STORY = {
         'Inspect and grade',
         'Route as agreed',
       ],
-      link: 'Explore domestic returns inspection',
+      link: 'Explore China returns inspection',
     },
     caseStudy: {
       label: 'Published case',
@@ -76,20 +77,20 @@ export const CROSSBORDER_STORY = {
         'The case covers warehousing, inspection, packing, putaway, inventory management and dispatch packing. Figures follow the published case definitions.',
     },
     preparation: {
-      heading: 'What the warehouse needs from your project',
-      alt: 'Exterior of a domestic warehouse with XINYIYUAN signage',
+      heading: 'What our China warehouse needs from your project',
+      alt: 'Exterior of a XINYIYUAN China-based warehouse hub',
       items: [
         [
-          'Stock and inspection',
-          'Confirm the products, destination market and inspection standard. The warehouse arranges storage and inspection, then records or reports results as agreed.',
+          'Origin (China) stock and QC',
+          'Confirm the products, destination market and inspection standard. Our China warehouse arranges storage and AQL sampling, then records or reports results as agreed.',
         ],
         [
-          'Labels, packing and handover',
-          'Provide care label, barcode and outer packaging templates. Confirm the handover method and assign responsibility for product compliance and label content in the contract.',
+          'Labels, export packing and handover',
+          'Provide care label, FNSKU/EAN barcode and outer packaging templates. Confirm Dedicated DDP Direct Lines (e.g., YunExpress, 4PX) or express carrier handover and contract compliance scope.',
         ],
         [
           'Returns arriving in China',
-          'Confirm how parcels will reach the domestic warehouse and agree how to grade and route them. Define transport, customs declaration and clearance responsibilities in the contract.',
+          'Confirm how parcels will reach our China origin warehouse and agree how to grade and route them. Define transport, customs declaration and clearance responsibilities in the contract.',
         ],
       ],
       link: 'Explore English whitepaper summaries',

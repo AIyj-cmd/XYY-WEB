@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types'
 
 interface Props extends HTMLAttributes<'svg'> {
-  name: 'xiaohongshu' | 'douyin' | 'wechat' | 'x' | 'facebook' | 'whatsapp'
+  name: 'xiaohongshu' | 'douyin' | 'wechat' | 'x' | 'facebook' | 'whatsapp' | 'linkedin'
 }
 
 const { name, ...attributes } = Astro.props
@@ -82,6 +82,16 @@ const maskId = `footer-${name}-cutout`
             />
             <path
               d="M8.8 7.5c-.4-.1-.9.2-1.2.7-.7 1.2.2 3.6 2 5.4s4.2 2.7 5.4 2c.5-.3.8-.8.7-1.2-.1-.3-2.1-1.3-2.4-1.1l-.9.9c-1.5-.5-2.8-1.8-3.3-3.3l.9-.9c.2-.3-.8-2.3-1.2-2.5Z"
+              fill="black"
+            />
+          </>
+        )
+      }
+      {
+        name === 'linkedin' && (
+          <>
+            <path
+              d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.03-1.62-4.78-4.26-4.78-1.97 0-2.85 1.08-3.34 1.84V8.5H9.47c.04.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47V19.5h3.38v-6.48Z"
               fill="black"
             />
           </>

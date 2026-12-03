@@ -1,0 +1,167 @@
+---
+import {
+  CROSSBORDER_CATEGORIES,
+  CROSSBORDER_DESTINATIONS,
+  CROSSBORDER_PLATFORMS,
+} from '@/lib/crossborder-inquiry'
+import '@/styles/crossborder-inquiry.css'
+---
+
+<div id="crossborder-inquiry" class="cb-inquiry">
+  <p id="crossborder-inquiry-title" class="cb-inquiry__title">Quick fulfillment inquiry</p>
+  <p class="cb-inquiry__subtitle">
+    Get a China-based fulfillment &amp; DDP shipping quote tailored to your SKU mix and volume.
+  </p>
+
+  <p id="cb-inquiry-prefill" class="cb-inquiry__prefill" role="status" aria-live="polite" hidden>
+  </p>
+
+  <form
+    id="crossborder-inquiry-form"
+    class="cb-inquiry__form"
+    action="/api/contact"
+    method="POST"
+    aria-labelledby="crossborder-inquiry-title"
+    novalidate
+  >
+    <input
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="cb-inquiry__hp"
+    />
+
+    <div class="cb-inquiry__grid">
+      <div class="cb-inquiry__field">
+        <label for="cb-name">Name <span class="cb-inquiry__req" aria-hidden="true">*</span></label>
+        <span id="cb-name-hint" class="cb-inquiry__hint">Your name or brand contact</span>
+        <input
+          id="cb-name"
+          name="name"
+          type="text"
+          maxlength="80"
+          autocomplete="name"
+          enterkeyhint="next"
+          aria-describedby="cb-name-hint"
+          aria-invalid="false"
+          data-error="cb-name-error"
+          required
+        />
+        <p id="cb-name-error" class="cb-inquiry__error">Error: Please enter your name.</p>
+      </div>
+
+      <div class="cb-inquiry__field">
+        <label for="cb-contact"
+          >Email or WhatsApp <span class="cb-inquiry__req" aria-hidden="true">*</span></label
+        >
+        <span id="cb-contact-hint" class="cb-inquiry__hint">Work email or +country WhatsApp</span>
+        <input
+          id="cb-contact"
+          name="contact"
+          type="text"
+          maxlength="120"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          aria-describedby="cb-contact-hint"
+          aria-invalid="false"
+          data-error="cb-contact-error"
+          required
+        />
+        <p id="cb-contact-error" class="cb-inquiry__error">
+          Error: Enter a valid email address or international WhatsApp number with + country code.
+        </p>
+      </div>
+    </div>
+
+    <div class="cb-inquiry__grid">
+      <div class="cb-inquiry__field">
+        <label for="cb-platform">Target Platform</label>
+        <select id="cb-platform" name="platform" aria-invalid="false">
+          <option value="">Select platform</option>
+          {CROSSBORDER_PLATFORMS.map((item) => <option value={item}>{item}</option>)}
+        </select>
+      </div>
+
+      <div class="cb-inquiry__field">
+        <label for="cb-category">Category</label>
+        <select id="cb-category" name="category" aria-invalid="false">
+          <option value="">Select category</option>
+          {CROSSBORDER_CATEGORIES.map((item) => <option value={item}>{item}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div class="cb-inquiry__grid">
+      <div class="cb-inquiry__field">
+        <label for="cb-orders">Estimated Monthly Orders</label>
+        <input
+          id="cb-orders"
+          name="monthlyOrders"
+          type="text"
+          inputmode="numeric"
+          maxlength="40"
+          placeholder="e.g. 1500"
+          enterkeyhint="next"
+          aria-invalid="false"
+        />
+      </div>
+
+      <div class="cb-inquiry__field">
+        <label for="cb-destination">Destination Market</label>
+        <input
+          id="cb-destination"
+          name="destination"
+          type="text"
+          list="cb-destination-list"
+          maxlength="80"
+          autocomplete="country-name"
+          placeholder="e.g. United States (US)"
+          enterkeyhint="next"
+          aria-invalid="false"
+        />
+        <datalist id="cb-destination-list">
+          {CROSSBORDER_DESTINATIONS.map((item) => <option value={item} />)}
+        </datalist>
+      </div>
+    </div>
+
+    <div class="cb-inquiry__field">
+      <label for="cb-notes">Notes</label>
+      <textarea
+        id="cb-notes"
+        name="notes"
+        rows="3"
+        maxlength="600"
+        placeholder="Share SKU count, QC/relabeling needs, or DDP shipping preferences."
+        aria-invalid="false"></textarea>
+    </div>
+
+    <div class="cb-inquiry__consent" id="cb-consent-group">
+      <label class="cb-inquiry__consent-row" for="cb-consent">
+        <input id="cb-consent" name="privacyConsent" type="checkbox" value="true" required />
+        <span>
+          I agree to the <a href="/en/privacy">Privacy Notice</a> for processing this inquiry.
+        </span>
+      </label>
+      <p id="cb-consent-error" class="cb-inquiry__error">
+        Error: Please confirm the privacy notice before submitting.
+      </p>
+    </div>
+
+    <button id="cb-inquiry-submit" type="submit" class="cb-inquiry__submit">
+      Request a tailored quote
+    </button>
+
+    <p id="cb-inquiry-status" class="cb-inquiry__status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<script>
+  import { initCrossborderInquiry } from '@/scripts/crossborder-inquiry'
+  initCrossborderInquiry()
+</script>

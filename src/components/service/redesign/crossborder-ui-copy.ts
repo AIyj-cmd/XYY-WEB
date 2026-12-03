@@ -15,16 +15,19 @@ const zh = {
 }
 const en = {
   eyebrow: 'Discuss a plan',
-  lines: ['Plan your cross-border', 'warehouse operations'],
+  lines: ['Plan your China-based', 'fulfillment operations'],
   description:
-    'Prepare your target platform, product requirements, label and packaging templates, estimated volume, and logistics handover requirements.',
-  action: 'Plan cross-border warehouse operations',
+    'Share your target platform, apparel category, estimated monthly orders and destination market to request a tailored China origin fulfillment quote.',
+  action: 'Plan China-based fulfillment',
   preparationItems: [
-    { label: 'Target platform', detail: 'Primary sales platforms and dispatch destinations' },
-    { label: 'Product requirements', detail: 'Product information and handling requirements' },
-    { label: 'Label and packaging templates', detail: 'Label content and packaging format' },
-    { label: 'Estimated volume', detail: 'Expected everyday and campaign volumes' },
-    { label: 'Logistics handover requirements', detail: 'Handover method and timing' },
+    { label: 'Target platform', detail: 'Shopify, TikTok Shop, Amazon FBA, WooCommerce or others' },
+    { label: 'Product specifications', detail: 'Category, SKU mix and QC or relabeling scope' },
+    {
+      label: 'Label and packaging templates',
+      detail: 'Care labels, FNSKU/EAN barcodes and polybags',
+    },
+    { label: 'Estimated monthly orders', detail: 'Baseline and peak-season order volume' },
+    { label: 'Carrier handover plan', detail: 'Dedicated DDP direct lines or express carriers' },
   ],
 }
 export const crossborderUi = (locale: SiteLocale) => (locale === 'en' ? en : zh)

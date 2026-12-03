@@ -1,0 +1,143 @@
+import { expect, test, type Browser, type Page } from '@playwright/test'
+
+type FaqSchemaEntry = {
+  name: string
+  acceptedAnswer: { text: string }
+}
+type JsonLdSchema = {
+  '@type'?: string
+  url?: string
+  mainEntity?: FaqSchemaEntry[]
+}
+
+const locales = [
+  {
+    path: '/tools/loss-calculator',
+    language: 'zh-Hans',
+    returnTool: '退货上架损耗评估',
+    category: 'category',
+    invalidInput: 'dailyOrders',
+    inputLabel: '日均发货单量',
+    otherPath: '/en/tools/loss-calculator',
+  },
+  {
+    path: '/en/tools/loss-calculator',
+    language: 'en',
+    returnTool: 'Returns depreciation',
+    category: 'category',
+    invalidInput: 'dailyOrders',
+    inputLabel: 'Average daily orders shipped',
+    otherPath: '/tools/loss-calculator',
+  },
+] as const
+
+async function getFaqData(page: Page) {
+  const schemas = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes): JsonLdSchema[] =>
+      nodes.flatMap((node) => {
+        const value = JSON.parse(node.textContent ?? 'null') as JsonLdSchema | JsonLdSchema[]
+        return (Array.isArray(value) ? value : [value]) as JsonLdSchema[]
+      })
+    )
+  return schemas
+}
+
+async function checkNoScriptResults(browser: Browser, baseURL: string, path: string) {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto(new URL(path, baseURL).href)
+    await expect(page.locator('[data-output="annualSavings"]')).toBeVisible()
+    await expect(page.locator('[data-output="annualDepreciation"]')).toBeVisible()
+    return {
+      warehouseResult: (await page.locator('[data-output="annualSavings"]').innerText()).trim(),
+      returnResult: (await page.locator('[data-output="annualDepreciation"]').innerText()).trim(),
+    }
+  } finally {
+    await context.close()
+  }
+}
+
+for (const locale of locales) {
+  test(`${locale.language} calculator keeps SSR results and initial state consistent`, async ({
+    page,
+    browser,
+  }, testInfo) => {
+    const baseURL = testInfo.project.use.baseURL as string
+    const staticResults = await checkNoScriptResults(browser, baseURL, locale.path)
+
+    await page.goto(locale.path)
+    await expect(page.locator('html')).toHaveAttribute('lang', locale.language)
+    await expect(page.locator('#language-suggestion')).toHaveCount(0)
+    await expect(page.locator('[data-results="self_warehouse_vs_cloud"]')).toBeVisible()
+    await expect(page.locator('[data-results="return_depreciation"]')).toBeHidden()
+    await expect(page.locator('[data-calculator-error]')).toBeHidden()
+    await expect(page.locator('[data-calculator-error]')).toHaveText('')
+    await expect(page.locator('[data-output="annualSavings"]')).toHaveText(
+      staticResults.warehouseResult
+    )
+
+    await page.getByRole('radio', { name: locale.returnTool }).check()
+    await expect(page.locator('[data-results="return_depreciation"]')).toBeVisible()
+    await expect(page.locator('[data-results="self_warehouse_vs_cloud"]')).toBeHidden()
+    await expect(page.locator('[data-output="annualDepreciation"]')).toHaveText(
+      staticResults.returnResult
+    )
+    await expect(page.locator('[data-calculator-error]')).toBeHidden()
+    await expect(page.locator('[data-calculator-error]')).toHaveText('')
+
+    await page.locator('input[name="calculatorTool"][value="self_warehouse_vs_cloud"]').check()
+    const orders = page.getByRole('spinbutton', { name: locale.inputLabel })
+    await orders.fill('1750')
+    const updatedOutput = await page.locator('[data-output="selfWarehouseAnnualCost"]').innerText()
+    await expect(page.locator('[data-calculator-error]')).toBeHidden()
+    await page.locator('input[name="category"]').nth(1).check()
+    await expect(page.locator('[data-output="selfWarehouseAnnualCost"]')).not.toHaveText(
+      updatedOutput
+    )
+    await expect(orders).toHaveValue('1750')
+
+    await orders.fill('50001')
+    await expect(orders).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.locator('[data-results="self_warehouse_vs_cloud"]')).toBeHidden()
+    const error = page.locator('[data-calculator-error]')
+    await expect(error).toBeVisible()
+    await expect(error).not.toHaveText('')
+    await orders.fill('1000')
+    await expect(orders).toHaveAttribute('aria-invalid', 'false')
+    await expect(page.locator('[data-results="self_warehouse_vs_cloud"]')).toBeVisible()
+    await expect(error).toBeHidden()
+    await expect(error).toHaveText('')
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
+    expect(canonical).toContain(locale.path)
+    const app = (await getFaqData(page)).find((schema) => schema['@type'] === 'WebApplication')
+    if (!app) throw new Error('WebApplication JSON-LD is missing')
+    expect(app.url).toBe(canonical)
+
+    const faqSchema = (await getFaqData(page)).find((schema) => schema['@type'] === 'FAQPage')
+    if (!faqSchema?.mainEntity) throw new Error('FAQPage JSON-LD is missing mainEntity')
+    const visibleFaq = await page.locator('.calculator-faq details').evaluateAll((items) =>
+      items.map((item) => ({
+        question: item.querySelector('summary')?.textContent?.trim(),
+        answer: item.querySelector('p')?.textContent?.trim(),
+      }))
+    )
+    const structuredFaq = faqSchema.mainEntity.map((entry) => ({
+      question: entry.name,
+      answer: entry.acceptedAnswer.text,
+    }))
+    expect(visibleFaq).toEqual(structuredFaq)
+    const firstFaq = page.locator('.calculator-faq details').first()
+    await expect(firstFaq).not.toHaveAttribute('open', '')
+    await firstFaq.locator('summary').click()
+    await expect(firstFaq).toHaveAttribute('open', '')
+    await expect(firstFaq.locator('p')).toBeVisible()
+
+    const switcher = page.locator('[data-language-switch]')
+    await expect(switcher).toHaveAttribute('href', locale.otherPath)
+    await switcher.click()
+    await expect(page).toHaveURL(new RegExp(`${locale.otherPath.replaceAll('/', '\\/')}$`))
+  })
+}

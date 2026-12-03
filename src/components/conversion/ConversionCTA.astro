@@ -95,28 +95,32 @@ const isContactAction = actionHref === '/contact' || actionHref === '/en/contact
     </div>
 
     <div class="conversion-cta__preparation">
-      <aside
-        aria-label={preparationAriaLabel ?? preparationTitle ?? '咨询前准备信息'}
-        data-reveal={productReveal}
-        data-service-reveal={serviceReveal}
-      >
-        {preparationTitle && <p>{preparationTitle}</p>}
-        <ol>
-          {
-            preparationItems.map(({ label, detail, isFeature }, index) => (
-              <li data-redesign-feature={isFeature ? '' : undefined}>
-                <b aria-hidden="true">{String(index + 1).padStart(2, '0')}</b>
-                <div>
-                  <strong data-feature-title={isFeature ? '' : undefined}>{label}</strong>
-                  {detail && (
-                    <span data-feature-description={isFeature ? '' : undefined}>{detail}</span>
-                  )}
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </aside>
+      {
+        Astro.slots.has('panel') ? (
+          <slot name="panel" />
+        ) : (
+          <aside
+            aria-label={preparationAriaLabel ?? preparationTitle ?? '咨询前准备信息'}
+            data-reveal={productReveal}
+            data-service-reveal={serviceReveal}
+          >
+            {preparationTitle && <p>{preparationTitle}</p>}
+            <ol>
+              {preparationItems.map(({ label, detail, isFeature }, index) => (
+                <li data-redesign-feature={isFeature ? '' : undefined}>
+                  <b aria-hidden="true">{String(index + 1).padStart(2, '0')}</b>
+                  <div>
+                    <strong data-feature-title={isFeature ? '' : undefined}>{label}</strong>
+                    {detail && (
+                      <span data-feature-description={isFeature ? '' : undefined}>{detail}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
       {condition && <p class="conversion-cta__condition">{condition}</p>}
     </div>
   </div>

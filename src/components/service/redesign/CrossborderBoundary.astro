@@ -21,15 +21,17 @@ const stages = [
     features: [],
   },
   {
-    title: en ? 'Domestic warehouse' : '国内仓内作业',
-    desc: en ? 'Storage, inspection, relabelling and repacking.' : '仓储、项目质检、换标换包装。',
+    title: en ? 'Origin (China) warehouse' : '国内仓内作业',
+    desc: en
+      ? 'Storage, QC inspection, relabeling and export repacking.'
+      : '仓储、项目质检、换标换包装。',
     className: 'crossborder-boundary__warehouse',
     features: features.warehouse,
   },
   {
     title: en ? 'Logistics handover' : '按项目交接物流',
     desc: en
-      ? 'Plan onward movement with the logistics provider for the destination market or warehouse.'
+      ? 'Hand off parcels to Dedicated DDP Direct Lines (e.g., YunExpress, 4PX) or express carriers for your destination market or overseas warehouse.'
       : '按方案衔接目标市场消费者或海外仓接收方。',
     className: 'crossborder-boundary__external',
     features: features.logistics,

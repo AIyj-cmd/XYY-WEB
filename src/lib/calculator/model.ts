@@ -35,6 +35,8 @@ export type ReturnOutput = {
   annualDepreciation: MoneyRange
 }
 
+export const categoryPeakCostFactors = benchmarks.warehouse.categoryPeakCostFactors
+
 export const calculatorOptions = {
   categories: [
     'womenswear',
@@ -62,7 +64,7 @@ export const calculatorDefaults: {
   self_warehouse_vs_cloud: {
     category: 'womenswear',
     dailyOrders: 1000,
-    warehouseArea: 1500,
+    warehouseArea: 3500,
     staffCount: 12,
     peakRatio: 3,
   },
@@ -141,7 +143,8 @@ export function calculateCalculator(
   const validated = validateCalculatorInput(toolType, input)
   if (!validated.valid) throw new Error(`Invalid calculator input: ${validated.errors.join(', ')}`)
   if (toolType === 'self_warehouse_vs_cloud') {
-    const { dailyOrders, warehouseArea, staffCount, peakRatio } = validated.value as WarehouseInput
+    const { category, dailyOrders, warehouseArea, staffCount, peakRatio } =
+      validated.value as WarehouseInput
     const config = benchmarks.warehouse
     const rent = scale(config.rentPerSqmMonth, warehouseArea * 12)
     const labor = scale(config.staffMonthlyCost, staffCount * 12)
@@ -149,7 +152,7 @@ export function calculateCalculator(
     const staffRedundancyCost = product(labor, config.staffRedundancyRatio)
     const peakCost = scale(
       product(config.peakDaysPerYear, config.peakExtraCostPerOrder),
-      dailyOrders * (peakRatio - 1)
+      dailyOrders * (peakRatio - 1) * config.categoryPeakCostFactors[category]
     )
     const errorCost = scale(product(config.errorRate, config.errorLossPerOrder), dailyOrders * 365)
     const selfWarehouseAnnualCost = sum(rent, labor, peakCost, errorCost)

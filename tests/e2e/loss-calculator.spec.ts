@@ -85,6 +85,9 @@ test('calculator lead rejects invalid handles, preserves inputs after API reject
   })
 
   await page.goto('/tools/loss-calculator')
+  const warehouseAreaValue = Number(await page.locator('input[name="warehouseArea"]').inputValue())
+  expect(warehouseAreaValue).toBeGreaterThanOrEqual(200)
+  expect(warehouseAreaValue).toBeLessThanOrEqual(30000)
   await page.locator('[data-open-calculator-lead]').click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
@@ -113,7 +116,7 @@ test('calculator lead rejects invalid handles, preserves inputs after API reject
   expect(payload.calculatorInputs).toMatchObject({
     category: 'womenswear',
     dailyOrders: 1000,
-    warehouseArea: 1500,
+    warehouseArea: warehouseAreaValue,
     staffCount: 12,
     peakRatio: 3,
   })

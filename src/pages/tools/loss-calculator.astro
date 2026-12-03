@@ -1,20 +1,37 @@
 ---
 import Calculator from '@/components/calculator/Calculator.astro'
+import CalculatorFAQ from '@/components/calculator/CalculatorFAQ.astro'
+import { calculatorFaq } from '@/i18n/calculator-faq'
 import Layout from '@/layouts/Layout.astro'
-import { createBreadcrumbSchema } from '@/lib/seo'
+import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from '@/lib/seo'
 
 const breadcrumbs = createBreadcrumbSchema([
   { name: '首页', path: '/' },
   { name: '鞋服仓配损耗测算', path: '/tools/loss-calculator' },
 ])
+const canonical = absoluteUrl('/tools/loss-calculator')
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: '鞋服仓配损耗测算',
+  description: '估算自建仓成本与退货延迟上架损耗，金额以人民币计算。',
+  url: canonical,
+  inLanguage: 'zh-CN',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  spatialCoverage: { '@type': 'Place', name: '中国内地' },
+  isAccessibleForFree: true,
+}
 ---
 
 <Layout
   title="鞋服仓配损耗测算｜自建仓成本与退货贬值｜新亦源"
   description="输入订单量、仓库面积或退货处理天数，估算自建仓年度成本、云仓参考区间与退货延迟上架的货值损耗。可先查看结果，再申请人工核价。"
-  jsonLd={breadcrumbs}
+  {canonical}
+  jsonLd={[breadcrumbs, createFaqSchema(calculatorFaq.zh), appSchema]}
   showFloatingContact={false}
   enableRecording={false}
 >
   <Calculator />
+  <CalculatorFAQ />
 </Layout>

@@ -98,7 +98,7 @@ test.describe('English crossborder page without JavaScript', () => {
   }) => {
     await page.goto('/en/cross-border-fulfillment')
     const main = page.locator('main')
-    await expect(main.locator('h1')).toHaveText('Cross-border apparel fulfilment')
+    await expect(main.locator('h1')).toHaveText('China-Based Apparel Fulfillment & Export Prep')
     await expect(main).not.toContainText(/\p{Script=Han}/u)
     await expect(main.locator('[data-crossborder-scene]')).toHaveCount(5)
     await expect(main.locator('[data-redesign-feature]')).toHaveCount(6)
@@ -107,7 +107,7 @@ test.describe('English crossborder page without JavaScript', () => {
       'Apparel packing at a XINYIYUAN warehouse workstation'
     )
     await expect(
-      main.getByRole('link', { name: 'Explore domestic returns inspection' })
+      main.getByRole('link', { name: 'Explore China returns inspection' })
     ).toHaveAttribute('href', '/en/returns-inspection')
     await expect(main.locator('.crossborder-contact .conversion-cta__action')).toHaveAttribute(
       'href',

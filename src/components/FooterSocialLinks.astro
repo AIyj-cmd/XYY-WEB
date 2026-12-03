@@ -79,29 +79,9 @@ const wechatPopoverId = 'wechat-qr-popover'
     }
     {
       locale === 'en' && (
-        <>
+        <div class="footer-social-links__global">
           <a
-            class="footer-social-link"
-            href="https://x.com/56xyygyl"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open X in a new window"
-            title="X"
-          >
-            <FooterSocialIcon name="x" />
-          </a>
-          <a
-            class="footer-social-link"
-            href="https://www.facebook.com/profile.php?id=61596106907073"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Facebook in a new window"
-            title="Facebook"
-          >
-            <FooterSocialIcon name="facebook" />
-          </a>
-          <a
-            class="footer-social-link"
+            class="footer-social-pill"
             href="https://wa.me/8618998440228"
             target="_blank"
             rel="noopener noreferrer"
@@ -109,8 +89,40 @@ const wechatPopoverId = 'wechat-qr-popover'
             title="WhatsApp: +86 18998440228"
           >
             <FooterSocialIcon name="whatsapp" />
+            <span>WhatsApp</span>
           </a>
-        </>
+          <span
+            class="footer-social-pill footer-social-pill--reserved"
+            data-social-slot="linkedin"
+            aria-label="LinkedIn company page slot reserved"
+          >
+            <FooterSocialIcon name="linkedin" />
+            <span>LinkedIn</span>
+            <span class="footer-social-pill__tag">Soon</span>
+          </span>
+          <a
+            class="footer-social-pill"
+            href="https://x.com/56xyygyl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open X in a new window"
+            title="X"
+          >
+            <FooterSocialIcon name="x" />
+            <span>X</span>
+          </a>
+          <a
+            class="footer-social-pill"
+            href="https://www.facebook.com/profile.php?id=61596106907073"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Facebook in a new window"
+            title="Facebook"
+          >
+            <FooterSocialIcon name="facebook" />
+            <span>Facebook</span>
+          </a>
+        </div>
       )
     }
   </div>

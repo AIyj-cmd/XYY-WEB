@@ -4,11 +4,12 @@ import type { SiteLocale } from '../../i18n/routes'
 import benchmarks from '../../lib/calculator/benchmarks.json'
 import { calculatorDefaults, calculateCalculator } from '../../lib/calculator/model'
 import { formatMoneyRange } from '../../lib/calculator/display'
+import CalculatorReturnResults from './CalculatorReturnResults.astro'
+
 const { locale = 'zh-CN' } = Astro.props as { locale?: SiteLocale }
 const en = locale === 'en'
 const peakDays = benchmarks.warehouse.peakDaysPerYear
 const peakCost = benchmarks.warehouse.peakExtraCostPerOrder
-const dailyRate = benchmarks.returnDepreciation.dailyRate
 const defaultResult = calculateCalculator(
   'self_warehouse_vs_cloud',
   calculatorDefaults.self_warehouse_vs_cloud
@@ -98,60 +99,14 @@ const chartMax = Math.max(
       <summary>{en ? 'View peak-season cost assumptions' : '查看大促临时费用假设'}</summary><p>
         {
           en
-            ? `The model assumes ${peakDays.min}–${peakDays.max} peak days each year and an extra ${peakCost.min}–${peakCost.max} CNY for each order above normal volume.`
-            : `按峰值额外订单量、大促 ${peakDays.min}–${peakDays.max} 天及每单额外费用 ${peakCost.min}–${peakCost.max} 元估算。`
+            ? `The model assumes ${peakDays.min}–${peakDays.max} peak days each year and an extra ${peakCost.min}–${peakCost.max} CNY per order above normal volume, before applying the product category multiplier.`
+            : `以峰值时每天多出的订单量为基数，按每年 ${peakDays.min}–${peakDays.max} 个大促日、每单 ${peakCost.min}–${peakCost.max} 元计算，再乘以所选品类的临时作业系数。`
         }
       </p>
     </details>
   </div>
-  <div data-results="return_depreciation" hidden>
-    <h2>{en ? 'Returns turnaround estimate' : '退货周转参考'}</h2><p class="calculator__hint">
-      {resultCopy[locale].returnsIntro}
-    </p>
-    <div class="calculator__highlight">
-      <span
-        >{
-          en
-            ? 'Stock value you could preserve each year by restocking sooner'
-            : '缩短处理周期后，全年可能少损失的货值'
-        }</span
-      ><strong data-output="annualDepreciation"></strong>
-      <small
-        >{
-          en
-            ? 'The annual estimate uses 12 months at the order and return volumes you entered.'
-            : '假设每月订单及退货情况相同，按月度贬值损耗乘以 12 个月估算。'
-        }</small
-      >
-    </div>
-    <div
-      class="calculator__chart"
-      aria-label={en ? 'Returns processing time comparison' : '退货处理周期对比'}
-    >
-      <div>
-        <span>{en ? 'Current processing time' : '当前处理周期'}</span><strong
-          data-output="currentProcessDays"></strong><i><b data-bar="currentProcessDays"></b></i>
-      </div><div>
-        <span>{en ? 'Reference processing time' : '参考处理周期'}</span><strong
-          data-output="referenceDays"></strong><i><b data-bar="referenceDays"></b></i>
-      </div>
-    </div>
-    <p class="calculator__detail">
-      {en ? 'Estimated monthly depreciation loss: ' : '每月潜在贬值损耗参考：'}<strong
-        data-output="monthlyDepreciation"></strong>{
-        en
-          ? `. The model assumes that returns lose ${dailyRate.min * 100}% to ${dailyRate.max * 100}% of their value per extra day. Turnaround depends on product condition, inspection and restocking.`
-          : `。假设每多等待一天，退货货值贬值 ${dailyRate.min * 100}% 至 ${dailyRate.max * 100}%。实际周转受商品状况、质检及上架流程影响。`
-      }
-    </p>
-  </div>
-  <p class="calculator__error" data-calculator-error role="status" hidden>
-    {
-      en
-        ? 'Check your inputs and their permitted ranges to view the results.'
-        : '请检查输入内容和范围后查看结果。'
-    }
-  </p>
+  <CalculatorReturnResults {locale} />
+  <p class="calculator__error" data-calculator-error role="status" hidden></p>
   <p class="calculator__disclaimer">
     <strong>{en ? 'About this estimate: ' : '测算说明：'}</strong>{resultCopy[locale].disclaimer}
   </p>
