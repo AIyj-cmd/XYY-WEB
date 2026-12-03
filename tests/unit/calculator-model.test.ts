@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   calculateCalculator,
   calculatorDefaults,
+  calculatorOptions,
+  categoryPeakCostFactors,
   validateCalculatorInput,
 } from '../../src/lib/calculator/model'
 
@@ -20,6 +22,30 @@ describe('calculator model', () => {
       min: Math.max(0, result.selfWarehouseAnnualCost.min - result.cloudAnnualCost.max),
       max: Math.max(0, result.selfWarehouseAnnualCost.max - result.cloudAnnualCost.min),
     })
+  })
+  it('uses a peak-reserved area example with a conservative positive range', () => {
+    const defaults = calculatorDefaults.self_warehouse_vs_cloud
+    expect(defaults.warehouseArea).toBe(3500)
+    const result = calculateCalculator('self_warehouse_vs_cloud', defaults)
+    expect(result.selfWarehouseAnnualCost.min).toBeGreaterThan(result.cloudAnnualCost.max)
+  })
+  it('applies each illustrative category factor only to temporary peak operations', () => {
+    const defaults = calculatorDefaults.self_warehouse_vs_cloud
+    const baseline = calculateCalculator('self_warehouse_vs_cloud', defaults)
+    expect(new Set(Object.values(categoryPeakCostFactors)).size).toBe(6)
+    for (const category of calculatorOptions.categories) {
+      const result = calculateCalculator('self_warehouse_vs_cloud', { ...defaults, category })
+      expect(result.peakCost.min).toBeCloseTo(
+        baseline.peakCost.min * categoryPeakCostFactors[category]
+      )
+      expect(result.peakCost.max).toBeCloseTo(
+        baseline.peakCost.max * categoryPeakCostFactors[category]
+      )
+      expect(result.rent).toEqual(baseline.rent)
+      expect(result.labor).toEqual(baseline.labor)
+      expect(result.errorCost).toEqual(baseline.errorCost)
+      expect(result.cloudAnnualCost).toEqual(baseline.cloudAnnualCost)
+    }
   })
   it('handles tier boundaries and a scenario without savings', () => {
     const defaults = calculatorDefaults.self_warehouse_vs_cloud

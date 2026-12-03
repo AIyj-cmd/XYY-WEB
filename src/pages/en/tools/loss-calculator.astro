@@ -1,21 +1,38 @@
 ---
 import Calculator from '@/components/calculator/Calculator.astro'
+import CalculatorFAQ from '@/components/calculator/CalculatorFAQ.astro'
+import { calculatorFaq } from '@/i18n/calculator-faq'
 import EnglishLayout from '@/components/en/EnglishLayout.astro'
 import { calculatorLinks } from '@/i18n/routes'
-import { createBreadcrumbSchema } from '@/lib/seo'
+import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from '@/lib/seo'
 
 const breadcrumbs = createBreadcrumbSchema([
   { name: 'Home', path: '/en' },
   { name: calculatorLinks.en.label, path: calculatorLinks.en.href },
 ])
+const canonical = absoluteUrl('/en/tools/loss-calculator')
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Warehouse loss calculator',
+  description: 'Estimate in-house warehouse costs and loss from delayed return restocking in CNY.',
+  url: canonical,
+  inLanguage: 'en',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  spatialCoverage: { '@type': 'Place', name: 'Mainland China' },
+  isAccessibleForFree: true,
+}
 ---
 
 <EnglishLayout
   title="Warehouse loss calculator"
   description="Compare in-house and outsourced fulfilment costs and estimate returned stock's value loss while awaiting resale. All figures are in CNY."
-  jsonLd={breadcrumbs}
+  {canonical}
+  jsonLd={[breadcrumbs, createFaqSchema(calculatorFaq.en), appSchema]}
   showFloatingContact={false}
   enableRecording={false}
 >
   <Calculator locale="en" />
+  <CalculatorFAQ locale="en" />
 </EnglishLayout>

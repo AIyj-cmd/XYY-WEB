@@ -14,3 +14,7 @@ export function formatMoneyRange(range: MoneyRange, locale: SiteLocale = 'zh-CN'
   }
   return `${currencyNumber.format(low)} – ${currencyNumber.format(high)} ${useTenThousand ? '万元' : '元'}`
 }
+
+export function formatDays(days: number, locale: SiteLocale = 'zh-CN'): string {
+  return `${days} ${locale === 'en' ? (days === 1 ? 'day' : 'days') : '天'}`
+}

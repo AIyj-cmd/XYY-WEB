@@ -1,4 +1,4 @@
-import { formatMoneyRange } from '../lib/calculator/display'
+import { formatDays, formatMoneyRange } from '../lib/calculator/display'
 import benchmarks from '../lib/calculator/benchmarks.json'
 import {
   calculateCalculator,
@@ -60,11 +60,16 @@ if (root) {
     if (!validation.valid) {
       snapshot = null
       button.disabled = true
+      error.textContent =
+        locale === 'en'
+          ? 'Check your inputs and their permitted ranges to view the results.'
+          : '请检查输入内容和范围后查看结果。'
       error.hidden = false
       container.querySelector<HTMLElement>(`[data-results="${tool}"]`)!.hidden = true
       return
     }
     error.hidden = true
+    error.textContent = ''
     button.disabled = false
     container.querySelector<HTMLElement>(`[data-results="${tool}"]`)!.hidden = false
     if (tool === 'self_warehouse_vs_cloud') {
@@ -93,31 +98,28 @@ if (root) {
       const reference = benchmarks.returnDepreciation.referenceProcessDays
       output('annualDepreciation', money(result.annualDepreciation))
       output('monthlyDepreciation', money(result.monthlyDepreciation))
-      output(
-        'currentProcessDays',
-        `${inputs.currentProcessDays} ${locale === 'en' ? (inputs.currentProcessDays === 1 ? 'day' : 'days') : '天'}`
-      )
-      output(
-        'referenceDays',
-        `${reference} ${locale === 'en' ? (reference === 1 ? 'day' : 'days') : '天'}`
-      )
+      output('currentProcessDays', formatDays(inputs.currentProcessDays, locale))
+      output('referenceDays', formatDays(reference, locale))
       const max = Math.max(inputs.currentProcessDays, reference)
       bar('currentProcessDays', inputs.currentProcessDays, max)
       bar('referenceDays', reference, max)
       snapshot = { toolType: tool, calculatorInputs: inputs, estimatedOutputs: result }
     }
   }
+  const selectTool = () => {
+    tool = chosen('calculatorTool') as CalculatorTool
+    container.querySelectorAll<HTMLElement>('[data-input-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.inputPanel !== tool
+    })
+    container.querySelectorAll<HTMLElement>('[data-results]').forEach((panel) => {
+      panel.hidden = panel.dataset.results !== tool
+    })
+  }
   container.addEventListener('input', (event) => {
     const target = event.target
     if (!(target instanceof HTMLInputElement)) return
     if (target.name === 'calculatorTool') {
-      tool = target.value as CalculatorTool
-      container.querySelectorAll<HTMLElement>('[data-input-panel]').forEach((panel) => {
-        panel.hidden = panel.dataset.inputPanel !== tool
-      })
-      container.querySelectorAll<HTMLElement>('[data-results]').forEach((panel) => {
-        panel.hidden = panel.dataset.results !== tool
-      })
+      selectTool()
     } else if (target.dataset.range) {
       field(target.dataset.range).value = target.value
     } else if (target.type === 'number' && target.validity.valid && target.value !== '') {
@@ -129,5 +131,7 @@ if (root) {
   button.addEventListener('click', () => {
     if (snapshot) document.dispatchEvent(new CustomEvent('calculator:lead', { detail: snapshot }))
   })
+  selectTool()
+  container.dataset.ready = ''
   update()
 }

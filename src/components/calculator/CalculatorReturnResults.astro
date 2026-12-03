@@ -1,0 +1,77 @@
+---
+import { resultCopy } from '../../i18n/calculator-results'
+import type { SiteLocale } from '../../i18n/routes'
+import benchmarks from '../../lib/calculator/benchmarks.json'
+import { formatDays, formatMoneyRange } from '../../lib/calculator/display'
+import { calculatorDefaults, calculateCalculator } from '../../lib/calculator/model'
+
+interface Props {
+  locale: SiteLocale
+}
+const { locale } = Astro.props
+const en = locale === 'en'
+const dailyRate = benchmarks.returnDepreciation.dailyRate
+const returnInput = calculatorDefaults.return_depreciation
+const returnResult = calculateCalculator('return_depreciation', returnInput)
+const referenceDays = benchmarks.returnDepreciation.referenceProcessDays
+const returnChartMax = Math.max(returnInput.currentProcessDays, referenceDays)
+---
+
+<noscript>
+  <p>{en ? 'Returns example using the default values:' : '退货测算示例（采用默认值）：'}</p>
+</noscript>
+<div data-results="return_depreciation">
+  <h2>{en ? 'Returns turnaround estimate' : '退货周转参考'}</h2><p class="calculator__hint">
+    {resultCopy[locale].returnsIntro}
+  </p>
+  <div class="calculator__highlight">
+    <span
+      >{
+        en
+          ? 'Stock value you could preserve each year by restocking sooner'
+          : '缩短处理周期后，全年可能少损失的货值'
+      }</span
+    ><strong data-output="annualDepreciation"
+      >{formatMoneyRange(returnResult.annualDepreciation, locale)}</strong
+    >
+    <small
+      >{
+        en
+          ? 'The annual estimate uses 12 months at the order and return volumes you entered.'
+          : '假设每月订单及退货情况相同，按月度贬值损耗乘以 12 个月估算。'
+      }</small
+    >
+  </div>
+  <div
+    class="calculator__chart"
+    aria-label={en ? 'Returns processing time comparison' : '退货处理周期对比'}
+  >
+    <div>
+      <span>{en ? 'Current processing time' : '当前处理周期'}</span><strong
+        data-output="currentProcessDays"
+        >{formatDays(returnInput.currentProcessDays, locale)}</strong
+      ><i
+        ><b
+          data-bar="currentProcessDays"
+          style={`transform: scaleX(${returnInput.currentProcessDays / returnChartMax})`}></b></i
+      >
+    </div><div>
+      <span>{en ? 'Reference processing time' : '参考处理周期'}</span><strong
+        data-output="referenceDays">{formatDays(referenceDays, locale)}</strong
+      ><i
+        ><b data-bar="referenceDays" style={`transform: scaleX(${referenceDays / returnChartMax})`}
+        ></b></i
+      >
+    </div>
+  </div>
+  <p class="calculator__detail">
+    {en ? 'Estimated monthly depreciation loss: ' : '每月潜在贬值损耗参考：'}<strong
+      data-output="monthlyDepreciation"
+      >{formatMoneyRange(returnResult.monthlyDepreciation, locale)}</strong
+    >{
+      en
+        ? `. The model assumes that returns lose ${dailyRate.min * 100}% to ${dailyRate.max * 100}% of their value per extra day. Turnaround depends on product condition, inspection and restocking.`
+        : `。假设每多等待一天，退货货值贬值 ${dailyRate.min * 100}% 至 ${dailyRate.max * 100}%。实际周转受商品状况、质检及上架流程影响。`
+    }
+  </p>
+</div>

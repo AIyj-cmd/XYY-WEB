@@ -1,5 +1,11 @@
 ---
-import { englishPathFor, findLocalePair, matchesLocalePath, type SiteLocale } from '@/i18n/routes'
+import {
+  calculatorLinks,
+  englishPathFor,
+  findLocalePair,
+  matchesLocalePath,
+  type SiteLocale,
+} from '@/i18n/routes'
 import type { LocalePair } from '@/i18n/case-routes'
 import { contactLanguageHref, isContactPath } from '@/lib/conversion/contact-source'
 import '@/styles/language-suggestion.css'
@@ -29,33 +35,39 @@ const englishPath = isContactPath(pathname)
 const hasEnglishPair = Boolean(routePair)
 ---
 
-<aside
-  id="language-suggestion"
-  class="language-suggestion"
-  data-current-locale={locale}
-  data-language-layout={languageLayout}
-  hidden
-  lang="en"
-  aria-label="Language preference"
->
-  <div class="language-suggestion__inner">
-    <p>Prefer English?</p>
-    <div class="language-suggestion__actions">
-      <a href={englishPath} data-language-choice="en">
-        {hasEnglishPair ? 'Continue in English' : 'English home'}
-      </a>
-      <button type="button" data-language-choice="zh-CN" lang="zh-CN">继续使用中文</button>
-      <button
-        type="button"
-        class="language-suggestion__close"
-        data-language-dismiss
-        aria-label="Close"
-      >
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
-  </div>
-</aside>
+{
+  normalizedPathname !== calculatorLinks[locale].href && (
+    <aside
+      id="language-suggestion"
+      class="language-suggestion"
+      data-current-locale={locale}
+      data-language-layout={languageLayout}
+      hidden
+      lang="en"
+      aria-label="Language preference"
+    >
+      <div class="language-suggestion__inner">
+        <p>Prefer English?</p>
+        <div class="language-suggestion__actions">
+          <a href={englishPath} data-language-choice="en">
+            {hasEnglishPair ? 'Continue in English' : 'English home'}
+          </a>
+          <button type="button" data-language-choice="zh-CN" lang="zh-CN">
+            继续使用中文
+          </button>
+          <button
+            type="button"
+            class="language-suggestion__close"
+            data-language-dismiss
+            aria-label="Close"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  )
+}
 
 <script>
   import '@/scripts/language-suggestion'

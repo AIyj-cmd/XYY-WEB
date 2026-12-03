@@ -75,6 +75,12 @@
   color: #a32317;
   font-size: 0.9rem;
 }
+/* Both examples are readable without scripting. Hide the inactive one during startup. */
+@media (scripting: enabled) {
+  .calculator:not([data-ready]) [data-results='return_depreciation'] {
+    display: none;
+  }
+}
 .calculator [hidden] {
   display: none !important;
 }

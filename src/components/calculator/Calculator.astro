@@ -4,7 +4,11 @@ import { calculatorInputs } from '../../i18n/calculator-inputs'
 import LeadDialog from './LeadDialog.astro'
 import CalculatorField from './CalculatorField.astro'
 import CalculatorResults from './CalculatorResults.astro'
-import { calculatorDefaults, calculatorOptions } from '../../lib/calculator/model'
+import {
+  calculatorDefaults,
+  calculatorOptions,
+  categoryPeakCostFactors,
+} from '../../lib/calculator/model'
 import '../../styles/calculator.css'
 import '../../styles/calculator-results.css'
 
@@ -55,7 +59,9 @@ const returnFields = ['monthlyOrders', 'aov', 'returnRate', 'currentProcessDays'
                       value={value}
                       checked={value === calculatorDefaults.self_warehouse_vs_cloud.category}
                     />
-                    <span>{copy.categories[value]}</span>
+                    <span>
+                      {copy.categories[value]} · {categoryPeakCostFactors[value].toFixed(2)}×
+                    </span>
                   </>
                 </label>
               ))
