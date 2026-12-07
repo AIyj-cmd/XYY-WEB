@@ -152,9 +152,13 @@ test.describe('SEO release cache and English pages', () => {
       expect(compact(h1), path).not.toBe('')
       expect((await page.locator('main').innerText()).trim().length, path).toBeGreaterThan(80)
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
-      await expect(page.locator('link[hreflang="en"]')).toHaveCount(1)
-      await expect(page.locator('link[hreflang="zh-CN"]')).toHaveCount(1)
-      await expect(page.locator('link[hreflang="x-default"]')).toHaveCount(1)
+      if (['/en/digital-operations', '/en/smart-shipping'].includes(path)) {
+        await expect(page.locator('link[hreflang]')).toHaveCount(0)
+      } else {
+        await expect(page.locator('link[hreflang="en"]')).toHaveCount(1)
+        await expect(page.locator('link[hreflang="zh-CN"]')).toHaveCount(1)
+        await expect(page.locator('link[hreflang="x-default"]')).toHaveCount(1)
+      }
 
       const overflow = await page.evaluate(
         () => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth

@@ -18,41 +18,64 @@ interface Props {
   service: Service
   index: number
   locale?: SiteLocale
+  contentIndex?: number
+  isDigitalService?: boolean
 }
 
-const { service, index, locale = 'zh-CN' } = Astro.props
+const {
+  service,
+  index,
+  locale = 'zh-CN',
+  contentIndex = index,
+  isDigitalService = false,
+} = Astro.props
 const copy = homeUi(locale)
-const current = HOME_SOLUTION_COPY[index] ?? HOME_SOLUTION_COPY[0]
+const current = HOME_SOLUTION_COPY[contentIndex] ?? HOME_SOLUTION_COPY[0]
 const english =
   locale === 'en'
     ? copy.solutions.bySlug[service.slug as keyof typeof copy.solutions.bySlug]
     : undefined
 const display = locale === 'en' ? english : current
-const resolvedChineseServiceHref = resolveHomeServiceHref(service, index)
-const serviceHref = locale === 'en' ? (english?.href ?? '/en/contact') : resolvedChineseServiceHref
-const serviceLink = locale === 'en' ? (english?.link ?? 'Discuss your operation →') : current.cta
+const resolvedChineseServiceHref = resolveHomeServiceHref(service, contentIndex)
+const serviceHref =
+  locale === 'en'
+    ? (english?.href ?? '/en/contact')
+    : isDigitalService
+      ? '/contact#contact-form'
+      : resolvedChineseServiceHref
+const serviceLink =
+  locale === 'en'
+    ? (english?.link ?? 'Discuss your operation →')
+    : isDigitalService
+      ? '咨询系统对接 →'
+      : current.cta
 const features =
   locale === 'en'
     ? service.features.slice(0, 4)
-    : ([CLOUD_WAREHOUSE_FEATURES, RETURN_QUALITY_FEATURES, DIGITAL_LOGISTICS_FEATURES][index] ??
-      service.features.slice(0, 4))
+    : ([CLOUD_WAREHOUSE_FEATURES, RETURN_QUALITY_FEATURES, DIGITAL_LOGISTICS_FEATURES][
+        contentIndex
+      ] ?? service.features.slice(0, 4))
 const externalReportId =
   locale === 'zh-CN' && resolvedChineseServiceHref === '/tuihuo-zhijian'
     ? 'quality-training'
-    : locale === 'zh-CN' && resolvedChineseServiceHref === '/wuliu-shuzihua'
+    : locale === 'zh-CN' && isDigitalService
       ? 'digital-wms'
       : undefined
 ---
 
 <section
   class:list={['s-service', { reverse: index % 2 === 1 }]}
-  id={`svc-${service.slug}`}
+  id={locale === 'zh-CN' && isDigitalService
+    ? 'svc-logistics-cloud'
+    : locale === 'zh-CN' && service.slug === 'logistics-cloud'
+      ? `svc-${service.slug}-${index}`
+      : `svc-${service.slug}`}
   aria-labelledby={`svc-title-${index}`}
   data-locale={locale}
 >
   <div class="svc-media">
     {
-      index === 2 ? (
+      contentIndex === 2 ? (
         <div class="svc-dashboard-frame">
           <p class="svc-dashboard-heading">{copy.solutions.dashboard}</p>
           <div class="svc-dashboard-viewport">
@@ -67,7 +90,7 @@ const externalReportId =
       ) : (
         <img
           {...siteImage(
-            HOME_IMAGES[`svc${index}` as 'svc0' | 'svc1'],
+            HOME_IMAGES[`svc${contentIndex}` as 'svc0' | 'svc1'],
             '(max-width: 900px) 100vw, max(50vw, 800px)'
           )}
           alt={service.name}
@@ -96,7 +119,7 @@ const externalReportId =
     <h2 id={`svc-title-${index}`} class="svc-title">{service.name}</h2>
     <p class="svc-sub">{service.subtitle}</p>
     {
-      index === 1 && (
+      contentIndex === 1 && (
         <div class="svc-quality-assurance" aria-label={copy.solutions.qualityAria}>
           <>
             <p>{copy.solutions.quality[0]}</p>
@@ -131,7 +154,7 @@ const externalReportId =
       </div>
     </div>
     {
-      index === 2 && (
+      contentIndex === 2 && (
         <p class="svc-fee-note">
           <strong>{copy.solutions.fee[0]}</strong>
           {copy.solutions.fee[1]}

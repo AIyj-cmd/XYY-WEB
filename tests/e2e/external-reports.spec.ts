@@ -150,7 +150,6 @@ test.describe('external report references', () => {
   test('service source binding retains consultation links', async ({ page }) => {
     for (const [path, expected, absent, industry] of [
       ['/tuihuo-zhijian', sources.quality, sources.digital, sources.industry],
-      ['/wuliu-shuzihua', sources.digital, sources.quality, sources.industry],
     ] as const) {
       const violations = await guard(page)
       for (const width of [1440, 390, 360]) {

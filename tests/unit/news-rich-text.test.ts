@@ -14,6 +14,25 @@ const origins = {
   directusPublicUrl: 'https://assets.example.test/cms',
 }
 
+describe('retired Chinese service links in news articles', () => {
+  it('links known site URLs to their home sections and preserves unrelated destinations', () => {
+    const content = [
+      '<a href="/wuliu-shuzihua/?ref=article#old">OTD</a>',
+      '<a href="https://56xyy.com/yundao-zhineng-jijian">Shipping</a>',
+      '<a href="https://example.org/wuliu-shuzihua">External</a>',
+      '<a href="wuliu-shuzihua">Relative to article</a>',
+    ].join('')
+    const html = rewriteNewsRichTextAssets(content, origins, true)
+    expect(html).toContain('href="/?ref=article#svc-logistics-cloud"')
+    expect(html).toContain('href="/#dp-yundao-platform"')
+    expect(html).toContain('href="https://example.org/wuliu-shuzihua"')
+    expect(html).toContain('href="wuliu-shuzihua"')
+    expect(rewriteNewsRichTextAssets(content, origins)).toContain(
+      'href="/wuliu-shuzihua/?ref=article#old"'
+    )
+  })
+})
+
 describe('news rich text Directus assets', () => {
   afterEach(() => {
     vi.unstubAllEnvs()

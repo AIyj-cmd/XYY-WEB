@@ -9,9 +9,9 @@ const implementedTargets = new Set([
   '/huadong-xiefu-yuncang',
   '/kuajing-yuncang',
   '/tuihuo-zhijian',
-  '/wuliu-shuzihua',
+  '/#svc-logistics-cloud',
   '/xiefu-yuncang',
-  '/yundao-zhineng-jijian',
+  '/#dp-yundao-platform',
   '/zhibo-cangpei',
 ])
 

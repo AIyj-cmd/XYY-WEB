@@ -8,6 +8,7 @@ import HomeHero from '@/components/home/HomeHero.astro'
 import HomeCapabilityStats from '@/components/home/HomeCapabilityStats.astro'
 import HomeCoreSolutions from '@/components/home/HomeCoreSolutions.astro'
 import { HOME_FAQS, HOME_IMAGES, HOME_SERVICE_FALLBACKS, HOME_STATS_FALLBACKS } from '@/data/home'
+import { isDigitalLogisticsService } from '@/data/home/solutions'
 import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { CASE_FALLBACKS, createHomeCaseDetails } from '@/data/cases'
 import { BRAND, CASE_DETAILS } from '@/lib/brand'
@@ -32,6 +33,11 @@ const [STATS, SERVICES, allCases, FAQS, siteSettings, homepageCopy] = await Prom
   getSiteSettings(DEFAULT_SITE_SETTINGS),
   getHomepageCopy('zh-CN', homepageCopyFallback('zh-CN')),
 ])
+const exactDigitalServiceIndex = SERVICES.findIndex((service) => service.slug === 'logistics-cloud')
+const digitalServiceIndex =
+  exactDigitalServiceIndex >= 0
+    ? exactDigitalServiceIndex
+    : SERVICES.findIndex(isDigitalLogisticsService)
 const CASES = allCases.slice(0, 6)
 const homeClaims = {
   warehouseArea: getClaimText('warehouseArea', 'home'),
@@ -100,7 +106,7 @@ const faqSchema = createFaqSchema(FAQS)
     {homepageCopy}
   />
   <HomeCapabilityStats stats={STATS} />
-  <HomeCoreSolutions services={SERVICES} />
+  <HomeCoreSolutions services={SERVICES} {digitalServiceIndex} />
   <HomeCases
     cases={CASES}
     cardMeta={caseCardMeta}
@@ -110,7 +116,12 @@ const faqSchema = createFaqSchema(FAQS)
 
   <HomeFulfillment />
 
-  <HomeFAQ items={FAQS} phone={BRAND.phone.toll} {homepageCopy} />
+  <HomeFAQ
+    items={FAQS}
+    phone={BRAND.phone.toll}
+    {homepageCopy}
+    digitalAnchorFallback={digitalServiceIndex === -1}
+  />
 </Layout>
 
 <style>

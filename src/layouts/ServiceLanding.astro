@@ -27,6 +27,7 @@ interface Props extends ServicePageContent {
   faqs: FaqItem[]
   presentation?: 'classic' | 'footwear' | RedesignPresentation
   locale?: SiteLocale
+  canonicalPath?: string
 }
 const {
   variant,
@@ -47,8 +48,9 @@ const {
   faqs,
   presentation = 'classic',
   locale = 'zh-CN',
+  canonicalPath,
 } = Astro.props
-const localizedPath = locale === 'en' ? englishPathFor(`/${slug}`) : `/${slug}`
+const localizedPath = canonicalPath ?? (locale === 'en' ? englishPathFor(`/${slug}`) : `/${slug}`)
 const content = await getServicePageContent(slug, {
   title,
   description,

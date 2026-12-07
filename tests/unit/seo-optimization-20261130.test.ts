@@ -46,11 +46,9 @@ describe('SEO audit remediation contracts (XYY-20261130-01)', () => {
 
   it('prevents duplicate /en and /en/apparel-fulfillment titles and keeps key titles concise', () => {
     const enHome = readFileSync(resolve(process.cwd(), 'src/pages/en/index.astro'), 'utf8')
-    const digital = readFileSync(resolve(process.cwd(), 'src/pages/wuliu-shuzihua.astro'), 'utf8')
     const enContact = readFileSync(resolve(process.cwd(), 'src/pages/en/contact.astro'), 'utf8')
 
     expect(enHome).toContain('title="Apparel Supply Chain in China"')
-    expect(digital).toContain('title="OTD物流数字化中台｜订单库存与履约协同｜新亦源"')
     expect(enContact).toContain('title="Contact Apparel Fulfilment Team"')
   })
 })

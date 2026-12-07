@@ -116,7 +116,7 @@ test('refactored about, cases, publications and Yundao modules preserve their co
     'supply-chain-whitepapers'
   )
   expect(await (await page.request.get('/llms.txt')).text()).toContain('供应链白皮书')
-  await page.goto('/yundao-zhineng-jijian')
+  await page.goto('/en/smart-shipping')
   await expect(page.locator('.yd-interface figure')).toHaveCount(3)
   await expect(page.locator('.yd-flow li')).toHaveCount(6)
   await expect(page.locator('.yd-scenarios article')).toHaveCount(3)

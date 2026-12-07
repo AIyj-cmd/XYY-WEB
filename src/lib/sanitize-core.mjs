@@ -33,7 +33,10 @@ function isInternalHref(href) {
   return INTERNAL_ORIGIN.test(value)
 }
 
-function transformAnchor(tagName, attribs) {
+function transformAnchor(tagName, attribs, rewriteHref) {
+  if (typeof attribs.href === 'string' && rewriteHref) {
+    attribs = { ...attribs, href: rewriteHref(attribs.href) }
+  }
   if (isInternalHref(attribs.href)) {
     const rest = { ...attribs }
     if (rest.target === '_blank') rest.rel = 'noopener noreferrer'
@@ -65,7 +68,7 @@ export function sanitizeRichText(input, options = {}) {
     allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     transformTags: {
       ...headingTransforms,
-      a: transformAnchor,
+      a: (tagName, attribs) => transformAnchor(tagName, attribs, options.rewriteHref),
       img: (tagName, attribs) => {
         const transformed = transformImage(tagName, attribs)
         const source = transformed.attribs.src

@@ -2,8 +2,18 @@ import { expect, test } from '@playwright/test'
 
 test.use({ channel: 'chrome', locale: 'zh-CN' })
 const routes = [
-  { en: '/en/digital-operations', zh: '/wuliu-shuzihua', h1: 'Orders, inventory' },
-  { en: '/en/smart-shipping', zh: '/yundao-zhineng-jijian', h1: 'Store shipping' },
+  {
+    en: '/en/digital-operations',
+    zh: '/wuliu-shuzihua',
+    anchor: 'svc-logistics-cloud',
+    h1: 'Orders, inventory',
+  },
+  {
+    en: '/en/smart-shipping',
+    zh: '/yundao-zhineng-jijian',
+    anchor: 'dp-yundao-platform',
+    h1: 'Store shipping',
+  },
 ] as const
 
 test('home 03 and 04 enter their English details by actual clicks', async ({ page }) => {
@@ -19,7 +29,7 @@ test('home 03 and 04 enter their English details by actual clicks', async ({ pag
   }
 })
 
-test('SSR, reciprocal SEO, schemas and discovery expose both complete pages', async ({
+test('SSR, SEO, schemas and discovery expose both complete English pages', async ({
   page,
   request,
 }, testInfo) => {
@@ -35,15 +45,7 @@ test('SSR, reciprocal SEO, schemas and discovery expose both complete pages', as
     await expect(page).toHaveTitle(/\S+ \| XINYIYUAN Supply Chain/)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + route.en)
-    for (const [language, path] of [
-      ['en', route.en],
-      ['zh-CN', route.zh],
-      ['x-default', route.zh],
-    ])
-      await expect(page.locator(`link[hreflang="${language}"]`)).toHaveAttribute(
-        'href',
-        origin + path
-      )
+    await expect(page.locator('link[hreflang]')).toHaveCount(0)
     const schemas = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).map((value) => JSON.parse(value))
@@ -82,20 +84,20 @@ test('SSR, reciprocal SEO, schemas and discovery expose both complete pages', as
       await expect(page.locator('.digital-module')).toHaveCount(6)
       await expect(page.locator('.digital-chain li')).toHaveCount(3)
     }
-    await page.goto(route.zh, { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', origin + route.en)
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + route.zh)
   }
   for (const path of ['/sitemap.xml', '/llms.txt']) {
     const response = await request.get(path)
     expect(response.status()).toBe(200)
     const text = await response.text()
-    for (const route of routes) expect(text).toContain(origin + route.en)
+    for (const route of routes) {
+      expect(text).toContain(origin + route.en)
+      if (path === '/sitemap.xml') expect(text).not.toContain(origin + route.zh)
+    }
   }
   expect((await request.get('/en/not-a-real-page', { maxRedirects: 0 })).status()).toBe(404)
 })
 
-test('language switches keep the detail pair and Services active state', async ({ page }) => {
+test('language switches lead to Chinese successor anchors', async ({ page }) => {
   for (const route of routes) {
     await page.goto(route.en, { waitUntil: 'domcontentloaded' })
     await expect(page.locator('.site-header a[href="/en/services"]:visible')).toHaveAttribute(
@@ -103,34 +105,30 @@ test('language switches keep the detail pair and Services active state', async (
       'page'
     )
     await page.locator('#site-language-switch').click()
-    await expect(page).toHaveURL(new RegExp(`${route.zh}$`))
-    await page.locator('#site-language-switch').click()
-    await expect(page).toHaveURL(new RegExp(`${route.en}$`))
+    await expect(page).toHaveURL(new RegExp(`/#${route.anchor}$`))
+    await expect(page.locator(`#${route.anchor}`)).toHaveCount(1)
   }
 })
 
-test.describe('Browser English suggestion', () => {
-  test.use({ locale: 'en-US' })
-  test('points to each paired English detail and offsets the fixed header', async ({ page }) => {
-    await page.addInitScript(() => localStorage.clear())
-    for (const route of routes) {
-      await page.goto(route.zh, { waitUntil: 'domcontentloaded' })
-      const prompt = page.locator('#language-suggestion')
-      await expect(prompt).toBeVisible()
-      const link = prompt.locator('a[data-language-choice="en"]')
-      await expect(link).toHaveAttribute('href', route.en)
-      await expect
-        .poll(async () =>
-          page.evaluate(() => {
-            const strip = document.querySelector('#language-suggestion')!.getBoundingClientRect()
-            const header = document.querySelector('.site-header')!.getBoundingClientRect()
-            return header.top - strip.bottom
+test('retired Chinese routes redirect directly with query before the successor fragment', async ({
+  request,
+  page,
+}) => {
+  for (const route of routes) {
+    for (const suffix of ['', '/']) {
+      for (const method of ['GET', 'HEAD'] as const) {
+        for (const query of ['', '?campaign=retired&source=seo']) {
+          const response = await request.fetch(`${route.zh}${suffix}${query}`, {
+            method,
+            maxRedirects: 0,
           })
-        )
-        .toBeGreaterThanOrEqual(-1)
-      await link.click()
-      await expect(page).toHaveURL(new RegExp(`${route.en}$`))
-      await expect(page.locator('#language-suggestion')).toBeHidden()
+          expect(response.status(), `${method} ${route.zh}${suffix}${query}`).toBe(301)
+          expect(response.headers().location).toBe(`/${query}#${route.anchor}`)
+        }
+      }
     }
-  })
+    await page.goto(`${route.zh}?campaign=retired`)
+    await expect(page).toHaveURL(new RegExp(`/?\\?campaign=retired#${route.anchor}$`))
+    await expect(page.locator(`#${route.anchor}`)).toHaveCount(1)
+  }
 })

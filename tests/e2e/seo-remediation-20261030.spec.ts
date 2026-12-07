@@ -1,13 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const keyRoutes = [
-  '/',
-  '/tuihuo-zhijian',
-  '/kuajing-yuncang',
-  '/wuliu-shuzihua',
-  '/yundao-zhineng-jijian',
-  '/contact',
-]
+const keyRoutes = ['/', '/tuihuo-zhijian', '/kuajing-yuncang', '/contact']
 
 async function readTextBounds(page: import('@playwright/test').Page) {
   return page.locator('h1').evaluate((heading) => {

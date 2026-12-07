@@ -90,11 +90,40 @@ export function collectNewsRichTextAssetIds(content: unknown, origins?: NewsRich
   return ids
 }
 
-export function rewriteNewsRichTextAssets(content: unknown, origins?: NewsRichTextOrigins) {
+function rewriteRetiredChineseServiceHref(href: string, origins?: NewsRichTextOrigins) {
+  if (!href.startsWith('/') && !/^https?:\/\//i.test(href)) return href
+  let url: URL
+  try {
+    url = new URL(href, origins?.siteOrigin ?? SITE_URL)
+  } catch {
+    return href
+  }
+  const siteOrigin = new URL(origins?.siteOrigin ?? SITE_URL).origin
+  if (
+    url.origin !== siteOrigin &&
+    !['https://56xyy.com', 'https://www.56xyy.com'].includes(url.origin)
+  )
+    return href
+  const anchors: Record<string, string> = {
+    '/wuliu-shuzihua': 'svc-logistics-cloud',
+    '/yundao-zhineng-jijian': 'dp-yundao-platform',
+  }
+  const anchor = anchors[url.pathname.replace(/\/$/, '')]
+  return anchor ? `/${url.search}#${anchor}` : href
+}
+
+export function rewriteNewsRichTextAssets(
+  content: unknown,
+  origins?: NewsRichTextOrigins,
+  rewriteChineseServiceLinks = false
+) {
   if (typeof content !== 'string') {
     throw new TypeError('news rich text content must be a string')
   }
   return sanitizeRichText(content, {
+    ...(rewriteChineseServiceLinks && {
+      rewriteHref: (href: string) => rewriteRetiredChineseServiceHref(href, origins),
+    }),
     rewriteImage: (image: ImageSources): RewrittenImage | undefined => {
       const id = selectedDirectusImageAssetId(image, origins)
       if (!id) return undefined

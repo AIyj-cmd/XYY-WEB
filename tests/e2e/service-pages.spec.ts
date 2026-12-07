@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { REDESIGN_ROUTE_EXPECTATIONS } from './service-redesign-routes'
 
 test('shared service landing layout renders every visual variant', async ({ page }) => {
-  // The complete nine-route matrix needs a cumulative navigation budget.
+  // The complete route matrix needs a cumulative navigation budget.
   test.setTimeout(90_000)
   const serviceRoutes = [
     '/xiefu-yuncang',
@@ -13,7 +13,6 @@ test('shared service landing layout renders every visual variant', async ({ page
     '/kuajing-yuncang',
     '/zhibo-cangpei',
     '/houzheng-xiufu',
-    '/yundao-zhineng-jijian',
   ]
   const editorialRoutes = new Set([
     '/huadong-xiefu-yuncang',
@@ -27,7 +26,6 @@ test('shared service landing layout renders every visual variant', async ({ page
     ['/huadong-xiefu-yuncang', 'huadong-xiefu-yuncang'],
     ['/zhibo-cangpei', 'zhibo-cangpei'],
     ['/b2b-mendian-cangpei', 'b2b-mendian-cangpei'],
-    ['/yundao-zhineng-jijian', 'yundao-zhineng-jijian'],
   ])
 
   for (const path of serviceRoutes) {
@@ -101,21 +99,8 @@ test('shared service landing layout renders every visual variant', async ({ page
     } else {
       await expect(page.locator('.service-editorial')).toHaveCount(0)
     }
-    if (path === '/yundao-zhineng-jijian') {
-      const cta = page.locator('[data-conversion-cta]')
-      await expect(cta).toHaveCount(1)
-      await expect(page.locator('.service-cta')).toHaveCount(0)
-      const contactLink = cta.locator(
-        'a[href="/contact?from=%2Fyundao-zhineng-jijian&entry=bottom#contact-form"]'
-      )
-      await expect(contactLink).toHaveCount(1)
-      await cta.scrollIntoViewIfNeeded()
-      await expect(contactLink).toBeVisible()
-      await expect(contactLink).toHaveAccessibleName('免费获取方案')
-    } else {
-      await expect(page.locator('[data-conversion-cta]')).toHaveCount(1)
-      await expect(page.locator('.service-cta')).toHaveCount(0)
-    }
+    await expect(page.locator('[data-conversion-cta]')).toHaveCount(1)
+    await expect(page.locator('.service-cta')).toHaveCount(0)
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth,

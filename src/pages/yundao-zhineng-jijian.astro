@@ -1,9 +1,3 @@
 ---
-import ServiceLanding from '@/layouts/ServiceLanding.astro'
-import YundaoOperations from '@/components/service/YundaoOperations.astro'
-import { SERVICE_PAGE_CONFIG } from '@/data/service-pages/config'
+return Astro.redirect(`/${Astro.url.search}#dp-yundao-platform`, 301)
 ---
-
-<ServiceLanding {...SERVICE_PAGE_CONFIG['yundao-zhineng-jijian']}>
-  <YundaoOperations slot="unique" />
-</ServiceLanding>

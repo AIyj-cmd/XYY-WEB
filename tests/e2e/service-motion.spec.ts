@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { expectEffectivelyVisible, installLocalGuard } from './helpers/content-visibility'
 
-const dropdownServiceRoutes = ['/yundao-zhineng-jijian', '/b2b-mendian-cangpei']
+const dropdownServiceRoutes = ['/en/smart-shipping', '/b2b-mendian-cangpei']
 
 test.beforeEach(async ({ page }) => {
   await installLocalGuard(page.context())

@@ -9,12 +9,37 @@ import type { SiteLocale } from '@/i18n/routes'
 interface Props {
   services: Service[]
   locale?: SiteLocale
+  digitalServiceIndex?: number
 }
 
-const { services, locale = 'zh-CN' } = Astro.props
+const { services, locale = 'zh-CN', digitalServiceIndex = -1 } = Astro.props
 ---
 
-{services.map((service, index) => <HomeSolutionSection service={service} index={index} {locale} />)}
+{
+  services.map((service, index) => (
+    <HomeSolutionSection
+      service={service}
+      index={index}
+      {locale}
+      isDigitalService={index === digitalServiceIndex}
+      contentIndex={
+        locale === 'zh-CN'
+          ? index === digitalServiceIndex
+            ? 2
+            : service.slug === 'cloud-warehouse' ||
+                service.slug.includes('yuncang') ||
+                service.name.includes('云仓')
+              ? 0
+              : service.slug === 'quality-inspection' ||
+                  service.slug.includes('tuihuo') ||
+                  service.name.includes('退货')
+                ? 1
+                : index
+          : index
+      }
+    />
+  ))
+}
 {
   DIGITAL_PRODUCTS.map((product, index) => (
     <HomeDigitalProductSection

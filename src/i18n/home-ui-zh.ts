@@ -114,8 +114,8 @@ export const homeUiZh = {
     description:
       '以信息和数据协同运输资源，为连锁门店、电商平台及企业机构提供正向与逆向寄件协同服务。',
     fee: ['费用优势：', '部分线路费用最高可节省50%，具体以实际线路和报价为准。'],
-    link: '查看智能寄件方案 →',
-    href: '/yundao-zhineng-jijian',
+    link: '咨询智能寄件方案 →',
+    href: '/contact#contact-form',
     visual: '智能寄件业务流程',
     interfaces: [
       '物流运单管理系统主界面',

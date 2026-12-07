@@ -10,6 +10,10 @@ const LEGACY_PATH_REDIRECTS = new Map([
   ['/senlinqikan', '/supply-chain-whitepapers/'],
   ['/senlinqikan/', '/supply-chain-whitepapers/'],
 ])
+const RETIRED_PAGE_ANCHORS = new Map([
+  ['/wuliu-shuzihua', 'svc-logistics-cloud'],
+  ['/yundao-zhineng-jijian', 'dp-yundao-platform'],
+])
 const WHITEPAPER_ISSUES = new Set([
   '1',
   '2',
@@ -72,11 +76,14 @@ export function createCanonicalRedirect(config) {
       : ''
     const originRelativePath = normalizeOriginRelativePath(req.path)
     const mappedPath = LEGACY_PATH_REDIRECTS.get(originRelativePath) || originRelativePath
-    const normalizedPath = normalizeCanonicalPath(mappedPath)
+    const canonicalPath = normalizeCanonicalPath(mappedPath)
+    const retiredAnchor = RETIRED_PAGE_ANCHORS.get(canonicalPath)
+    const normalizedPath = retiredAnchor ? '/' : canonicalPath
+    const destination = `${normalizedPath}${query}${retiredAnchor ? `#${retiredAnchor}` : ''}`
 
     if (requestProtocol !== 'https' && publicSiteOrigin.startsWith('https://')) {
       if (method === 'GET' || method === 'HEAD') {
-        return res.redirect(308, `${publicSiteOrigin}${normalizedPath}${query}`)
+        return res.redirect(308, `${publicSiteOrigin}${destination}`)
       }
       return res.status(400).type('text/plain').send('HTTPS Required')
     }
@@ -89,9 +96,9 @@ export function createCanonicalRedirect(config) {
       (config.enableDomainRedirects && isLegacyHost)
 
     if (needsFormalOrigin) {
-      return res.redirect(301, `${config.formalOrigin}${normalizedPath}${query}`)
+      return res.redirect(301, `${config.formalOrigin}${destination}`)
     }
-    if (normalizedPath !== req.path) return res.redirect(301, `${normalizedPath}${query}`)
+    if (normalizedPath !== req.path) return res.redirect(301, destination)
     next()
   }
 }

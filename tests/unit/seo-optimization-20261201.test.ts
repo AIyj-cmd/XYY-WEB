@@ -189,7 +189,6 @@ describe('deferred recorder loading and mobile case image sizing', () => {
     expect(readRepo('src/components/service/redesign/EastEditorial.astro')).toContain(
       '/cases/maxrieny'
     )
-    expect(readRepo('src/pages/wuliu-shuzihua.astro')).toContain('/cases/maxrieny')
     expect(readRepo('src/pages/en/digital-operations.astro')).toContain('/en/cases/maxrieny')
   })
 })

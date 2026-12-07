@@ -11,7 +11,6 @@ import {
 } from './helpers/content-visibility'
 
 const serviceRoutes = [
-  '/yundao-zhineng-jijian',
   '/en/smart-shipping',
   '/xiefu-yuncang',
   '/en/apparel-fulfillment',

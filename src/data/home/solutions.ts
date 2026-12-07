@@ -29,15 +29,23 @@ export const HOME_SOLUTION_COPY = [
     caption: ['订单履约', '库存同步', '物流监控', '异常预警', '签收回传'],
     badge: '数字化运营中心',
     scenarios: ['多平台订单', '多仓协同', '物流路由', '异常预警', '系统对接'],
-    cta: '查看系统对接方案 →',
+    cta: '咨询系统对接 →',
   },
 ] as const
+
+export function isDigitalLogisticsService(service: Service) {
+  return (
+    service.slug === 'logistics-cloud' ||
+    service.slug.includes('shuzihua') ||
+    service.name.includes('数字化')
+  )
+}
 
 export function resolveHomeServiceHref(service: Service, index: number) {
   if (service.slug.includes('yuncang') || service.name.includes('云仓')) return '/xiefu-yuncang'
   if (service.slug.includes('tuihuo') || service.name.includes('退货')) return '/tuihuo-zhijian'
-  if (service.slug.includes('shuzihua') || service.name.includes('数字化')) {
-    return '/wuliu-shuzihua'
+  if (isDigitalLogisticsService(service)) {
+    return '/contact#contact-form'
   }
-  return ['/xiefu-yuncang', '/tuihuo-zhijian', '/wuliu-shuzihua'][index] ?? '/contact'
+  return ['/xiefu-yuncang', '/tuihuo-zhijian', '/contact#contact-form'][index] ?? '/contact'
 }

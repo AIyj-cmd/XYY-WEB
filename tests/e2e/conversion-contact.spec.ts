@@ -9,8 +9,6 @@ const serviceRoutes = [
   '/b2b-mendian-cangpei',
   '/tuihuo-zhijian',
   '/houzheng-xiufu',
-  '/wuliu-shuzihua',
-  '/yundao-zhineng-jijian',
   '/en/apparel-fulfillment',
   '/en/cross-border-fulfillment',
   '/en/south-china-fulfillment',

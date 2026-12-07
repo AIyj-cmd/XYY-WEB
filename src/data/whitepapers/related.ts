@@ -16,7 +16,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
     { sectionTitle: '给你零库存服装供应链', href: '/xiefu-yuncang', label: '鞋服云仓服务' },
     {
       sectionTitle: '全国智通算法快递平台',
-      href: '/yundao-zhineng-jijian',
+      href: '/#dp-yundao-platform',
       label: '运到智能寄件平台',
     },
   ],
@@ -28,7 +28,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
     },
     {
       sectionTitle: '连锁企业全场景寄件解决方案：SAAS｜企业快递管理平台',
-      href: '/yundao-zhineng-jijian',
+      href: '/#dp-yundao-platform',
       label: '运到智能寄件平台',
     },
     {
@@ -57,7 +57,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
     },
     {
       sectionTitle: '运到智能寄件平台的应用价值',
-      href: '/yundao-zhineng-jijian',
+      href: '/#dp-yundao-platform',
       label: '运到智能寄件平台',
     },
   ],
@@ -73,7 +73,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
     },
     {
       sectionTitle: '数字化物流系统：鞋服行业的战略之翼',
-      href: '/wuliu-shuzihua',
+      href: '/#svc-logistics-cloud',
       label: '物流数字化',
     },
   ],
@@ -109,7 +109,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
   '11': [
     {
       sectionTitle: '2024 国际物流数字化生存报告：韧性、AI 与全球化新格局',
-      href: '/wuliu-shuzihua',
+      href: '/#svc-logistics-cloud',
       label: '物流数字化',
     },
     {
@@ -127,7 +127,7 @@ const relatedNotes: Record<string, WhitepaperRelatedNote[]> = {
     { sectionTitle: '服装质检研究方向总结', href: '/tuihuo-zhijian', label: '退货质检服务' },
     {
       sectionTitle: '2025 年 1–5 月中国物流运行分析',
-      href: '/wuliu-shuzihua',
+      href: '/#svc-logistics-cloud',
       label: '物流数字化',
     },
   ],

@@ -13,7 +13,11 @@ type ServiceSourceSlug = keyof typeof SERVICE_PAGE_CONFIG
 
 function sourceSlug(pathname: string, sourceLocale: SiteLocale): ServiceSourceSlug | null {
   const chinesePath =
-    sourceLocale === 'en' ? (findLocalePair(pathname, sourceLocale)?.[0] ?? '') : pathname
+    sourceLocale === 'en'
+      ? pathname === '/en/smart-shipping'
+        ? '/yundao-zhineng-jijian'
+        : (findLocalePair(pathname, sourceLocale)?.[0] ?? '')
+      : pathname
   const slug = chinesePath.slice(1)
   return Object.hasOwn(SERVICE_PAGE_CONFIG, slug) ? (slug as ServiceSourceSlug) : null
 }

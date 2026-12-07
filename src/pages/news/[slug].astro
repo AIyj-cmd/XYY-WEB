@@ -38,7 +38,7 @@ const related = article
           .slice(0, 3)
     })()(await getNewsByCategory(article.category, 6), await getPublishedNews(6, 1))
   : []
-const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content) : ''
+const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content, undefined, true) : ''
 
 const articleSchema = article && {
   '@context': 'https://schema.org',

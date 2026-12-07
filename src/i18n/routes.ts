@@ -19,8 +19,6 @@ export const ENGLISH_ROUTES = [
   ['/tuihuo-zhijian', '/en/returns-inspection'],
   ['/houzheng-xiufu', '/en/garment-care'],
   ['/b2b-mendian-cangpei', '/en/retail-distribution'],
-  ['/wuliu-shuzihua', '/en/digital-operations'],
-  ['/yundao-zhineng-jijian', '/en/smart-shipping'],
   ['/cases', '/en/cases'],
   ['/news', '/en/news'],
   ['/supply-chain-whitepapers/', '/en/supply-chain-whitepapers'],
@@ -40,7 +38,13 @@ export const findLocalePair = (pathname: string, locale: SiteLocale) =>
 
 export const englishPathFor = (path: string) => findLocalePair(path, 'zh-CN')?.[1] ?? '/en'
 
-export const chinesePathFor = (path: string) => findLocalePair(path, 'en')?.[0] ?? '/'
+export const chinesePathFor = (path: string) => {
+  const anchors: Record<string, string> = {
+    '/en/digital-operations': '/#svc-logistics-cloud',
+    '/en/smart-shipping': '/#dp-yundao-platform',
+  }
+  return findLocalePair(path, 'en')?.[0] ?? anchors[normalizePath(path)] ?? '/'
+}
 
 export const ENGLISH_NAVIGATION = [
   { href: '/en', label: 'Home' },

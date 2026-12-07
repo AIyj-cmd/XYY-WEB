@@ -20,6 +20,7 @@ interface Props {
   headingId?: string
   showConversionCta?: boolean
   homepageCopy?: HomepageCopy
+  digitalAnchorFallback?: boolean
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   headingId = 'faq-heading',
   showConversionCta = true,
   homepageCopy,
+  digitalAnchorFallback = false,
 } = Astro.props
 const copy = homeUi(locale).faq
 const ctaCopy = homepageCopy
@@ -43,7 +45,10 @@ const ctaCopy = homepageCopy
 
 <section id="s-faq" class="s-faq" aria-labelledby={headingId} data-locale={locale}>
   <div class="faq-inner">
-    <aside class="faq-intro">
+    <aside
+      class="faq-intro"
+      id={digitalAnchorFallback && !ctaCopy.action ? 'svc-logistics-cloud' : undefined}
+    >
       <p class="section-tag">{copy.tag}</p>
       <h2 id={headingId} class="faq-title" style={heading ? 'text-wrap: balance' : undefined}>
         {
@@ -85,6 +90,7 @@ const ctaCopy = homepageCopy
 {
   showConversionCta && ctaCopy.action && (
     <ConversionCTA
+      sectionId={digitalAnchorFallback ? 'svc-logistics-cloud' : undefined}
       headingId="home-conversion-cta-heading"
       eyebrow={ctaCopy.eyebrow}
       headingLines={[...ctaCopy.heading]}

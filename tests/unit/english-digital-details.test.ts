@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { homeUi } from '@/i18n/home-ui'
-import { englishPathFor, isNavigationActive } from '@/i18n/routes'
+import { chinesePathFor, englishPathFor, isNavigationActive } from '@/i18n/routes'
 import { translateReviewedService } from '@/i18n/service-sources'
 import { YUNDAO_ENGLISH_SOURCE } from '@/i18n/service-sources-yundao'
 
@@ -58,11 +58,13 @@ describe('English digital-detail sources and discovery', () => {
     expect(result.faqs).toEqual([])
   })
 
-  it('pairs both detail routes, marks them as services and links both home entries to detail pages', () => {
+  it('links English details and their Chinese successor anchors', () => {
     const copy = homeUi('en')
 
-    expect(englishPathFor('/wuliu-shuzihua')).toBe('/en/digital-operations')
-    expect(englishPathFor('/yundao-zhineng-jijian')).toBe('/en/smart-shipping')
+    expect(englishPathFor('/wuliu-shuzihua')).toBe('/en')
+    expect(chinesePathFor('/en/digital-operations')).toBe('/#svc-logistics-cloud')
+    expect(englishPathFor('/yundao-zhineng-jijian')).toBe('/en')
+    expect(chinesePathFor('/en/smart-shipping')).toBe('/#dp-yundao-platform')
     expect(isNavigationActive('/en/services', '/en/digital-operations', 'en')).toBe(true)
     expect(isNavigationActive('/en/services', '/en/smart-shipping', 'en')).toBe(true)
     expect(copy.solutions.bySlug['logistics-cloud'].href).toBe('/en/digital-operations')
