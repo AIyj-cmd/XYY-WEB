@@ -12,6 +12,7 @@ import { DEFAULT_SITE_SETTINGS } from '@/data/site-settings'
 import { CASE_FALLBACKS, createHomeCaseDetails } from '@/data/cases'
 import { BRAND, CASE_DETAILS } from '@/lib/brand'
 import { getClaimText } from '@/lib/claims'
+import { SITE_URL } from '@/lib/site-config'
 import {
   getHomepageStats,
   getServices,
@@ -82,8 +83,14 @@ const faqSchema = createFaqSchema(FAQS)
   jsonLd={[orgSchema, webSiteSchema, breadcrumbSchema, faqSchema]}
   {siteSettings}
 >
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXBVC7PJ"></script>
-  <script is:inline set:html={homeGtmBootstrap} />
+  {
+    SITE_URL === 'https://56xyy.com' && Astro.url.hostname === '56xyy.com' && (
+      <>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXBVC7PJ" />
+        <script is:inline set:html={homeGtmBootstrap} />
+      </>
+    )
+  }
   <HomeHero
     image={HOME_IMAGES.hero}
     warehouseArea={homeClaims.warehouseArea}
