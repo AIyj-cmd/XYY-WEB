@@ -5,7 +5,7 @@ import { getContactServiceContext } from '@/lib/contact/service-context'
 const sources = [
   ['/xiefu-yuncang', '鞋服云仓', 'Apparel fulfilment', '鞋服云仓'],
   ['/huadong-xiefu-yuncang', '华东鞋服云仓', 'East China fulfilment', '华东鞋服云仓'],
-  ['/kuajing-yuncang', '跨境云仓', 'Cross-border fulfilment', '跨境云仓'],
+  ['/kuajing-yuncang', '跨境云仓', 'Cross-border fulfillment', '跨境云仓'],
   ['/huanan-xiefu-yuncang', '华南鞋服云仓', 'South China fulfilment', '华南鞋服云仓'],
   ['/zhibo-cangpei', '直播电商仓配', 'Livestream fulfilment', '直播电商仓配'],
   ['/b2b-mendian-cangpei', 'B2B门店仓配', 'Retail distribution', 'B2B门店仓配'],
@@ -14,7 +14,7 @@ const sources = [
   ['/wuliu-shuzihua', '物流数字化能力', 'Digital operations', null],
   ['/yundao-zhineng-jijian', '运到智能寄件平台', 'Smart shipping platform', null],
   ['/en/apparel-fulfillment', '鞋服云仓', 'Apparel fulfilment', '鞋服云仓'],
-  ['/en/cross-border-fulfillment', '跨境云仓', 'Cross-border fulfilment', '跨境云仓'],
+  ['/en/cross-border-fulfillment', '跨境云仓', 'Cross-border fulfillment', '跨境云仓'],
   ['/en/south-china-fulfillment', '华南鞋服云仓', 'South China fulfilment', '华南鞋服云仓'],
   ['/en/east-china-fulfillment', '华东鞋服云仓', 'East China fulfilment', '华东鞋服云仓'],
   ['/en/livestream-fulfillment', '直播电商仓配', 'Livestream fulfilment', '直播电商仓配'],
