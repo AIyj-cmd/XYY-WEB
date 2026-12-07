@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ABOUT_FAQS, ABOUT_HISTORY } from '@/data/about'
 import { HONORS, WAREHOUSES } from '@/lib/brand'
 import { translateAboutWarehouses } from '@/i18n/about-catalog'
+import { englishClaim } from '@/i18n/claims'
 import { CLAIM_TEXT } from '@/lib/claims'
 import {
   ABOUT_CONTENT_FALLBACK,
@@ -25,7 +26,7 @@ describe('English About source adaptation', () => {
     expect(translated).toContain('Yundao, a shipping platform for retail stores')
     expect(translated).toContain('central, regional and origin warehouses')
     expect(translated).toContain(
-      '150+ brands, serves 10,000+ stores, covers 6,000+ cities and manages 450,000+ SKUs'
+      `${englishClaim('partnerBrands', 'about')} brands, serves ${englishClaim('servedStores', 'about')} stores, covers ${englishClaim('coveredCities', 'about')} cities and manages ${englishClaim('managedSkus', 'about')}`
     )
     expect(translateAboutOverview(` \n${source.replace('。主营业务', '。\n主营业务')} `)).toBe(
       translated
