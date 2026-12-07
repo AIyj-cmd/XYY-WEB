@@ -153,10 +153,18 @@ test.describe('English returns inspection without JavaScript', () => {
     await expect(page.locator('.inspection-story img[alt]')).toHaveCount(4)
     await expect(page.locator('main')).not.toContainText(/\p{Script=Han}/u)
     await expect(page.locator('.returns-grades a')).toHaveAttribute('href', '/en/garment-care')
-    await expect(page.locator('.inspection-followup a')).toHaveAttribute(
-      'href',
-      '/en/livestream-fulfillment'
-    )
+    await expect(
+      page.locator('.inspection-followup').getByRole('link', {
+        name: 'livestream commerce fulfilment',
+        exact: true,
+      })
+    ).toHaveAttribute('href', '/en/livestream-fulfillment')
+    await expect(
+      page.locator('.inspection-followup').getByRole('link', {
+        name: 'warehouse loss calculator',
+        exact: true,
+      })
+    ).toHaveAttribute('href', '/en/tools/loss-calculator')
     await expect(
       page.getByRole('link', { name: 'Read the original report in Chinese' })
     ).toHaveAttribute('href', 'https://www.gzgjjt.cn/1777.html')
