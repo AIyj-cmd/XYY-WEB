@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro'
+import { homeGtmBootstrap } from '../../config/home-gtm.mjs'
 import HomeFAQ from '@/components/home/HomeFAQ.astro'
 import HomeFulfillment from '@/components/home/HomeFulfillment.astro'
 import HomeCases from '@/components/home/HomeCases.astro'
@@ -81,6 +82,8 @@ const faqSchema = createFaqSchema(FAQS)
   jsonLd={[orgSchema, webSiteSchema, breadcrumbSchema, faqSchema]}
   {siteSettings}
 >
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXBVC7PJ"></script>
+  <script is:inline set:html={homeGtmBootstrap}></script>
   <HomeHero
     image={HOME_IMAGES.hero}
     warehouseArea={homeClaims.warehouseArea}

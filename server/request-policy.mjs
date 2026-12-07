@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto'
+import { homeGtmBootstrap } from '../config/home-gtm.mjs'
+
+const homeGtmHash = createHash('sha256').update(homeGtmBootstrap).digest('base64')
 const LEGACY_PATH_REDIRECTS = new Map([
   ['/index.html', '/'],
   ['/about.html', '/about'],
@@ -93,7 +97,15 @@ export function createCanonicalRedirect(config) {
 }
 
 export function createSecurityHeaders(config) {
-  return (_req, res, next) => {
+  return (req, res, next) => {
+    const isGtmHome =
+      config.isProductionDomain && req.hostname === config.formalHost && req.path === '/'
+    const homeScripts = isGtmHome
+      ? ` https://www.googletagmanager.com/gtm.js 'sha256-${homeGtmHash}'`
+      : ''
+    const homeConnections = isGtmHome
+      ? ' https://*.google-analytics.com/g/collect https://analytics.google.com/g/collect'
+      : ''
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('X-Frame-Options', 'SAMEORIGIN')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
@@ -108,14 +120,14 @@ export function createSecurityHeaders(config) {
         "frame-ancestors 'self'",
         "object-src 'none'",
         config.isProductionDomain
-          ? "script-src 'self' https://8.138.148.179/script.js https://8.138.148.179/recorder.js"
+          ? `script-src 'self' https://8.138.148.179/script.js https://8.138.148.179/recorder.js${homeScripts}`
           : "script-src 'self'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https:",
         "font-src 'self' data:",
         "media-src 'self'",
         config.isProductionDomain
-          ? "connect-src 'self' https://8.138.148.179/api/send https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder https://8.138.148.179/api/record"
+          ? `connect-src 'self' https://8.138.148.179/api/send https://8.138.148.179/api/websites/807dbc95-9572-47e3-b149-7383e8237b32/recorder https://8.138.148.179/api/record${homeConnections}`
           : "connect-src 'self'",
       ].join('; ')
     )
