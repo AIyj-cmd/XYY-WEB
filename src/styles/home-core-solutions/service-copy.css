@@ -76,6 +76,10 @@
     color 0.2s;
 }
 
+[data-locale='zh-CN'] .svc-link[href='/contact#contact-form'] {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
 [data-locale='en'] .svc-problem,
 [data-locale='en'] .svc-title,
 [data-locale='en'] .svc-sub,
