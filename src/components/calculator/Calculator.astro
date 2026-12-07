@@ -18,7 +18,7 @@ interface Props {
 const { locale = 'zh-CN' } = Astro.props
 const copy = calculatorInputs(locale)
 const warehouseFields = ['dailyOrders', 'warehouseArea', 'staffCount'] as const
-const returnFields = ['monthlyOrders', 'aov', 'returnRate', 'currentProcessDays'] as const
+const returnFields = ['monthlyOrders', 'aov', 'returnRate', 'currentProcessHours'] as const
 ---
 
 <section class="calculator" data-calculator data-locale={locale}>

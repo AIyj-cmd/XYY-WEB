@@ -50,7 +50,7 @@ test('English loss calculator experience and lead flow', async ({ page }, testIn
   await monthlyOrders.fill('3000')
   await page.getByRole('spinbutton', { name: 'Average order value' }).fill('50')
   await page.getByRole('spinbutton', { name: 'Overall return rate' }).fill('10')
-  await page.getByRole('spinbutton', { name: 'Time from receipt to restocking' }).fill('2')
+  await page.locator('input[name="currentProcessHours"]').fill('48')
   await expect(monthlyOutput).toHaveText('90 – 150 CNY')
   await monthlyOrders.fill('2999')
   await expect(monthlyOrders).toHaveAttribute('aria-invalid', 'true')

@@ -2,8 +2,16 @@
 import { resultCopy } from '../../i18n/calculator-results'
 import type { SiteLocale } from '../../i18n/routes'
 import benchmarks from '../../lib/calculator/benchmarks.json'
-import { formatDays, formatMoneyRange } from '../../lib/calculator/display'
-import { calculatorDefaults, calculateCalculator } from '../../lib/calculator/model'
+import {
+  formatHours,
+  formatMoneyRange,
+  formatTurnaroundComparison,
+} from '../../lib/calculator/display'
+import {
+  calculatorDefaults,
+  calculateCalculator,
+  returnRestockingHours,
+} from '../../lib/calculator/model'
 
 interface Props {
   locale: SiteLocale
@@ -13,8 +21,7 @@ const en = locale === 'en'
 const dailyRate = benchmarks.returnDepreciation.dailyRate
 const returnInput = calculatorDefaults.return_depreciation
 const returnResult = calculateCalculator('return_depreciation', returnInput)
-const referenceDays = benchmarks.returnDepreciation.referenceProcessDays
-const returnChartMax = Math.max(returnInput.currentProcessDays, referenceDays)
+const returnChartMax = Math.max(returnInput.currentProcessHours, returnRestockingHours)
 ---
 
 <noscript>
@@ -28,50 +35,80 @@ const returnChartMax = Math.max(returnInput.currentProcessDays, referenceDays)
     <span
       >{
         en
-          ? 'Stock value you could preserve each year by restocking sooner'
-          : '缩短处理周期后，全年可能少损失的货值'
+          ? `XINYIYUAN fulfilment: receipt → inspection → restocking in ${returnRestockingHours} hours`
+          : `新亦源云仓：签收 → 质检 → 重新上架 ${returnRestockingHours} 小时`
       }</span
-    ><strong data-output="annualDepreciation"
-      >{formatMoneyRange(returnResult.annualDepreciation, locale)}</strong
     >
-    <small
+    <strong data-output="turnaroundComparison"
       >{
-        en
-          ? 'The annual estimate uses 12 months at the order and return volumes you entered.'
-          : '假设每月订单及退货情况相同，按月度贬值损耗乘以 12 个月估算。'
-      }</small
+        formatTurnaroundComparison(returnInput.currentProcessHours, returnRestockingHours, locale)
+      }</strong
     >
   </div>
   <div
     class="calculator__chart"
-    aria-label={en ? 'Returns processing time comparison' : '退货处理周期对比'}
+    aria-label={en ? 'Returns processing time comparison' : '退货处理耗时对比'}
   >
     <div>
-      <span>{en ? 'Current processing time' : '当前处理周期'}</span><strong
-        data-output="currentProcessDays"
-        >{formatDays(returnInput.currentProcessDays, locale)}</strong
-      ><i
+      <span>{en ? 'Your warehouse or provider' : '您的仓库或服务商'}</span><strong
+        data-output="currentProcessHours"
+        >{formatHours(returnInput.currentProcessHours, locale)}</strong
+      >
+      <i
         ><b
-          data-bar="currentProcessDays"
-          style={`transform: scaleX(${returnInput.currentProcessDays / returnChartMax})`}></b></i
+          data-bar="currentProcessHours"
+          style={`transform: scaleX(${returnInput.currentProcessHours / returnChartMax})`}></b></i
       >
     </div><div>
-      <span>{en ? 'Reference processing time' : '参考处理周期'}</span><strong
-        data-output="referenceDays">{formatDays(referenceDays, locale)}</strong
-      ><i
-        ><b data-bar="referenceDays" style={`transform: scaleX(${referenceDays / returnChartMax})`}
-        ></b></i
+      <span>{en ? 'XINYIYUAN fulfilment' : '新亦源云仓'}</span><strong data-output="referenceHours"
+        >{formatHours(returnRestockingHours, locale)}</strong
+      >
+      <i
+        ><b
+          data-bar="referenceHours"
+          style={`transform: scaleX(${returnRestockingHours / returnChartMax})`}></b></i
       >
     </div>
   </div>
+  <dl class="calculator__breakdown">
+    <div>
+      <dt>
+        {
+          en
+            ? 'Your warehouse or provider: monthly stock depreciation'
+            : '您的仓库或服务商：月货值贬值'
+        }
+      </dt><dd data-output="currentMonthlyDepreciation">
+        {formatMoneyRange(returnResult.currentMonthlyDepreciation, locale)}
+      </dd>
+    </div>
+    <div>
+      <dt>
+        {en ? 'XINYIYUAN fulfilment: monthly stock depreciation' : '新亦源云仓：月货值贬值'}
+      </dt><dd data-output="cloudMonthlyDepreciation">
+        {formatMoneyRange(returnResult.cloudMonthlyDepreciation, locale)}
+      </dd>
+    </div>
+    <div>
+      <dt>{en ? 'Potential stock value preserved per month' : '每月可能少损失的货值'}</dt><dd
+        data-output="monthlyDepreciation"
+      >
+        {formatMoneyRange(returnResult.monthlyDepreciation, locale)}
+      </dd>
+    </div>
+    <div>
+      <dt>{en ? 'Potential stock value preserved per year' : '全年可能少损失的货值'}</dt><dd
+        data-output="annualDepreciation"
+      >
+        {formatMoneyRange(returnResult.annualDepreciation, locale)}
+      </dd>
+    </div>
+  </dl>
   <p class="calculator__detail">
-    {en ? 'Estimated monthly depreciation loss: ' : '每月潜在贬值损耗参考：'}<strong
-      data-output="monthlyDepreciation"
-      >{formatMoneyRange(returnResult.monthlyDepreciation, locale)}</strong
-    >{
+    {
       en
-        ? `. The model assumes that returns lose ${dailyRate.min * 100}% to ${dailyRate.max * 100}% of their value per extra day. Turnaround depends on product condition, inspection and restocking.`
-        : `。假设每多等待一天，退货货值贬值 ${dailyRate.min * 100}% 至 ${dailyRate.max * 100}%。实际周转受商品状况、质检及上架流程影响。`
+        ? `Both scenarios use the same illustrative daily depreciation rate of ${dailyRate.min * 100}% to ${dailyRate.max * 100}% of returned stock value, multiplied by turnaround hours divided by 24. The annual difference assumes the same order and return volumes for 12 months.`
+        : `两种场景均按退货货值每日贬值 ${dailyRate.min * 100}% 至 ${dailyRate.max * 100}% 的示例费率计算，并乘以各自耗时小时数除以 24。全年差额假设每月订单及退货情况相同。`
     }
   </p>
 </div>

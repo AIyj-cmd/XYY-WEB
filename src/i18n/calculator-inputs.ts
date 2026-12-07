@@ -17,7 +17,7 @@ const copy = {
     peak: '大促 / 旺季峰值倍数',
     peakHint: '选择 5 倍以上时，模型按 5 倍计算。',
     returnTitle: '了解您的退货周转',
-    returnHint: '调整以下参数，结果将随业务情况实时变化。',
+    returnHint: '请填写您自己的仓库或服务商从签收到重新上架的实测耗时。默认值仅为示例。',
     noscript: '当前显示默认参数的示例结果；启用 JavaScript 后可切换工具并实时测算。',
     range: '范围',
     slider: '滑块',
@@ -28,7 +28,7 @@ const copy = {
       monthlyOrders: ['月均发货单量', '单 / 月'],
       aov: ['平均客单价', '元'],
       returnRate: ['综合退货率', '%'],
-      currentProcessDays: ['签收到重新上架耗时', '天'],
+      currentProcessHours: ['签收到重新上架耗时', '小时'],
     },
     categories: {
       womenswear: '女装',
@@ -56,7 +56,8 @@ const copy = {
     peak: 'Peak season order multiple',
     peakHint: 'For 5× or more, the model uses 5×.',
     returnTitle: 'About your returns process',
-    returnHint: 'Adjust the inputs below to update your results instantly.',
+    returnHint:
+      'Enter the measured receipt-to-restocking time for your own warehouse or provider. The default is illustrative only.',
     noscript:
       'The example result uses default inputs. Enable JavaScript to switch calculators and calculate results instantly.',
     range: 'Range',
@@ -68,7 +69,7 @@ const copy = {
       monthlyOrders: ['Average monthly orders shipped', 'orders / month'],
       aov: ['Average order value', 'CNY'],
       returnRate: ['Overall return rate', '%'],
-      currentProcessDays: ['Time from receipt to restocking', 'days'],
+      currentProcessHours: ['Time from receipt to restocking', 'hours'],
     },
     categories: {
       womenswear: 'Womenswear',

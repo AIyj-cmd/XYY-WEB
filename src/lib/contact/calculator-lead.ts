@@ -45,9 +45,18 @@ export function validateCalculatorLead(body: Record<string, unknown>) {
   const toolType = body.toolType as CalculatorTool
   const outputs = calculateCalculator(toolType, input.value)
   const outputKeys = Object.keys(outputs)
+  const addedKeys =
+    toolType === 'self_warehouse_vs_cloud'
+      ? ['selfDispatchCost']
+      : ['currentMonthlyDepreciation', 'cloudMonthlyDepreciation']
+  const suppliedKeys = Object.keys(body.estimatedOutputs)
+  const legacy =
+    suppliedKeys.length === outputKeys.length - addedKeys.length &&
+    addedKeys.every((key) => !suppliedKeys.includes(key))
+  const expectedKeys = legacy ? outputKeys.filter((key) => !addedKeys.includes(key)) : outputKeys
   if (
-    Object.keys(body.estimatedOutputs).length !== outputKeys.length ||
-    outputKeys.some((key) => {
+    suppliedKeys.length !== expectedKeys.length ||
+    expectedKeys.some((key) => {
       const value = (body.estimatedOutputs as Record<string, unknown>)[key]
       return (
         !record(value) ||
@@ -64,7 +73,7 @@ export function validateCalculatorLead(body: Record<string, unknown>) {
   const summary =
     'annualSavings' in outputs
       ? `年度潜在可优化空间 ${formatMoneyRange(outputs.annualSavings)}`
-      : `月度退货贬值损耗 ${formatMoneyRange(outputs.monthlyDepreciation)}`
+      : `新亦源云仓示例每月可少损失的货值 ${formatMoneyRange(outputs.monthlyDepreciation)}`
   const message = `联系方式: ${handle}\n${summary}\n额外需求: ${selected.join('、') || '无'}\n来源: website_calculator\n工具: ${toolType}\n输入: ${JSON.stringify(input.value)}\n测算结果(服务端重算): ${JSON.stringify(outputs)}`
   if (message.length > 1100) return { error: '测算数据过长' }
   const lead: ContactLead = {

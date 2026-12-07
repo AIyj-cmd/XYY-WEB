@@ -84,6 +84,35 @@ for (const locale of locales) {
     await expect(page.locator('[data-output="annualDepreciation"]')).toHaveText(
       staticResults.returnResult
     )
+    const hours = page.locator('input[name="currentProcessHours"]')
+    const hourSlider = page.locator('[data-range="currentProcessHours"]')
+    const comparison = page.locator('[data-output="turnaroundComparison"]')
+    await expect(hours).toHaveValue('120')
+    await expect(comparison).toContainText('96')
+    await hours.fill('36')
+    await expect(comparison).toHaveText(
+      locale.language === 'en' ? /XINYIYUAN.*12 hours/ : /新亦源.*12 小时/
+    )
+    await expect(page.locator('[data-output="monthlyDepreciation"]')).toHaveText(
+      locale.language === 'en' ? '10,000 – 18,000 CNY' : '1 – 1.8 万元'
+    )
+    await hours.fill('24')
+    await expect(hours).toHaveAttribute('aria-invalid', 'false')
+    await expect(hourSlider).toHaveValue('24')
+    await expect(comparison).toContainText(locale.language === 'en' ? 'Both' : '双方')
+    const zeroLoss = locale.language === 'en' ? '0 CNY' : '0 元'
+    await expect(page.locator('[data-output="monthlyDepreciation"]')).toHaveText(zeroLoss)
+    await expect(page.locator('[data-output="annualDepreciation"]')).toHaveText(zeroLoss)
+    await expect(page.locator('[data-open-calculator-lead]')).toBeEnabled()
+    await hourSlider.press('ArrowRight')
+    await expect(hours).toHaveValue('25')
+    await expect(comparison).toContainText('1')
+    await hourSlider.press('Home')
+    await expect(hours).toHaveValue('1')
+    await expect(comparison).toHaveText(
+      locale.language === 'en' ? /Your warehouse.*23 hours/ : /您的仓库.*23 小时/
+    )
+    await expect(page.locator('[data-output="annualDepreciation"]')).toHaveText(zeroLoss)
     await expect(page.locator('[data-calculator-error]')).toBeHidden()
     await expect(page.locator('[data-calculator-error]')).toHaveText('')
 

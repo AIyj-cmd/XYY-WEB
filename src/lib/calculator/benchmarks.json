@@ -16,6 +16,12 @@
     "peakExtraCostPerOrder": { "min": 0.3, "max": 0.6 },
     "errorRate": { "min": 0.003, "max": 0.005 },
     "errorLossPerOrder": { "min": 25, "max": 35 },
+    "selfDispatchUnitCostTiers": [
+      { "maxDailyOrders": 500, "min": 6, "max": 7 },
+      { "maxDailyOrders": 2000, "min": 5.6, "max": 6.6 },
+      { "maxDailyOrders": 10000, "min": 4.7, "max": 5.5 },
+      { "maxDailyOrders": 50000, "min": 4.1, "max": 4.9 }
+    ],
     "cloudUnitCostTiers": [
       { "maxDailyOrders": 500, "min": 5.2, "max": 6.5 },
       { "maxDailyOrders": 2000, "min": 4.2, "max": 5.5 },
@@ -24,7 +30,6 @@
     ]
   },
   "returnDepreciation": {
-    "referenceProcessDays": 1,
     "dailyRate": { "min": 0.006, "max": 0.01 }
   }
 }

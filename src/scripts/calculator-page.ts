@@ -1,7 +1,11 @@
-import { formatDays, formatMoneyRange } from '../lib/calculator/display'
-import benchmarks from '../lib/calculator/benchmarks.json'
+import {
+  formatHours,
+  formatMoneyRange,
+  formatTurnaroundComparison,
+} from '../lib/calculator/display'
 import {
   calculateCalculator,
+  returnRestockingHours,
   validateCalculatorInput,
   type CalculatorTool,
   type ReturnInput,
@@ -48,7 +52,7 @@ if (root) {
             monthlyOrders: number('monthlyOrders'),
             aov: number('aov'),
             returnRate: number('returnRate'),
-            currentProcessDays: number('currentProcessDays'),
+            currentProcessHours: number('currentProcessHours'),
           }
     const validation = validateCalculatorInput(tool, input)
     const currentPanel = container.querySelector<HTMLElement>(`[data-input-panel="${tool}"]`)!
@@ -75,17 +79,10 @@ if (root) {
     if (tool === 'self_warehouse_vs_cloud') {
       const inputs = validation.value as WarehouseInput
       const result = calculateCalculator(tool, inputs)
-      output(
-        'annualSavings',
-        result.annualSavings.max === 0
-          ? locale === 'en'
-            ? '0 – 0 CNY (no positive reduction estimated)'
-            : '¥0 – 0 元（模型未估算出正向空间）'
-          : money(result.annualSavings)
-      )
-      ;(['idleCost', 'staffRedundancyCost', 'peakCost', 'errorCost'] as const).forEach((key) =>
-        output(key, money(result[key]))
-      )
+      output('annualSavings', money(result.annualSavings))
+      ;(
+        ['selfDispatchCost', 'idleCost', 'staffRedundancyCost', 'peakCost', 'errorCost'] as const
+      ).forEach((key) => output(key, money(result[key])))
       output('selfWarehouseAnnualCost', money(result.selfWarehouseAnnualCost))
       output('cloudAnnualCost', money(result.cloudAnnualCost))
       const max = Math.max(result.selfWarehouseAnnualCost.max, result.cloudAnnualCost.max)
@@ -95,14 +92,20 @@ if (root) {
     } else {
       const inputs = validation.value as ReturnInput
       const result = calculateCalculator(tool, inputs)
-      const reference = benchmarks.returnDepreciation.referenceProcessDays
+      const reference = returnRestockingHours
       output('annualDepreciation', money(result.annualDepreciation))
       output('monthlyDepreciation', money(result.monthlyDepreciation))
-      output('currentProcessDays', formatDays(inputs.currentProcessDays, locale))
-      output('referenceDays', formatDays(reference, locale))
-      const max = Math.max(inputs.currentProcessDays, reference)
-      bar('currentProcessDays', inputs.currentProcessDays, max)
-      bar('referenceDays', reference, max)
+      output('currentMonthlyDepreciation', money(result.currentMonthlyDepreciation))
+      output('cloudMonthlyDepreciation', money(result.cloudMonthlyDepreciation))
+      output('currentProcessHours', formatHours(inputs.currentProcessHours, locale))
+      output('referenceHours', formatHours(reference, locale))
+      output(
+        'turnaroundComparison',
+        formatTurnaroundComparison(inputs.currentProcessHours, reference, locale)
+      )
+      const max = Math.max(inputs.currentProcessHours, reference)
+      bar('currentProcessHours', inputs.currentProcessHours, max)
+      bar('referenceHours', reference, max)
       snapshot = { toolType: tool, calculatorInputs: inputs, estimatedOutputs: result }
     }
   }

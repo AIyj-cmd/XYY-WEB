@@ -10,6 +10,16 @@ const { locale = 'zh-CN' } = Astro.props as { locale?: SiteLocale }
 const en = locale === 'en'
 const peakDays = benchmarks.warehouse.peakDaysPerYear
 const peakCost = benchmarks.warehouse.peakExtraCostPerOrder
+const tiers = [
+  {
+    label: en ? 'In-house parcel delivery and packaging' : '自建仓快递与包材',
+    values: benchmarks.warehouse.selfDispatchUnitCostTiers,
+  },
+  {
+    label: en ? 'Cloud warehousing and fulfilment per order' : '云仓仓配每单费用',
+    values: benchmarks.warehouse.cloudUnitCostTiers,
+  },
+]
 const defaultResult = calculateCalculator(
   'self_warehouse_vs_cloud',
   calculatorDefaults.self_warehouse_vs_cloud
@@ -32,8 +42,8 @@ const chartMax = Math.max(
       ><small
         >{
           en
-            ? 'The model shows potential savings when outsourcing costs less than running your own warehouse.'
-            : '仅在自建仓估算高于云仓参考时显示正值；不代表实际节省。'
+            ? 'Difference between the two estimates using example assumptions. Actual prices depend on a tailored quote.'
+            : '按示例假设计算两种成本差额，实际价格以专项核价为准。'
         }</small
       >
     </div>
@@ -67,6 +77,42 @@ const chartMax = Math.max(
     <p class="calculator__field-hint">
       {en ? 'Bars show the upper end of each cost range.' : '图条按各成本区间上限绘制。'}
     </p>
+    <p class="calculator__detail">
+      <strong>{en ? 'How the estimate works.' : '测算口径。'}</strong>
+      {
+        en
+          ? 'In-house per-order rates include parcel delivery and packaging. Cloud rates include storage, handling, packaging and parcel delivery. Both apply progressive tiers to daily volume, then multiply by 365. In-house costs also include rent, permanent labour, peak labour and errors.'
+          : '自建仓每单包含快递与包材，云仓每单包含仓储、操作、包材和快递。两种模式均按日订单量分段累进计费，再乘以 365 天。自建仓另计租金、固定人工、峰值用工和错漏发损耗。'
+      }
+    </p>
+    <details class="calculator__detail">
+      <summary>{en ? 'View example per-order tiers' : '查看每单示例阶梯费率'}</summary>
+      {
+        tiers.map(({ label, values }) => (
+          <div>
+            <strong>{label}</strong>
+            <ul>
+              {values.map((tier, index) => (
+                <li>
+                  {en
+                    ? `Orders ${index ? values[index - 1].maxDailyOrders + 1 : 1}–${tier.maxDailyOrders}: ${tier.min}–${tier.max} CNY per order`
+                    : `第 ${index ? values[index - 1].maxDailyOrders + 1 : 1}–${tier.maxDailyOrders} 单：${tier.min}–${tier.max} 元/单`}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </details>
+    <dl class="calculator__breakdown">
+      <div>
+        <dt>
+          {en ? 'In-house parcel delivery and packaging per year' : '自建仓全年快递与包材'}
+        </dt><dd data-output="selfDispatchCost">
+          {formatMoneyRange(defaultResult.selfDispatchCost, locale)}
+        </dd>
+      </div>
+    </dl>
     <h3>{en ? 'Estimated hidden costs' : '隐性成本参考'}</h3>
     <dl class="calculator__breakdown">
       <div>

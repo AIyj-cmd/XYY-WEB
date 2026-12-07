@@ -65,9 +65,11 @@ describe('calculator lead contact pipeline', () => {
       contact: { ...payload().contact, phoneOrWechat: '13800138000' },
     }
     expect((await post(data)).status).toBe(200)
-    expect(
-      JSON.parse((save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).phone
-    ).toBe('13800138000')
+    const stored = JSON.parse(
+      (save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
+    )
+    expect(stored.phone).toBe('13800138000')
+    expect(stored.message).toContain('新亦源云仓示例每月可少损失的货值')
   })
   it.each([
     { privacyConsent: '' },
@@ -80,6 +82,107 @@ describe('calculator lead contact pipeline', () => {
     vi.stubGlobal('fetch', save)
     expect((await post({ ...payload(), ...change })).status).toBe(400)
     expect(save).not.toHaveBeenCalled()
+  })
+  it.each(['self_warehouse_vs_cloud', 'return_depreciation'] as const)(
+    'accepts complete legacy %s output and recalculates',
+    async (toolType) => {
+      const save = vi.fn(async () => new Response(null, { status: 204 }))
+      vi.stubGlobal('fetch', save)
+      const calculatorInputs = calculatorDefaults[toolType]
+      const outputs = calculateCalculator(toolType, calculatorInputs)
+      const legacy = { ...outputs } as Record<string, unknown>
+      delete legacy.selfDispatchCost
+      delete legacy.currentMonthlyDepreciation
+      delete legacy.cloudMonthlyDepreciation
+      expect(
+        (await post({ ...payload(), toolType, calculatorInputs, estimatedOutputs: legacy })).status
+      ).toBe(200)
+      const stored = JSON.parse(
+        (save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
+      )
+      expect(stored.message).toContain(JSON.stringify(outputs))
+      delete legacy[Object.keys(legacy)[0]]
+      expect(
+        (await post({ ...payload(), toolType, calculatorInputs, estimatedOutputs: legacy })).status
+      ).toBe(400)
+    }
+  )
+  it('accepts extreme inputs with long valid contact and all tags within the message limit', async () => {
+    const save = vi.fn(async () => new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', save)
+    const calculatorInputs = {
+      ...input,
+      dailyOrders: 50000,
+      warehouseArea: 30000,
+      staffCount: 300,
+      peakRatio: 5 as const,
+    }
+    const { calculatorLeadTags } = await import('@/lib/calculator/lead-options')
+    const data = {
+      ...payload(),
+      calculatorInputs,
+      estimatedOutputs: calculateCalculator('self_warehouse_vs_cloud', calculatorInputs),
+      contact: {
+        ...payload().contact,
+        phoneOrWechat: 'a'.repeat(20),
+        extraTags: [...calculatorLeadTags],
+      },
+    }
+    expect((await post(data)).status).toBe(200)
+    const stored = JSON.parse(
+      (save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
+    )
+    expect(stored.message.length).toBeLessThanOrEqual(1100)
+  })
+  it('accepts return extremes and fractional values with maximum valid contact and tags', async () => {
+    const save = vi.fn(async () => new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', save)
+    const calculatorInputs = {
+      monthlyOrders: 1000000,
+      aov: 4999.123456789,
+      returnRate: 79.123456789,
+      currentProcessDays: 15,
+    }
+    const { calculatorLeadTags } = await import('@/lib/calculator/lead-options')
+    const data = {
+      ...payload(),
+      toolType: 'return_depreciation',
+      calculatorInputs,
+      estimatedOutputs: calculateCalculator('return_depreciation', calculatorInputs),
+      contact: {
+        ...payload().contact,
+        phoneOrWechat: 'a'.repeat(20),
+        extraTags: [...calculatorLeadTags],
+      },
+    }
+    expect((await post(data)).status).toBe(200)
+  })
+  it('normalizes legacy return requests and rejects mixed or missing duration', async () => {
+    const save = vi.fn(async () => new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', save)
+    const { currentProcessHours, ...base } = calculatorDefaults.return_depreciation
+    const legacy = { ...base, currentProcessDays: 5 }
+    const estimatedOutputs = calculateCalculator('return_depreciation', legacy)
+    const data = {
+      ...payload(),
+      toolType: 'return_depreciation',
+      calculatorInputs: legacy,
+      estimatedOutputs,
+    }
+    expect((await post(data)).status).toBe(200)
+    const stored = JSON.parse(
+      (save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
+    )
+    expect(stored.message).toContain(JSON.stringify({ ...base, currentProcessHours }))
+    for (const calculatorInputs of [
+      base,
+      { ...legacy, currentProcessHours },
+      { ...legacy, currentProcessDays: 1.5 },
+      { ...base, currentProcessHours: 361 },
+    ]) {
+      expect((await post({ ...data, calculatorInputs })).status).toBe(400)
+    }
+    expect(save).toHaveBeenCalledTimes(1)
   })
   it('honors the existing honeypot without storing', async () => {
     const save = vi.fn()

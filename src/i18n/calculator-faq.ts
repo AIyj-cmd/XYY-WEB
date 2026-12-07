@@ -1,8 +1,8 @@
 import benchmarks from '@/lib/calculator/benchmarks.json'
+import { returnRestockingHours } from '@/lib/calculator/model'
 
-const { referenceProcessDays: referenceDays, dailyRate } = benchmarks.returnDepreciation
+const { dailyRate } = benchmarks.returnDepreciation
 const dailyLossRange = `${dailyRate.min * 100}%–${dailyRate.max * 100}%`
-const referencePeriodEn = `${referenceDays}-day`
 
 export const calculatorFaq = {
   zh: [
@@ -12,7 +12,7 @@ export const calculatorFaq = {
     },
     {
       q: '退货延迟上架损耗如何估算？',
-      a: `月退货货值按月订单量 × 退货率 × 客单价计算。以 ${referenceDays} 天为参考周期，每多等待一天，模型按这批货值的 ${dailyLossRange} 估算潜在贬值。全年结果假设连续 12 个月的订单和退货情况相同。`,
+      a: `月退货货值按月订单量 × 退货率 × 客单价计算。您自己的仓库或服务商与新亦源云仓采用相同的示例每日贬值率（${dailyLossRange}）。月退货货值乘以每日贬值率，再乘以各自上架小时数除以 24，得到各自月货值贬值。新亦源云仓按签收、质检到重新上架 ${returnRestockingHours} 小时计算。仅当您的耗时较长时，差额计为可能少损失的货值，否则为零。全年结果假设连续 12 个月的订单和退货情况相同。`,
     },
     {
       q: '挂装和叠装的专项成本应如何比较？',
@@ -24,7 +24,7 @@ export const calculatorFaq = {
     },
     {
       q: '为什么测算结果是区间，能直接用于报价吗？',
-      a: '自建仓和云仓各有成本区间。优化空间下限用自建仓下限减云仓上限，上限用自建仓上限减云仓下限，负值按零显示。若两组成本区间重叠，实际节省也可能为零。正式报价还要核对配送范围和具体工序。',
+      a: '两种模式均采用示例费率，按日订单量分段累进计费并乘以 365 天。年度差额下限为自建仓下限减云仓上限，上限为自建仓上限减云仓下限。实际价格需结合配送范围和具体工序专项核价。',
     },
   ],
   en: [
@@ -34,7 +34,7 @@ export const calculatorFaq = {
     },
     {
       q: 'How is the loss from delayed return restocking estimated?',
-      a: `Monthly returned stock value equals monthly orders × return rate × average order value. For each day beyond the ${referencePeriodEn} reference period, the model estimates a loss of ${dailyLossRange} of that stock value. The annual estimate assumes the same order and return volumes for 12 months.`,
+      a: `Monthly returned stock value equals monthly orders × return rate × average order value. For your warehouse or provider and XINYIYUAN fulfilment, multiply this value by the same illustrative daily depreciation rate of ${dailyLossRange} and each turnaround in hours divided by 24. XINYIYUAN uses ${returnRestockingHours} hours from receipt through inspection to restocking. The potential value preserved is the difference only when your turnaround is longer. Otherwise it is zero. The annual estimate assumes the same order and return volumes for 12 months.`,
     },
     {
       q: 'How should hanging and folded storage costs be compared?',
@@ -46,7 +46,7 @@ export const calculatorFaq = {
     },
     {
       q: 'Why are results shown as ranges, and are they a quote?',
-      a: 'For the lower savings estimate, the model subtracts the highest outsourced cost from the lowest in-house cost. For the upper estimate, it subtracts the lowest outsourced cost from the highest in-house cost. Negative savings display as zero. Where the ranges overlap, actual savings may be zero. A quote depends on delivery coverage and the services required.',
+      a: 'Both models use illustrative per-order rates applied progressively to daily volume and multiplied by 365. The lower annual difference subtracts the cloud upper estimate from the in-house lower estimate. The upper difference subtracts the cloud lower estimate from the in-house upper estimate. Actual prices depend on delivery coverage and the services required.',
     },
   ],
 }

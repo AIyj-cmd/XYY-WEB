@@ -32,6 +32,12 @@ test('loss calculator is reachable and both models respond at their input limits
   const dailyOrders = page.getByRole('spinbutton', { name: '日均发货单量' })
   const savings = page.locator('[data-output="annualSavings"]')
   const initialSavings = await savings.textContent()
+  await dailyOrders.fill('20000')
+  await expect(page.locator('[data-output="selfWarehouseAnnualCost"]')).toHaveText(
+    '3,570.1 – 4,352.2 万元'
+  )
+  await expect(page.locator('[data-output="cloudAnnualCost"]')).toHaveText('2,441.8 – 3,223 万元')
+  await expect(savings).toHaveText('347.2 – 1,910.3 万元')
   await dailyOrders.fill('50000')
   await expect(savings).not.toHaveText(initialSavings ?? '')
   await expect(dailyOrders).toHaveAttribute('aria-invalid', 'false')
@@ -48,6 +54,14 @@ test('loss calculator is reachable and both models respond at their input limits
   const monthlyOrders = page.getByRole('spinbutton', { name: '月均发货单量' })
   const monthlyLoss = page.locator('[data-output="monthlyDepreciation"]')
   const initialLoss = await monthlyLoss.textContent()
+  await monthlyOrders.fill('20000')
+  await expect(page.locator('[data-output="currentMonthlyDepreciation"]')).toHaveText(
+    '7 – 11.7 万元'
+  )
+  await expect(page.locator('[data-output="cloudMonthlyDepreciation"]')).toHaveText(
+    '1.4 – 2.4 万元'
+  )
+  await expect(monthlyLoss).toHaveText('5.6 – 9.4 万元')
   await monthlyOrders.fill('1000000')
   await expect(monthlyLoss).not.toHaveText(initialLoss ?? '')
   await monthlyOrders.fill('2999')
@@ -59,7 +73,7 @@ test('loss calculator is reachable and both models respond at their input limits
 
   await page.getByRole('spinbutton', { name: '平均客单价' }).fill('50')
   await page.getByRole('spinbutton', { name: '综合退货率' }).fill('10')
-  await page.getByRole('spinbutton', { name: '签收到重新上架耗时' }).fill('2')
+  await page.locator('input[name="currentProcessHours"]').fill('48')
   await expect(page.locator('[data-output="monthlyDepreciation"]')).toHaveText('90 – 150 元')
 })
 
@@ -149,7 +163,7 @@ test('calculator lead rejects invalid handles, preserves inputs after API reject
     monthlyOrders: 30000,
     aov: 260,
     returnRate: 45,
-    currentProcessDays: 5,
+    currentProcessHours: 120,
   })
   expect(requests[2].estimatedOutputs).toEqual(
     expect.objectContaining({
