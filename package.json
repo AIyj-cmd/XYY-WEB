@@ -101,7 +101,7 @@
     "inquirer": "8.2.7",
     "ip-address": "10.7.5",
     "lighthouse": "13.6.0",
-    "minimatch": "11.0.8",
+    "minimatch": "11.0.10",
     "picomatch": "$picomatch",
     "postcss-selector-parser": "7.1.6",
     "proxy-agent": "8.0.1",
