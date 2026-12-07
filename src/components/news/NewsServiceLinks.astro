@@ -1,0 +1,50 @@
+---
+import type { SiteLocale } from '@/i18n/routes'
+import { resolveNewsServiceLinks } from '@/lib/news-service-links'
+
+interface Props {
+  article: {
+    slug: string
+    title?: string
+    summary?: string
+    category?: string
+  }
+  locale: SiteLocale
+}
+
+const { article, locale } = Astro.props
+const en = locale === 'en'
+const links = resolveNewsServiceLinks(article, locale)
+const headingId = en ? 'news-related-services-heading-en' : 'news-related-services-heading'
+---
+
+{
+  links.length > 0 && (
+    <aside
+      class="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6"
+      aria-labelledby={headingId}
+    >
+      <h2 id={headingId} class="text-lg font-bold text-navy-900">
+        {en ? 'Related warehouse & fulfillment services' : '对应业务与测算入口'}
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        {en
+          ? 'Review the service details or cost model that match this topic.'
+          : '结合本文场景，可直接查看对应仓配服务方案或在线测算成本损耗。'}
+      </p>
+      <ul role="list" class="mt-4 list-none space-y-3 p-0">
+        {links.map(({ href, anchor, context }) => (
+          <li class="rounded-xl bg-white p-4 shadow-xs">
+            <a
+              {href}
+              class="inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline decoration-navy-300 underline-offset-4 transition-colors hover:text-brand-orange hover:decoration-brand-orange"
+            >
+              {anchor}
+            </a>
+            <p class="mt-1 text-sm leading-relaxed text-gray-600">{context}</p>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

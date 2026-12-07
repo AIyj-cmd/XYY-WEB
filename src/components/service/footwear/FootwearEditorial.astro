@@ -64,9 +64,17 @@ const checklist = en
         <h3 id="footwear-planning-heading">{en ? copy.migration.title : '鞋服云仓换仓清单'}</h3>
         <p>
           {
-            en
-              ? copy.migration.description
-              : '从旧仓或自行发货切换到云仓前，品牌和仓方可以按下面四步确认库存、订单与售后交接。'
+            en ? (
+              <>
+                {copy.migration.description} Estimate switching savings first with our{' '}
+                <a href="/en/tools/loss-calculator">warehouse loss calculator</a>.
+              </>
+            ) : (
+              <>
+                从旧仓或自行发货切换到云仓前，品牌和仓方可以按下面四步确认库存、订单与售后交接，也可先通过
+                <a href="/tools/loss-calculator">鞋服仓配损耗测算</a>评估自建仓与云仓年度成本差异。
+              </>
+            )
           }
         </p>
         <ol class="apparel-fieldnotes__checklist">

@@ -45,10 +45,21 @@ const livestreamPath = en ? englishPathFor('/zhibo-cangpei') : '/zhibo-cangpei'
     </header>
     <div class="inspection-followup__grid" data-inspection-motion="exceptions">
       {
-        copy.exceptions.map(([heading, description]) => (
+        copy.exceptions.map(([heading, description], index) => (
           <article>
             <h3>{heading}</h3>
-            <p>{description}</p>
+            <p>
+              {description}
+              {index === copy.exceptions.length - 1 && (
+                <>
+                  {en ? ' Estimate delayed-return value loss with the ' : '可通过'}
+                  <a href={en ? '/en/tools/loss-calculator' : '/tools/loss-calculator'}>
+                    {en ? 'warehouse loss calculator' : '鞋服仓配损耗测算'}
+                  </a>
+                  {en ? '.' : '估算退货延迟上架贬值。'}
+                </>
+              )}
+            </p>
           </article>
         ))
       }

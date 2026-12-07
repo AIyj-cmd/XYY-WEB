@@ -110,9 +110,9 @@ const reviewedServiceMetadata: Record<string, EnglishSeoMetadata> = {
       'Apparel warehousing across Guangzhou, Dongguan, Foshan and Zhaoqing for e-commerce dispatch, replenishment, returns and inspection.',
   },
   'huadong-xiefu-yuncang': {
-    title: 'East China Apparel Fulfilment',
+    title: 'East China Warehouse & Fulfillment',
     description:
-      'Apparel warehousing across Shanghai, Kunshan and Hefei for e-commerce dispatch, inventory coordination, returns and inspection.',
+      'East China warehouse network across Shanghai Qingpu, Kunshan and Hefei for apparel e-commerce dispatch, store replenishment and returns inspection.',
   },
   'zhibo-cangpei': {
     title: 'Livestream Apparel Fulfilment',

@@ -18,7 +18,7 @@ export const FOOTWEAR_STORY_EN = {
     heading: 'One inventory pool across channels',
     partialHeading: 'Channels and systems',
     south: 'South China apparel fulfilment',
-    east: 'East China apparel fulfilment',
+    east: 'East China warehouse',
     hub: ['Shared', 'inventory'],
   },
   workroom: {

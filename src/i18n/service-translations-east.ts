@@ -5,15 +5,15 @@ import type { FaqItem } from '@/data/service'
 const turnaround = englishClaim('returnTurnaround', 'service:huadong-xiefu-yuncang')
 
 export const EAST_ENGLISH_CONTENT: ServicePageContent = {
-  title: 'East China Apparel Fulfilment',
+  title: 'East China Warehouse & Fulfillment',
   description:
-    'Apparel warehousing across Shanghai, Kunshan and Hefei for e-commerce dispatch, store replenishment, inventory coordination and returns inspection. Every warehouse has inspection capability.',
+    'East China warehouse network across Shanghai Qingpu, Kunshan and Hefei for apparel e-commerce dispatch, store replenishment and returns inspection.',
   eyebrow: '',
-  h1: 'East China apparel fulfilment',
+  h1: 'East China warehouse & apparel fulfillment',
   h1sub: '',
   breadcrumbLabel: 'East China fulfilment',
   heroDesc:
-    'Warehouses across Shanghai, Kunshan and Hefei support e-commerce dispatch, store replenishment and returns inspection.',
+    'East China warehouses in Shanghai Qingpu, Kunshan and Hefei handle apparel e-commerce dispatch, store replenishment and returns inspection.',
   imgSrc: '/w-hq.webp',
   imgAlt: 'East China apparel warehousing services',
   contentDesc:

@@ -14,7 +14,7 @@ const routes = [
   },
   {
     path: '/en/east-china-fulfillment',
-    h1: 'East China apparel fulfilment',
+    h1: 'East China warehouse & apparel fulfillment',
     returns: new RegExp(
       `suitable for resale.*within ${englishClaim('returnTurnaround', 'service:huadong-xiefu-yuncang')} under the service agreement`
     ),

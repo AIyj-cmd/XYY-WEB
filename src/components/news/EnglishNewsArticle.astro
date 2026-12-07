@@ -2,6 +2,7 @@
 import { formatEnglishNewsDate } from '@/lib/news-english'
 import { type EnglishNewsArticle } from '@/lib/directus'
 import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
+import NewsServiceLinks from './NewsServiceLinks.astro'
 
 interface Props {
   article: EnglishNewsArticle
@@ -57,6 +58,7 @@ const content = rewriteNewsRichTextAssets(article.content)
         by XINYIYUAN Supply Chain.
       </p>
     </footer>
+    <NewsServiceLinks {article} locale="en" />
   </div>
 </article>
 

@@ -27,6 +27,14 @@ const copy = SOUTH_STORY[locale].guide
         >
           {locale === 'en' ? 'Cross-border fulfilment from South China' : '了解华南跨境鞋服云仓'}
         </a>
+        <a
+          class="south-story-link"
+          href={locale === 'en'
+            ? englishPathFor('/huadong-xiefu-yuncang')
+            : '/huadong-xiefu-yuncang'}
+        >
+          {locale === 'en' ? 'East China warehouse' : '华东鞋服云仓'}
+        </a>
         <a class="south-story-link" href={locale === 'en' ? '/en/cases/meiyi' : '/cases/meiyi'}>
           {
             locale === 'en'

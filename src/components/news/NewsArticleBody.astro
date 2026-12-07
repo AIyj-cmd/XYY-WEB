@@ -1,6 +1,7 @@
 ---
 import { BRAND } from '@/lib/brand'
 import { formatDate, type NewsArticle } from '@/lib/directus'
+import NewsServiceLinks from './NewsServiceLinks.astro'
 
 interface Props {
   article: NewsArticle
@@ -65,6 +66,7 @@ const { article, sanitizedContent } = Astro.props
         </div>
       </dl>
     </footer>
+    <NewsServiceLinks {article} locale="zh-CN" />
   </div>
 </article>
 

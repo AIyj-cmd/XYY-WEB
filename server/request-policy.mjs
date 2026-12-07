@@ -14,6 +14,7 @@ const RETIRED_PAGE_ANCHORS = new Map([
   ['/wuliu-shuzihua', 'svc-logistics-cloud'],
   ['/yundao-zhineng-jijian', 'dp-yundao-platform'],
 ])
+const WHITEPAPER_PDF_PATH = /^\/senlinqikan\/pdf\/[^/]+\.pdf$/i
 const WHITEPAPER_ISSUES = new Set([
   '1',
   '2',
@@ -117,7 +118,12 @@ export function createSecurityHeaders(config) {
     res.setHeader('X-Frame-Options', 'SAMEORIGIN')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
-    if (!config.isProductionDomain) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    const requestPath = typeof req?.path === 'string' ? req.path : ''
+    if (!config.isProductionDomain) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    } else if (WHITEPAPER_PDF_PATH.test(requestPath)) {
+      res.setHeader('X-Robots-Tag', 'noindex, follow')
+    }
     res.setHeader(
       'Content-Security-Policy',
       [
