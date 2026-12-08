@@ -1,6 +1,7 @@
 @import './home-hero/base.css';
 @import './home-hero/responsive.css';
 
-.s-hero:lang(zh) a[href='/tools/loss-calculator'] {
+.s-hero:lang(zh) a[href='/tools/loss-calculator'],
+.s-hero:lang(zh) .hero-sub {
   font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
