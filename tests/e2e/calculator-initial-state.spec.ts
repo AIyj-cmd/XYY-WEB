@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect, test, type Browser, type Locator, type Page } from '@playwright/test'
 
 type FaqSchemaEntry = {
   name: string
@@ -60,6 +60,37 @@ async function checkNoScriptResults(browser: Browser, baseURL: string, path: str
 }
 
 for (const locale of locales) {
+  test(`${locale.language} calculator headings and keyboard focus clear the navigation`, async ({
+    page,
+  }) => {
+    const headerClearance = (locator: Locator) =>
+      locator.evaluate(
+        (element) =>
+          element.getBoundingClientRect().top -
+          document.querySelector('.site-header')!.getBoundingClientRect().bottom
+      )
+
+    await page.goto(locale.path)
+    const heading = page.getByRole('heading', { level: 1 })
+    await expect(heading).toBeInViewport()
+    await expect.poll(() => headerClearance(heading)).toBeGreaterThanOrEqual(24)
+
+    await page.goto(`${locale.path}#calculator-faq-heading`)
+    const faqHeading = page.locator('#calculator-faq-heading')
+    await expect.poll(async () => Math.round(await headerClearance(faqHeading))).toBe(16)
+
+    const summaries = page.locator('.calculator-faq summary')
+    const nextSummary = summaries.nth(1)
+    await nextSummary.evaluate((element) =>
+      window.scrollBy({ top: element.getBoundingClientRect().top - 16, behavior: 'instant' })
+    )
+    await expect.poll(() => headerClearance(nextSummary)).toBeLessThan(0)
+    await summaries.first().evaluate((element) => element.focus({ preventScroll: true }))
+    await page.keyboard.press('Tab')
+    await expect(nextSummary).toBeFocused()
+    await expect.poll(() => headerClearance(nextSummary)).toBeGreaterThanOrEqual(8)
+  })
+
   test(`${locale.language} calculator keeps SSR results and initial state consistent`, async ({
     page,
     browser,

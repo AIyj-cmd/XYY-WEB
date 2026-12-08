@@ -2,10 +2,10 @@
 @import './responsive-assurance-cta.css';
 
 .product-video-sequence__assurance-slide {
-  --ink: #222527;
-  --body: #454c50;
-  --line: #d9dddc;
-  --paper: #f7f7f5;
+  --ink: var(--brand-ink);
+  --body: var(--brand-muted);
+  --line: var(--brand-border);
+  --paper: var(--brand-paper);
   min-height: var(--product-video-viewport-height);
   height: auto;
   overflow: visible;

@@ -98,14 +98,14 @@
 .stat-card {
   position: relative;
   overflow: hidden;
-  border-radius: 1.5rem;
+  border-radius: var(--brand-radius-card);
 }
 
 .stat-card {
   padding: 1.45rem 1.5rem;
-  border: 1px solid rgba(203, 213, 225, 0.72);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12px 34px rgba(30, 58, 95, 0.07);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-card-shadow);
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,

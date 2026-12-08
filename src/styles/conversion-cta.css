@@ -1,12 +1,12 @@
 section.conversion-cta {
-  --conversion-cta-ink: #171717;
-  --conversion-cta-body: #5d5a55;
-  --conversion-cta-accent: #c74412;
+  --conversion-cta-ink: var(--brand-ink);
+  --conversion-cta-body: var(--brand-muted);
+  --conversion-cta-accent: var(--brand-accent);
   width: 100%;
   padding: clamp(3rem, 6vw, 5rem) max(3rem, calc((100% - 82rem) / 2));
   color: var(--conversion-cta-ink);
   text-align: left;
-  background: #f0f0eb !important;
+  background: var(--brand-paper) !important;
 }
 .conversion-cta__inner {
   width: min(82rem, 100%);
@@ -22,7 +22,7 @@ section.conversion-cta {
 }
 .conversion-cta__eyebrow {
   margin: 0 0 0.9rem;
-  color: #b83e12;
+  color: var(--brand-accent);
   font:
     800 0.78rem/1.2 ui-monospace,
     SFMono-Regular,
@@ -53,18 +53,11 @@ section.conversion-cta h2 {
   line-height: 1.75;
 }
 section.conversion-cta a.conversion-cta__action {
-  display: inline-flex;
-  align-items: center;
   gap: 0.65rem;
   min-height: 3.25rem;
   margin-top: 2rem;
   padding: 0.85rem 1.3rem;
-  border-radius: 999px;
-  color: #fff;
-  background: var(--conversion-cta-accent);
   font-size: 0.9rem;
-  font-weight: 800;
-  text-decoration: none;
 }
 .conversion-cta__action:focus-visible,
 .conversion-cta__links a:focus-visible {
@@ -89,8 +82,6 @@ section.conversion-cta .conversion-cta__links a {
 .conversion-cta aside {
   width: 100%;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 1.5rem;
-  background: #fff;
 }
 .conversion-cta aside > p {
   margin: 0 0 1.25rem;

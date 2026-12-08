@@ -107,9 +107,6 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
-.east-contact a:not(.redesign-button) {
-  color: #171717;
-}
 @media (max-width: 760px) {
   .east-hero[data-locale='en'] .apparel-panorama h1 {
     max-inline-size: none;

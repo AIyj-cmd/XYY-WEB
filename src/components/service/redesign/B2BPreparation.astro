@@ -27,7 +27,7 @@ const network = partners.concat(cities)
       <ul class="b2b-preparation__list" data-b2b-scene="preparation">
         {
           copy.preparationItems.map(([label, description]) => (
-            <li>
+            <li class="brand-card">
               <>
                 <h3>{label}</h3>
                 <p>{description}</p>
@@ -41,7 +41,7 @@ const network = partners.concat(cities)
       (fees.length > 0 || network.length > 0) && (
         <div class="b2b-preparation__terms">
           {network.length > 0 && (
-            <div class="b2b-preparation__base">
+            <div class="b2b-preparation__base brand-card">
               <h3>{copy.networkScope}</h3>
               <dl>
                 {network.map(({ stat, label, sub }) => (
@@ -57,7 +57,7 @@ const network = partners.concat(cities)
             </div>
           )}
           {fees.length > 0 && (
-            <div class="b2b-preparation__fee">
+            <div class="b2b-preparation__fee brand-card">
               {fees.map(({ stat, label, sub }) => (
                 <p class="b2b-fee">
                   <b>{locale === 'en' ? `${label} · ${stat}` : `${stat}${label}`}</b>

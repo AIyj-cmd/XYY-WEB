@@ -19,24 +19,8 @@ const links = locale === 'en' ? ENGLISH_NAVIGATION : NAV_LINKS
 >
   {
     links.map(({ href, label }) => {
-      if (locale === 'zh-CN' && href === '/product') {
-        return (
-          <a
-            href="/product"
-            class:list={[
-              'flex items-center rounded-full px-3 py-2 text-[15px] font-medium leading-none tracking-[-0.15px] transition-colors',
-              isProductActive
-                ? 'bg-white/15 text-white'
-                : 'text-slate-200 hover:bg-white/10 hover:text-white',
-            ]}
-            aria-current={isProductActive ? 'page' : undefined}
-          >
-            {label}
-          </a>
-        )
-      }
-
-      const isActive = isNavigationActive(href, pathname, locale)
+      const isProductLink = locale === 'zh-CN' && href === '/product'
+      const isActive = isProductLink ? isProductActive : isNavigationActive(href, pathname, locale)
       return (
         <a
           href={href}
@@ -46,10 +30,8 @@ const links = locale === 'en' ? ENGLISH_NAVIGATION : NAV_LINKS
               : undefined
           }
           class:list={[
-            'rounded-full px-3 py-2 text-[15px] font-medium leading-none tracking-[-0.15px] transition-colors',
-            isActive
-              ? 'bg-white/15 text-white'
-              : 'text-slate-200 hover:bg-white/10 hover:text-white',
+            'rounded-full px-3 py-2 text-[15px] font-medium leading-none tracking-[-0.15px]',
+            isProductLink && 'flex items-center',
           ]}
           aria-current={isActive ? 'page' : undefined}
         >

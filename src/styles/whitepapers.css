@@ -37,10 +37,14 @@
   display: inline-block;
   margin-top: 1.25rem;
   padding: 0.7rem 1rem;
-  border-radius: 0.7rem;
-  background: #e85d26;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   color: #fff;
   font-weight: 700;
+}
+.whitepaper-article__download:hover,
+.whitepaper-article__footer a:hover {
+  background: var(--brand-accent-hover);
 }
 .whitepaper-article__body {
   max-width: 48rem;

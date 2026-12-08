@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const widths = [1440, 768, 390, 360]
+const widths = [1440, 768, 390, 360, 320]
 const representativeChinese = ['/about', '/product', '/tuihuo-zhijian', '/contact']
 type Rect = { left: number; right: number; top: number; bottom: number; height: number }
 
@@ -18,12 +18,13 @@ async function readLayout(page: Page) {
       )
     const scroll = document.querySelector<HTMLElement>('[data-product-video-scroll]')
     return {
-      strip,
-      header,
-      heading,
-      switcher,
       stripVisible: Boolean(strip && strip.height > 0),
       headerUnderStrip: !strip || !header || header.top >= strip.bottom - 1,
+      stripUnderHeader: Boolean(strip && header && strip.top >= header.bottom),
+      stripInViewport: Boolean(
+        strip && strip.left >= 0 && strip.right <= innerWidth && strip.bottom <= innerHeight
+      ),
+      headingClearsStrip: !intersects(heading, strip),
       headingUnderHeader: !heading || !header || !intersects(heading, header),
       switcherInViewport: Boolean(
         switcher && switcher.left >= 0 && switcher.right <= innerWidth && switcher.top >= 0
@@ -54,7 +55,9 @@ async function waitForFonts(page: Page) {
 }
 
 test.describe('language suggestion layout', () => {
-  test('keeps the strip, header and headings inside the viewport', async ({ page }, testInfo) => {
+  test('keeps the suggestion clear of the header, heading and mobile menu', async ({
+    page,
+  }, testInfo) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'languages', {
         configurable: true,
@@ -64,18 +67,27 @@ test.describe('language suggestion layout', () => {
     })
 
     for (const width of widths) {
-      await page.setViewportSize({ width, height: width >= 768 ? 900 : 844 })
+      await page.setViewportSize({ width, height: width >= 768 ? 900 : width === 320 ? 640 : 844 })
       await page.goto('/')
       await waitForFonts(page)
-      await expect.poll(async () => (await readLayout(page)).headerUnderStrip).toBe(true)
+      await expect(page.locator('#language-suggestion')).toBeVisible()
       const state = await readLayout(page)
-      expect(state.stripVisible, `${width}px homepage should show suggestion`).toBe(true)
-      expect(state.headerUnderStrip, `${width}px header should clear suggestion`).toBe(true)
+      expect(state.stripUnderHeader, `${width}px suggestion should sit below header`).toBe(true)
+      expect(state.stripInViewport, `${width}px suggestion should stay in viewport`).toBe(true)
+      expect(state.headingClearsStrip, `${width}px heading should clear suggestion`).toBe(true)
       expect(state.headingUnderHeader, `${width}px heading should clear header`).toBe(true)
       expect(state.switcherInViewport, `${width}px switch should be visible`).toBe(true)
       expect(state.overflow, `${width}px homepage should not overflow`).toBeLessThanOrEqual(0)
-      expect(Number.parseFloat(state.offset)).toBeGreaterThan(0)
+      expect(state.offset).toBe('0px')
     }
+
+    const menu = page.locator('[data-header-overflow-menu]')
+    const menuToggle = menu.locator('summary')
+    await menuToggle.click()
+    await expect(menu.locator('nav')).toBeVisible()
+    await expect(page.locator('#language-suggestion')).toBeHidden()
+    await menuToggle.click()
+    await expect(page.locator('#language-suggestion')).toBeVisible()
 
     for (const path of representativeChinese) {
       await page.setViewportSize({ width: 390, height: 844 })

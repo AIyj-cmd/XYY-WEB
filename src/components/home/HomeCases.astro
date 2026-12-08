@@ -111,7 +111,10 @@ const displayGallery = locale === 'en' ? displayCases.length > 0 : true
   {
     displayGallery && (
       <div class="cases-more">
-        <a href={locale === 'en' ? '/en/cases' : '/cases'} class="btn-outline-dark">
+        <a
+          href={locale === 'en' ? '/en/cases' : '/cases'}
+          class="brand-button-outline px-8 text-sm"
+        >
           {copy.all}
         </a>
       </div>

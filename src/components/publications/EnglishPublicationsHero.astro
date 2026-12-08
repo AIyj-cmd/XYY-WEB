@@ -37,10 +37,7 @@ const { latest } = Astro.props
     <div class="publications-hero__actions flex flex-wrap">
       {
         latest && (
-          <a
-            href={`/supply-chain-whitepapers/${latest.issue}/`}
-            class="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-6 py-3 font-bold text-white transition-colors hover:bg-brand-orange-dark"
-          >
+          <a href={`/supply-chain-whitepapers/${latest.issue}/`} class="brand-button px-6 py-3">
             Read Issue {latest.issue} in Chinese
           </a>
         )

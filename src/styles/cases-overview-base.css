@@ -101,19 +101,23 @@
   gap: 0.7rem;
   padding: 0.85rem 1.15rem;
   border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 0.75rem;
+  border-radius: var(--brand-radius-button);
   color: #fff;
   font-size: 0.9rem;
   font-weight: 800;
   text-decoration: none;
 }
 
-.cases-hero__primary {
-  border-color: #e85d26 !important;
-  background: #e85d26;
+.cases-hero__actions .cases-hero__primary {
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
 }
 .cases-hero__actions a:hover {
-  transform: translateY(-2px);
+  border-color: #fff;
+}
+.cases-hero__actions .cases-hero__primary:hover {
+  border-color: var(--brand-accent-hover);
+  background: var(--brand-accent-hover);
 }
 
 .case-card__stats dt {

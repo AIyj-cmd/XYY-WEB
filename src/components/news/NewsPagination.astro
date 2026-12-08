@@ -13,7 +13,7 @@ const { basePath, currentPage, totalPages, locale = 'zh-CN' } = Astro.props
 const en = locale === 'en'
 const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
 const linkBase =
-  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
+  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--brand-radius-button)] border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 ---
 
 {
@@ -26,21 +26,24 @@ const linkBase =
         <a
           href={newsPagePath(basePath, currentPage - 1)}
           rel="prev"
-          class={`${linkBase} border-gray-200 bg-white text-navy-800 hover:border-navy-300 hover:bg-navy-50`}
+          class={`${linkBase} border-brand-line bg-brand-surface text-navy-800 hover:border-brand-action hover:bg-brand-tint`}
         >
           {en ? 'Previous' : '上一页'}
         </a>
       )}
       {pages.map((page) =>
         page === currentPage ? (
-          <span aria-current="page" class={`${linkBase} border-navy-800 bg-navy-800 text-white`}>
+          <span
+            aria-current="page"
+            class={`${linkBase} border-brand-action bg-brand-action text-white`}
+          >
             {page}
           </span>
         ) : (
           <a
             href={newsPagePath(basePath, page)}
             aria-label={en ? `Page ${page}` : `第 ${page} 页`}
-            class={`${linkBase} border-gray-200 bg-white text-gray-700 hover:border-navy-300 hover:text-navy-800`}
+            class={`${linkBase} border-brand-line bg-brand-surface text-gray-700 hover:border-brand-action hover:text-brand-action`}
           >
             {page}
           </a>
@@ -50,7 +53,7 @@ const linkBase =
         <a
           href={newsPagePath(basePath, currentPage + 1)}
           rel="next"
-          class={`${linkBase} border-gray-200 bg-white text-navy-800 hover:border-navy-300 hover:bg-navy-50`}
+          class={`${linkBase} border-brand-line bg-brand-surface text-navy-800 hover:border-brand-action hover:bg-brand-tint`}
         >
           {en ? 'Next' : '下一页'}
         </a>

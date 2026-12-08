@@ -9,14 +9,14 @@
   display: inline-flex;
   align-items: center;
   padding: 0.875rem 2rem;
-  border-radius: 0.75rem;
+  border-radius: var(--brand-radius-button);
   color: #fff;
   font-size: 1rem;
   text-decoration: none;
 }
 
 .btn-solid {
-  background: #c2410c;
+  background: var(--brand-accent);
   font-weight: 700;
   transition:
     background 0.2s,
@@ -24,8 +24,13 @@
 }
 
 .btn-solid:hover {
-  background: #9a3412;
+  background: var(--brand-accent-hover);
   transform: translateY(-1px);
+}
+
+.hero-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .btn-ghost {

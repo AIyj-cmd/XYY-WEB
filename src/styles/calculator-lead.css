@@ -69,10 +69,13 @@
 }
 .calculator-lead__submit {
   min-height: 44px;
-  border-radius: 0.5rem;
-  background: #aa4319;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   color: white;
   font-weight: 700;
+}
+.calculator-lead__submit:hover:not(:disabled) {
+  background: var(--brand-accent-hover);
 }
 .calculator-lead__submit:disabled {
   opacity: 0.6;

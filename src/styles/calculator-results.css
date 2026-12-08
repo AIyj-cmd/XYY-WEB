@@ -91,15 +91,15 @@
   width: 100%;
   min-height: 3.3rem;
   border: 0;
-  border-radius: 0.7rem;
-  background: #a93b16;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   padding: 0.8rem 1rem;
   color: white;
   font-weight: 700;
   cursor: pointer;
 }
 .calculator__cta button:hover:not(:disabled) {
-  background: #862e10;
+  background: var(--brand-accent-hover);
 }
 .calculator__cta button:disabled {
   background: #6b7280;

@@ -18,11 +18,6 @@
   gap: 1rem;
   margin: 0;
 }
-.live-cta a:not(.redesign-button) {
-  color: #171717;
-  font-weight: 750;
-}
-
 .live-story {
   --live-ink: #291e27;
   --live-muted: #5c5057;

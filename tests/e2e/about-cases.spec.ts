@@ -4,19 +4,11 @@ test('refactored about, cases, publications and Yundao modules preserve their co
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'Desktop interaction contract runs once')
   await page.goto('/about')
-  const navigationGlass = page.locator('.site-header__glass')
-  await expect(navigationGlass).toBeVisible()
-  await expect
-    .poll(() =>
-      navigationGlass.evaluate((surface) => ({
-        backdropFilter: getComputedStyle(surface).backdropFilter,
-        borderRadius: getComputedStyle(surface).borderRadius,
-      }))
-    )
-    .toMatchObject({
-      backdropFilter: expect.stringContaining('blur(22px)'),
-      borderRadius: '999px',
-    })
+  const navigationSurface = page.locator('.site-header__glass')
+  await expect(navigationSurface).toBeVisible()
+  await expect(navigationSurface).toHaveCSS('background-color', 'rgb(255, 253, 249)')
+  await expect(navigationSurface).toHaveCSS('backdrop-filter', 'none')
+  await expect(navigationSurface).toHaveCSS('border-radius', '999px')
   const productNavigation = page.getByRole('navigation', { name: '主导航' }).getByRole('link', {
     name: '仓配服务',
     exact: true,
@@ -52,6 +44,10 @@ test('refactored about, cases, publications and Yundao modules preserve their co
   await expect(warehouse.getByRole('heading', { name: /华东\s*长三角区域/ })).toBeVisible()
   await expect(warehouse.locator('details')).toHaveCount(0)
   await expect(page.locator('.company-page > :last-child')).toHaveClass(/company-records/)
+  await page.evaluate(() => window.scrollTo({ top: innerHeight, behavior: 'instant' }))
+  await expect(navigationSurface).toHaveCSS('background-color', 'rgb(255, 253, 249)')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(navigationSurface).toHaveCSS('background-color', 'rgb(255, 253, 249)')
   await page.goto('/cases')
   const standardFooter = page.locator('body > footer')
   await expect(standardFooter).toBeVisible()

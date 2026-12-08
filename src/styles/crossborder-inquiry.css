@@ -1,14 +1,11 @@
 .cb-inquiry {
   width: 100%;
   padding: clamp(1.35rem, 2.8vw, 2.15rem);
-  border: 1px solid #e2e0d8;
-  border-radius: 1.5rem;
-  background: #ffffff;
-  color: #171717;
+  color: var(--brand-ink);
   scroll-margin-top: 6rem;
 }
 .cb-inquiry.is-prefilled {
-  border-color: #c74412;
+  border-color: var(--brand-accent);
   box-shadow: 0 0 0 3px rgb(199 68 18 / 12%);
 }
 .cb-inquiry__title {
@@ -138,8 +135,8 @@
   min-height: 3rem;
   padding: 0.75rem 1.25rem;
   border: 0;
-  border-radius: 999px;
-  background: #171717;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   color: #ffffff;
   font: inherit;
   font-size: 0.92rem;
@@ -148,7 +145,7 @@
   transition: background-color 180ms ease;
 }
 .cb-inquiry__submit:hover:not(:disabled) {
-  background: #c74412;
+  background: var(--brand-accent-hover);
 }
 .cb-inquiry__submit:disabled {
   opacity: 0.65;

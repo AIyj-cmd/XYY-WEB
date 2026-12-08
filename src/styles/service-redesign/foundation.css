@@ -8,7 +8,7 @@
   margin-inline: auto;
 }
 .redesign-kicker {
-  color: #c74412;
+  color: var(--brand-accent);
   font:
     700 0.75rem/1.2 ui-monospace,
     SFMono-Regular,
@@ -18,10 +18,16 @@
 .redesign-button {
   display: inline-flex;
   padding: 0.85rem 1.15rem;
-  background: #c74412;
+  min-block-size: 2.75rem;
+  align-items: center;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   color: #fff;
   font-weight: 800;
   text-decoration: none;
+}
+.redesign-button:hover {
+  background: var(--brand-accent-hover);
 }
 .redesign-empty {
   display: grid;

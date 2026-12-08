@@ -1,7 +1,17 @@
+html:has(> body > main > .calculator) {
+  scroll-padding-block-start: calc(var(--site-header-bottom) + 1rem);
+}
+
+@supports not selector(:has(*)) {
+  :is(.calculator, .calculator-faq) :is([id], input, button, summary) {
+    scroll-margin-block-start: calc(var(--site-header-bottom) + 1rem);
+  }
+}
+
 .calculator {
   max-width: 1280px;
   margin: 0 auto;
-  padding: calc(6rem + var(--language-suggestion-visible-height, 0px)) 1.5rem 6rem;
+  padding: calc(var(--site-header-bottom) + clamp(2rem, 5vw, 4rem)) 1.5rem 6rem;
   color: #142b48;
 }
 .calculator__intro {
@@ -15,7 +25,7 @@
   letter-spacing: 0.12em;
 }
 .calculator h1 {
-  margin: 0.9rem 0 1.2rem;
+  margin: 0 0 1.2rem;
   font-size: clamp(2.3rem, 4.8vw, 4.4rem);
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -83,10 +93,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  border: 1px solid #e0e7eb;
-  border-radius: 1.25rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-card);
+  background: var(--brand-surface);
   overflow: hidden;
-  box-shadow: 0 18px 55px #132b4810;
+  box-shadow: var(--brand-card-shadow);
 }
 .calculator__inputs,
 .calculator__results {
@@ -94,7 +105,7 @@
   min-width: 0;
 }
 .calculator__results {
-  background: #f4f7f8;
+  background: var(--brand-paper);
 }
 .calculator h2 {
   margin: 0.4rem 0;

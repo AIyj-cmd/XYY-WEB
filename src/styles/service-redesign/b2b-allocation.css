@@ -1,5 +1,5 @@
 .b2b-distribution {
-  background: #f2f1e7;
+  background: var(--brand-paper);
 }
 .b2b-distribution h2 {
   margin-block-end: clamp(1.3rem, 3vw, 2.9rem);
@@ -8,6 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
   align-items: stretch;
+  overflow: clip;
 }
 .b2b-distribution__layout figure {
   position: relative;
@@ -24,13 +25,9 @@
 }
 .b2b-distribution__objects article {
   padding: clamp(1rem, 2.3vw, 1.85rem) clamp(1.15rem, 2.85vw, 2.62rem);
-  background: #e3e6d4;
 }
-.b2b-distribution__objects article:nth-child(2) {
-  background: #ece2cf;
-}
-.b2b-distribution__objects article:nth-child(3) {
-  background: #d8e0d3;
+.b2b-distribution__objects article + article {
+  border-block-start: 1px solid var(--brand-border);
 }
 .b2b-distribution__proof {
   display: grid;
@@ -40,10 +37,9 @@
 }
 .b2b-distribution__proof .b2b-stat {
   padding: clamp(0.95rem, 1.8vw, 1.5rem);
-  background: #e9ebd9;
 }
 .b2b-replenishment {
-  background: #f8f4eb;
+  background: var(--brand-surface);
 }
 .b2b-replenishment__scenarios {
   display: grid;
@@ -53,13 +49,6 @@
 }
 .b2b-replenishment__scenarios article {
   padding: clamp(1rem, 2.2vw, 1.8rem);
-  background: #e9e7dc;
-}
-.b2b-replenishment__scenarios article:nth-child(2) {
-  background: #e1e6d2;
-}
-.b2b-replenishment__scenarios article:nth-child(3) {
-  background: #eee4d6;
 }
 .b2b-transport {
   display: grid;

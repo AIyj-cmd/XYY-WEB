@@ -1,8 +1,8 @@
 .assurance-section {
   min-block-size: var(--product-video-viewport-height);
   padding-block: clamp(5.65rem, 7vw, 7rem) clamp(3.25rem, 4.8vw, 5.3rem);
-  background: #f2efe7;
-  color: #242b27;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
 }
 .assurance-section .warehouse-shell {
   inline-size: min(1320px, calc(100% - 10rem));
@@ -23,12 +23,13 @@
   text-wrap: balance;
 }
 .assurance-heading h2 span:last-child {
-  color: #9b452c;
+  color: var(--brand-accent);
 }
 .assurance-workflow {
   display: grid;
   grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
   align-items: stretch;
+  overflow: clip;
 }
 .assurance-photo {
   display: grid;
@@ -53,26 +54,22 @@
 }
 .assurance-photo figcaption {
   padding: 0.65rem 1.05rem;
-  color: #3c4a42;
-  background: #dfe4d7;
+  color: var(--brand-muted);
+  background: var(--brand-paper);
   font-size: 0.87rem;
 }
 .assurance-checkpoints {
   display: grid;
   min-inline-size: 0;
   grid-template-rows: repeat(3, 1fr);
-  color: #f7f4eb;
-  background: #253936;
+  color: var(--brand-ink);
 }
 .assurance-checkpoints article {
   min-inline-size: 0;
   padding: clamp(1rem, 1.8vw, 1.6rem) clamp(1.15rem, 2.55vw, 2.5rem);
 }
-.assurance-checkpoints article:nth-child(2) {
-  background: #2d4440;
-}
-.assurance-checkpoints article:nth-child(3) {
-  background: #35504a;
+.assurance-checkpoints article + article {
+  border-block-start: 1px solid var(--brand-border);
 }
 .assurance-checkpoints h3 {
   margin: 0;
@@ -82,7 +79,7 @@
 }
 .assurance-checkpoints p {
   margin: 0.45rem 0 0;
-  color: #e0eae3;
+  color: var(--brand-muted);
   font-size: 0.96rem;
   line-height: 1.63;
 }
@@ -102,7 +99,7 @@
 }
 .assurance-facts dd {
   margin: 0;
-  color: #404d46;
+  color: var(--brand-muted);
   font-size: 0.94rem;
   line-height: 1.55;
 }
@@ -112,7 +109,6 @@
   align-items: center;
   column-gap: clamp(0.75rem, 2vw, 1.55rem);
   row-gap: 0.25rem;
-  background: #e2e8d3;
 }
 .assurance-facts__inventory dt,
 .assurance-facts__inventory dd:last-child {
@@ -121,14 +117,11 @@
 .assurance-facts dd.assurance-facts__value {
   grid-column: 1;
   grid-row: 1 / span 2;
-  color: #3b5136;
+  color: var(--brand-accent);
   font-size: clamp(1.75rem, 1.07rem + 2.05vw, 2.85rem);
   font-weight: 830;
   letter-spacing: -0.045em;
   line-height: 1.05;
-}
-.assurance-facts__pickup {
-  background: #ebdfd1;
 }
 .assurance-facts__pickup dd {
   margin-block-start: 0.3rem;

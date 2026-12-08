@@ -7,6 +7,7 @@ import {
 } from '@/i18n/language-preference'
 
 const suggestion = document.getElementById('language-suggestion')
+const isHomeSuggestion = suggestion?.dataset.languageLayout === 'home'
 const languageSwitch = document.querySelector<HTMLElement>('[data-language-switch]')
 let stopOffsetTracking: () => void = () => {}
 let offsetFrame = 0
@@ -88,8 +89,10 @@ const hideSuggestion = () => {
   if (!(suggestion instanceof HTMLElement)) return
   const restoreLanguageSwitch = suggestion.contains(document.activeElement)
   suggestion.hidden = true
-  stopOffsetTracking()
-  updateHeaderOffset()
+  if (!isHomeSuggestion) {
+    stopOffsetTracking()
+    updateHeaderOffset()
+  }
   if (restoreLanguageSwitch) languageSwitch?.focus({ preventScroll: true })
 }
 
@@ -108,7 +111,7 @@ if (suggestion instanceof HTMLElement) {
 
   if (showSuggestion) {
     suggestion.hidden = false
-    startOffsetTracking()
+    if (!isHomeSuggestion) startOffsetTracking()
   }
 
   suggestion.querySelectorAll<HTMLElement>('[data-language-choice]').forEach((control) => {

@@ -210,6 +210,6 @@ test('product navigation remains a single active entry on detail pages', async (
   await expect(mobileNavigation).toHaveCount(7)
   const productLink = mobileNavigation.filter({ hasText: '仓配服务' }).first()
   await expect(productLink).toHaveAttribute('href', '/product')
-  await expect(productLink).toHaveClass(/bg-white\/15/)
+  await expect(productLink).toHaveAttribute('aria-current', 'page')
   await expect(page.locator('[data-header-overflow-link][href="/xiefu-yuncang"]')).toHaveCount(0)
 })

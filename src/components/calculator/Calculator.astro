@@ -21,9 +21,14 @@ const warehouseFields = ['dailyOrders', 'warehouseArea', 'staffCount'] as const
 const returnFields = ['monthlyOrders', 'aov', 'returnRate', 'currentProcessHours'] as const
 ---
 
-<section class="calculator" data-calculator data-locale={locale}>
+<section
+  class="calculator"
+  aria-labelledby="calculator-heading"
+  data-calculator
+  data-locale={locale}
+>
   <div class="calculator__intro">
-    <h1>{copy.title}</h1>
+    <h1 id="calculator-heading">{copy.title}</h1>
     <p>{copy.intro}</p>
   </div>
   <fieldset class="calculator__switch">

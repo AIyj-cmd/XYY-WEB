@@ -21,6 +21,90 @@
   --background-image-hero-gradient: linear-gradient(135deg, #0a1a33 0%, #1b3a6b 50%, #132b50 100%);
 }
 
+@theme inline {
+  --color-brand-action: var(--brand-accent);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-line: var(--brand-border);
+  --color-brand-tint: var(--brand-accent-soft);
+}
+
+:root {
+  --brand-ink: #242824;
+  --brand-muted: #55564e;
+  --brand-surface: #fffdf9;
+  --brand-paper: #f6f1e9;
+  --brand-border: #e8dfd3;
+  --brand-accent: #b64217;
+  --brand-accent-hover: #933211;
+  --brand-accent-soft: #faeadd;
+  --brand-focus: #934015;
+  --brand-radius-button: 0.75rem;
+  --brand-radius-card: 1rem;
+  --brand-card-shadow: 0 3px 12px rgb(52 39 28 / 0.06);
+}
+
+@layer components {
+  .brand-button,
+  .brand-button-outline {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--brand-radius-button);
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .brand-button {
+    background-color: var(--brand-accent);
+    color: #fff;
+  }
+
+  .brand-button:hover:not(:disabled) {
+    background-color: var(--brand-accent-hover);
+  }
+
+  .brand-button-outline {
+    border-color: var(--brand-accent);
+    background-color: transparent;
+    color: var(--brand-accent);
+  }
+
+  .brand-button-outline:hover {
+    background-color: var(--brand-accent-soft);
+  }
+
+  :is(.brand-button, .brand-button-outline):focus-visible {
+    outline: 2px solid var(--brand-focus);
+    outline-offset: 3px;
+  }
+
+  .brand-card {
+    border: 1px solid var(--brand-border);
+    border-radius: var(--brand-radius-card);
+    background-color: var(--brand-surface);
+    box-shadow: var(--brand-card-shadow);
+  }
+
+  .brand-card-link {
+    transition: border-color 180ms ease;
+  }
+
+  .brand-card-link:is(:hover, :focus-within) {
+    border-color: var(--brand-accent);
+  }
+}
+
 /* 浅色页面的辅助文案统一使用深灰蓝，提高正文和说明信息的阅读对比度。 */
 body .text-gray-300,
 body .text-gray-400,

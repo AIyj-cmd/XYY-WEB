@@ -18,7 +18,10 @@ const stats = getCaseStats(item, 3)
 ---
 
 <article
-  class:list={['case-card', { 'case-card--static': !casePath }]}
+  class:list={[
+    'case-card brand-card',
+    { 'case-card--static': !casePath, 'brand-card-link': casePath },
+  ]}
   data-category={item.category}
   data-locale={locale}
 >

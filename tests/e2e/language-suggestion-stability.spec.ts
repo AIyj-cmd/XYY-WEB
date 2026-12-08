@@ -35,7 +35,7 @@ for (const scenario of targetLayoutCases) {
       const before = await readLayout(page, scenario.hero)
       await expect(page.locator('#language-suggestion')).toHaveAttribute(
         'data-language-layout',
-        'overlay'
+        scenario.path === '/' ? 'home' : 'overlay'
       )
       expect(before.suggestion.position).toBe('absolute')
       expect(before.suggestion.hidden).toBe(true)
@@ -48,6 +48,11 @@ for (const scenario of targetLayoutCases) {
       expect(Math.abs(visible.hero.top - before.hero.top)).toBeLessThanOrEqual(1)
       expect(overlaps(visible.suggestion, visible.header)).toBe(false)
       expect(overlaps(visible.header, visible.heading)).toBe(false)
+      if (scenario.path === '/') {
+        expect(visible.offset).toBe('0px')
+        expect(visible.header.top).toBe(before.header.top)
+        expect(overlaps(visible.suggestion, visible.heading)).toBe(false)
+      }
       if (process.env.LANGUAGE_R3_SCREENSHOTS) {
         await mkdir(process.env.LANGUAGE_R3_SCREENSHOTS, { recursive: true })
         await page.screenshot({
@@ -60,6 +65,7 @@ for (const scenario of targetLayoutCases) {
       const closed = await readLayout(page, scenario.hero)
       expect(Math.abs(closed.hero.top - before.hero.top)).toBeLessThanOrEqual(1)
       expect(closed.offset).toBe('0px')
+      if (scenario.path === '/') expect(closed.header.top).toBe(before.header.top)
     } finally {
       gate.release()
       await context.close()
@@ -86,6 +92,11 @@ test('keeps English routes and no-JS pages hidden without extra flow', async ({
     await expect(page.locator(item.hero)).toBeVisible()
     const state = await readLayout(page, item.hero)
     expect(state.offset).toBe('0px')
+    if (item.path === '/') {
+      expect(state.hero.top).toBe(0)
+      await expect(page.locator('#site-language-switch')).toBeVisible()
+      await expect(page.locator('#site-language-switch')).toHaveAttribute('href', '/en')
+    }
     await context.close()
   }
 })

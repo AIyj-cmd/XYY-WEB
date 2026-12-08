@@ -1,15 +1,15 @@
 /* Hallmark custom design: apparel fulfilment seen through the warehouse's real work. */
 /* Scale comes from photography and type. Operational detail stays close to the work it describes. */
 :root {
-  --apparel-paper: #faf9f5;
-  --apparel-sand: #f0ebdf;
+  --apparel-paper: var(--brand-surface);
+  --apparel-sand: var(--brand-paper);
   --apparel-copper-paper: #f2c5a9;
-  --apparel-ink: #242824;
+  --apparel-ink: var(--brand-ink);
   --apparel-ink-raised: #343a34;
-  --apparel-body: #4e544e;
+  --apparel-body: var(--brand-muted);
   --apparel-pale: #d4d9d0;
   --apparel-white: #fffdf7;
-  --apparel-accent: #a13a19;
+  --apparel-accent: var(--brand-accent);
   --apparel-highlight: #ffad83;
   --apparel-gutter: clamp(1.25rem, 5vw, 5.75rem);
   --apparel-measure: 80rem;
@@ -55,20 +55,8 @@
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.apparel-body .apparel-action {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.9rem;
-  padding: 0.6rem 1.05rem;
-  background: var(--apparel-accent);
-  color: var(--apparel-white);
-  font-weight: 680;
-}
 .apparel-body :is(.apparel-action, button):active {
   transform: translateY(1px);
-}
-.apparel-body .apparel-action:hover {
-  background: var(--apparel-ink);
 }
 .apparel-body .apparel-action:focus-visible {
   outline-color: var(--apparel-accent);

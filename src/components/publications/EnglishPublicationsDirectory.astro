@@ -9,21 +9,21 @@ const { whitepapers } = Astro.props
 const [latest, ...archive] = whitepapers
 ---
 
-<section id="issues" class="bg-gray-50 py-16" aria-labelledby="issues-heading">
+<section id="issues" class="bg-brand-paper py-16" aria-labelledby="issues-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mb-10">
       <p
         data-whitepapers-copy="eyebrow"
-        class="mb-2 text-[11px] font-bold uppercase tracking-[0.35em] text-brand-orange"
+        class="mb-2 text-[11px] font-bold uppercase tracking-[0.35em] text-brand-action"
       >
         Issue archive
       </p>
-      <h2 id="issues-heading" class="text-3xl font-black text-navy-800">Available issues</h2>
+      <h2 id="issues-heading" class="text-3xl font-black text-brand-ink">Available issues</h2>
     </div>
 
     {
       latest ? (
-        <article class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-300 hover:border-navy-200 hover:shadow-xl">
+        <article class="brand-card brand-card-link mb-8 overflow-hidden">
           <div class="flex flex-col lg:flex-row">
             <div class="lg:w-96 shrink-0 overflow-hidden" style="max-height:320px;">
               <img
@@ -35,15 +35,15 @@ const [latest, ...archive] = whitepapers
             </div>
             <div class="flex flex-1 flex-col justify-center p-8 lg:p-12">
               <div class="mb-4 flex flex-wrap items-center gap-3">
-                <span class="rounded-full bg-brand-orange px-3 py-1 text-xs font-bold text-white">
+                <span class="rounded-full bg-brand-action px-3 py-1 text-xs font-bold text-white">
                   Latest available issue
                 </span>
                 <span class="text-xs text-gray-400">{latest.sourcePublishedLabel}</span>
               </div>
-              <h3 class="mb-3 text-2xl font-black text-navy-800">
+              <h3 class="mb-3 text-2xl font-black text-brand-ink">
                 <a
                   href={`/supply-chain-whitepapers/${latest.issue}/`}
-                  class="transition-colors hover:text-brand-orange"
+                  class="transition-colors hover:text-brand-action"
                 >
                   {latest.title}
                 </a>
@@ -51,7 +51,7 @@ const [latest, ...archive] = whitepapers
               <p class="mb-6 leading-relaxed text-gray-500">{latest.description}</p>
               <div class="flex flex-wrap gap-4 text-sm font-semibold">
                 <a
-                  class="text-brand-orange"
+                  class="text-brand-action"
                   href={`/supply-chain-whitepapers/${latest.issue}/`}
                   aria-label={`Read original Chinese article (Issue ${latest.issue}: ${latest.title})`}
                 >
@@ -71,8 +71,8 @@ const [latest, ...archive] = whitepapers
           </div>
         </article>
       ) : (
-        <div class="rounded-2xl border border-gray-100 bg-white px-6 py-12 text-center shadow-sm">
-          <h3 class="text-2xl font-black text-navy-800">No whitepapers are currently available</h3>
+        <div class="brand-card px-6 py-12 text-center">
+          <h3 class="text-2xl font-black text-brand-ink">No whitepapers are currently available</h3>
           <p class="mx-auto mt-3 max-w-xl leading-relaxed text-gray-600">
             Please return when a published issue is available in this library.
           </p>
@@ -84,7 +84,7 @@ const [latest, ...archive] = whitepapers
       archive.length > 0 && (
         <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {archive.map((issue) => (
-            <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-300 hover:border-navy-200 hover:shadow-lg">
+            <article class="brand-card brand-card-link flex flex-col overflow-hidden">
               <div class="aspect-[3/2] overflow-hidden">
                 <img
                   src={issue.cover}
@@ -94,14 +94,14 @@ const [latest, ...archive] = whitepapers
                 />
               </div>
               <div class="flex flex-1 flex-col p-5">
-                <span class="self-start rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-brand-orange">
+                <span class="self-start rounded-full bg-brand-tint px-2 py-0.5 text-[11px] font-bold text-brand-action">
                   Issue {issue.issue}
                 </span>
                 <p class="mt-2 text-xs text-gray-400">{issue.sourcePublishedLabel}</p>
-                <h3 class="mb-2 mt-2 text-base font-black text-navy-800">
+                <h3 class="mb-2 mt-2 text-base font-black text-brand-ink">
                   <a
                     href={`/supply-chain-whitepapers/${issue.issue}/`}
-                    class="transition-colors hover:text-brand-orange"
+                    class="transition-colors hover:text-brand-action"
                   >
                     {issue.title}
                   </a>
@@ -109,7 +109,7 @@ const [latest, ...archive] = whitepapers
                 <p class="flex-1 text-xs leading-relaxed text-gray-500">{issue.description}</p>
                 <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold">
                   <a
-                    class="text-brand-orange"
+                    class="text-brand-action"
                     href={`/supply-chain-whitepapers/${issue.issue}/`}
                     aria-label={`Read Chinese article (Issue ${issue.issue}: ${issue.title})`}
                   >

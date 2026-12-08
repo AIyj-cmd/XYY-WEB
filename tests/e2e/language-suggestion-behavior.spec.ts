@@ -15,12 +15,15 @@ test.describe('language suggestion behavior', () => {
       const { context, page } = await openWithLanguages(
         browser,
         testInfo,
-        '/about',
+        '/',
         preference.languages,
         preference.fallback
       )
-      await expect(page).toHaveURL(/\/about$/)
+      await expect(page).toHaveURL('/')
       await expectSuggestion(page, preference.visible)
+      expect(
+        await page.locator('#s-hero').evaluate((hero) => hero.getBoundingClientRect().top)
+      ).toBe(0)
       await context.close()
     })
   }
@@ -69,9 +72,9 @@ test.describe('language suggestion behavior', () => {
   test('persists close choice across reload and contact navigation', async ({
     browser,
   }, testInfo) => {
-    const { context, page } = await openWithLanguages(browser, testInfo, '/about', ['en-US'])
+    const { context, page } = await openWithLanguages(browser, testInfo, '/', ['en-US'])
     const suggestion = page.locator('#language-suggestion')
-    await suggestion.locator('[data-language-dismiss]').click()
+    await suggestion.getByRole('button', { name: 'Keep using Chinese' }).click()
     await expect(suggestion).toBeHidden()
     await expect(page.locator('#site-language-switch')).toBeFocused()
     await page.reload()

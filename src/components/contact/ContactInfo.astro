@@ -25,7 +25,7 @@ const english = locale === 'en'
         </h3>
         <a
           href={`tel:${settings.phone}`}
-          class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-navy-300 hover:bg-navy-50 transition-all group"
+          class="brand-card brand-card-link group flex items-center gap-3 p-4"
         >
           <div class="w-10 h-10 rounded-lg bg-brand-orange/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-orange/20 transition-colors">
             <svg
@@ -62,7 +62,7 @@ const english = locale === 'en'
     </h3>
     <a
       href="mailto:yangjiang@56xyy.com"
-      class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-navy-300 hover:bg-navy-50 transition-all group"
+      class="brand-card brand-card-link group flex items-center gap-3 p-4"
     >
       <div
         class="w-10 h-10 rounded-lg bg-brand-orange/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-orange/20 transition-colors"
@@ -91,7 +91,7 @@ const english = locale === 'en'
 
   {
     english && (
-      <div class="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-4">
+      <div class="brand-card mb-8 p-4">
         <h3
           data-contact-copy="international-heading"
           class="text-xs font-bold uppercase tracking-wider text-navy-500"
@@ -119,7 +119,7 @@ const english = locale === 'en'
           {english ? 'Headquarters address' : '仓库地址'}
         </h3>
         <div class="space-y-4">
-          <div class="flex items-start gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100">
+          <div class="brand-card flex items-start gap-3 p-4">
             <svg
               class="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5"
               fill="none"

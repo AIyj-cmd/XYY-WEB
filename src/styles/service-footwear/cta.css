@@ -2,7 +2,7 @@
   width: 100%;
   max-width: none;
   padding: clamp(3rem, 6vw, 5rem) max(3rem, calc((100% - 82rem) / 2));
-  background: #f0f0eb;
+  background: var(--brand-paper);
 }
 .footwear-cta__inner {
   width: min(82rem, 100%);
@@ -54,8 +54,10 @@
 }
 .footwear-cta__panel {
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 1.5rem;
-  background: #fff;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-card);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-card-shadow);
 }
 .footwear-cta__preparation {
   width: min(100%, 34rem);

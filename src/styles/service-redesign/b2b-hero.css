@@ -1,6 +1,6 @@
 .b2b-page {
-  background: #fff;
-  color: #171717;
+  background: var(--brand-surface);
+  color: var(--brand-ink);
   overflow: clip;
 }
 .b2b-section {
@@ -26,10 +26,6 @@
   max-width: 56rem;
   text-align: center;
 }
-.b2b-cta a:not(.redesign-button) {
-  color: inherit;
-  margin: 0 0.6rem;
-}
 .b2b-hero .apparel-panorama__copy > p {
   line-height: 1.65;
 }
@@ -37,10 +33,9 @@
   max-inline-size: min(11em, 68%);
 }
 .b2b-story {
-  --b2b-ink: #1e2b2a;
-  --b2b-muted: #4c5951;
-  --b2b-olive: #4d6038;
-  --b2b-dark: #1e3434;
+  --b2b-ink: var(--brand-ink);
+  --b2b-muted: var(--brand-muted);
+  --b2b-dark: var(--brand-ink);
   color: var(--b2b-ink);
 }
 .b2b-story .b2b-section {
@@ -93,7 +88,7 @@
 .b2b-story-link {
   display: inline-block;
   margin-block-start: 1.1rem;
-  color: #37512d;
+  color: var(--brand-accent);
   font-weight: 730;
   text-decoration: underline;
   text-underline-offset: 0.23em;
@@ -108,7 +103,7 @@
   gap: 0.35rem;
 }
 .b2b-stat b {
-  color: var(--b2b-olive);
+  color: var(--brand-accent);
   font-size: clamp(1.25rem, 1.02rem + 0.9vw, 1.94rem);
   line-height: 1.15;
 }

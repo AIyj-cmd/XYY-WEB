@@ -1,6 +1,6 @@
 .cases-grid-section {
   padding: clamp(4.25rem, 9vw, 7rem) 0;
-  background: #f5f6f7;
+  background: var(--brand-paper);
 }
 
 .cases-grid-section__heading {
@@ -32,13 +32,17 @@
 }
 .case-card {
   min-width: 0;
-  background: #fff;
+  overflow: clip;
 }
 .case-card__surface {
   display: block;
   height: 100%;
   color: inherit;
   text-decoration: none;
+}
+a.case-card__surface:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: -2px;
 }
 a.case-card__surface:hover img {
   transform: scale(1.035);
@@ -62,7 +66,7 @@ a.case-card__surface:hover img {
   justify-content: space-between;
   gap: 0.75rem;
   margin: 0;
-  color: #e85d26;
+  color: var(--brand-accent);
   font-size: 0.68rem;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -73,7 +77,7 @@ a.case-card__surface:hover img {
 }
 .case-card h3 {
   margin: 0.7rem 0 0;
-  color: #102747;
+  color: var(--brand-ink);
   font-size: 1.45rem;
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -101,7 +105,7 @@ a.case-card__surface:hover img {
   gap: 0.65rem;
   margin: auto 0 0;
   padding-top: 1.2rem;
-  border-top: 1px solid #e0e6ec;
+  border-top: 1px solid var(--brand-border);
 }
 .case-card__stats dd {
   font-size: 0.84rem;
@@ -110,7 +114,7 @@ a.case-card__surface:hover img {
   display: inline-flex;
   gap: 0.55rem;
   margin-top: 1.2rem;
-  color: #e85d26;
+  color: var(--brand-accent);
   font-size: 0.8rem;
   font-weight: 850;
 }
@@ -171,14 +175,14 @@ a.case-card__surface:hover img {
   min-height: 3.5rem;
   align-items: center;
   padding: 0 1.1rem;
-  color: #102747;
+  color: var(--brand-ink);
   background: #fff;
   cursor: pointer;
   font-size: 0.86rem;
   font-weight: 800;
 }
 .cases-logo-wall__more summary span {
-  color: #e85d26;
+  color: var(--brand-accent);
   font-size: 1.25rem;
 }
 .cases-logo-wall__more[open] summary span {

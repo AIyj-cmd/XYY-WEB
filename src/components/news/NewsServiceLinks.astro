@@ -21,10 +21,10 @@ const headingId = en ? 'news-related-services-heading-en' : 'news-related-servic
 {
   links.length > 0 && (
     <aside
-      class="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6"
+      class="mt-10 rounded-[var(--brand-radius-card)] bg-brand-paper p-6"
       aria-labelledby={headingId}
     >
-      <h2 id={headingId} class="text-lg font-bold text-navy-900">
+      <h2 id={headingId} class="text-lg font-bold text-brand-ink">
         {en ? 'Related warehouse & fulfillment services' : '对应业务与测算入口'}
       </h2>
       <p class="mt-2 text-sm text-gray-600">
@@ -34,10 +34,10 @@ const headingId = en ? 'news-related-services-heading-en' : 'news-related-servic
       </p>
       <ul role="list" class="mt-4 list-none space-y-3 p-0">
         {links.map(({ href, anchor, context }) => (
-          <li class="rounded-xl bg-white p-4 shadow-xs">
+          <li class="brand-card brand-card-link p-4">
             <a
               {href}
-              class="inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline decoration-navy-300 underline-offset-4 transition-colors hover:text-brand-orange hover:decoration-brand-orange"
+              class="inline-flex min-h-11 items-center text-sm font-bold text-brand-action underline underline-offset-4"
             >
               {anchor}
             </a>

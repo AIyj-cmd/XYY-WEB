@@ -108,13 +108,6 @@
   gap: 0.8rem 1.6rem;
   margin-block-start: clamp(1.2rem, 2vw, 1.75rem);
 }
-.apparel-body .apparel-panorama__stage--video .apparel-action {
-  color: var(--apparel-film-ink);
-  background: var(--apparel-highlight);
-}
-.apparel-body .apparel-panorama__stage--video .apparel-action:hover {
-  background: var(--apparel-white);
-}
 .apparel-body .apparel-panorama__stage--video .apparel-link {
   color: var(--apparel-white);
 }

@@ -10,17 +10,20 @@ const { related } = Astro.props
 
 {
   related.length > 0 && (
-    <section class="py-12 bg-gray-50 border-t border-gray-100" aria-labelledby="related-heading">
+    <section
+      class="py-12 bg-brand-paper border-t border-brand-line"
+      aria-labelledby="related-heading"
+    >
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="related-heading" class="text-xl font-bold text-navy-800 mb-7">
+        <h2 id="related-heading" class="text-xl font-bold text-brand-ink mb-7">
           相关文章
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           {related.map((item) => (
-            <article class="bg-white rounded-xl border border-gray-100 p-5 hover:border-navy-200 hover:shadow-md transition-all">
-              <span class="text-xs font-bold text-brand-orange">{item.category}</span>
-              <h3 class="text-sm font-bold text-navy-800 mt-2 mb-2 leading-snug line-clamp-2">
-                <a href={`/news/${item.slug}`} class="hover:text-brand-orange transition-colors">
+            <article class="brand-card brand-card-link p-5">
+              <span class="text-xs font-bold text-brand-action">{item.category}</span>
+              <h3 class="text-sm font-bold text-brand-ink mt-2 mb-2 leading-snug line-clamp-2">
+                <a href={`/news/${item.slug}`} class="hover:text-brand-action transition-colors">
                   {item.title}
                 </a>
               </h3>
@@ -39,7 +42,7 @@ const { related } = Astro.props
   <div class="max-w-4xl mx-auto px-4 sm:px-6">
     <a
       href="/news"
-      class="inline-flex items-center text-sm font-semibold text-navy-700 hover:text-brand-orange transition-colors"
+      class="inline-flex items-center text-sm font-semibold text-navy-700 hover:text-brand-action transition-colors"
     >
       <svg
         class="mr-2 w-4 h-4"

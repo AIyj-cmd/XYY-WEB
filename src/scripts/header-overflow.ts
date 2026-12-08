@@ -1,5 +1,3 @@
-const MOBILE_HEADER_QUERY = '(width < 40rem)'
-
 const initHeaderOverflow = () => {
   document.querySelectorAll<HTMLElement>('[data-header-overflow]').forEach((header) => {
     if (header.dataset.headerOverflowInitialized === 'true') return
@@ -20,7 +18,6 @@ const initHeaderOverflow = () => {
     if (primaryLinks.length !== overflowLinks.length) return
 
     header.dataset.headerOverflowInitialized = 'true'
-    const mobileQuery = window.matchMedia(MOBILE_HEADER_QUERY)
     let resizeFrame: number | undefined
 
     const setLinkVisibility = (visiblePrefix: number) => {
@@ -57,13 +54,6 @@ const initHeaderOverflow = () => {
 
       primaryLinks.forEach((link) => (link.hidden = false))
       overflowLinks.forEach((link) => (link.hidden = false))
-
-      if (!mobileQuery.matches) {
-        overflowMenu.hidden = true
-        overflowMenu.open = false
-        restoreFocus(activeIndex, previousElement)
-        return
-      }
 
       header.dataset.headerOverflowReady = 'true'
       overflowMenu.hidden = true
@@ -113,7 +103,6 @@ const initHeaderOverflow = () => {
         overflowMenu.open = false
     })
     window.addEventListener('resize', scheduleDistribution, { passive: true })
-    mobileQuery.addEventListener('change', scheduleDistribution)
     if (typeof ResizeObserver === 'function') new ResizeObserver(scheduleDistribution).observe(row)
     void document.fonts?.ready.then(scheduleDistribution)
     document.fonts?.addEventListener('loadingdone', scheduleDistribution)

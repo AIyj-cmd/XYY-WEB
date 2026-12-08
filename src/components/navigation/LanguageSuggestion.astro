@@ -18,10 +18,10 @@ interface Props {
 
 const { locale, pathname, localePair } = Astro.props
 const normalizedPathname = pathname === '/' ? pathname : pathname.replace(/\/+$/, '')
-const languageLayout =
-  normalizedPathname === '/' ||
-  normalizedPathname === '/xiefu-yuncang' ||
-  (locale === 'zh-CN' && normalizedPathname === '/contact')
+const isHomepage = normalizedPathname === '/'
+const languageLayout = isHomepage
+  ? 'home'
+  : normalizedPathname === '/xiefu-yuncang' || normalizedPathname === '/contact'
     ? 'overlay'
     : undefined
 const routePair =
@@ -50,16 +50,18 @@ const hasEnglishPair = Boolean(routePair)
         <p>Prefer English?</p>
         <div class="language-suggestion__actions">
           <a href={englishPath} data-language-choice="en">
-            {hasEnglishPair ? 'Continue in English' : 'English home'}
+            {isHomepage ? 'English' : hasEnglishPair ? 'Continue in English' : 'English home'}
           </a>
-          <button type="button" data-language-choice="zh-CN" lang="zh-CN">
-            继续使用中文
-          </button>
+          {!isHomepage && (
+            <button type="button" data-language-choice="zh-CN" lang="zh-CN">
+              继续使用中文
+            </button>
+          )}
           <button
             type="button"
             class="language-suggestion__close"
             data-language-dismiss
-            aria-label="Close"
+            aria-label={isHomepage ? 'Keep using Chinese' : 'Close'}
           >
             <span aria-hidden="true">×</span>
           </button>

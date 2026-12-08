@@ -34,10 +34,7 @@ const { latest } = Astro.props
     <div class="publications-hero__actions flex flex-wrap">
       {
         latest && (
-          <a
-            href={latest.readingHref}
-            class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange text-white font-bold rounded-xl hover:bg-brand-orange-dark transition-colors"
-          >
+          <a href={latest.readingHref} class="brand-button px-6 py-3">
             <svg
               class="w-4 h-4"
               fill="none"

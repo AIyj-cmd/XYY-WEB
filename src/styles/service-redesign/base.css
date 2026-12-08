@@ -54,10 +54,16 @@
   display: inline-flex;
   margin-top: 1.5rem;
   padding: 0.85rem 1.15rem;
-  background: #c74412;
+  min-block-size: 2.75rem;
+  align-items: center;
+  border-radius: var(--brand-radius-button);
+  background: var(--brand-accent);
   color: #fff;
   font-weight: 800;
   text-decoration: none;
+}
+.returns-button:hover {
+  background: var(--brand-accent-hover);
 }
 .returns-empty {
   display: grid;

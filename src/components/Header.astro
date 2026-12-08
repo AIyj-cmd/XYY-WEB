@@ -52,7 +52,7 @@ const switchLabel =
 
 <header class="site-header fixed z-50" data-header-overflow>
   <div class="site-header__glass px-2">
-    <div class="site-header__row flex h-12 items-center justify-between gap-2">
+    <div class="site-header__row flex items-center justify-between gap-2">
       <a
         href={homePath}
         aria-label={copy.home}
@@ -71,7 +71,7 @@ const switchLabel =
         id="site-language-switch"
         data-language-switch
         data-language-preference={locale === 'en' ? 'zh-CN' : 'en'}
-        class="site-header__language-switch shrink-0 rounded-full border border-white/35 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/15"
+        class="site-header__language-switch shrink-0 rounded-full px-2.5 py-1 text-xs font-bold"
         aria-label={switchLabel}>{locale === 'en' ? '中文' : 'EN'}</a
       >
       <MobileNavigation {pathname} {isProductActive} {locale} />

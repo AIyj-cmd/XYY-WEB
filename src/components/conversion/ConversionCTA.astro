@@ -78,13 +78,13 @@ const isContactAction = actionHref === '/contact' || actionHref === '/en/contact
             sourcePath={Astro.url.pathname}
             locale={contactLocale}
             entry="bottom"
-            class="conversion-cta__action"
+            class="conversion-cta__action brand-button"
           >
             {actionLabel}
             <span aria-hidden="true">→</span>
           </ContactLink>
         ) : (
-          <a class="conversion-cta__action" href={actionHref}>
+          <a class="conversion-cta__action brand-button" href={actionHref}>
             {actionLabel}
             <span aria-hidden="true">→</span>
           </a>
@@ -107,6 +107,7 @@ const isContactAction = actionHref === '/contact' || actionHref === '/en/contact
           <slot name="panel" />
         ) : (
           <aside
+            class="brand-card"
             aria-label={preparationAriaLabel ?? preparationTitle ?? '咨询前准备信息'}
             data-reveal={productReveal}
             data-service-reveal={serviceReveal}

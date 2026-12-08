@@ -111,6 +111,31 @@ test('shared service landing layout renders every visual variant', async ({ page
   }
 })
 
+test('desktop navigation keeps links clear of the language switch at narrower widths', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 640, height: 850 })
+  await page.goto('/product')
+  const header = page.locator('[data-header-overflow-ready="true"]')
+  const overflow = header.locator('[data-header-overflow-menu]')
+  await expect(overflow).toBeVisible()
+  await overflow.locator('summary').click()
+  const contact = overflow.getByRole('link', { name: '联系我们', exact: true })
+  await expect(contact).toBeVisible()
+
+  await page.setViewportSize({ width: 1196, height: 850 })
+  await expect(overflow).toBeHidden()
+  await expect
+    .poll(() =>
+      header.evaluate((element) => {
+        const lastLink = element.querySelector('.site-header__desktop-navigation > a:last-child')!
+        const languageSwitch = element.querySelector('[data-language-switch]')!
+        return languageSwitch.getBoundingClientRect().left - lastLink.getBoundingClientRect().right
+      })
+    )
+    .toBeGreaterThanOrEqual(8)
+})
+
 test('mobile overflow navigation and honors gallery remain usable', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/about')
@@ -142,7 +167,7 @@ test('mobile overflow navigation and honors gallery remain usable', async ({ pag
     '.site-header__desktop-navigation a:visible[href="/supply-chain-whitepapers/"], [data-header-overflow-menu][open] [data-header-overflow-link][href="/supply-chain-whitepapers/"]:visible'
   )
   await expect(mobileWhitepapersLink).toHaveAttribute('href', '/supply-chain-whitepapers/')
-  await expect(mobileWhitepapersLink).toHaveClass(/bg-white\/15/)
+  await expect(mobileWhitepapersLink).toHaveAttribute('aria-current', 'page')
   await mobileWhitepapersLink.click()
   await expect(page).toHaveURL(/\/supply-chain-whitepapers\/$/)
 

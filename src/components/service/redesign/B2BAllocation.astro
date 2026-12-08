@@ -21,7 +21,7 @@ const details = [allocation, [], labels]
 >
   <div class="apparel-shell">
     <h2 id="b2b-distribution-heading">{copy.allocation}</h2>
-    <div class="b2b-distribution__layout">
+    <div class="b2b-distribution__layout brand-card">
       <figure data-b2b-scene="allocation">
         <img
           src="/images/services/product-care-packaging-20260821.webp"
@@ -53,7 +53,7 @@ const details = [allocation, [], labels]
       (accuracy.length > 0 || reportedAccuracy) && (
         <div class="b2b-distribution__proof">
           {accuracy.map(({ stat, label, sub }) => (
-            <div class="b2b-stat">
+            <div class="b2b-stat brand-card">
               <b>{stat}</b>
               <span>
                 {label} · {sub}
@@ -61,7 +61,7 @@ const details = [allocation, [], labels]
             </div>
           ))}
           {reportedAccuracy && (
-            <div class="b2b-distribution__accuracy b2b-stat">
+            <div class="b2b-distribution__accuracy b2b-stat brand-card">
               <b>{reportedAccuracy}</b>
               <span>{copy.accuracyScope}</span>
             </div>

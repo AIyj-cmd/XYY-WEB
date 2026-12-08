@@ -10,7 +10,7 @@ export const homeUiEn = {
     titleAria:
       'From inbound inspection to returns relisting, apparel fulfilment in one connected operation.',
     subtitle:
-      'Warehousing, inspection, inventory, order fulfilment and returns handling for apparel brands across connected channels.',
+      'A single workflow links inbound inspection, inventory management, order fulfilment and returns relisting so you can check stock and order status together.',
     data: ['direct-operated warehouse space', 'partner brands', 'stores served', 'cities covered'],
     contact: 'Discuss your operation',
     services: 'Estimate warehouse losses →',
