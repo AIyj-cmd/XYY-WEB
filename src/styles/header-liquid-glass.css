@@ -48,6 +48,14 @@
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  .site-header a[aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header *,
   .site-header *::before,

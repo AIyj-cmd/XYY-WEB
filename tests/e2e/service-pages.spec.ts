@@ -141,6 +141,22 @@ test('mobile overflow navigation and honors gallery remain usable', async ({ pag
   await page.goto('/about')
 
   const overflowMenu = page.locator('[data-header-overflow-menu]')
+  const bar = await page.locator('.site-header').evaluate((header) => {
+    const box = (sel: string) => header.querySelector(sel)!.getBoundingClientRect()
+    const links = Array.from(header.querySelectorAll('.site-header__desktop-navigation > a'))
+      .filter((el) => !(el as HTMLElement).hidden)
+      .map((el) => el.getBoundingClientRect())
+    const logo = box('.site-header__logo')
+    const lang = box('[data-language-switch]')
+    return {
+      count: links.length,
+      pairGap: links[1] ? links[1].left - links[0].right : 0,
+      edgeGap: Math.min(links[0].left - logo.right, lang.left - links[links.length - 1].right),
+    }
+  })
+  expect(bar.count).toBeGreaterThanOrEqual(2)
+  expect(bar.pairGap).toBeLessThanOrEqual(12)
+  expect(bar.edgeGap).toBeGreaterThanOrEqual(8)
   await overflowMenu.locator('summary').click()
   const mobileLinks = page.locator(
     '.site-header__desktop-navigation a:visible, [data-header-overflow-menu][open] [data-header-overflow-link]:visible'
