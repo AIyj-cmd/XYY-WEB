@@ -1,6 +1,10 @@
 ---
 import type { WhitepaperArticle as Article } from '@/data/whitepapers/types'
-import { getArticleReadingNotice, getFigurePresentation } from '@/data/whitepapers/presentation'
+import {
+  getArticleReadingNotice,
+  getFigurePresentation,
+  getWhitepaperCurrentClaimsNotice,
+} from '@/data/whitepapers/presentation'
 import { getWhitepaperRelatedNotes } from '@/data/whitepapers/related'
 import '@/styles/whitepapers.css'
 
@@ -10,6 +14,7 @@ interface Props {
 
 const { article } = Astro.props
 const readingNotice = getArticleReadingNotice(article)
+const claimsNotice = getWhitepaperCurrentClaimsNotice()
 const relatedNotes = getWhitepaperRelatedNotes(article.issue)
 ---
 
@@ -34,6 +39,9 @@ const relatedNotes = getWhitepaperRelatedNotes(article.issue)
 
   <div class="whitepaper-article__container whitepaper-article__body">
     {readingNotice && <aside class="whitepaper-article__notice">{readingNotice}</aside>}
+    <aside class="whitepaper-article__claims-notice" aria-label="历史期刊口径提示">
+      {claimsNotice}
+    </aside>
     {
       article.sections.length >= 4 && (
         <nav class="whitepaper-article__toc" aria-label="本期目录">
@@ -132,3 +140,17 @@ const relatedNotes = getWhitepaperRelatedNotes(article.issue)
     </footer>
   </div>
 </article>
+
+<style>
+  .whitepaper-article__claims-notice {
+    padding: 1rem 1.2rem;
+    border-left: 4px solid #1b3a6b;
+    background: #f5f8fc;
+    color: #172033;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .whitepaper-article__notice + .whitepaper-article__claims-notice {
+    margin-top: 1rem;
+  }
+</style>

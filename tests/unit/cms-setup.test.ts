@@ -65,7 +65,7 @@ describe('CMS setup domains', () => {
   })
 
   it('keeps all reviewed page FAQs available for first-time CMS initialization', () => {
-    expect(APPROVED_FAQ_SEEDS).toHaveLength(85)
+    expect(APPROVED_FAQ_SEEDS).toHaveLength(83)
     expect(new Set(APPROVED_FAQ_SEEDS.map(({ faqPageKey }) => faqPageKey))).toEqual(
       new Set(FAQ_PAGE_OPTIONS.map(({ value }) => value))
     )

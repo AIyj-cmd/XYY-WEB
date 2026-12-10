@@ -13,7 +13,7 @@ export function createOrganizationSchema() {
     url: BRAND.url,
     logo: `${BRAND.url}/logo.png`,
     description: BRAND.description,
-    foundingDate: String(BRAND.founded),
+    foundingDate: BRAND.foundingDate,
     foundingLocation: { '@type': 'Place', name: BRAND.locations.south.city },
     telephone: [BRAND.phone.toll],
     address: {

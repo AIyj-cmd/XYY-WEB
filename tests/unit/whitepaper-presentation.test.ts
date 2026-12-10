@@ -6,7 +6,12 @@ import { describe, expect, it } from 'vitest'
 import { getWhitepapers } from '@/data/whitepapers'
 import figureAssetManifest from '@/data/whitepaper-figure-assets.json'
 import type { WhitepaperFigureAssets } from '@/data/whitepapers/presentation'
-import { getArticleReadingNotice, getFigurePresentation } from '@/data/whitepapers/presentation'
+import {
+  getArticleReadingNotice,
+  getFigurePresentation,
+  getWhitepaperCurrentClaimsNotice,
+} from '@/data/whitepapers/presentation'
+import { CLAIM_TEXT } from '@/lib/claims'
 
 const technicalReaderTerms = /\b(?:ocr|bbox|physical page)\b|文字层|转录|当前\s*kpi/i
 const repositoryRoot = process.cwd()
@@ -155,9 +160,14 @@ describe('whitepaper presentation contract', () => {
     const stylesheet = readFileSync(resolve(repositoryRoot, 'src/styles/whitepapers.css'), 'utf8')
 
     expect(component).toContain('getArticleReadingNotice(article)')
+    expect(component).toContain('getWhitepaperCurrentClaimsNotice()')
     expect(component).toMatch(
       /\{readingNotice &&\s*<aside class="whitepaper-article__notice">\{readingNotice\}<\/aside>\}/
     )
+    expect(component).toContain('class="whitepaper-article__claims-notice"')
+    expect(getWhitepaperCurrentClaimsNotice()).toContain(CLAIM_TEXT.warehouseArea)
+    expect(getWhitepaperCurrentClaimsNotice()).toContain('12个仓点')
+    expect(getWhitepaperCurrentClaimsNotice()).not.toMatch(technicalReaderTerms)
     expect(component).toContain('getFigurePresentation(block)')
     expect(component).not.toContain('待核查：{block.text}')
     expect(component).not.toContain('高清')

@@ -48,7 +48,7 @@ describe('independent initialization CLI over loopback HTTP', () => {
     expect(fixture.writes()).toEqual([])
     const result = await runInitializationCli(fixture.url, ['--apply'])
     expect(result.code, result.output).toBe(0)
-    expect(fixture.writes()).toHaveLength(171)
+    expect(fixture.writes()).toHaveLength(169)
     fixture.calls.length = 0
     expect((await runInitializationCli(fixture.url, ['--check'])).code).toBe(0)
     expect((await runInitializationCli(fixture.url, ['--apply'])).code).toBe(0)

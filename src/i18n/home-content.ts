@@ -121,36 +121,28 @@ export function translateHomeServices(items: Service[]): Service[] {
 
 const faqCopy: Record<string, [string, string]> = {
   'faq-home-01': [
-    'Which apparel fulfilment services does XINYIYUAN provide?',
-    'Apparel warehousing, inbound inspection, returns inspection, garment care, order fulfilment, store replenishment and logistics coordination can be configured around the project. B2C, B2B and O2O orders can be coordinated with agreed warehouse, system and returns workflows.',
+    'What does Guangzhou XINYIYUAN Supply Chain Management Co., Ltd. do?',
+    'Founded in 2011, Guangzhou XINYIYUAN Supply Chain Management Co., Ltd. (XINYIYUAN) focuses on apparel and footwear supply chain services across three core areas: apparel quality inspection centers, apparel warehousing and fulfillment centers (a three-tier CDC/RDC/FDC warehouse network), and the Yundao smart shipping platform. It supports B2C e-commerce, B2B store replenishment, and O2O omnichannel fulfillment with configurable inbound inspection, returns care, and systems integration.',
   ],
   'faq-home-02': [
-    'Which apparel brands are a fit?',
-    'The service is designed for brands with multi-platform orders, style-colour-size SKUs, store replenishment, peak periods or returns requirements. The operating plan follows actual volume and channels.',
+    'How many warehouses does XINYIYUAN operate and where are they located?',
+    `XINYIYUAN operates ${englishClaim('warehouseArea', 'home')} of direct-operated warehouse space across 12 warehouse locations in South China's Pearl River Delta and East China's Yangtze River Delta, including Guangzhou Huangpu, Panyu Xingtai, Guangzhou Xintang, Dongguan Zhigu, Langzhou, Qiaotou, Dongguan Yungu, Foshan Hongsheng, and Zhaoqing, as well as Kunshan Huaqiao, Shanghai Qingpu Huijin, and Hefei Lianya, alongside Central China origin-warehouse coordination by project. Active locations and capacity are confirmed per project plan.`,
   ],
   'faq-home-03': [
-    'How does this differ from a general cloud warehouse?',
-    'The operating model is organised around apparel SKU complexity, returns and seasonality. Style-colour-size control, inspection grading, care, relisting and inventory coordination connect forward fulfilment with reverse operations.',
+    'How long does apparel returns inspection take before relisting?',
+    `Returns inspection and relisting are completed within ${englishClaim('returnTurnaround', 'home')}, averaging 4 hours for unpacking and 12 hours for inspection across receiving, unpacking verification, grading, garment care, and relisting. Specific grading criteria, peak-season schedules, and bulk-return workflows follow the agreed contract.`,
   ],
   'faq-home-04': [
-    'Can returns be inspected, repaired and relisted?',
-    `Yes. Returned items can be unpacked, graded, cleaned, repaired and prepared for relisting. ${englishClaim('recognizableAnomalies', 'home')} of apparel anomalies are identified under the approved inspection approach; returns inspection and relisting are completed within ${englishClaim('returnTurnaround', 'home')} under the service rule.`,
+    "What are XINYIYUAN's garment defect repair capabilities?",
+    `XINYIYUAN identifies ${englishClaim('recognizableAnomalies', 'home')} of apparel and footwear defects across 7 categories under AQL standards and operates 9 specialized repair zones (automated pressing, hand pressing, odor airing, manual spot cleaning, trim and accessory repair, sewing and mending, footwear repair, dry and wet cleaning, and label or tag replacement), with a ${englishClaim('repairSuccessRate', 'home')} repair success rate followed by secondary inspection against brand standards.`,
   ],
   'faq-home-05': [
-    'Are marketplace, ERP and store orders supported?',
-    'Platform, brand ERP, store and wholesale orders can enter one fulfilment queue. Inventory, timing and warehouse configuration inform dispatch, while integration requirements are confirmed by project.',
+    'How many garments does XINYIYUAN inspect annually, and what is its single-warehouse peak?',
+    `Based on XINYIYUAN operating records, annual inspection volume reaches ${englishClaim('returnInspectionAnnual', 'home')} for returns and ${englishClaim('newGoodsInspectionAnnual', 'home')} for new goods, with a single-warehouse daily peak of ${englishClaim('singleWarehousePeak', 'home')}, ${englishClaim('shippingAccuracy', 'home')} dispatch accuracy, and ${englishClaim('inventoryAccuracy', 'home')} inventory accuracy. Reporting periods and service terms follow operating records and project agreements.`,
   ],
   'faq-home-06': [
-    'Is single-item dispatch and domestic preparation for cross-border projects supported?',
-    `Yes. After receiving and system connection, orders can be picked, verified, packed, dispatched and tracked individually. ${englishClaim('shippingSla', 'home')}. Cross-border projects can use domestic warehousing, inspection, relabelling, repacking and logistics coordination.`,
-  ],
-  'faq-home-07': [
-    'Which operating data and cases can be reviewed?',
-    `XINYIYUAN serves ${englishClaim('partnerBrands', 'home')} apparel and related brands, ${englishClaim('servedStores', 'home')} stores, with ${englishClaim('warehouseArea', 'home')} of direct-operated warehouse space. Figures follow their reporting period, project scope and operating records.`,
-  ],
-  'faq-home-08': [
-    'How can I request a fulfilment plan and quotation?',
-    'Share SKU volume, typical daily orders, sales channels, warehouse region and returns situation. The team can then assess warehouse, fulfilment and systems needs for a project-based recommendation.',
+    'How many brands and stores does XINYIYUAN serve, and how can I request a quote?',
+    `XINYIYUAN serves ${englishClaim('partnerBrands', 'home')} partner brands and ${englishClaim('servedStores', 'home')} retail stores across ${englishClaim('coveredCities', 'home')} cities, managing ${englishClaim('managedSkus', 'home')}. To request a fulfillment or inspection proposal, submit your product category, SKU count, daily order volume, sales channels, and warehouse requirements via the contact page.`,
   ],
 }
 

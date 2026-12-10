@@ -31,12 +31,12 @@ function fakeCms() {
 }
 
 describe('first CMS content initialization', () => {
-  it('defaults to read-only preview of only 12 collections and 171 missing records', async () => {
+  it('defaults to read-only preview of only 12 collections and 169 missing records', async () => {
     const cms = fakeCms()
     const result = await runCmsContentInitialization(cms)
     expect(result.mode).toBe('preview')
     expect(result.ready).toBe(false)
-    expect(result.totals).toEqual({ required: 171, created: 0, existing: 0, missing: 171 })
+    expect(result.totals).toEqual({ required: 169, created: 0, existing: 0, missing: 169 })
     expect(result.collections).toHaveLength(12)
     expect(cms.writes()).toEqual([])
   })
@@ -45,7 +45,7 @@ describe('first CMS content initialization', () => {
     const cms = fakeCms()
     const result = await runCmsContentInitialization(cms, { mode: 'apply' })
     expect(result.ready).toBe(true)
-    expect(result.totals).toEqual({ required: 171, created: 171, existing: 0, missing: 0 })
+    expect(result.totals).toEqual({ required: 169, created: 169, existing: 0, missing: 0 })
     expect(cms.request.mock.calls.slice(0, 12).every(([method]) => method === 'GET')).toBe(true)
     const pageId = cms.rows.faq_pages.find((page: any) => page.key === 'home').id
     expect(cms.rows.faqs.find((faq: any) => faq.content_key === 'faq-home-01')).toMatchObject({
@@ -57,7 +57,7 @@ describe('first CMS content initialization', () => {
     cms.request.mockClear()
     const second = await runCmsContentInitialization(cms, { mode: 'apply' })
     expect(second.ready).toBe(true)
-    expect(second.totals).toEqual({ required: 171, created: 0, existing: 171, missing: 0 })
+    expect(second.totals).toEqual({ required: 169, created: 0, existing: 169, missing: 0 })
     expect(cms.writes()).toEqual([])
   })
 
@@ -138,7 +138,7 @@ describe('first CMS content initialization', () => {
     })
     const result = await runCmsContentInitialization({ request }, { mode: 'apply' })
     expect(result.ready).toBe(false)
-    expect(result.totals.created).toBe(168)
+    expect(result.totals.created).toBe(166)
     expect(result.totals.missing).toBe(3)
     expect(result.issues).toEqual(
       expect.arrayContaining([
@@ -186,7 +186,7 @@ describe('first CMS content initialization', () => {
     const result = await runCmsContentInitialization({ request }, { mode: 'apply' })
     expect(cms.rows.homepage_content).toEqual({ id: 901, key: 'main', status: 'draft', stats: [] })
     expect(cms.writes().some(([, path]) => path === '/items/homepage_content')).toBe(false)
-    expect(result.totals).toEqual({ required: 171, created: 170, existing: 1, missing: 0 })
+    expect(result.totals).toEqual({ required: 169, created: 168, existing: 1, missing: 0 })
     expect(result.ready).toBe(false)
   })
 

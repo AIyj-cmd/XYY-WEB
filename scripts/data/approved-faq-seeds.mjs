@@ -5,72 +5,54 @@ export const APPROVED_FAQ_SEEDS = [
     content_key: 'faq-home-01',
     faqPageKey: 'home',
     sort: 1,
-    question: '新亦源主要提供哪些鞋服仓配服务？',
+    question: '广州新亦源供应链管理有限公司是做什么的？',
     answer:
-      '新亦源提供鞋服云仓、入库质检、退货质检、瑕疵修复、订单履约、门店补货和物流数字化服务。支持B2C、B2B、O2O多渠道订单协同，并可按品牌业务配置仓网、系统接口与退货处理流程。',
+      '广州新亦源供应链管理有限公司（简称新亦源）始于2011年，专注鞋服供应链服务，主营三大核心业务：鞋服质检中心、鞋服仓配中心（CDC中心仓、RDC区域仓、FDC产地仓三级仓网）与商圈寄件平台“运到”。支持B2C电商、B2B门店补货与O2O多渠道履约，并可按品牌需求配置入库质检、退货修复与系统对接方案。',
   },
   {
     status: 'published',
     content_key: 'faq-home-02',
     faqPageKey: 'home',
     sort: 2,
-    question: '新亦源适合哪些类型的鞋服品牌？',
+    question: '新亦源有多少仓库？分别分布在哪里？',
     answer:
-      '适合有多平台订单、多尺码SKU、门店补货、大促波峰或退货处理需求的鞋服品牌。无论是品牌直营、电商零售、批发铺货，还是线上线下协同，都可按实际货量与渠道配置服务方案。',
+      '新亦源直营仓储{{warehouseArea}}，在华南珠三角与华东长三角布局12个直营仓点，包括广州黄埔仓、番禺兴泰仓、广州新塘仓、东莞智谷仓、朗州仓、桥头仓、东莞云谷仓、佛山宏盛仓、肇庆仓，以及昆山花桥仓、上海青浦汇金仓与合肥联亚仓，并按项目协同华中产地仓资源。实际启用仓点与仓容以双方确认方案为准。',
   },
   {
     status: 'published',
     content_key: 'faq-home-03',
     faqPageKey: 'home',
     sort: 3,
-    question: '与普通云仓和普通仓配公司有什么区别？',
+    question: '服装退货质检要多久才能二次上架？',
     answer:
-      '新亦源围绕鞋服高SKU、高退货和季节性订单特点配置仓内流程。除仓储发货外，还提供款色码管理、质检分级、修复、二次上架与库存协同，让商品在正向履约和逆向处理之间形成闭环。',
+      '新亦源退货质检与二次上架整体时效为{{returnTurnaround}}，仓内平均拆包4小时、质检12小时，覆盖入库登记、拆包核对、质检分级、清洁修复与二次上架全流程。具体分级规则、大促高峰及批量退件处置标准以双方合同约定为准。',
   },
   {
     status: 'published',
     content_key: 'faq-home-04',
     faqPageKey: 'home',
     sort: 4,
-    question: '能否处理退货质检、瑕疵修复和二次上架？',
+    question: '新亦源的瑕疵修复能力怎么样？',
     answer:
-      '可以。退货商品可完成拆包、质检分级、清洁修复与二次上架；按AQL标准可识别7大类{{recognizableAnomalies}}鞋服异常。退货质检与二次上架时效为{{returnTurnaround}}，具体处置规则可按品牌要求配置。',
+      '新亦源按AQL标准可识别7大类{{recognizableAnomalies}}鞋服异常，设有9个专业修复专区（自动熨烫、手工熨烫、异味晾晒、手工清污、配饰修复、缝补、鞋类修复、干湿洗、补换标识），瑕疵修复成功率{{repairSuccessRate}}，修复完成后统一按品牌标准二次复检。',
   },
   {
     status: 'published',
     content_key: 'faq-home-05',
     faqPageKey: 'home',
     sort: 5,
-    question: '是否支持抖音、天猫、唯品会和线下门店订单？',
+    question: '新亦源一年能质检多少件服装？单仓发货峰值是多少？',
     answer:
-      '支持。平台订单、品牌ERP、门店订单及批发订单可统一进入履约队列，按库存、时效和仓网匹配发货。可支持主流平台接口及客户定制系统对接，减少多渠道库存和订单的重复操作。',
+      '根据新亦源运营统计，全年退货质检量{{returnInspectionAnnual}}、新货质检量{{newGoodsInspectionAnnual}}，实际单仓单日运营峰值可达{{singleWarehousePeak}}，发货准确率{{shippingAccuracy}}、库存准确率{{inventoryAccuracy}}，具体统计范围与服务指标以经营记录及项目方案为准。',
   },
   {
     status: 'published',
     content_key: 'faq-home-06',
     faqPageKey: 'home',
     sort: 6,
-    question: '是否支持一件代发和跨境仓配？',
+    question: '新亦源服务多少品牌和门店？如何获取方案和报价？',
     answer:
-      '支持一件代发。货物完成入仓与系统对接后，订单可按单完成拣货、复核、包装、发货和物流回传，{{shippingSla}}。跨境项目可提供国内端仓储、项目质检、换标换包装与物流协同。',
-  },
-  {
-    status: 'published',
-    content_key: 'faq-home-07',
-    faqPageKey: 'home',
-    sort: 7,
-    question: '有哪些可以验证的案例和运营数据？',
-    answer:
-      '目前服务{{partnerBrands}}鞋服及相关品牌、{{servedStores}}门店，直营仓储{{warehouseArea}}。网站案例页展示不同业务场景；发货、库存和退货处理等数据均以对应统计周期、项目范围及经营记录为准。',
-  },
-  {
-    status: 'published',
-    content_key: 'faq-home-08',
-    faqPageKey: 'home',
-    sort: 8,
-    question: '如何获取仓配方案和报价？',
-    answer:
-      '提交SKU数量、日均订单量、发货渠道、仓储区域和退货情况后，我们会结合业务流程评估仓网、履约与系统对接需求，并提供对应的仓配建议与报价方案。',
+      '新亦源合作品牌{{partnerBrands}}，服务门店{{servedStores}}，覆盖城市{{coveredCities}}，管理SKU {{managedSkus}}。如需仓配或质检报价，可通过官网联系页面提交品类、SKU数量、日均单量、渠道与仓网需求，团队将评估并出具项目方案。',
   },
   {
     status: 'published',
@@ -160,7 +142,7 @@ export const APPROVED_FAQ_SEEDS = [
     sort: 2,
     question: '案例中提到的“时效保障”和“SLA”具体是什么含义？',
     answer:
-      'SLA（服务水平协议）是双方根据品牌业务特性在合同中约定的服务指标，通常包括截单后的仓内发出节点、库存准确率、退货处理时效、异常反馈方式和统计周期等。当前公开口径为{{shippingSla}}；退货质检与二次上架{{returnTurnaround}}；库存准确率{{inventoryAccuracy}}。具体项目会结合品类、订单量、仓点和平台规则协商，并以双方最终确认的合同方案为准。',
+      'SLA（服务水平协议）是双方根据品牌业务特性在合同中约定的服务指标，通常包括当日推单与揽收安排、库存准确率、退货处理时效、异常反馈方式和统计周期等。当前公开口径为{{shippingSla}}；退货质检与二次上架{{returnTurnaround}}；库存准确率{{inventoryAccuracy}}。具体项目会结合品类、订单量、仓点和平台规则协商，并以双方最终确认的合同方案为准。',
   },
   {
     status: 'published',
@@ -221,9 +203,9 @@ export const APPROVED_FAQ_SEEDS = [
     content_key: 'faq-news-01',
     faqPageKey: 'news',
     sort: 1,
-    question: '新亦源为什么建立行业动态栏目？',
+    question: '新亦源为什么建立鞋服仓配百科栏目？',
     answer:
-      '新亦源长期服务鞋服云仓、退货质检、后整修复和全渠道履约场景。行业动态用于把仓内真实问题、作业方法和供应链变化整理成可理解、可核验的内容，而不是简单转载行业新闻。',
+      '新亦源长期服务鞋服云仓、退货质检、后整修复和全渠道履约场景。鞋服仓配百科用于把仓内真实问题、作业方法和供应链变化整理成可理解、可核验的内容，而不是简单转载行业新闻。',
   },
   {
     status: 'published',
@@ -268,7 +250,7 @@ export const APPROVED_FAQ_SEEDS = [
     sort: 6,
     question: '新亦源如何保证不同时期文章中的术语口径一致？',
     answer:
-      '对截单、发出、揽收、质检、二次上架、库存准确率等容易混淆的术语统一定义，并在文章中说明统计对象和适用环节，避免把不同业务指标混为一谈。',
+      '对推单、揽收、质检、二次上架、库存准确率等容易混淆的术语统一定义，并在文章中说明统计对象和适用环节，避免把不同业务指标混为一谈。',
   },
   {
     status: 'published',
@@ -600,7 +582,7 @@ export const APPROVED_FAQ_SEEDS = [
     sort: 2,
     question: '华东仓发货到长三角主要城市需要多久？',
     answer:
-      '运输时效取决于实际启用仓点、收货区域、截单节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
+      '运输时效取决于实际启用仓点、收货区域、揽收节点、承运商和当期线路。新亦源会在项目评估中核验线路，并在双方确认的服务方案中明确适用范围和SLA。',
   },
   {
     status: 'published',

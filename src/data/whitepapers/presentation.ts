@@ -1,4 +1,5 @@
 import type { WhitepaperArticle, WhitepaperBlock } from './types'
+import { getClaimText } from '@/lib/claims'
 import figureAssetManifest from '../whitepaper-figure-assets.json'
 
 export type WhitepaperFigureAsset = {
@@ -73,4 +74,8 @@ export function getArticleReadingNotice(article: WhitepaperArticle): string | un
   return partialRecoveryIssues.has(article.issue)
     ? '本期仅部分内容，完整内容请阅读 PDF 原版。'
     : undefined
+}
+
+export function getWhitepaperCurrentClaimsNotice(): string {
+  return `历史期刊口径提示：本文保留原刊出版时的历史表述，文中提及的公司规模或仓点数量可能随业务发展调整。当前最新官方口径为直营仓储${getClaimText('warehouseArea', 'senlinqikan')}、华南珠三角与华东长三角共12个仓点、合作品牌${getClaimText('partnerBrands', 'senlinqikan')}、服务门店${getClaimText('servedStores', 'senlinqikan')}、管理SKU ${getClaimText('managedSkus', 'senlinqikan')}。`
 }

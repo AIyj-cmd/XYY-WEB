@@ -9,7 +9,7 @@ describe('independent initial content acceptance', () => {
     const check = await runCmsContentInitialization(fixture.directus, { mode: 'check' })
     for (const report of [preview, check]) {
       expect(report.ready).toBe(false)
-      expect(report.totals).toEqual({ required: 171, created: 0, existing: 0, missing: 171 })
+      expect(report.totals).toEqual({ required: 169, created: 0, existing: 0, missing: 169 })
       expect(
         Object.fromEntries(report.collections.map((row) => [row.collection, row.required]))
       ).toEqual(counts)
@@ -20,11 +20,11 @@ describe('independent initial content acceptance', () => {
     )
   })
 
-  it('imports all 171 rows, links FAQs, reads back ready, and reruns without writing', async () => {
+  it('imports all 169 rows, links FAQs, reads back ready, and reruns without writing', async () => {
     const fixture = createContentFixture()
     const applied = await runCmsContentInitialization(fixture.directus, { mode: 'apply' })
     expect(applied.ready).toBe(true)
-    expect(applied.totals).toMatchObject({ required: 171, created: 171, missing: 0 })
+    expect(applied.totals).toMatchObject({ required: 169, created: 169, missing: 0 })
     expect(
       Object.fromEntries(Object.entries(fixture.records).map(([name, rows]) => [name, rows.length]))
     ).toEqual(counts)
@@ -41,7 +41,7 @@ describe('independent initial content acceptance', () => {
     const check = await runCmsContentInitialization(fixture.directus, { mode: 'check' })
     const rerun = await runCmsContentInitialization(fixture.directus, { mode: 'apply' })
     expect(check.ready).toBe(true)
-    expect(rerun.totals).toEqual({ required: 171, created: 0, existing: 171, missing: 0 })
+    expect(rerun.totals).toEqual({ required: 169, created: 0, existing: 169, missing: 0 })
     expect(fixture.writes()).toEqual([])
   })
 

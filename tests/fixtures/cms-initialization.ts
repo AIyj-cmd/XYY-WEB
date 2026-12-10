@@ -10,7 +10,7 @@ export const counts: Record<string, number> = {
   services: 3,
   warehouses: 12,
   cases: 6,
-  faqs: 85,
+  faqs: 83,
   faq_pages: 14,
   publications: 14,
   service_pages: 9,

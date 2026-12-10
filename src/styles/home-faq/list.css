@@ -89,6 +89,11 @@
   padding-bottom: 1.55rem;
 }
 
+.s-faq:lang(zh) .faq-q,
+.s-faq:lang(zh) .faq-a {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
 .faq-authority {
   margin: 1.25rem 0 0;
   color: #334155;
