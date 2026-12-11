@@ -9,8 +9,10 @@ import {
   getNewsByCategory,
   getPublishedNews,
 } from '@/lib/directus'
+import { extractArticleFaqs } from '@/lib/news-faq'
 import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
 import { summarizeMetaDescription } from '@/lib/news-pagination'
+import { createFaqSchema } from '@/lib/seo'
 import '@/styles/news.css'
 
 const { slug } = Astro.params as { slug: string }
@@ -39,6 +41,7 @@ const related = article
     })()(await getNewsByCategory(article.category, 6), await getPublishedNews(6, 1))
   : []
 const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content, undefined, true) : ''
+const articleFaqs = article ? extractArticleFaqs(sanitizedContent) : []
 
 const articleSchema = article && {
   '@context': 'https://schema.org',
@@ -73,6 +76,13 @@ const breadcrumbSchema = article && {
     },
   ],
 }
+const jsonLdSchemas = article
+  ? [
+      articleSchema!,
+      breadcrumbSchema!,
+      ...(articleFaqs.length ? [createFaqSchema(articleFaqs)] : []),
+    ]
+  : undefined
 ---
 
 {
@@ -83,7 +93,7 @@ const breadcrumbSchema = article && {
       canonical={`${BRAND.url}/news/${article.slug}`}
       ogImage={article.cover_image ? getDirectusAssetUrl(article.cover_image) : undefined}
       ogType="article"
-      jsonLd={[articleSchema!, breadcrumbSchema!]}
+      jsonLd={jsonLdSchemas}
       {localePair}
     >
       <NewsArticleContent article={article} {related} {sanitizedContent} />

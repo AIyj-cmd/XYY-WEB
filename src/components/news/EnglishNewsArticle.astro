@@ -7,10 +7,11 @@ import NewsServiceLinks from './NewsServiceLinks.astro'
 interface Props {
   article: EnglishNewsArticle
   related: EnglishNewsArticle[]
+  sanitizedContent?: string
 }
 
-const { article, related } = Astro.props
-const content = rewriteNewsRichTextAssets(article.content)
+const { article, related, sanitizedContent } = Astro.props
+const content = sanitizedContent ?? rewriteNewsRichTextAssets(article.content)
 ---
 
 <nav

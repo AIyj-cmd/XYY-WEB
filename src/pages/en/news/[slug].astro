@@ -8,7 +8,9 @@ import {
   getNewsArticle,
   getPublishedEnglishNews,
 } from '@/lib/directus'
-import { createBreadcrumbSchema } from '@/lib/seo'
+import { extractArticleFaqs } from '@/lib/news-faq'
+import { rewriteNewsRichTextAssets } from '@/lib/news-rich-text'
+import { createBreadcrumbSchema, createFaqSchema } from '@/lib/seo'
 import { englishNewsSeoMetadata } from '@/lib/english-seo'
 import '@/styles/news.css'
 
@@ -38,6 +40,8 @@ const related = article
     )
   : []
 const metadata = article ? englishNewsSeoMetadata(article) : undefined
+const sanitizedContent = article ? rewriteNewsRichTextAssets(article.content) : ''
+const articleFaqs = article ? extractArticleFaqs(sanitizedContent) : []
 const page = article
   ? (() => {
       const path = `/en/news/${article.slug}`
@@ -71,6 +75,7 @@ const page = article
             { name: 'Insights', path: '/en/news' },
             { name: article.title, path },
           ]),
+          ...(articleFaqs.length ? [createFaqSchema(articleFaqs)] : []),
         ],
       }
     })()
@@ -88,7 +93,7 @@ const page = article
       jsonLd={page.schemas}
       localePair={chineseArticle ? [`/news/${article.slug}`, page.path] : undefined}
     >
-      <EnglishNewsArticle {article} {related} />
+      <EnglishNewsArticle {article} {related} {sanitizedContent} />
     </EnglishLayout>
   ) : (
     <EnglishLayout
