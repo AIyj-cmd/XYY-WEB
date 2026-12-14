@@ -10,6 +10,8 @@ export const googleVerificationContents = Buffer.from(
 )
 export const baiduVerificationFileName = 'baidu_verify_codeva-dy5qG5C8Yw.html'
 export const baiduVerificationContents = Buffer.from('26cb1c20f3e1758a398b04f36273038a')
+export const byteDanceVerificationFileName = 'ByteDanceVerify.html'
+export const byteDanceVerificationContents = Buffer.from('Y1CiD2JCkC/ImyKTjcRs')
 
 export async function findPublicHtmlArtifacts(directory = root) {
   const artifacts = []
@@ -27,7 +29,15 @@ export async function findPublicHtmlArtifacts(directory = root) {
           artifact === googleVerificationFileName && content.equals(googleVerificationContents)
         const approvedBaiduVerification =
           artifact === baiduVerificationFileName && content.equals(baiduVerificationContents)
-        if (!approvedGoogleVerification && !approvedBaiduVerification) artifacts.push(artifact)
+        const approvedByteDanceVerification =
+          artifact === byteDanceVerificationFileName &&
+          content.equals(byteDanceVerificationContents)
+        if (
+          !approvedGoogleVerification &&
+          !approvedBaiduVerification &&
+          !approvedByteDanceVerification
+        )
+          artifacts.push(artifact)
       }
     }
   }

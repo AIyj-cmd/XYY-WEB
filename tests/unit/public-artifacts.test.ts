@@ -8,6 +8,8 @@ import {
   assertNoPublicHtmlArtifacts,
   baiduVerificationContents,
   baiduVerificationFileName,
+  byteDanceVerificationContents,
+  byteDanceVerificationFileName,
   findPublicHtmlArtifacts,
   googleVerificationContents,
   googleVerificationFileName,
@@ -127,5 +129,33 @@ describe('public artifact build gate', () => {
     await expect(assertNoPublicHtmlArtifacts(directory)).rejects.toThrow(
       `Public HTML artifacts are forbidden:\n- ${baiduVerificationFileName}`
     )
+  })
+
+  it('allows only the approved root ByteDance verification file byte-for-byte', async () => {
+    const directory = await publicDirectory()
+    await writeFile(join(directory, byteDanceVerificationFileName), byteDanceVerificationContents)
+    await mkdir(join(directory, 'nested'))
+    await writeFile(
+      join(directory, 'nested', byteDanceVerificationFileName),
+      byteDanceVerificationContents
+    )
+    await writeFile(join(directory, 'bytedanceverify.html'), byteDanceVerificationContents)
+
+    await expect(findPublicHtmlArtifacts(directory)).resolves.toEqual([
+      'bytedanceverify.html',
+      'nested/ByteDanceVerify.html',
+    ])
+  })
+
+  it.each([
+    ['trailing newline', 'Y1CiD2JCkC/ImyKTjcRs\n'],
+    ['changed token', 'Y1CiD2JCkC/ImyKTjcR0'],
+  ])('rejects a root ByteDance verification file with %s', async (_label, content) => {
+    const directory = await publicDirectory()
+    await writeFile(join(directory, byteDanceVerificationFileName), content)
+
+    await expect(findPublicHtmlArtifacts(directory)).resolves.toEqual([
+      byteDanceVerificationFileName,
+    ])
   })
 })
