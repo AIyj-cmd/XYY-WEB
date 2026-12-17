@@ -17,7 +17,7 @@ const catalog: Record<number, Pick<Warehouse, 'name' | 'city' | 'address' | 'hig
       'Warehouse capacity, operating scope and available services are confirmed in the agreed project plan.',
   },
   3: {
-    name: 'Xintang Warehouse',
+    name: 'Zengcheng Central Warehouse',
     city: 'Guangzhou',
     address: 'Address not published',
     highlight:

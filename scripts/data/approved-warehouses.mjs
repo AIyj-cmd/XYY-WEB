@@ -7,7 +7,7 @@ const warehouses = [
     '广州',
     '广东省广州市番禺区石楼镇华山路2号',
   ],
-  ['warehouse-guangzhou-xintang', '新塘仓', ['新塘仓'], '广州', '暂不公布'],
+  ['warehouse-guangzhou-xintang', '增城市中心仓', ['增城市中心仓', '新塘仓'], '广州', '暂不公布'],
   [
     '90e48b22-4483-44bf-a08a-68f20a1725e0',
     '智谷仓',

@@ -55,7 +55,7 @@ describe('south network content grouping', () => {
     ).toEqual([
       { name: '黄埔仓', address: '广东省广州市黄埔区果园一路2号' },
       { name: '兴泰仓（番禺仓）', address: '广东省广州市番禺区石楼镇华山路2号' },
-      { name: '新塘仓', address: '暂不公布' },
+      { name: '增城市中心仓', address: '暂不公布' },
       { name: '智谷仓', address: '东莞市常平镇多宝路2号常平智谷' },
       { name: '朗州仓', address: '东莞市常平镇朗洲村鸿腾缘工业园' },
       { name: '桥头仓', address: '东莞市桥头镇多宝路2号常平桥头' },

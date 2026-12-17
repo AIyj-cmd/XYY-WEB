@@ -4,7 +4,7 @@ export const SOUTH_WAREHOUSE_CITIES = [
     warehouses: [
       { name: '黄埔仓', address: '广东省广州市黄埔区果园一路2号' },
       { name: '兴泰仓（番禺仓）', address: '广东省广州市番禺区石楼镇华山路2号' },
-      { name: '新塘仓', address: '暂不公布' },
+      { name: '增城市中心仓', address: '暂不公布' },
     ],
   },
   {

@@ -91,7 +91,7 @@ export const REDESIGN_ROUTE_EXPECTATIONS = new Map<string, RedesignRouteExpectat
 export const warehouseRows = [
   '黄埔仓广东省广州市黄埔区果园一路2号',
   '兴泰仓（番禺仓）广东省广州市番禺区石楼镇华山路2号',
-  '新塘仓暂不公布',
+  '增城市中心仓暂不公布',
   '智谷仓东莞市常平镇多宝路2号常平智谷',
   '朗州仓东莞市常平镇朗洲村鸿腾缘工业园',
   '桥头仓东莞市桥头镇多宝路2号常平桥头',

@@ -126,7 +126,7 @@ const faqCopy: Record<string, [string, string]> = {
   ],
   'faq-home-02': [
     'How many warehouses does XINYIYUAN operate and where are they located?',
-    `XINYIYUAN operates ${englishClaim('warehouseArea', 'home')} of direct-operated warehouse space across 12 warehouse locations in South China's Pearl River Delta and East China's Yangtze River Delta, including Guangzhou Huangpu, Panyu Xingtai, Guangzhou Xintang, Dongguan Zhigu, Langzhou, Qiaotou, Dongguan Yungu, Foshan Hongsheng, and Zhaoqing, as well as Kunshan Huaqiao, Shanghai Qingpu Huijin, and Hefei Lianya, alongside Central China origin-warehouse coordination by project. Active locations and capacity are confirmed per project plan.`,
+    `XINYIYUAN operates ${englishClaim('warehouseArea', 'home')} of direct-operated warehouse space across 12 warehouse locations in South China's Pearl River Delta and East China's Yangtze River Delta, including Guangzhou Huangpu, Panyu Xingtai, Zengcheng Central, Dongguan Zhigu, Langzhou, Qiaotou, Dongguan Yungu, Foshan Hongsheng, and Zhaoqing, as well as Kunshan Huaqiao, Shanghai Qingpu Huijin, and Hefei Lianya, alongside Central China origin-warehouse coordination by project. Active locations and capacity are confirmed per project plan.`,
   ],
   'faq-home-03': [
     'How long does apparel returns inspection take before relisting?',

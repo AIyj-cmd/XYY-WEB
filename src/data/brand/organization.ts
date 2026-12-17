@@ -72,7 +72,7 @@ export const WAREHOUSES = [
   {
     id: 3,
     sort: 3,
-    name: '新塘仓',
+    name: '增城市中心仓',
     city: '广州',
     ...EMPTY_WAREHOUSE_DETAILS,
     address: '暂不公布',
