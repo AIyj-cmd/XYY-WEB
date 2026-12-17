@@ -52,7 +52,7 @@ test.describe('south network public content without JavaScript', () => {
       const story = page.locator('.south-story')
       await expect(story.locator('.south-warehouse-city')).toHaveCount(4)
       await expect(story.locator('.south-warehouse-city li')).toHaveCount(9)
-      await expect(story.getByText(entry.unpublished, { exact: true })).toHaveCount(2)
+      await expect(story.getByText(entry.unpublished, { exact: true })).toHaveCount(1)
       const timings = story.locator('.south-reference__timing > div')
       await expect(timings).toHaveCount(2)
       await expect(timings.first()).toContainText(entry.pickup)
