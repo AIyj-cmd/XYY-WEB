@@ -32,7 +32,13 @@ const warehouses = [
     '东莞市桥头镇多宝路2号常平桥头',
     '东部高速5公里，方正大开间，动线流畅，弹性扩容灵活',
   ],
-  ['warehouse-dongguan-yungu', '东莞云谷仓', ['东莞云谷仓', '云谷仓'], '东莞', '暂不公布'],
+  [
+    'warehouse-dongguan-yungu',
+    '云谷仓',
+    ['云谷仓', '东莞云谷仓'],
+    '东莞',
+    '东莞市常平镇工业二横路5号',
+  ],
   [
     'warehouse-foshan-hongsheng',
     '佛山宏盛仓',

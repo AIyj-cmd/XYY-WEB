@@ -45,9 +45,9 @@ const catalog: Record<number, Pick<Warehouse, 'name' | 'city' | 'address' | 'hig
       'Near the Dongbu Expressway, with an open floor plate, efficient flow and flexible capacity expansion.',
   },
   7: {
-    name: 'Dongguan Yungu Warehouse',
+    name: 'Yungu Warehouse',
     city: 'Dongguan',
-    address: 'Address not published',
+    address: '5 Gongye 2nd Cross Road, Changping Town, Dongguan',
     highlight:
       'Warehouse capacity, operating scope and available services are confirmed in the agreed project plan.',
   },

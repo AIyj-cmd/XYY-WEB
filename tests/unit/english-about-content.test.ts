@@ -53,6 +53,11 @@ describe('English About source adaptation', () => {
     expect(translateAboutHonors(honors)).toHaveLength(HONORS.length)
     expect(warehouses).toHaveLength(WAREHOUSES.length)
     expect(warehouses.find(({ id }) => id === 3)?.address).toBe('Address not published')
+    expect(warehouses.find(({ id }) => id === 7)).toMatchObject({
+      name: 'Yungu Warehouse',
+      city: 'Dongguan',
+      address: '5 Gongye 2nd Cross Road, Changping Town, Dongguan',
+    })
     expect(faqs).toHaveLength(ABOUT_FAQS.length)
   })
 

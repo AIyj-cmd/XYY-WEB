@@ -13,7 +13,7 @@ export const SOUTH_WAREHOUSE_CITIES = [
       { name: '智谷仓', address: '东莞市常平镇多宝路2号常平智谷' },
       { name: '朗州仓', address: '东莞市常平镇朗洲村鸿腾缘工业园' },
       { name: '桥头仓', address: '东莞市桥头镇多宝路2号常平桥头' },
-      { name: '云谷仓', address: '暂不公布' },
+      { name: '云谷仓', address: '东莞市常平镇工业二横路5号' },
     ],
   },
   {

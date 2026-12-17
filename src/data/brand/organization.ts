@@ -108,10 +108,10 @@ export const WAREHOUSES = [
   {
     id: 7,
     sort: 7,
-    name: '东莞云谷仓',
+    name: '云谷仓',
     city: '东莞',
     ...EMPTY_WAREHOUSE_DETAILS,
-    address: '暂不公布',
+    address: '东莞市常平镇工业二横路5号',
     highlight: '仓容、作业范围和可用服务以双方确认的项目方案为准。',
   },
   {
