@@ -6,7 +6,7 @@ test.describe('homepage editable copy fallback rendering', () => {
   }) => {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans')
-    await expect(page.locator('#hero-heading')).toContainText('鞋服品牌')
+    await expect(page.locator('#hero-heading')).toContainText('服装云仓与电商代发')
     await expect(page.locator('.hero-actions a')).toHaveCount(2)
     await expect(page.locator('.hero-actions a').first()).toHaveText(/\S/)
     await expect(page.locator('.hero-actions a').first()).toHaveAttribute('href', '/contact')
