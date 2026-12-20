@@ -5,9 +5,9 @@ import { CASE_DETAILS } from '../../src/data/brand/case-details'
 test('homepage loads the shoe-apparel fulfillment message and primary CTA', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByText('新亦源鞋服云仓 · XINYIYUAN', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('新亦源服装云仓 · XINYIYUAN', { exact: true }).first()).toBeVisible()
   await expect(
-    page.getByRole('heading', { name: '鞋服云仓与仓配一体化服务，专注规模型鞋服品牌' })
+    page.getByRole('heading', { name: '服装云仓与电商代发，全渠道仓配一体化服务' })
   ).toBeVisible()
   await expect(page.getByRole('link', { name: '获取仓配方案' }).first()).toBeVisible()
   await expect(page.locator('.hero-data')).toContainText(

@@ -2,12 +2,12 @@ export const PRODUCT_VIDEO_SECTIONS = [
   {
     id: '01-overview',
     label: '鞋服云仓',
-    heading: '鞋服云仓，让多渠道共用一盘货',
+    heading: '全链路仓配服务，让多渠道共用一盘货',
     description:
-      '为鞋服品牌提供服装仓储与电商代发服务，按款式、颜色、尺码管理库存与订单。从电商发货到门店补货，衔接入库、存储、拣货与出库，让线上线下的货品流转更有序。',
+      '为鞋服品牌提供鞋服云仓与全渠道仓配服务，按款式、颜色、尺码管理库存与订单。从电商发货到门店补货，衔接入库、存储、拣货与出库，让线上线下的货品流转更有序。',
     highlights: ['款色码管理', '库存协同', '全渠道发货'],
     href: '/xiefu-yuncang',
-    link: '了解服装仓储与电商代发',
+    link: '了解鞋服云仓服务',
     src: '/videos/warehouse-sections-20260911/01-overview-clean-20260921.mp4',
     poster: '/videos/warehouse-sections-20260911/01-overview-clean-20260921.webp',
   },

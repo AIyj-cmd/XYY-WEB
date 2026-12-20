@@ -67,9 +67,7 @@ describe('XYY-20261207-05 GSC SEO optimizations', () => {
       'zh-CN'
     )
     expect(
-      crossborder.some(
-        (item) => item.href === '/kuajing-yuncang' && item.anchor === '跨境出海仓配服务'
-      )
+      crossborder.some((item) => item.href === '/kuajing-yuncang' && item.anchor === '跨境云仓')
     ).toBe(true)
   })
 

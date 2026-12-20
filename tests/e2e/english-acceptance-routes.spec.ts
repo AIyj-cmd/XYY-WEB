@@ -113,7 +113,7 @@ test.describe('English acceptance route contract', () => {
       await expect(page.locator('h1')).toHaveCount(1)
       await expect(page).toHaveTitle(
         path === '/en/about'
-          ? 'About XINYIYUAN Supply Chain | Apparel Fulfilment in China'
+          ? 'About XINYIYUAN Supply Chain | Company & Warehouse Network'
           : /\S+\s+\|\s+XINYIYUAN Supply Chain/
       )
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/)

@@ -17,7 +17,7 @@ test('crossborder redesign keeps documents, domestic return handling, and source
     page.locator('[aria-labelledby="crossborder-editorial-heading"] article')
   ).toHaveCount(3)
   await expect(page.locator('.crossborder-page')).toHaveCount(1)
-  await expect(page.getByRole('heading', { level: 1, name: '跨境鞋服云仓' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: '跨境云仓' })).toBeVisible()
   await expect(page.locator('.crossborder-hero .apparel-panorama__statement')).toHaveText(
     '国内仓储 · 项目质检 · 换标换包装'
   )

@@ -35,7 +35,7 @@ const ZH_RULES: readonly LinkRule[] = [
   },
   {
     href: '/kuajing-yuncang',
-    anchor: '跨境出海仓配服务',
+    anchor: '跨境云仓',
     context: '了解国内备货、项目质检、换标包装与跨境退货整理。',
     keywords: /cross-border|kuajing|chwe|export|跨境|出海/i,
     priority: 9,
@@ -141,7 +141,7 @@ const EN_RULES: readonly LinkRule[] = [
   },
   {
     href: '/en/apparel-fulfillment',
-    anchor: 'apparel fulfillment in China',
+    anchor: 'omnichannel apparel fulfillment',
     context: 'Coordinate B2C, B2B and O2O apparel inventory and dispatch across China.',
     keywords: /apparel|fulfil|logistics|supply-chain|warehouse|fashion/i,
     priority: 5,

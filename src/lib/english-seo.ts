@@ -95,9 +95,9 @@ const reviewedNewsMetadata: Record<string, EnglishSeoMetadata> = {
 
 const reviewedServiceMetadata: Record<string, EnglishSeoMetadata> = {
   'xiefu-yuncang': {
-    title: 'Apparel Fulfilment in China',
+    title: 'Omnichannel Apparel Fulfilment',
     description:
-      'Coordinate B2C, B2B and O2O apparel inventory and orders in China, with fulfilment timing subject to the agreed contract.',
+      'Omnichannel apparel warehousing and B2C, B2B and O2O order fulfilment in China, with style-colour-size control and contract-confirmed timelines.',
   },
   'kuajing-yuncang': {
     title: 'China-Based Apparel Fulfillment',

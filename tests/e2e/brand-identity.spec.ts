@@ -13,7 +13,7 @@ const pages = [
     route: '/',
     lang: 'zh-Hans',
     brandSelector: '.hero-brand-kw',
-    brand: '新亦源鞋服云仓 · XINYIYUAN',
+    brand: '新亦源服装云仓 · XINYIYUAN',
     title: /新亦源.*XINYIYUAN/,
     chinese: true,
   },
@@ -41,7 +41,7 @@ const pages = [
     lang: 'en',
     brandSelector: '.company-intro__name',
     brand: 'XINYIYUAN Supply Chain',
-    title: 'About XINYIYUAN Supply Chain | Apparel Fulfilment in China',
+    title: 'About XINYIYUAN Supply Chain | Company & Warehouse Network',
     chinese: false,
   },
 ]

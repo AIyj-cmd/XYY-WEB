@@ -52,7 +52,7 @@ test('refactored about, cases, publications and Yundao modules preserve their co
   const standardFooter = page.locator('body > footer')
   await expect(standardFooter).toBeVisible()
   await expect(standardFooter).toHaveCSS('background-color', 'rgb(248, 250, 252)')
-  await expect(page.getByRole('heading', { name: '鞋服仓配合作案例' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '服装云仓与仓配合作案例' })).toBeVisible()
   await expect(page.getByRole('link', { name: /浏览合作案例/ })).toHaveAttribute(
     'href',
     '#cases-grid'

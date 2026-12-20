@@ -1,8 +1,8 @@
 import { CLAIM_TEXT } from '@/lib/claims'
 
 export const CLOUD_WAREHOUSE_FEATURES = [
-  { title: '多渠道订单履约', detail: '电商平台、门店订单、批发订单统一协同' },
-  { title: '鞋服库存管理', detail: '支持多SKU、多尺码、多颜色与批次管理' },
+  { title: '多渠道电商代发', detail: '天猫、抖音、唯品会等电商代发与门店补货统一协同' },
+  { title: '服装库存管理', detail: '支持多SKU、多尺码、多颜色与款色码精细管理' },
   {
     title: '快速订单处理',
     detail: `${CLAIM_TEXT.shippingSla}；单仓日峰值${CLAIM_TEXT.singleWarehousePeak}`,

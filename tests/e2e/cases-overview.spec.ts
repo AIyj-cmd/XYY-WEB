@@ -22,7 +22,9 @@ test('cases overview keeps its responsive content, links, and controls usable', 
     expect(response?.ok(), `${viewport.width}px cases response`).toBe(true)
     await page.evaluate(() => document.fonts?.ready)
 
-    await expect(page.getByRole('heading', { level: 1, name: '鞋服仓配合作案例' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: '服装云仓与仓配合作案例' })
+    ).toBeVisible()
     await expect(page.getByText('仓配、质检与退货处理实践', { exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: /浏览合作案例/ })).toHaveAttribute(
       'href',

@@ -15,7 +15,7 @@ type ProductVideoCopy = {
 export const ENGLISH_PRODUCT_VIDEO_COPY: readonly ProductVideoCopy[] = [
   {
     label: 'Apparel fulfilment',
-    headingPrefix: 'Apparel fulfilment,',
+    headingPrefix: 'Supply-chain services,',
     headingValue: ' one inventory pool across channels.',
     description:
       'For apparel with many styles, colours and sizes, we manage inventory and orders together. From e-commerce dispatch to store replenishment, receiving, storage, picking and dispatch are connected so stock can move across online and offline channels in an orderly way.',

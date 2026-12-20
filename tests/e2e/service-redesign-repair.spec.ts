@@ -11,7 +11,7 @@ test('repair redesign keeps its six sections, source content, and links readable
     page.locator('[aria-labelledby="repair-editorial-heading"] .repair-process__outcomes > div')
   ).toHaveCount(3)
   await expect(page.locator('.repair-page')).toHaveCount(1)
-  await expect(page.locator('main #lp-h1')).toHaveText('服装瑕疵修复与二次上架')
+  await expect(page.locator('main #lp-h1')).toHaveText('服装后整与瑕疵修复')
   const video = page.locator('.repair-film video')
   await expect(video.locator('source')).toHaveAttribute('src', /\/houzheng-xiufu\.mp4$/)
   await expect(video).toHaveAttribute('autoplay', '')

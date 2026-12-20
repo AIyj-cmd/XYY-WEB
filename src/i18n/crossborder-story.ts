@@ -1,6 +1,6 @@
 export const CROSSBORDER_STORY = {
   'zh-CN': {
-    title: '跨境鞋服云仓',
+    title: '跨境云仓',
     breadcrumb: '跨境云仓',
     film: '新亦源跨境鞋服仓的服装打包作业实拍',
     statement: '国内仓储 · 项目质检 · 换标换包装',

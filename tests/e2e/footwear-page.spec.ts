@@ -62,7 +62,7 @@ test('footwear redesign keeps the service content, metadata and bottom sections'
     .evaluateAll((scripts) => scripts.map((x) => JSON.parse(x.textContent ?? '{}')))
   const service = metadata.find((x) => x['@type'] === 'Service')
   const faq = metadata.find((x) => x['@type'] === 'FAQPage')
-  expect(await page.title()).toBe('鞋服云仓服务｜服装仓储与电商代发｜新亦源')
+  expect(await page.title()).toBe('鞋服云仓｜全渠道一盘货与款色码仓配｜新亦源')
   expect(service?.name).toBe(await page.locator('.footwear-hero__service').textContent())
   expect(service?.description).toBe(
     await page.locator('meta[name="description"]').getAttribute('content')
