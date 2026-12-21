@@ -37,7 +37,7 @@ test.describe('English garment care without JavaScript', () => {
   }) => {
     await page.goto('/en/garment-care')
     const content = page.locator('main')
-    await expect(content.locator('h1')).toHaveText('Garment care, repair and re-listing')
+    await expect(content.locator('h1')).toHaveText('Garment care and defect repair')
     await expect(content).not.toContainText(/\p{Script=Han}/u)
     await expect(content.locator('[data-repair-scene]')).toHaveCount(5)
     await expect(content.locator('[data-redesign-feature]')).toHaveCount(6)

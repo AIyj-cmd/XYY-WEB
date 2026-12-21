@@ -1,25 +1,21 @@
 export const homeUiEn = {
   hero: {
     imageAlt: 'XINYIYUAN modern warehouse operation',
-    eyebrow: 'APPAREL SUPPLY CHAIN · ESTABLISHED 2011',
-    brand: 'XINYIYUAN APPAREL FULFILMENT',
-    title: [
-      'From inbound inspection to returns relisting,',
-      'apparel fulfilment in one connected operation.',
-    ],
-    titleAria:
-      'From inbound inspection to returns relisting, apparel fulfilment in one connected operation.',
+    eyebrow: 'APPAREL WAREHOUSING & E-COMMERCE FULFILLMENT · EST. 2011',
+    brand: 'XINYIYUAN APPAREL WAREHOUSE',
+    title: ['Apparel Cloud Warehousing', 'and E-commerce Fulfillment.'],
+    titleAria: 'Apparel Cloud Warehousing and E-commerce Fulfillment.',
     subtitle:
-      'A single workflow links inbound inspection, inventory management, order fulfilment and returns relisting so you can check stock and order status together.',
+      'For scaled apparel and footwear brands, one workflow connects inbound QC, inventory control, e-commerce order fulfillment, and returns relisting.',
     data: ['direct-operated warehouse space', 'partner brands', 'stores served', 'cities covered'],
     contact: 'Discuss your operation',
     services: 'Estimate warehouse losses →',
   },
   stats: {
     tag: 'OPERATIONS AT A GLANCE',
-    heading: ['More than warehouse space:', 'an operating system for apparel supply chains.'],
+    heading: ['More than a warehouse:', 'an apparel cloud fulfillment system.'],
     intro:
-      'Warehouse management, quality inspection, order fulfilment and reverse operations are coordinated around the requirements of each apparel project.',
+      'Apparel warehousing, e-commerce order fulfillment, quality inspection, and returns handling coordinated around each brand project.',
     notes: 'Data notes',
     basis: 'Basis of reporting',
     footnote:
@@ -76,10 +72,10 @@ export const homeUiEn = {
   },
   modal: { close: 'Close case', contact: 'View full case details →' },
   fulfillment: {
-    tag: 'FULFILMENT FLOW',
-    heading: 'From order connection to delivery confirmation, with visible handoffs throughout.',
+    tag: 'FULFILLMENT FLOW',
+    heading: 'E-commerce fulfillment end to end, from order sync to delivery feedback.',
     intro:
-      'Once orders enter the system, warehouse and logistics operations coordinate picking, verification, dispatch and delivery status.',
+      'Once orders enter our apparel cloud warehouse system, warehouse and carrier teams coordinate picking, verification, dispatch, and delivery tracking.',
     steps: [
       ['Order connection', 'Marketplace, live-commerce and ERP orders enter one fulfilment queue.'],
       [
@@ -110,16 +106,16 @@ export const homeUiEn = {
   },
   faq: {
     tag: 'FREQUENTLY ASKED QUESTIONS',
-    heading: ['More questions about', 'apparel fulfilment?'],
+    heading: ['More questions about', 'apparel warehousing?'],
     intro:
-      'Before working together, brands commonly start with service scope, fulfilment needs and operating arrangements.',
+      'Before working together, brands commonly start with service scope, fulfillment needs and operating arrangements.',
     authority:
       'Data notes: Service and operating data on this page draw on XINYIYUAN operating statistics. Details follow the relevant reporting period and operating records.',
     cta: {
       eyebrow: 'PLAN A CONVERSATION',
       heading: ['Shape a fulfilment plan', 'around your operation'],
       description:
-        'Whether you are onboarding a new operation, revising an existing setup or improving returns handling, the conversation can start with your products, orders and channels.',
+        'Whether onboarding a new brand, switching apparel warehouses, scaling e-commerce fulfillment, or improving returns handling, start with your products, orders, and channels.',
       action: 'Discuss your operation',
       preparationTitle: 'What we can map together',
       preparation: [
@@ -158,10 +154,11 @@ export const homeUiEn = {
       'cloud-warehouse': {
         badge: 'Apparel hanging storage',
         caption: ['Climate-controlled storage', 'Classified storage', 'Barcode control'],
-        problem: 'As orders grow more complex, brands need fulfilment that understands apparel.',
+        problem:
+          'As orders grow more complex, brands need warehousing built for apparel and e-commerce fulfillment.',
         scenarios: ['Live commerce', 'Brand retail', 'Physical stores'],
         href: '/en/apparel-fulfillment',
-        link: 'Explore apparel fulfilment →',
+        link: 'Explore omnichannel apparel fulfillment →',
       },
       'quality-inspection': {
         badge: 'Returns inspection operations',

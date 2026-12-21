@@ -95,9 +95,9 @@ const reviewedNewsMetadata: Record<string, EnglishSeoMetadata> = {
 
 const reviewedServiceMetadata: Record<string, EnglishSeoMetadata> = {
   'xiefu-yuncang': {
-    title: 'Omnichannel Apparel Fulfilment',
+    title: 'Omnichannel Apparel Fulfillment',
     description:
-      'Omnichannel apparel warehousing and B2C, B2B and O2O order fulfilment in China, with style-colour-size control and contract-confirmed timelines.',
+      'Omnichannel apparel warehousing and B2C, B2B and O2O order fulfillment in China, with style-color-size control and contract-confirmed timelines.',
   },
   'kuajing-yuncang': {
     title: 'China-Based Apparel Fulfillment',
@@ -125,9 +125,9 @@ const reviewedServiceMetadata: Record<string, EnglishSeoMetadata> = {
       'Brand-approved A, B+, B- and C routing for apparel returns, with inspection and re-listing handled within the project workflow.',
   },
   'houzheng-xiufu': {
-    title: 'Garment Care, Repair and Re-listing',
+    title: 'Garment Care & Defect Repair',
     description:
-      'Garment care and repair covering cleaning, stitching, accessories, pressing, footwear repair and label replacement.',
+      'Garment care, finishing, and defect repair covering stain removal, stitching, trims, pressing, footwear repair, and label replacement before re-inspection.',
   },
   'b2b-mendian-cangpei': {
     title: 'Apparel Retail Distribution',

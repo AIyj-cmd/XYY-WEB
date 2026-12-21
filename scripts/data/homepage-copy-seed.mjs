@@ -12,15 +12,15 @@ export const HOMEPAGE_COPY_SEED = {
   zh_cta_description:
     '无论是新业务入仓、服装云仓换仓、电商代发协同，还是退货处理优化，都可以从你的货品、订单和渠道需求开始沟通。',
   zh_cta_action_label: '获取仓配方案',
-  en_hero_title_first: 'From inbound inspection to returns relisting,',
-  en_hero_title_second: 'apparel fulfilment in one connected operation.',
+  en_hero_title_first: 'Apparel Cloud Warehousing',
+  en_hero_title_second: 'and E-commerce Fulfillment.',
   en_hero_subtitle:
-    'A single workflow links inbound inspection, inventory management, order fulfilment and returns relisting so you can check stock and order status together.',
+    'For scaled apparel and footwear brands, one workflow connects inbound QC, inventory control, e-commerce order fulfillment, and returns relisting.',
   en_hero_contact_label: 'Discuss your operation',
   en_hero_services_label: 'Estimate warehouse losses →',
   en_cta_heading_first: 'Shape a fulfilment plan',
   en_cta_heading_second: 'around your operation',
   en_cta_description:
-    'Whether you are onboarding a new operation, revising an existing setup or improving returns handling, the conversation can start with your products, orders and channels.',
+    'Whether onboarding a new brand, switching apparel warehouses, scaling e-commerce fulfillment, or improving returns handling, start with your products, orders, and channels.',
   en_cta_action_label: 'Discuss your operation',
 }

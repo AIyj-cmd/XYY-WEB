@@ -100,7 +100,7 @@ ${whitepaperLinks}
 
 ## English pages
 
-- [English home](${page('/en')}): English overview for apparel brands doing business in China.
+- [English home](${page('/en')}): English overview for apparel cloud warehousing, e-commerce order fulfillment, returns inspection, and supply-chain operations in China.
 - [English services](${page('/en/services')}): Apparel fulfilment, returns inspection, garment care, cross-border warehousing, South China and East China apparel warehousing, live-commerce fulfilment and B2B retail distribution.
 - [English apparel fulfilment](${page('/en/apparel-fulfillment')}): Apparel warehousing, order fulfilment and systems integration.
 - [English cross-border fulfilment](${page('/en/cross-border-fulfillment')}): Domestic stock preparation, project inspection, relabelling, repacking and returns processing for cross-border apparel projects.

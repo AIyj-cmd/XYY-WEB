@@ -22,7 +22,7 @@ const pages = [
     route: '/en',
     lang: 'en',
     brandSelector: '.hero-brand-kw',
-    brand: 'XINYIYUAN APPAREL FULFILMENT',
+    brand: 'XINYIYUAN APPAREL WAREHOUSE',
     title: /XINYIYUAN Supply Chain/,
     chinese: false,
   },

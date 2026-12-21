@@ -48,7 +48,7 @@ describe('SEO audit remediation contracts (XYY-20261130-01)', () => {
     const enHome = readFileSync(resolve(process.cwd(), 'src/pages/en/index.astro'), 'utf8')
     const enContact = readFileSync(resolve(process.cwd(), 'src/pages/en/contact.astro'), 'utf8')
 
-    expect(enHome).toContain('title="Apparel Supply Chain in China"')
-    expect(enContact).toContain('title="Contact Apparel Fulfilment Team"')
+    expect(enHome).toContain('title="Apparel Warehousing & Fulfillment"')
+    expect(enContact).toContain('title="Contact Apparel Fulfillment Team"')
   })
 })
