@@ -10,6 +10,7 @@ export interface BrandClaim {
   periodEnd: string | null
   sourceType: 'user_confirmation' | 'company_material' | 'operational_record'
   sourceReference: string
+  evidenceAttachments?: readonly string[]
   verifiedBy: string
   verifiedAt: string
   expiresAt: string | null

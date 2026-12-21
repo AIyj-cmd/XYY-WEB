@@ -63,11 +63,11 @@ describe('public business claim registry', () => {
         rawValue: 100,
         unit: '%',
         sourceType: 'user_confirmation',
-        sourceReference: '用户于2026-09-21确认。',
+        sourceReference: '用户于2026-09-21确认，2026-12-21确认截至该日有效。',
         verifiedBy: '用户',
-        verifiedAt: '2026-09-21',
+        verifiedAt: '2026-12-21',
         periodStart: null,
-        periodEnd: null,
+        periodEnd: '2026-12-21',
       })
       expect(claim.displayValue).toBe(`${claim.rawValue}${claim.unit}`)
     }

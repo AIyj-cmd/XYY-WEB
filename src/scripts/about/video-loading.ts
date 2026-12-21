@@ -1,13 +1,25 @@
+type NetworkConnection = { saveData?: boolean; effectiveType?: string }
+type NavigatorWithConnection = { connection?: NetworkConnection }
+
 type VideoHost = Pick<
   Window,
   'addEventListener' | 'removeEventListener' | 'setTimeout' | 'clearTimeout'
 > &
-  Partial<Pick<Window, 'requestIdleCallback' | 'cancelIdleCallback'>>
+  Partial<Pick<Window, 'requestIdleCallback' | 'cancelIdleCallback' | 'matchMedia'>> & {
+    navigator?: object
+  }
 
 interface VideoDependencies {
   document: Pick<Document, 'readyState'>
   window: VideoHost
   onError: (message: string, error: unknown) => void
+}
+
+function shouldDeferAutoplay(host: VideoHost) {
+  if (host.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true
+  const connection = (host.navigator as NavigatorWithConnection | undefined)?.connection
+  if (connection?.saveData) return true
+  return connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g'
 }
 
 export function scheduleAboutVideo(
@@ -50,6 +62,7 @@ export function scheduleAboutVideo(
     loaded = true
     host.removeEventListener('load', schedule)
     if (disposed || suspended || activated || idle !== undefined || timer !== undefined) return
+    if (shouldDeferAutoplay(host)) return
     if (host.requestIdleCallback)
       idle = host.requestIdleCallback(() => void play(), { timeout: 3500 })
     else timer = host.setTimeout(() => void play(), 200)

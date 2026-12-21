@@ -44,6 +44,7 @@
     "format:check": "prettier --check astro.config.mjs server.mjs ecosystem.config.cjs eslint.config.mjs vitest.config.ts playwright.config.ts playwright.formal.config.ts playwright.english-news.config.ts playwright.english-whitepapers.config.ts lighthouserc.cjs lighthouserc.mobile.cjs \"config/**/*.{cjs,mjs}\" \"server/**/*.mjs\" \"scripts/**/*.{mjs,json}\" \"src/**/*.{astro,ts,tsx,css}\" \"tests/**/*.ts\"",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:webkit": "playwright test --config=playwright.webkit.config.ts",
     "test:formal-contract": "playwright test --config=playwright.formal.config.ts",
     "preverify": "node scripts/check-capacity.mjs",
     "preverify:release": "node scripts/check-capacity.mjs",

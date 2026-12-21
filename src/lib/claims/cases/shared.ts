@@ -3,6 +3,8 @@ import type { BrandClaim } from '../types'
 export const CASE_CLAIM_PAGE_SCOPES = ['home', 'cases', 'llms'] as const
 export type CaseClaimPageScope = (typeof CASE_CLAIM_PAGE_SCOPES)[number]
 
+export const caseNumberFormat = new Intl.NumberFormat('en-US')
+
 export const caseClaim = (
   claimKey: string,
   displayValue: string,

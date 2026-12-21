@@ -139,4 +139,31 @@ describe('about video controls through page lifecycle', () => {
     expect(f.video.play).not.toHaveBeenCalled()
     expect(f.video.muted).toBe(true)
   })
+  it('defers automatic video loading under save-data or reduced-motion while keeping manual play', async () => {
+    const { scheduleAboutVideo } = await import('../../src/scripts/about/video-loading')
+    const makeVideo = () =>
+      Object.assign(new EventTarget(), {
+        querySelectorAll: () => [],
+        load: vi.fn(),
+        play: vi.fn(async () => {}),
+      }) as unknown as HTMLVideoElement
+    for (const hostExtra of [
+      { navigator: { connection: { saveData: true } } },
+      { navigator: { connection: { effectiveType: '2g' } } },
+      { matchMedia: () => ({ matches: true }) as MediaQueryList },
+    ]) {
+      const video = makeVideo()
+      const host = Object.assign(new EventTarget(), { setTimeout, clearTimeout }, hostExtra)
+      const loader = scheduleAboutVideo(video, {
+        document: { readyState: 'complete' },
+        window: host,
+        onError: vi.fn(),
+      })
+      expect(video.load).not.toHaveBeenCalled()
+      await loader.play()
+      expect(video.load).toHaveBeenCalledOnce()
+      expect(video.play).toHaveBeenCalledOnce()
+      loader.dispose()
+    }
+  })
 })

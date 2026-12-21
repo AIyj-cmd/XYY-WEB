@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { format, resolveConfig } from 'prettier'
 import { APPROVED_CASE_SEEDS } from './data/approved-case-seeds.mjs'
 import { SERVICE_PAGE_SLUGS } from './data/service-page-slugs.mjs'
+import { publicationFromRecord } from '../src/data/publications/issue-record.ts'
 import { parseVariable } from './lib/source-seed-extractor.mjs'
 import { loadRawServicePageConfig } from './lib/service-page-static-config-source.mjs'
 import { assertKnownClaimReferences } from './lib/claim-reference-validation.mjs'
@@ -48,16 +49,14 @@ const unifiedCaseSeeds = APPROVED_CASE_SEEDS.map((item) => {
     : item
 })
 
-const publications = parseVariable(
-  read('src/data/publications/issues.ts'),
-  'issues.ts',
-  'PUBLICATION_ISSUES'
-).map(({ isLatest, ...item }, index) => ({
-  status: 'published',
-  sort: index + 1,
-  ...item,
-  is_latest: isLatest,
-}))
+const publications = parseVariable(read('src/data/publications/issues.ts'), 'issues.ts', 'records')
+  .map(publicationFromRecord)
+  .map(({ isLatest, ...item }, index) => ({
+    status: 'published',
+    sort: index + 1,
+    ...item,
+    is_latest: isLatest,
+  }))
 const history = parseVariable(read('src/data/about/history.ts'), 'history.ts', 'ABOUT_HISTORY').map(
   ({ contentKey, ...item }, index) => ({
     status: 'published',

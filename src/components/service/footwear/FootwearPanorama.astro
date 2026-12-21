@@ -5,6 +5,7 @@ import { FOOTWEAR_ENGLISH_UI } from '@/i18n/footwear-ui'
 import { FOOTWEAR_STORY_EN } from '@/i18n/footwear-story'
 import type { StatItem } from '@/data/service'
 import type { ServicePageContent } from '@/lib/directus-content-queries'
+import { INLINE_VIDEO_ATTRS } from '@/lib/video-inline-attrs'
 import '@/styles/service-footwear/panorama.css'
 import '@/styles/service-footwear/panorama-motion.css'
 import '@/styles/service-footwear/panorama-proof.css'
@@ -50,6 +51,7 @@ const jump = copy
             loop
             muted
             playsinline
+            {...INLINE_VIDEO_ATTRS}
             preload="none"
             width="1280"
             height="720"

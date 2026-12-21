@@ -16,34 +16,12 @@ export const FOOTWEAR_ENGLISH_STAT_LABELS = {
 
 export const FOOTWEAR_ENGLISH_UI = {
   page: {
-    pills: ['Style-colour-size control', 'Omnichannel dispatch', 'Returns to inventory'],
     unavailable: 'Service content is currently unavailable.',
   },
   hero: {
     crumb: 'Services',
-    defaultStatement: 'Clear style, colour and size control. Smooth dispatch across channels.',
-    pillsLabel: 'Apparel fulfilment priorities',
-    contact: 'Discuss an apparel fulfilment plan',
-    operations: 'See warehouse operations',
-    videoLabel: 'service video',
-  },
-  goods: {
-    label: 'Item management',
-    heading: 'Clear style, colour and size control makes inventory usable.',
-    visual: {
-      label:
-        'Illustration of style, colour and size item information. Colours and sizes are illustrative only and do not represent inventory or business data.',
-      record: 'Item record',
-      illustration: 'Illustration',
-      style: 'Style',
-      styleExample: 'Fit illustration',
-      colour: 'Colour',
-      size: 'Size',
-    },
   },
   network: {
-    label: 'One inventory pool',
-    heading: 'Online sales and store replenishment draw from one coordinated inventory pool.',
     channels: [
       {
         label: 'B2C',
@@ -63,16 +41,10 @@ export const FOOTWEAR_ENGLISH_UI = {
     ],
   },
   fulfillment: {
-    label: 'Fulfilment',
-    heading: 'See how warehouse operations proceed after goods arrive.',
     tablist: 'Fulfilment stages',
-    stage: 'Stage',
-    outcome: 'Stage outcome',
     stages: [
       {
-        label: 'Receiving and setup',
         title: 'Receiving, inspection and RFID put-away',
-        outcome: 'Item records and storage locations are established.',
         steps: [
           ['Receiving', 'Items are received and quantities, SKUs and specifications are checked.'],
           [
@@ -83,9 +55,7 @@ export const FOOTWEAR_ENGLISH_UI = {
         ],
       },
       {
-        label: 'Order operations',
         title: 'Order release, picking and verification',
-        outcome: 'Orders are synchronised, split and verified.',
         steps: [
           [
             'Order release',
@@ -98,9 +68,7 @@ export const FOOTWEAR_ENGLISH_UI = {
         ],
       },
       {
-        label: 'Final check and dispatch',
         title: 'Quality check, packing and dispatch',
-        outcome: 'Orders are packed and dispatched.',
         steps: [
           [
             'Quality check and packing',
@@ -111,25 +79,9 @@ export const FOOTWEAR_ENGLISH_UI = {
       },
     ],
   },
-  assurance: {
-    label: 'Assurance',
-    heading: 'Accurate daily dispatch, with preparation for peak periods.',
-    daily: 'Daily operations',
-    dailyHeading: 'Scan verification and dispatch planning',
-    dailyNote:
-      'Timing is affected by the project plan, warehouse capacity, carrier routes and the service scope agreed by both parties.',
-    peak: 'Peak-period preparation',
-    peakHeading: 'Volume, labour and packing materials prepared in advance',
-  },
   returns: {
-    label: 'Returns handling',
-    heading: 'Classify returned items by condition before the next step.',
-    description:
-      'Returned items are verified and inspected, then listed again, finished or repaired according to the result so saleable items can return to inventory.',
     inspection: 'Returns inspection',
-    inspectionDetail: 'Verification, inspection and next-step routing',
     care: 'Garment care and repair',
-    careDetail: 'Arranged according to the condition of each item',
   },
   supplement: { label: 'Additional information', heading: 'More service information' },
   cta: {

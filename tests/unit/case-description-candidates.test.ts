@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { CASE_DESCRIPTION_CANDIDATES } from '@/data/cases/description-candidates'
 import { translateCases } from '@/i18n/cases'
@@ -6,6 +6,8 @@ import { CANDIDATE_ENGLISH_CASE_DESCRIPTIONS } from '@/i18n/case-description-can
 import { ENGLISH_CASE_COPY } from '@/i18n/cases-copy'
 import { CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS } from '@/i18n/case-sources'
 import { __setDirectusRequesterForTests, getCases, type Case } from '@/lib/directus'
+
+import { APPROVED_UNIFIED_CASE_SEEDS } from '../../scripts/data/approved-cms-page-seeds.mjs'
 
 const caseSlugs = ['ur', 'maxrieny', 'xingmian', 'meiyi', 'romi-studio', 'inman'] as const
 const chineseCharacters = (value: string) => [...value.matchAll(/[\u3400-\u9fff]/g)].length
@@ -63,6 +65,35 @@ describe('reviewed case-description candidates', () => {
       const english = CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[slug]
       expect(english.split(/\n\s*\n/)).toHaveLength(4)
       expect(/[\u3400-\u9fff]/.test(english)).toBe(false)
+    }
+  })
+
+  it('rechecks the same case object after editing and restoring either reviewed edition', async () => {
+    const rows = APPROVED_UNIFIED_CASE_SEEDS.map((row, index) => ({ ...row, id: index + 1 }))
+    __setDirectusRequesterForTests(async () => structuredClone(rows))
+    const cases = await getCases()
+    const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      for (const slug of caseSlugs) {
+        const item = cases.find((entry) => entry.slug === slug)!
+        const original = { case_description: item.case_description, details: item.details }
+        for (const scope of ['cases', 'home', 'llms'] as const) {
+          const read = () => translateCases([item], scope).map((entry) => entry.case_description)
+          const initial = read()
+          expect(initial).toEqual([ENGLISH_CASE_COPY[slug].description(scope)])
+          item.case_description = item.details = CASE_DESCRIPTION_CANDIDATES[slug]
+          expect(read()).toEqual([CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[slug]])
+          item.tags.push('unreviewed fixture edit')
+          expect(read()).toEqual([])
+          item.tags.pop()
+          expect(read()).toEqual([CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[slug]])
+          Object.assign(item, original)
+          expect(read()).toEqual(initial)
+        }
+      }
+      expect(warnings).toHaveBeenCalledTimes(caseSlugs.length * 3)
+    } finally {
+      warnings.mockRestore()
     }
   })
 

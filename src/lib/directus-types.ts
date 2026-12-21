@@ -1,3 +1,5 @@
+import type { FeatureItem, StatItem } from '@/data/service/types'
+import type { DirectusItem, SortedDirectusItem } from './directus/record'
 import type { ContactLeadRecord } from './contact/record'
 export type { ContactLeadRecord } from './contact/record'
 import type { BrandClaimKey } from './claims'
@@ -5,10 +7,7 @@ import type { EnglishNewsRecord } from './news-english-types'
 import type { HomepageContentRecord } from './directus-homepage-copy-types'
 export type { HomepageContentRecord } from './directus-homepage-copy-types'
 
-export interface HomepageStat {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface HomepageStat extends SortedDirectusItem {
   claimKey?: BrandClaimKey
   value: string
   label: string
@@ -16,10 +15,7 @@ export interface HomepageStat {
   detail: string
 }
 
-export interface Service {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface Service extends SortedDirectusItem {
   slug: string
   icon: string
   name: string
@@ -28,10 +24,7 @@ export interface Service {
   features: string[]
 }
 
-export interface Warehouse {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface Warehouse extends SortedDirectusItem {
   name: string
   city: string
   since: string
@@ -42,9 +35,7 @@ export interface Warehouse {
   highlight: string
 }
 
-export interface Case {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface Case extends DirectusItem {
   sort?: number
   slug?: string
   category: string
@@ -62,9 +53,7 @@ export interface Case {
   date_updated?: string | null
 }
 
-export interface NewsArticle {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface NewsArticle extends DirectusItem {
   title: string
   slug: string
   summary: string
@@ -76,11 +65,8 @@ export interface NewsArticle {
   date_updated?: string | null
 }
 
-export interface FaqRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface FaqRecord extends SortedDirectusItem {
   page_key?: string | null
-  sort: number
   question: string
   answer: string
   faq_page: number | FaqPageRecord
@@ -88,10 +74,7 @@ export interface FaqRecord {
   date_updated?: string | null
 }
 
-export interface FaqPageRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface FaqPageRecord extends SortedDirectusItem {
   key: string
   name: string
 }
@@ -101,9 +84,7 @@ export interface FaqItem {
   a: string
 }
 
-export interface CaseDetailRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface CaseDetailRecord extends DirectusItem {
   label: string
   slug: string
   name: string
@@ -112,20 +93,14 @@ export interface CaseDetailRecord {
   description: string
 }
 
-export interface CaseStatRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface CaseStatRecord extends SortedDirectusItem {
   case_slug: string
-  sort: number
   label: string
   value: string
   unit: string
 }
 
-export interface PublicationRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface PublicationRecord extends SortedDirectusItem {
   issue: number
   title: string
   season: string
@@ -138,9 +113,7 @@ export interface PublicationRecord {
   is_latest: boolean
 }
 
-export interface ServicePageRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface ServicePageRecord extends DirectusItem {
   slug: string
   title: string
   description: string
@@ -154,41 +127,25 @@ export interface ServicePageRecord {
   img_alt: string
   content_desc: string
   features_label: string
-  stats?: Array<{ stat: string; label: string; sub: string }> | null
-  features?: Array<{ title: string; desc: string }> | null
+  stats?: StatItem[] | null
+  features?: FeatureItem[] | null
 }
 
-export interface ServiceStatRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface ServiceStatRecord extends SortedDirectusItem, StatItem {
   service_slug: string
-  sort: number
-  stat: string
-  label: string
-  sub: string
 }
 
-export interface ServiceFeatureRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface ServiceFeatureRecord extends SortedDirectusItem, FeatureItem {
   service_slug: string
-  sort: number
-  title: string
-  desc: string
 }
 
-export interface AboutContentRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface AboutContentRecord extends DirectusItem {
   key: string
   overview: string
   hero_description: string
 }
 
-export interface AboutHistoryRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface AboutHistoryRecord extends SortedDirectusItem {
   year: string
   subtitle: string
   text: string
@@ -196,18 +153,13 @@ export interface AboutHistoryRecord {
   image_file?: string | null
 }
 
-export interface AboutHonorRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
-  sort: number
+export interface AboutHonorRecord extends SortedDirectusItem {
   title: string
   image: string
   image_file?: string | null
 }
 
-export interface SiteSettingsRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface SiteSettingsRecord extends DirectusItem {
   key: string
   phone: string
   headquarters_label: string

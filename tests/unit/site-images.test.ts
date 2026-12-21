@@ -32,10 +32,10 @@ describe('reviewed display images', () => {
   })
 
   it('keeps all originals intact and every generated image decodable, smaller and correctly sized', async () => {
-    expect(Object.keys(manifest.images)).toHaveLength(19)
+    expect(Object.keys(manifest.images)).toHaveLength(44)
     expect(
       Object.keys(manifest.images).filter((source) => !Object.hasOwn(artDirectedSources, source))
-    ).toHaveLength(16)
+    ).toHaveLength(41)
 
     for (const [source, image] of Object.entries(manifest.images)) {
       const originalSource = artDirectedSources[source as keyof typeof artDirectedSources] ?? source
@@ -67,5 +67,16 @@ describe('reviewed display images', () => {
       .raw()
       .toBuffer()
     expect(optimized.equals(original)).toBe(true)
+  })
+
+  it('provides responsive WebP variants with true aspect ratios for About history and honors', () => {
+    const history2017 = siteImage('/about/history/2017.png', '520px')
+    const honorVertical = siteImage('/about/honor/3.jpg', '440px')
+    expect(history2017.srcset).toContain('about-history-2017-w371')
+    expect(history2017.width).toBe(371)
+    expect(history2017.height).toBe(209)
+    expect(honorVertical.srcset).toContain('about-honor-3-w480')
+    expect(honorVertical.width).toBe(900)
+    expect(honorVertical.height).toBe(1200)
   })
 })

@@ -21,10 +21,21 @@ function initGalleryPreview() {
   let hoverDismissed = false
   let mousePosition: { x: number; y: number } | null = null
 
+  const supportsPopover =
+    Object.hasOwn(HTMLElement.prototype, 'popover') && typeof preview.showPopover === 'function'
+  if (!supportsPopover) preview.dataset.popoverFallback = 'true'
+  const isPreviewOpen = () =>
+    supportsPopover ? preview.matches(':popover-open') : preview.classList.contains('is-open')
   const cancelClose = () => clearTimeout(closeTimer)
   const hidePreview = () => {
     cancelClose()
-    if (preview.matches(':popover-open')) preview.hidePopover()
+    if (isPreviewOpen()) {
+      if (supportsPopover) preview.hidePopover()
+      else {
+        preview.classList.remove('is-open')
+        preview.setAttribute('aria-hidden', 'true')
+      }
+    }
     active = null
   }
   const fillImage = (
@@ -46,7 +57,13 @@ function initGalleryPreview() {
     keyboardPreview = fromKeyboard
     fillImage(previewImage, link, image)
     positionGalleryPreview(preview, link, image)
-    if (!preview.matches(':popover-open')) preview.showPopover()
+    if (!isPreviewOpen()) {
+      if (supportsPopover) preview.showPopover()
+      else {
+        preview.classList.add('is-open')
+        preview.setAttribute('aria-hidden', 'false')
+      }
+    }
   }
   const scheduleClose = () => {
     cancelClose()
@@ -63,9 +80,14 @@ function initGalleryPreview() {
     hidePreview()
     opener = link
     fillImage(dialogImage, link, image)
-    dialog.showModal()
-    document.documentElement.classList.add('about-gallery-dialog-open')
-    closeButton.focus()
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal()
+      document.documentElement.classList.add('about-gallery-dialog-open')
+      closeButton.focus()
+    } else {
+      window.open(link.href, '_blank', 'noopener,noreferrer')
+      suppressPreview = false
+    }
   }
 
   const bindThumbnail = (link: HTMLAnchorElement) => {
@@ -142,7 +164,7 @@ function initGalleryPreview() {
     (event) => {
       if (event.key !== 'Escape') return
       // Hiding the popover can expose another thumbnail beneath a stationary pointer.
-      if (preview.matches(':popover-open')) hoverDismissed = true
+      if (isPreviewOpen()) hoverDismissed = true
       hidePreview()
     },
     { signal }

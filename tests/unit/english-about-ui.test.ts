@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest'
 
+import { galleryCatalog } from '@/data/about/gallery-catalog'
 import { aboutGallery } from '@/i18n/about-gallery'
 import { aboutHeroCaptions } from '@/i18n/about-ui-captions'
 import { aboutUi } from '@/i18n/about-ui'
 
 describe('English About UI copy', () => {
+  it('keeps an accessible caption in each locale for every photo and for the building and garments scenes', () => {
+    const scenes = new Set(galleryCatalog.map((photo) => photo.scene))
+    scenes.add('building')
+    scenes.add('garments')
+    for (const scene of scenes) {
+      expect(aboutGallery.en.images[scene]).toMatch(/[a-z]/i)
+      expect(aboutGallery['zh-CN'].images[scene]).toMatch(/\p{Script=Han}/u)
+    }
+  })
+
   it('keeps interface controls, explorer entries and gallery copy in English', () => {
     const copy = aboutUi('en')
 

@@ -1,3 +1,5 @@
+import type { DirectusItem } from './directus/record'
+
 export interface EnglishNewsFields {
   title_en?: string | null
   summary_en?: string | null
@@ -6,9 +8,7 @@ export interface EnglishNewsFields {
   english_published_at?: string | null
 }
 
-export interface EnglishNewsRecord {
-  id: number
-  status?: 'published' | 'draft' | 'archived'
+export interface EnglishNewsRecord extends DirectusItem {
   title: string
   slug: string
   summary: string

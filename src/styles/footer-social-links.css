@@ -163,12 +163,6 @@ a.footer-social-pill:focus-visible {
 
 .wechat-qr-popover__close {
   flex: 0 0 auto;
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.wechat-qr-popover__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,8 +172,21 @@ a.footer-social-pill:focus-visible {
   border: 0;
   background: transparent;
   color: #111827;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
+.wechat-qr-popover[data-popover-fallback][data-popover-open] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-height: none;
+  background: rgb(4 12 24 / 52%);
+}
 .wechat-qr-popover__close:hover {
   color: var(--color-brand-orange);
 }

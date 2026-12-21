@@ -1,88 +1,39 @@
-export const CROSSBORDER_PLATFORMS = [
-  'Shopify',
-  'TikTok Shop',
-  'Amazon FBA',
-  'WooCommerce',
-  'Multi-platform / Other',
-] as const
+type InquiryChoice = readonly [label: string, ...aliases: string[]]
 
-export const CROSSBORDER_CATEGORIES = [
-  'Apparel',
-  'Footwear',
-  'Activewear / Streetwear',
-  'Intimates & Kidswear',
-  'Accessories / Other',
-] as const
-
-export const CROSSBORDER_DESTINATIONS = [
-  'United States (US)',
-  'United Kingdom (UK)',
-  'European Union (EU)',
-  'Canada',
-  'Australia',
-  'Multi-region / Global',
-] as const
-
-const PLATFORM_ALIASES: Record<string, (typeof CROSSBORDER_PLATFORMS)[number]> = {
-  shopify: 'Shopify',
-  tiktok: 'TikTok Shop',
-  'tiktok-shop': 'TikTok Shop',
-  tiktok_shop: 'TikTok Shop',
-  tiktokshop: 'TikTok Shop',
-  'tiktok shop': 'TikTok Shop',
-  amazon: 'Amazon FBA',
-  fba: 'Amazon FBA',
-  'amazon-fba': 'Amazon FBA',
-  amazon_fba: 'Amazon FBA',
-  'amazon fba': 'Amazon FBA',
-  woocommerce: 'WooCommerce',
-  woo: 'WooCommerce',
-  other: 'Multi-platform / Other',
-  multi: 'Multi-platform / Other',
-  'multi-platform': 'Multi-platform / Other',
+function inquiryChoices<const T extends readonly InquiryChoice[]>(...choices: T) {
+  const options = choices.map(([label]) => label) as { readonly [I in keyof T]: T[I][0] }
+  const aliases: Record<string, string | undefined> = Object.fromEntries(
+    choices.flatMap(([label, ...keys]) => keys.map((key) => [key, label]))
+  )
+  return { options, aliases }
 }
 
-const CATEGORY_ALIASES: Record<string, (typeof CROSSBORDER_CATEGORIES)[number]> = {
-  apparel: 'Apparel',
-  clothing: 'Apparel',
-  fashion: 'Apparel',
-  garments: 'Apparel',
-  womenswear: 'Apparel',
-  menswear: 'Apparel',
-  footwear: 'Footwear',
-  shoes: 'Footwear',
-  streetwear: 'Activewear / Streetwear',
-  activewear: 'Activewear / Streetwear',
-  sportswear: 'Activewear / Streetwear',
-  underwear: 'Intimates & Kidswear',
-  intimates: 'Intimates & Kidswear',
-  lingerie: 'Intimates & Kidswear',
-  children: 'Intimates & Kidswear',
-  kidswear: 'Intimates & Kidswear',
-  kids: 'Intimates & Kidswear',
-  accessories: 'Accessories / Other',
-  other: 'Accessories / Other',
-}
+const { options: CROSSBORDER_PLATFORMS, aliases: PLATFORM_ALIASES } = inquiryChoices(
+  ['Shopify', 'shopify'],
+  ['TikTok Shop', 'tiktok', 'tiktok-shop', 'tiktok_shop', 'tiktokshop', 'tiktok shop'],
+  ['Amazon FBA', 'amazon', 'fba', 'amazon-fba', 'amazon_fba', 'amazon fba'],
+  ['WooCommerce', 'woocommerce', 'woo'],
+  ['Multi-platform / Other', 'other', 'multi', 'multi-platform']
+)
 
-const DESTINATION_ALIASES: Record<string, string> = {
-  us: 'United States (US)',
-  usa: 'United States (US)',
-  'united states': 'United States (US)',
-  'united-states': 'United States (US)',
-  uk: 'United Kingdom (UK)',
-  gb: 'United Kingdom (UK)',
-  'united kingdom': 'United Kingdom (UK)',
-  'united-kingdom': 'United Kingdom (UK)',
-  eu: 'European Union (EU)',
-  europe: 'European Union (EU)',
-  ca: 'Canada',
-  canada: 'Canada',
-  au: 'Australia',
-  australia: 'Australia',
-  global: 'Multi-region / Global',
-  worldwide: 'Multi-region / Global',
-  multi: 'Multi-region / Global',
-}
+const { options: CROSSBORDER_CATEGORIES, aliases: CATEGORY_ALIASES } = inquiryChoices(
+  ['Apparel', 'apparel', 'clothing', 'fashion', 'garments', 'womenswear', 'menswear'],
+  ['Footwear', 'footwear', 'shoes'],
+  ['Activewear / Streetwear', 'streetwear', 'activewear', 'sportswear'],
+  ['Intimates & Kidswear', 'underwear', 'intimates', 'lingerie', 'children', 'kidswear', 'kids'],
+  ['Accessories / Other', 'accessories', 'other']
+)
+
+const { options: CROSSBORDER_DESTINATIONS, aliases: DESTINATION_ALIASES } = inquiryChoices(
+  ['United States (US)', 'us', 'usa', 'united states', 'united-states'],
+  ['United Kingdom (UK)', 'uk', 'gb', 'united kingdom', 'united-kingdom'],
+  ['European Union (EU)', 'eu', 'europe'],
+  ['Canada', 'ca', 'canada'],
+  ['Australia', 'au', 'australia'],
+  ['Multi-region / Global', 'global', 'worldwide', 'multi']
+)
+
+export { CROSSBORDER_PLATFORMS, CROSSBORDER_CATEGORIES, CROSSBORDER_DESTINATIONS }
 
 export interface CrossborderPrefill {
   platform?: string

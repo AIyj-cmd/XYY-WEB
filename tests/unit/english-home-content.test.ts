@@ -111,6 +111,40 @@ describe('English home source adaptation', () => {
     expect(translateHomeServices(expanded)).toHaveLength(3)
   })
 
+  it('5a12274: a changed source field invalidates only that service in a mixed batch', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    try {
+      const reviewed = [
+        ...HOME_SERVICE_FALLBACKS,
+        ...publishedServices.data.map(interpolatePublishedService),
+        ...APPROVED_SERVICES.map(interpolatePublishedService),
+      ]
+      for (const service of reviewed) {
+        const edits = [
+          ...(['slug', 'name', 'subtitle', 'description'] as const).map((field) => ({
+            ...service,
+            [field]: service[field] + ' (unreviewed)',
+          })),
+          ...service.features.map((_, index) => ({
+            ...service,
+            features: service.features.map((feature, i) =>
+              i === index ? feature + ' (unreviewed)' : feature
+            ),
+          })),
+          { ...service, features: service.features.slice(1) },
+          { ...service, features: [...service.features].reverse() },
+        ]
+        const expected = translateHomeServices([service, service])
+        expect(expected).toHaveLength(2)
+        for (const edit of edits) {
+          expect(translateHomeServices([service, edit, service])).toEqual(expected)
+        }
+      }
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it('omits empty, incomplete, unknown and rewritten CMS service records', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     const rewritten = {

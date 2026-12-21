@@ -2,6 +2,7 @@
 import type { WarehouseGroup } from '@/data/about'
 import '@/styles/about-operations.css'
 import { englishPathFor, type SiteLocale } from '@/i18n/routes'
+import { siteImage } from '@/lib/site-images'
 
 interface Props {
   locale: SiteLocale
@@ -10,6 +11,7 @@ interface Props {
 
 const { locale, groups } = Astro.props
 const en = locale === 'en'
+const workPhoto = siteImage('/about/gallery/gallery-141.webp', '(max-width: 767px) 100vw, 50vw')
 const services = [
   {
     path: '/xiefu-yuncang',
@@ -70,12 +72,14 @@ const regions = [
   <figure class="col-span-full md:col-span-4 xl:col-span-8">
     <div data-about-motion="work-photo">
       <img
-        src="/about/gallery/gallery-141.webp"
+        src={workPhoto.src}
+        srcset={workPhoto.srcset}
+        sizes={workPhoto.sizes}
         alt={en
           ? 'An operator checks a garment at a warehouse workbench'
           : '工作人员在仓内操作台检查服装'}
-        width="960"
-        height="1280"
+        width={workPhoto.width ?? 960}
+        height={workPhoto.height ?? 1280}
         loading="lazy"
         decoding="async"
       />

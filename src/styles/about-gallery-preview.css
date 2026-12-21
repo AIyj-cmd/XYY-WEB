@@ -10,6 +10,15 @@
   box-shadow: 0 0.75rem 2.5rem rgba(11, 28, 54, 0.28);
 }
 
+.about-gallery__preview[data-popover-fallback] {
+  display: none;
+  z-index: 60;
+}
+
+.about-gallery__preview[data-popover-fallback].is-open {
+  display: block;
+}
+
 .about-gallery__preview img {
   display: block;
   width: 100%;

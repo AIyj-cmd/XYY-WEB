@@ -4,6 +4,7 @@ import type { AboutHistoryItem } from '@/data/about'
 import { aboutUi } from '@/i18n/about-ui'
 import type { SiteLocale } from '@/i18n/routes'
 import { EXTERNAL_REPORT_LIST, externalReportAnchor } from '@/data/external-reports'
+import { siteImage } from '@/lib/site-images'
 import '@/styles/about-company-records.css'
 import '@/styles/about-history-timeline.css'
 
@@ -34,20 +35,27 @@ const milestones = history.toSorted((a, b) => a.year.localeCompare(b.year, 'en',
                 <h3>{subtitle}</h3>
                 <p class="company-history__summary">{text}</p>
               </div>
-              {year !== '2011' && img && (
-                <img
-                  class:list={[
-                    'company-history__image',
-                    { 'company-history__image--brand': img === '/logo.png' },
-                  ]}
-                  src={img}
-                  alt={en ? `${year} ${subtitle}` : `${year}年 ${subtitle}`}
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
+              {year !== '2011' &&
+                img &&
+                (() => {
+                  const photo = siteImage(img, '(max-width: 767px) calc(100vw - 2.5rem), 520px')
+                  return (
+                    <img
+                      class:list={[
+                        'company-history__image',
+                        { 'company-history__image--brand': img === '/logo.png' },
+                      ]}
+                      src={photo.src}
+                      srcset={photo.srcset}
+                      sizes={photo.sizes}
+                      alt={en ? `${year} ${subtitle}` : `${year}年 ${subtitle}`}
+                      width={photo.width ?? 1280}
+                      height={photo.height ?? 720}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )
+                })()}
             </li>
           ))}
         </ol>
@@ -66,17 +74,23 @@ const milestones = history.toSorted((a, b) => a.year.localeCompare(b.year, 'en',
         {honors.map(({ title, image }) => (
           <li data-about-motion="certificate">
             <figure>
-              {image && (
-                <img
-                  class="company-record-image company-record-image--certificate"
-                  src={image}
-                  alt={en ? `${title} certificate` : `${title}荣誉证书`}
-                  width="1200"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
+              {image &&
+                (() => {
+                  const cert = siteImage(image, '(max-width: 767px) 82vw, 440px')
+                  return (
+                    <img
+                      class="company-record-image company-record-image--certificate"
+                      src={cert.src}
+                      srcset={cert.srcset}
+                      sizes={cert.sizes}
+                      alt={en ? `${title} certificate` : `${title}荣誉证书`}
+                      width={cert.width ?? 1200}
+                      height={cert.height ?? 900}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )
+                })()}
               <figcaption>{title}</figcaption>
             </figure>
           </li>

@@ -3,6 +3,7 @@ import AboutOperations from './AboutOperations.astro'
 import AboutCompanyRecords from './AboutCompanyRecords.astro'
 import type { AboutHistoryItem, WarehouseGroup } from '@/data/about'
 import { BRAND } from '@/lib/brand'
+import { siteImage } from '@/lib/site-images'
 import type { SiteLocale } from '@/i18n/routes'
 import '@/styles/about-theme.css'
 import '@/styles/about-company.css'
@@ -20,6 +21,7 @@ interface Props {
 
 const { locale = 'zh-CN', overview, groups, history, honors } = Astro.props
 const en = locale === 'en'
+const leadPhoto = siteImage('/about/gallery/gallery-130.webp', '(max-width: 1023px) 100vw, 62vw')
 const [visionLabel, visionLines]: [string, string[]] = en
   ? [
       'Vision',
@@ -75,9 +77,11 @@ const principles = en
     <figure class="company-lead__photo col-span-full lg:col-span-5 xl:col-span-10">
       <div class="company-lead__photo-frame" data-about-motion="lead-photo">
         <img
-          src="/about/gallery/gallery-130.webp"
-          width="1280"
-          height="960"
+          src={leadPhoto.src}
+          srcset={leadPhoto.srcset}
+          sizes={leadPhoto.sizes}
+          width={leadPhoto.width ?? 1280}
+          height={leadPhoto.height ?? 960}
           alt={en
             ? 'Rows of hanging garments in the XINYIYUAN warehouse'
             : '新亦源仓内成排悬挂存储的服装'}

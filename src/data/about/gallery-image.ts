@@ -1,27 +1,6 @@
-export type GalleryImageScene =
-  | 'activity'
-  | 'archive'
-  | 'awards'
-  | 'building'
-  | 'cake'
-  | 'event-speaker'
-  | 'food'
-  | 'garment-care'
-  | 'garments'
-  | 'lounge'
-  | 'meal'
-  | 'meeting'
-  | 'outdoor-team'
-  | 'outdoors'
-  | 'sewing'
-  | 'team'
-  | 'team-work'
-  | 'training'
-  | 'warehouse'
-  | 'warehouse-team'
-  | 'warehouse-work'
-  | 'workshop'
-  | 'workshop-training'
+import type { aboutGallery } from '@/i18n/about-gallery'
+
+export type GalleryImageScene = keyof (typeof aboutGallery)['zh-CN']['images']
 
 export interface GalleryImage {
   id: string

@@ -1,4 +1,5 @@
 import { isValidCalculatorContact } from '@/lib/calculator/lead-options'
+import { createTimeoutSignal } from '@/scripts/lib/timeout-signal'
 
 const dialog = document.querySelector<HTMLDialogElement>('#calculator-lead-dialog')
 const form = document.querySelector<HTMLFormElement>('#calculator-lead-form')
@@ -28,7 +29,10 @@ let completed = false
 
 document.addEventListener('calculator:lead', (event) => {
   if (!(event instanceof CustomEvent) || !event.detail || !dialog || submitting) return
-  snapshot = structuredClone(event.detail)
+  snapshot =
+    typeof structuredClone === 'function'
+      ? structuredClone(event.detail)
+      : JSON.parse(JSON.stringify(event.detail))
   completed = false
   form?.reset()
   form
@@ -36,7 +40,11 @@ document.addEventListener('calculator:lead', (event) => {
     .forEach((input) => input.setCustomValidity(''))
   if (result) result.textContent = ''
   if (button) button.disabled = false
-  if (!dialog.open) dialog.showModal()
+  if (typeof dialog.showModal === 'function') {
+    if (!dialog.open) dialog.showModal()
+  } else {
+    dialog.setAttribute('open', '')
+  }
 })
 close?.addEventListener('click', () => {
   if (!submitting) dialog?.close()
@@ -63,6 +71,7 @@ form?.addEventListener('submit', async (event) => {
   button.disabled = true
   form.setAttribute('aria-busy', 'true')
   result.textContent = english ? 'Submitting…' : '正在提交…'
+  const timeout = createTimeoutSignal(15000)
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
@@ -82,7 +91,7 @@ form?.addEventListener('submit', async (event) => {
         privacyConsent: data.get('privacyConsent'),
         website: data.get('website'),
       }),
-      signal: AbortSignal.timeout(15000),
+      signal: timeout.signal,
     })
     const payload: unknown = await response.json()
     if (
@@ -113,6 +122,7 @@ form?.addEventListener('submit', async (event) => {
   } catch {
     result.textContent = failure
   } finally {
+    timeout.clear()
     submitting = false
     button.disabled = completed
     form.removeAttribute('aria-busy')

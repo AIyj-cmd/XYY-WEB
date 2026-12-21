@@ -24,6 +24,56 @@ describe('gallery catalog source contract', () => {
     }
   })
 
+  it('expands each literal ID once in catalog order and preserves legacy declaration order', () => {
+    for (const ids of [
+      [99, 2],
+      [1001, 12, 3],
+      [15, 9, 4, 1],
+    ]) {
+      for (const order of [ids, [...ids].reverse()]) {
+        const grouped = `...galleryGroup([${order.join(',')}], 1280, 960, 'training')`
+        const single = "gallery(10, 960, 1280, 'archive')"
+        const singles = order.map((id) => `gallery(${id}, 1280, 960, 'training')`)
+        const legacy = parseGalleryCatalog(`const galleryCatalog = [${[single, ...singles]}]`) as {
+          id: number
+        }[]
+        expect(legacy.map((entry) => entry.id)).toEqual([10, ...order])
+        const expected = [...legacy].sort((a, b) => a.id - b.id)
+        for (const entries of [
+          [grouped, single],
+          [single, grouped],
+        ]) {
+          expect(
+            parseGalleryCatalog(`const galleryCatalog = inCatalogOrder([${entries}])`)
+          ).toEqual(expected)
+        }
+      }
+    }
+  })
+
+  it('rejects duplicate IDs and nonliteral group inputs in each entry position', () => {
+    const other = "gallery(7, 1280, 960, 'training')"
+    for (const [ids, reason] of [
+      ['[7, 1]', 'duplicate_id_7'],
+      ['[8, 8]', 'duplicate_id_8'],
+      ['[]', 'ids_must_be_nonempty_literal_array'],
+      ['ids', 'ids_must_be_nonempty_literal_array'],
+      ['[id]', 'id_must_be_numeric_literal'],
+      ['[...ids]', 'id_must_be_numeric_literal'],
+      ['[0]', 'id_must_be_positive_integer'],
+    ]) {
+      const group = `...galleryGroup(${ids}, 1280, 960, 'training')`
+      for (const entries of [
+        [group, other],
+        [other, group],
+      ]) {
+        expect(() =>
+          parseGalleryCatalog(`const galleryCatalog = inCatalogOrder([${entries}])`)
+        ).toThrow(reason)
+      }
+    }
+  })
+
   it('rejects empty, spread, duplicate, computed, and malformed catalog entries', () => {
     expect(() => parseGalleryCatalog('const galleryCatalog = []')).toThrow(
       'galleryCatalog_must_not_be_empty'

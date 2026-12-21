@@ -2,6 +2,8 @@ import { getApprovedClaim, type BrandClaimKey } from '@/lib/claims'
 
 export type { SiteLocale } from './routes'
 
+const numberFormat = new Intl.NumberFormat('en-US')
+
 const units: Record<string, string> = {
   '㎡': ' m²',
   家: '',
@@ -28,7 +30,7 @@ export function englishClaim(key: BrandClaimKey, scope: string) {
     const unit = units[claim.unit]
     if (unit === undefined)
       throw new Error(`Unsupported approved English claim unit: ${claim.unit}`)
-    return `${new Intl.NumberFormat('en-US').format(claim.rawValue)}${plus}${unit}`
+    return `${numberFormat.format(claim.rawValue)}${plus}${unit}`
   }
   throw new Error(`Unsupported approved English claim presentation: ${key}`)
 }

@@ -1,36 +1,19 @@
-import { caseClaim, publishedSource } from './shared'
+import { caseClaim, caseNumberFormat, publishedSource } from './shared'
+
+function annualVolume(index: number, operation: string, minimum: number, maximum: number) {
+  return caseClaim(
+    `meiyi_annual_${operation}_range`,
+    `${caseNumberFormat.format(minimum)}–${caseNumberFormat.format(maximum)}`,
+    `${minimum}–${maximum}`,
+    'units/year',
+    `MEIYI annual ${operation} volume`,
+    publishedSource('meiyi', `stats[${index}]`)
+  )
+}
 
 export const MEIYI_CASE_CLAIMS = {
-  meiyiAnnualDispatch: caseClaim(
-    'meiyi_annual_dispatch_range',
-    '1,000,000–1,500,000',
-    '1000000–1500000',
-    'units/year',
-    'MEIYI annual dispatch volume',
-    publishedSource('meiyi', 'stats[0]')
-  ),
-  meiyiAnnualInspection: caseClaim(
-    'meiyi_annual_inspection_range',
-    '1,200,000–2,000,000',
-    '1200000–2000000',
-    'units/year',
-    'MEIYI annual inspection volume',
-    publishedSource('meiyi', 'stats[1]')
-  ),
-  meiyiAnnualPutaway: caseClaim(
-    'meiyi_annual_putaway_range',
-    '1,300,000–1,800,000',
-    '1300000–1800000',
-    'units/year',
-    'MEIYI annual putaway volume',
-    publishedSource('meiyi', 'stats[2]')
-  ),
-  meiyiAnnualPacking: caseClaim(
-    'meiyi_annual_packing_range',
-    '800,000–1,600,000',
-    '800000–1600000',
-    'units/year',
-    'MEIYI annual packing volume',
-    publishedSource('meiyi', 'stats[3]')
-  ),
+  meiyiAnnualDispatch: annualVolume(0, 'dispatch', 1000000, 1500000),
+  meiyiAnnualInspection: annualVolume(1, 'inspection', 1200000, 2000000),
+  meiyiAnnualPutaway: annualVolume(2, 'putaway', 1300000, 1800000),
+  meiyiAnnualPacking: annualVolume(3, 'packing', 800000, 1600000),
 } as const

@@ -27,6 +27,33 @@ const assets = [
     quality: 84,
   })),
   { source: '/images/social/wechat-official-account.jpg', widths: [258], lossless: true },
+  ...[
+    '2017.png',
+    '2019.png',
+    '2020.png',
+    '2021.png',
+    '2022.png',
+    '2023.jpg',
+    '2024.jpg',
+    '2025.jpg',
+  ].map((file) => ({
+    source: `/about/history/${file}`,
+    namePrefix: 'about-history-',
+    widths: [480, 960],
+    quality: 76,
+  })),
+  ...Array.from({ length: 15 }, (_, index) => ({
+    source: `/about/honor/${index + 1}.jpg`,
+    namePrefix: 'about-honor-',
+    widths: [480, 900],
+    quality: 74,
+  })),
+  ...['gallery-130.webp', 'gallery-141.webp'].map((file) => ({
+    source: `/about/gallery/${file}`,
+    namePrefix: 'about-',
+    widths: [640, 960],
+    quality: 72,
+  })),
 ]
 
 const artDirectedAssets = [
@@ -76,7 +103,7 @@ async function main() {
         .resize({ width: size, withoutEnlargement: true })
         .webp({ quality: asset.quality ?? 100, lossless: asset.lossless ?? false, effort: 6 })
         .toBuffer()
-      const name = `${basename(asset.source, extname(asset.source))}-w${size}`
+      const name = `${asset.namePrefix ?? ''}${basename(asset.source, extname(asset.source))}-w${size}`
       variants.push(await saveImage(name, encoded, 'webp'))
     }
     images[asset.source] = {

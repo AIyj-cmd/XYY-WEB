@@ -26,47 +26,12 @@ const fallbackSourceDigests = new Map(
   )
 )
 
-function caseDiagnostic(item: Case): EnglishCaseDiagnostic | undefined {
-  if (!item.slug || !ENGLISH_CASE_COPY[item.slug]) {
-    return { slug: item.slug, reason: 'unknown-source' }
-  }
-  const sourceDigest = reviewedCaseSourceDigest(item)
-  const expectedFallback = fallbackSourceDigests.get(item.slug)
-  const expectedPublished =
-    PUBLISHED_CASE_SOURCE_DIGESTS[item.slug as keyof typeof PUBLISHED_CASE_SOURCE_DIGESTS]
-  const expectedInitial =
-    INITIAL_CASE_SOURCE_DIGESTS[item.slug as keyof typeof INITIAL_CASE_SOURCE_DIGESTS]
-  const expectedCandidate =
-    CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS[
-      item.slug as keyof typeof CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS
-    ]
-  if (
-    sourceDigest !== expectedFallback &&
-    sourceDigest !== expectedPublished &&
-    sourceDigest !== expectedInitial &&
-    sourceDigest !== expectedCandidate
-  ) {
-    return { slug: item.slug, reason: 'stale-source' }
-  }
-}
-
-function isCandidateDescriptionSlug(
-  slug: string
-): slug is keyof typeof CANDIDATE_ENGLISH_CASE_DESCRIPTIONS {
-  return Object.hasOwn(CANDIDATE_ENGLISH_CASE_DESCRIPTIONS, slug)
-}
-
-function candidateCaseDescription(item: Case) {
-  const slug = item.slug
-  if (!slug || !isCandidateDescriptionSlug(slug)) return undefined
-  const expectedCandidate =
-    CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS[
-      item.slug as keyof typeof CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS
-    ]
-  return expectedCandidate && reviewedCaseSourceDigest(item) === expectedCandidate
-    ? CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[slug]
-    : undefined
-}
+type DigestsBySlug = Readonly<Partial<Record<string, string>>>
+const approvedEditions: readonly DigestsBySlug[] = [
+  PUBLISHED_CASE_SOURCE_DIGESTS,
+  INITIAL_CASE_SOURCE_DIGESTS,
+]
+const candidateDigests: DigestsBySlug = CASE_DESCRIPTION_CANDIDATE_SOURCE_DIGESTS
 
 function reportCaseOmission({ slug, reason }: EnglishCaseDiagnostic) {
   console.warn(`[i18n:cases] omitted ${slug || 'unidentified'} case: ${reason}`)
@@ -75,15 +40,28 @@ function reportCaseOmission({ slug, reason }: EnglishCaseDiagnostic) {
 /** Returns only records whose reviewed Chinese source snapshot still matches the CMS value. */
 export function translateCases(items: Case[], pageScope: CaseClaimPageScope = 'cases'): Case[] {
   return items.flatMap((item) => {
-    const diagnostic = caseDiagnostic(item)
-    if (diagnostic) {
-      reportCaseOmission(diagnostic)
+    const slug = item.slug
+    if (!slug || !ENGLISH_CASE_COPY[slug]) {
+      reportCaseOmission({ slug, reason: 'unknown-source' })
       return []
     }
-    const slug = item.slug
-    if (!slug) return []
+    const digest = reviewedCaseSourceDigest(item)
+    const candidate = digest === candidateDigests[slug]
+    if (
+      !candidate &&
+      digest !== fallbackSourceDigests.get(slug) &&
+      !approvedEditions.some((edition) => edition[slug] === digest)
+    ) {
+      reportCaseOmission({ slug, reason: 'stale-source' })
+      return []
+    }
     const copy = ENGLISH_CASE_COPY[slug]
-    const description = candidateCaseDescription(item) ?? copy.description(pageScope)
+    const description =
+      candidate && Object.hasOwn(CANDIDATE_ENGLISH_CASE_DESCRIPTIONS, slug)
+        ? CANDIDATE_ENGLISH_CASE_DESCRIPTIONS[
+            slug as keyof typeof CANDIDATE_ENGLISH_CASE_DESCRIPTIONS
+          ]
+        : copy.description(pageScope)
     return [
       {
         ...item,

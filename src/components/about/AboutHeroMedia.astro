@@ -1,5 +1,6 @@
 ---
 import type { SiteLocale } from '@/i18n/routes'
+import { INLINE_VIDEO_ATTRS } from '@/lib/video-inline-attrs'
 
 interface Props {
   locale?: SiteLocale
@@ -13,6 +14,7 @@ const { locale = 'zh-CN' } = Astro.props
   muted
   loop
   playsinline
+  {...INLINE_VIDEO_ATTRS}
   preload="none"
   width="1280"
   height="720"

@@ -1,4 +1,5 @@
 ---
+import { serviceContactOptions } from './service-contact-options'
 import ConversionCTA from '@/components/conversion/ConversionCTA.astro'
 import type { SiteLocale } from '@/i18n/routes'
 import { liveUi } from './live-ui-copy'
@@ -16,11 +17,6 @@ const copy = liveUi(locale)
   headingLines={[...copy.ctaLines]}
   description={copy.ctaDesc}
   actionLabel={copy.contact}
-  preparationAriaLabel={locale === 'en' ? 'Information to prepare before consultation' : undefined}
   preparationItems={[...copy.prep.map(([label, detail]) => ({ label, detail }))]}
-  secondaryLinks={[
-    { href: locale === 'en' ? '/en/cases' : '/cases', label: copy.cases },
-    { href: locale === 'en' ? '/en/services' : '/product', label: copy.services },
-  ]}
-  reveal="service"
+  {...serviceContactOptions(locale, [], copy)}
 />

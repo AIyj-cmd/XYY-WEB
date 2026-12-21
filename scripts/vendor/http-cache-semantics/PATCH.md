@@ -12,9 +12,12 @@ The immutable upstream snapshot is retained in
 original BSD-2-Clause license alongside the patched source.
 
 This is a local XYY-WEB patch, not an upstream or npm-published fix. It addresses
-GHSA-ch52-4w7c-c8xp / CVE-2026-93748 while npm's latest published version remains
-4.2.0. Remove the override only after an upstream release has been independently
-reviewed and tested.
+GHSA-ch52-4w7c-c8xp / CVE-2026-93748. On 2026-12-21, upstream npm release 4.3.0
+was independently unpacked and tested against the restricted shared-cache regression
+cases (Set-Cookie, proxy-revalidate, no-cache, no-store, private, shared s-maxage,
+authorized requests): 4.3.0 still returned non-zero TTL and allowed stale reuse.
+Keep this local patch until an upstream release newer than 4.3.0 is independently
+reviewed and verified to pass all security tests.
 
 The patch adds `_isReusable()`, `_canUseStale()`, and wildcard-aware Vary handling,
 then uses them from `evaluateRequest()`, `maxAge()`, `timeToLive()`,

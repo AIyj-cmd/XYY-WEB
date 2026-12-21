@@ -2,6 +2,7 @@
 import { PRODUCT_VIDEO_SECTIONS } from '@/data/product/video-sections'
 import { ENGLISH_PRODUCT_VIDEO_COPY, PRODUCT_SEQUENCE_LABELS } from '@/i18n/product'
 import type { SiteLocale } from '@/i18n/routes'
+import { INLINE_VIDEO_ATTRS } from '@/lib/video-inline-attrs'
 import ProductAssurance from './ProductAssurance.astro'
 import '@/styles/product/video-sequence.css'
 import '@/styles/product/video-assurance.css'
@@ -69,6 +70,8 @@ const labels = PRODUCT_SEQUENCE_LABELS[locale]
               loop
               muted
               playsinline
+              {...INLINE_VIDEO_ATTRS}
+              {...(index > 0 ? { loading: 'lazy' } : {})}
               preload={index === 0 ? 'auto' : 'none'}
               width="854"
               height="480"

@@ -51,6 +51,36 @@ describe('cross-border inquiry query parsing', () => {
     })
   })
 
+  it('preserves parameter priority, display order and custom values across query spellings', () => {
+    for (const platform of ['tiktok', 'tiktok-shop', 'tiktok_shop', 'tiktokshop', 'tiktok shop']) {
+      for (const category of ['streetwear', 'activewear', 'sportswear']) {
+        for (const destination of ['uk', 'gb', 'united kingdom', 'united-kingdom', 'New Market']) {
+          const entries = [
+            ['platform', '  '],
+            ['store', 'other'],
+            ['channel', platform.toUpperCase()],
+            ['product', category],
+            ['market', destination],
+            ['volume', '150'],
+            ['notes', 'Follow up'],
+          ]
+          const market = destination === 'New Market' ? destination : 'United Kingdom (UK)'
+          for (const pairs of [entries, [...entries].reverse()]) {
+            expect(parseCrossborderQuery(new URLSearchParams(pairs))).toEqual({
+              platform: 'TikTok Shop',
+              category: 'Activewear / Streetwear',
+              monthlyOrders: '150',
+              destination: market,
+              notes: 'Follow up',
+              summaryItems: ['TikTok Shop', 'Activewear / Streetwear', '150 orders/mo', market],
+              hasPrefill: true,
+            })
+          }
+        }
+      }
+    }
+  })
+
   it('validates email or international WhatsApp numbers accurately', () => {
     expect(isValidEmailOrWhatsApp('buyer@brand.co')).toBe(true)
     expect(isValidEmailOrWhatsApp('+1 (415) 555-0199')).toBe(true)

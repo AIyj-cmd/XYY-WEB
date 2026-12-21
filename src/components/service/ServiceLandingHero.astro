@@ -2,6 +2,7 @@
 import { smartShippingCopy } from '@/i18n/smart-shipping'
 import type { SiteLocale } from '@/i18n/routes'
 import ContactLink from '@/components/conversion/ContactLink.astro'
+import { INLINE_VIDEO_ATTRS } from '@/lib/video-inline-attrs'
 
 interface Props {
   eyebrow: string
@@ -42,6 +43,7 @@ const english = smartShippingCopy(locale)
         loop
         muted
         playsinline
+        {...INLINE_VIDEO_ATTRS}
         preload="auto"
         width="1280"
         height="720"

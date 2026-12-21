@@ -20,6 +20,9 @@ export type ClaimContractErrorCode =
   | 'invalid_publish_status'
   | 'empty_allowed_pages'
   | 'missing_period_note'
+  | 'invalid_period_date'
+  | 'invalid_period_range'
+  | 'invalid_evidence_attachment'
 
 export class ClaimContractError extends Error {
   readonly code: ClaimContractErrorCode
@@ -70,6 +73,27 @@ function assertClaimMetadata(claim: BrandClaim, alias: string) {
     throw new ClaimContractError('invalid_publish_status', alias)
   }
   if (!claim.allowedPages.length) throw new ClaimContractError('empty_allowed_pages', alias)
+  if (claim.periodStart !== null && !validDate(claim.periodStart)) {
+    throw new ClaimContractError('invalid_period_date', alias)
+  }
+  if (claim.periodEnd !== null && !validDate(claim.periodEnd)) {
+    throw new ClaimContractError('invalid_period_date', alias)
+  }
+  if (
+    claim.periodStart !== null &&
+    claim.periodEnd !== null &&
+    Date.parse(claim.periodStart) > Date.parse(claim.periodEnd)
+  ) {
+    throw new ClaimContractError('invalid_period_range', alias)
+  }
+  if (claim.evidenceAttachments !== undefined) {
+    for (const attachment of claim.evidenceAttachments) {
+      const normalized = attachment.trim()
+      if (!normalized || normalized.startsWith('/') || normalized.includes('..')) {
+        throw new ClaimContractError('invalid_evidence_attachment', alias)
+      }
+    }
+  }
   if (
     claim.periodStart === null &&
     claim.periodEnd === null &&
