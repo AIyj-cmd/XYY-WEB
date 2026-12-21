@@ -15,8 +15,8 @@ const statCopy: Record<string, [string, string]> = {
     'Direct-operated warehouse space',
     'Warehouse network across South, East and Central China',
   ],
-  coveredCities: ['Cities covered', 'Fulfilment and transport service network'],
-  managedSkus: ['Managed SKUs', 'Style, colour and size control for apparel'],
+  coveredCities: ['Cities covered', 'Fulfillment and transport service network'],
+  managedSkus: ['Managed SKUs', 'Style, color and size control for apparel'],
   newGoodsInspectionAnnual: ['New-goods inspection', 'Inspection against confirmed project rules'],
   returnInspectionAnnual: ['Returns inspection', 'Inspection, routing and relisting support'],
   inventoryAccuracy: ['Inventory accuracy', 'Coordinated systems and warehouse workflows'],
@@ -58,15 +58,15 @@ const serviceCopy: Record<
   Pick<Service, 'name' | 'subtitle' | 'description' | 'features'>
 > = {
   'cloud-warehouse': {
-    name: 'Apparel fulfilment',
+    name: 'Apparel cloud warehousing & fulfillment',
     subtitle: 'One inventory pool across channels',
     description:
-      'Receiving, inventory, order fulfilment and returns handling are coordinated for apparel projects.',
+      'Receiving, apparel warehousing, e-commerce order fulfillment, and returns handling coordinated for apparel brands.',
     features: [
       `Dispatch accuracy ${englishClaim('shippingAccuracy', 'home')}; inventory accuracy ${englishClaim('inventoryAccuracy', 'home')}`,
       englishClaim('shippingSla', 'home'),
       `Single-warehouse daily peak ${englishClaim('singleWarehousePeak', 'home')}`,
-      'RFID, electronic labels and dispatch checks support style-colour-size control',
+      'RFID, electronic labels and dispatch checks support style-color-size control',
     ],
   },
   'quality-inspection': {
@@ -85,7 +85,7 @@ const serviceCopy: Record<
     name: 'Logistics operations coordination',
     subtitle: 'Six connected operating modules with the OTD logistics platform',
     description:
-      'Orders, inventory, warehouse operations, logistics tracking and delivery data are coordinated for exception visibility and fulfilment review.',
+      'Orders, inventory, warehouse operations, logistics tracking and delivery data are coordinated for exception visibility and fulfillment review.',
     features: [
       'Connected order and inventory workflows',
       'Visible logistics milestones and exceptions',

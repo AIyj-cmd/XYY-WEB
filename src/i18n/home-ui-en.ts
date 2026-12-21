@@ -29,7 +29,7 @@ export const homeUiEn = {
       experience: 'Apparel supply-chain experience',
       coverage: [
         'Warehouse management',
-        'Order fulfilment',
+        'Order fulfillment',
         'Returns handling',
         'Inventory coordination',
       ],
@@ -44,7 +44,7 @@ export const homeUiEn = {
         'Inbound receiving',
         'Inspection routing',
         'Inventory management',
-        'Order fulfilment',
+        'Order fulfillment',
         'Returns handling',
         'Ready for resale',
       ],
@@ -52,9 +52,9 @@ export const homeUiEn = {
     cards: {
       warehouse: 'Warehouse scale',
       network: 'Service network',
-      inspection: 'Inspection & fulfilment',
+      inspection: 'Inspection & fulfillment',
       accuracy: 'Inventory coordination',
-      skuDetail: 'Management across product categories, styles, colours and sizes',
+      skuDetail: 'Management across product categories, styles, colors and sizes',
       accuracyDetail: 'Barcode control and coordinated system workflows',
       inbound: 'Inbound operations',
       returns: 'Returns flow',
@@ -64,7 +64,7 @@ export const homeUiEn = {
     tag: 'SELECTED CASES',
     heading: (brands: string) => `Chosen by ${brands} partner brands`,
     intro:
-      'Work spans apparel, lifestyle goods, beauty and accessories, with scenarios across inventory coordination, multi-channel fulfilment, returns inspection and domestic preparation.',
+      'Apparel cloud warehousing and e-commerce fulfillment across apparel, lifestyle goods, beauty, and accessories, covering inventory coordination, returns inspection, and domestic preparation.',
     gallery: 'Selected partner cases. Open a case for its operating context.',
     imageAlt: (name: string) => `${name} operating case`,
     open: 'Open case',
@@ -77,7 +77,10 @@ export const homeUiEn = {
     intro:
       'Once orders enter our apparel cloud warehouse system, warehouse and carrier teams coordinate picking, verification, dispatch, and delivery tracking.',
     steps: [
-      ['Order connection', 'Marketplace, live-commerce and ERP orders enter one fulfilment queue.'],
+      [
+        'Order connection',
+        'Marketplace, live-commerce and ERP orders enter one fulfillment queue.',
+      ],
       [
         'Warehouse allocation',
         'Inventory, distance, timing and warehouse workload inform the project route.',
@@ -100,7 +103,7 @@ export const homeUiEn = {
       ],
       [
         'Delivery confirmation',
-        'Tracking, exceptions and delivery status feed back into the fulfilment loop.',
+        'Tracking, exceptions and delivery status feed back into the fulfillment loop.',
       ],
     ],
   },
@@ -120,7 +123,7 @@ export const homeUiEn = {
       preparationTitle: 'What we can map together',
       preparation: [
         [
-          'Warehousing and fulfilment',
+          'Warehousing and fulfillment',
           'Discuss inventory control, picking, verification and dispatch against SKU volume, daily orders and peak forecasts.',
         ],
         [
@@ -139,7 +142,7 @@ export const homeUiEn = {
   solutions: {
     tag: 'CORE SOLUTIONS',
     dashboard: 'OTD logistics operations platform · system interface',
-    dashboardAlt: 'OTD order and fulfilment dashboard',
+    dashboardAlt: 'OTD order and fulfillment dashboard',
     qualityAria: 'Quality-inspection capability with Guangzhou Inspection Group',
     quality: [
       'Quality-control team in partnership with Guangzhou Inspection Group',
@@ -175,16 +178,16 @@ export const homeUiEn = {
         link: 'Explore returns inspection →',
       },
       'logistics-cloud': {
-        badge: 'Digital operations centre',
+        badge: 'Digital operations center',
         caption: [
-          'Order fulfilment',
+          'Order fulfillment',
           'Inventory sync',
           'Logistics monitoring',
           'Exception alerts',
           'Delivery feedback',
         ],
         problem:
-          'When platform, warehouse and logistics data are separate, fulfilment status is difficult to see clearly.',
+          'When platform, warehouse and logistics data are separate, fulfillment status is difficult to see clearly.',
         scenarios: [
           'Multi-platform orders',
           'Multi-warehouse coordination',
@@ -211,7 +214,7 @@ export const homeUiEn = {
     problem:
       'Store-shipping channels can be fragmented and pricing opaque; teams need one way to coordinate transport resources.',
     description:
-      'Information and operating data coordinate transport resources for stores, e-commerce platforms and organisations across outbound and reverse shipping.',
+      'Information and operating data coordinate transport resources for stores, e-commerce platforms and organizations across outbound and reverse shipping.',
     fee: [
       'Commercial note:',
       'Route availability and quoted terms are confirmed for each shipment plan.',

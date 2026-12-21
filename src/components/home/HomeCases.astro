@@ -5,6 +5,7 @@ import { homeUi } from '@/i18n/home-ui'
 import { localizedCasePath } from '@/i18n/case-routes'
 import type { SiteLocale } from '@/i18n/routes'
 import { caseImage } from '@/lib/site-images'
+import { summarizeCaseCardText } from '@/lib/home-case-summary'
 
 interface CaseItem {
   label: string
@@ -94,7 +95,7 @@ const displayGallery = locale === 'en' ? displayCases.length > 0 : true
                 <span>{item.category}</span>
                 {card.metric && <strong>{card.metric.value}</strong>}
                 {card.metricContext && <small>{card.metricContext}</small>}
-                <p>{item.details}</p>
+                <p>{summarizeCaseCardText(item.details, locale)}</p>
                 <div class="cg-tags">
                   {item.tags.slice(0, 3).map((tag) => (
                     <span>{tag}</span>
