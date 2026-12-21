@@ -2,7 +2,7 @@ export const homeUiZh = {
   hero: {
     imageAlt: '新亦源现代化仓储中心',
     eyebrow: '专注服装云仓与电商代发 · 深耕15年',
-    brand: '新亦源服装云仓 · XINYIYUAN',
+    brand: '新亦源云仓 · XINYIYUAN',
     title: ['服装云仓与电商代发', '全渠道仓配一体化服务'],
     titleAria: '服装云仓与电商代发，全渠道仓配一体化服务',
     subtitle:

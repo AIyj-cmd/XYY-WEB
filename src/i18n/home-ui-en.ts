@@ -2,7 +2,7 @@ export const homeUiEn = {
   hero: {
     imageAlt: 'XINYIYUAN modern warehouse operation',
     eyebrow: 'APPAREL WAREHOUSING & E-COMMERCE FULFILLMENT · EST. 2011',
-    brand: 'XINYIYUAN APPAREL WAREHOUSE',
+    brand: 'XINYIYUAN CLOUD WAREHOUSE',
     title: ['Apparel Cloud Warehousing', 'and E-commerce Fulfillment.'],
     titleAria: 'Apparel Cloud Warehousing and E-commerce Fulfillment.',
     subtitle:

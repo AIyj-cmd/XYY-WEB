@@ -5,7 +5,7 @@ import { CASE_DETAILS } from '../../src/data/brand/case-details'
 test('homepage loads the shoe-apparel fulfillment message and primary CTA', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByText('新亦源服装云仓 · XINYIYUAN', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('新亦源云仓 · XINYIYUAN', { exact: true }).first()).toBeVisible()
   await expect(
     page.getByRole('heading', { name: '服装云仓与电商代发，全渠道仓配一体化服务' })
   ).toBeVisible()
