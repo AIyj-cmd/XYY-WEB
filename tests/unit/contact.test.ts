@@ -12,44 +12,29 @@ const chineseLead = {
   message: '想了解仓配一体方案',
   privacyConsent: 'on',
 }
-function request(body: Record<string, unknown>, headers: Record<string, string> = {}) {
-  const withToken =
-    'formToken' in body
-      ? body
-      : { formToken: createContactFormToken({ now: Date.now() - 5_000 }), ...body }
-  const payload = JSON.stringify(withToken)
+const sameOrigin = { Origin: 'https://56xyy.com', 'Sec-Fetch-Site': 'same-origin' }
+const withToken = (body: Record<string, unknown>) =>
+  'formToken' in body
+    ? body
+    : { formToken: createContactFormToken({ now: Date.now() - 5_000 }), ...body }
+
+function request(
+  body: Record<string, unknown>,
+  headers: Record<string, string> = {},
+  includeContentLength = true
+) {
+  const payload = JSON.stringify(withToken(body))
+  const lengthHeader = includeContentLength ? { 'Content-Length': String(payload.length) } : {}
   return new Request('https://56xyy.com/api/contact', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Content-Length': String(payload.length),
-      Origin: 'https://56xyy.com',
-      'Sec-Fetch-Site': 'same-origin',
-      ...headers,
-    },
+    headers: { 'Content-Type': 'application/json', ...lengthHeader, ...sameOrigin, ...headers },
     body: payload,
   })
 }
-
-function requestWithoutContentLength(
+const requestWithoutContentLength = (
   body: Record<string, unknown>,
   headers: Record<string, string> = {}
-) {
-  const withToken =
-    'formToken' in body
-      ? body
-      : { formToken: createContactFormToken({ now: Date.now() - 5_000 }), ...body }
-  return new Request('https://56xyy.com/api/contact', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Origin: 'https://56xyy.com',
-      'Sec-Fetch-Site': 'same-origin',
-      ...headers,
-    },
-    body: JSON.stringify(withToken),
-  })
-}
+) => request(body, headers, false)
 describe('contact API', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
