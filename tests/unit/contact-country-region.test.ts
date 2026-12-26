@@ -1,12 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 
 function request(body: Record<string, unknown>) {
-  const payload = JSON.stringify(body)
+  const payload = JSON.stringify({
+    formToken: createContactFormToken({ now: Date.now() - 5_000 }),
+    ...body,
+  })
   return new Request('https://56xyy.com/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Content-Length': String(payload.length) },
+    headers: {
+      'Content-Type': 'application/json',
+      'Content-Length': String(payload.length),
+      Origin: 'https://56xyy.com',
+      'Sec-Fetch-Site': 'same-origin',
+    },
     body: payload,
   })
 }
@@ -45,8 +54,12 @@ describe('contact country or region API validation', () => {
   })
 
   it.each([
-    [{ phone: '13800138000', privacyConsent: 'on' }, '13800138000', null],
-    [{ locale: 'en', email: 'buyer@example.com', privacyConsent: 'on' }, '', 'buyer@example.com'],
+    [{ phone: '13922184567', privacyConsent: 'on' }, '13922184567', null],
+    [
+      { locale: 'en', email: 'buyer@urbanthread.co', privacyConsent: 'on' },
+      '',
+      'buyer@urbanthread.co',
+    ],
   ])('stores a minimal submission with explicit placeholders', async (body, phone, email) => {
     const fetchMock = vi.fn(async (...args: [string, RequestInit]) => {
       void args

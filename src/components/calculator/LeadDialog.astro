@@ -2,10 +2,12 @@
 import ContactPrivacyConsent from '@/components/contact/ContactPrivacyConsent.astro'
 import type { SiteLocale } from '@/i18n/routes'
 import { calculatorLeadOptions } from '@/lib/calculator/lead-options'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import '@/styles/calculator-lead.css'
 
 const { locale = 'zh-CN' } = Astro.props as { locale?: SiteLocale }
 const english = locale === 'en'
+const formToken = createContactFormToken()
 ---
 
 <dialog
@@ -54,6 +56,7 @@ const english = locale === 'en'
         >{english ? 'Website' : '网站'}
         <input name="website" tabindex="-1" autocomplete="off" /></label
       >
+      <input type="hidden" name="formToken" value={formToken} />
     </div>
     <ContactPrivacyConsent locale={locale} />
     <button class="calculator-lead__submit" type="submit"

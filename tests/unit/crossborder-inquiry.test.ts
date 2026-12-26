@@ -94,6 +94,7 @@ describe('cross-border embedded inquiry API validation', () => {
     const emailResult = validateCrossborderLead({
       leadSource: 'website_crossborder_en',
       website: '',
+      formToken: 'v1.1700000000000.0123456789abcdef.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
       privacyConsent: 'true',
       name: 'Alex Morgan',
       contact: 'alex@label.co',

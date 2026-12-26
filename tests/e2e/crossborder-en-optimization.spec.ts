@@ -75,6 +75,7 @@ test.describe('English cross-border fulfillment landing optimizations', () => {
     await expect(page.locator('#cb-inquiry-status')).toContainText('Thank you')
     expect(submitted).toMatchObject({
       leadSource: 'website_crossborder_en',
+      formToken: expect.stringMatching(/^v1\.\d+\.[0-9a-f]{16}\./),
       name: 'Taylor Brooks',
       contact: '+1 415 555 0199',
       platform: 'Shopify',

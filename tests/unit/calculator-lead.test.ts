@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { calculateCalculator, calculatorDefaults } from '@/lib/calculator/model'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 
 const input = calculatorDefaults.self_warehouse_vs_cloud
@@ -16,12 +17,17 @@ const payload = () => ({
   },
   privacyConsent: 'on',
   website: '',
+  formToken: createContactFormToken({ now: Date.now() - 5_000 }),
 })
 const post = (body: unknown) =>
   POST({
     request: new Request('http://localhost/api/contact', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        origin: 'http://localhost',
+        'sec-fetch-site': 'same-origin',
+      },
       body: JSON.stringify(body),
     }),
   } as never)
@@ -62,13 +68,13 @@ describe('calculator lead contact pipeline', () => {
         'return_depreciation',
         calculatorDefaults.return_depreciation
       ),
-      contact: { ...payload().contact, phoneOrWechat: '13800138000' },
+      contact: { ...payload().contact, phoneOrWechat: '13922184567' },
     }
     expect((await post(data)).status).toBe(200)
     const stored = JSON.parse(
       (save.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
     )
-    expect(stored.phone).toBe('13800138000')
+    expect(stored.phone).toBe('13922184567')
     expect(stored.message).toContain('新亦源云仓示例每月可少损失的货值')
   })
   it.each([

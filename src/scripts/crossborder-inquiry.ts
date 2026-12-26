@@ -131,6 +131,7 @@ export function initCrossborderInquiry(doc: Document = document, win: Window = w
     const payload = {
       leadSource: 'website_crossborder_en',
       website: String(data.get('website') ?? ''),
+      formToken: String(data.get('formToken') ?? ''),
       name: String(data.get('name') ?? '').trim(),
       contact: String(data.get('contact') ?? '').trim(),
       platform: String(data.get('platform') ?? '').trim(),
@@ -173,6 +174,23 @@ export function initCrossborderInquiry(doc: Document = document, win: Window = w
         if (statusEl) {
           statusEl.dataset.tone = 'error'
           statusEl.textContent = `Too many submissions. Please try again${wait}.`
+        }
+      } else if (body.code === 'submitted_too_fast') {
+        if (statusEl) {
+          statusEl.dataset.tone = 'error'
+          statusEl.textContent = 'Submitted too quickly. Please wait a moment and try again.'
+        }
+      } else if (body.code === 'origin_not_allowed') {
+        if (statusEl) {
+          statusEl.dataset.tone = 'error'
+          statusEl.textContent =
+            'Please submit your inquiry directly from the official website page.'
+        }
+      } else if (body.code === 'form_token_expired' || body.code === 'form_token_invalid') {
+        if (statusEl) {
+          statusEl.dataset.tone = 'error'
+          statusEl.textContent =
+            'This form session has expired. Please refresh the page and try again.'
         }
       } else {
         if (statusEl) {

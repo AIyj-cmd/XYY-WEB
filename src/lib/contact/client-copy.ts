@@ -4,6 +4,10 @@ const genericEnglishFailure =
 const messages = {
   body_too_large: 'Your submission is too large. Please shorten it and try again.',
   unsupported_content_type: 'The request format is not supported.',
+  origin_not_allowed: 'Please submit your enquiry directly from the official website page.',
+  form_token_invalid: 'Form verification failed. Please refresh the page and try again.',
+  form_token_expired: 'This form session has expired. Please refresh the page and try again.',
+  submitted_too_fast: 'Submitted too quickly. Please wait a moment and try again.',
   rate_limited: 'Too many submissions. Please try again later.',
   invalid_json: 'The request could not be read. Please try again.',
   validation_failed:

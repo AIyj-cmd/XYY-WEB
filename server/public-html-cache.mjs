@@ -2,7 +2,16 @@ import { preservesPublicResourceCache } from './static-asset-cache.mjs'
 
 const PUBLIC_HTML_CACHE_CONTROL = 'public, max-age=60, s-maxage=300'
 const NO_STORE = 'no-store'
-const PRIVATE_PATHS = ['/api', '/admin', '/auth', '/cms', '/graphql', '/preview']
+const PRIVATE_PATHS = [
+  '/api',
+  '/admin',
+  '/auth',
+  '/cms',
+  '/contact',
+  '/en/contact',
+  '/graphql',
+  '/preview',
+]
 const PRIVATE_QUERY_KEYS = new Set(['preview', 'draft', 'token'])
 
 function requestUrl(request) {

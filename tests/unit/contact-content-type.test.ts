@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 
 const integrationToken = 't'.repeat(32)
@@ -11,11 +12,21 @@ const lead = {
   privacyConsent: 'on',
 }
 
-function request(contentType: string | undefined, body = JSON.stringify(lead)) {
+function request(contentType: string | undefined, body?: string) {
+  const resolvedBody =
+    body ??
+    JSON.stringify({
+      formToken: createContactFormToken({ now: Date.now() - 5_000 }),
+      ...lead,
+    })
   if (contentType === undefined) {
-    const bytes = new TextEncoder().encode(body)
+    const bytes = new TextEncoder().encode(resolvedBody)
     return new Request('https://56xyy.com/api/contact', {
       method: 'POST',
+      headers: {
+        Origin: 'https://56xyy.com',
+        'Sec-Fetch-Site': 'same-origin',
+      },
       body: new ReadableStream<Uint8Array>({
         start(controller) {
           controller.enqueue(bytes)
@@ -27,7 +38,13 @@ function request(contentType: string | undefined, body = JSON.stringify(lead)) {
   }
   const headers = new Headers()
   headers.set('content-type', contentType)
-  return new Request('https://56xyy.com/api/contact', { method: 'POST', headers, body })
+  headers.set('origin', 'https://56xyy.com')
+  headers.set('sec-fetch-site', 'same-origin')
+  return new Request('https://56xyy.com/api/contact', {
+    method: 'POST',
+    headers,
+    body: resolvedBody,
+  })
 }
 
 describe('contact content type gate', () => {
@@ -76,7 +93,11 @@ describe('contact content type gate', () => {
     const response = await POST({
       request: new Request('https://56xyy.com/api/contact', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          origin: 'https://56xyy.com',
+          'sec-fetch-site': 'same-origin',
+        },
         body: stream,
         duplex: 'half',
       } as RequestInit),

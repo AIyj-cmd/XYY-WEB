@@ -118,6 +118,7 @@ test('English loss calculator experience and lead flow', async ({ page }, testIn
   await expect(dialog.locator('[data-lead-result]')).toContainText('Submitted successfully')
   expect(requests).toHaveLength(3)
   expect(requests[2].leadSource).toBe('website_calculator')
+  expect(requests[2].formToken).toMatch(/^v1\.\d+\.[0-9a-f]{16}\./)
   expect(requests[2].toolType).toBe('return_depreciation')
   expect(requests[2].contact).toMatchObject({
     name: 'QA Test Contact',

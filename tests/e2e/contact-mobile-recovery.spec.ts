@@ -40,6 +40,7 @@ for (const locale of ['zh', 'en'] as const) {
     await submit(page).click()
     await expect(result(page)).toContainText(locale === 'zh' ? '提交成功' : 'Thank you')
     expect(payload).toMatchObject({
+      formToken: expect.stringMatching(/^v1\.\d+\.[0-9a-f]{16}\./),
       name: '',
       countryOrRegion: '',
       message: '',

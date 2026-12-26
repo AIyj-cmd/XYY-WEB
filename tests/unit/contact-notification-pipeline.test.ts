@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 import { createContactNotificationWorker } from '../../server/contact-notifications.mjs'
 
@@ -17,7 +18,7 @@ const enquiry = {
   countryOrRegion: 'United Kingdom',
   locale: 'en',
   phone: '',
-  email: 'buyer@example.test',
+  email: 'buyer@urbanthread.co',
   company: 'Test apparel',
   service: '跨境云仓',
   message: 'Arrange an apparel fulfilment consultation.',
@@ -85,8 +86,16 @@ function pipeline() {
     return POST({
       request: new Request('https://example.test/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...enquiry, ...extra }),
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: 'https://example.test',
+          'Sec-Fetch-Site': 'same-origin',
+        },
+        body: JSON.stringify({
+          formToken: createContactFormToken({ now: Date.now() - 5_000, env }),
+          ...enquiry,
+          ...extra,
+        }),
       }),
     } as any)
   }

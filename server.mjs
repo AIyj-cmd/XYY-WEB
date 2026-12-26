@@ -97,7 +97,12 @@ app.get('/privacy', (_req, res) => res.sendFile(join(clientDir, 'privacy/index.h
 
 // Astro SSR for all dynamic/server-rendered routes
 app.use(createPageCache({ origin: runtime.publicSiteOrigin }))
-app.use((req, res, next) => ssrHandler(req, res, next, { requesterIp: res.locals.requesterIp }))
+app.use((req, res, next) =>
+  ssrHandler(req, res, next, {
+    requesterIp: res.locals.requesterIp,
+    requestProtocol: res.locals.requestProtocol,
+  })
+)
 
 // Astro's middleware delegates unknown paths to Express; serve the branded 404.
 app.use((_req, res) => {

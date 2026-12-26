@@ -27,7 +27,7 @@ beforeAll(async () => {
   app.get('/preview/draft', (_request: unknown, response: any) =>
     response.type('html').send('preview')
   )
-  app.get(['/api', '/preview'], (_request: unknown, response: any) =>
+  app.get(['/api', '/preview', '/contact', '/en/contact'], (_request: unknown, response: any) =>
     response.type('html').send('private root')
   )
   app.get('/asset.png', (_request: unknown, response: any) =>
@@ -91,6 +91,8 @@ describe('public HTML cache policy', () => {
     ['/set-cookie', {}],
     ['/api/example', {}],
     ['/api', {}],
+    ['/contact', {}],
+    ['/en/contact', {}],
     ['/preview', {}],
     ['/preview/draft', {}],
     ['/error', {}],

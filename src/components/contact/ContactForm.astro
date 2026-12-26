@@ -9,6 +9,7 @@ import {
   type ServiceFinderRegion,
 } from '@/lib/conversion/contact-source'
 import { getContactServiceContext } from '@/lib/contact/service-context'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import '@/styles/contact-enquiry.css'
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
 
 const { locale = 'zh-CN', caseContext } = Astro.props
 const english = locale === 'en'
+const formToken = createContactFormToken()
 const serviceContext = getContactServiceContext(Astro.url, locale)
 const preselectedService = serviceContext.preselectedService
 const finderContext = getServiceFinderContext(Astro.url)
@@ -96,6 +98,7 @@ const enquiryContext = [
         aria-label={english ? 'Leave this field empty' : 'Leave this field empty'}
       />
       {english && <input name="locale" type="hidden" value="en" />}
+      <input name="formToken" type="hidden" value={formToken} />
     </div>
 
     <p class="text-sm text-gray-600">

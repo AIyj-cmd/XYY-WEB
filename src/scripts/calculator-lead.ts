@@ -90,22 +90,31 @@ form?.addEventListener('submit', async (event) => {
         },
         privacyConsent: data.get('privacyConsent'),
         website: data.get('website'),
+        formToken: data.get('formToken'),
       }),
       signal: timeout.signal,
     })
     const payload: unknown = await response.json()
     if (
-      (response.status === 400 || response.status === 429) &&
+      (response.status === 400 || response.status === 403 || response.status === 429) &&
       payload &&
       typeof payload === 'object' &&
       'error' in payload &&
       typeof payload.error === 'string'
-    )
+    ) {
+      const code = 'code' in payload ? payload.code : undefined
       failure = english
         ? response.status === 429
           ? 'Too many submissions. Please try again later.'
-          : 'Please check your information and estimate, then try again.'
+          : code === 'submitted_too_fast'
+            ? 'Submitted too quickly. Please wait a moment and try again.'
+            : code === 'origin_not_allowed'
+              ? 'Please submit your enquiry directly from the official website page.'
+              : code === 'form_token_expired' || code === 'form_token_invalid'
+                ? 'This form session has expired. Please refresh the page and try again.'
+                : 'Please check your information and estimate, then try again.'
         : payload.error
+    }
     if (
       !response.ok ||
       !payload ||

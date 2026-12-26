@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 
 const token = 'contact-create-token-32-bytes-long'
@@ -6,8 +7,8 @@ const lead = {
   name: '张三',
   countryOrRegion: '中国',
   phone: '+44 (20) 7946-0958',
-  company: '测试公司',
-  email: 'test@example.com',
+  company: '新星服饰',
+  email: 'ops@xinxing-apparel.cn',
   service: '鞋服云仓',
   message: '想了解仓配一体方案',
   privacyConsent: 'on',
@@ -25,8 +26,15 @@ const services = [
 const request = (body: Record<string, unknown>) =>
   new Request('https://56xyy.com/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    headers: {
+      'Content-Type': 'application/json',
+      Origin: 'https://56xyy.com',
+      'Sec-Fetch-Site': 'same-origin',
+    },
+    body: JSON.stringify({
+      formToken: createContactFormToken({ now: Date.now() - 5_000 }),
+      ...body,
+    }),
   })
 const post = (body: Record<string, unknown>) => POST({ request: request(body) } as any)
 

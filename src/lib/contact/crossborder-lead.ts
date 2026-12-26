@@ -3,6 +3,7 @@ import { isValidContactEmail, isValidContactPhone, type ContactLead } from './va
 const ALLOWED_KEYS = new Set([
   'leadSource',
   'website',
+  'formToken',
   'privacyConsent',
   'name',
   'contact',

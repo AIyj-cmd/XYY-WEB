@@ -1,3 +1,5 @@
+import { CONTACT_VARY_HEADERS } from './anti-abuse'
+
 export const MAX_CONTACT_BODY_BYTES = 8 * 1024
 
 export function contactJson(
@@ -8,6 +10,9 @@ export function contactJson(
   const responseHeaders = new Headers(headers)
   responseHeaders.set('Content-Type', 'application/json; charset=utf-8')
   responseHeaders.set('Cache-Control', 'no-store')
+  if (!responseHeaders.has('Vary')) {
+    responseHeaders.set('Vary', CONTACT_VARY_HEADERS)
+  }
 
   return new Response(JSON.stringify(data), {
     status,

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomBytes } from 'node:crypto'
 
+import { createContactFormToken } from '@/lib/contact/form-token'
 import { POST, __resetContactRateLimitForTests } from '@/pages/api/contact'
 
 const integrationToken = randomBytes(32).toString('base64url')
@@ -12,12 +13,18 @@ const chineseLead = {
   privacyConsent: 'on',
 }
 function request(body: Record<string, unknown>, headers: Record<string, string> = {}) {
-  const payload = JSON.stringify(body)
+  const withToken =
+    'formToken' in body
+      ? body
+      : { formToken: createContactFormToken({ now: Date.now() - 5_000 }), ...body }
+  const payload = JSON.stringify(withToken)
   return new Request('https://56xyy.com/api/contact', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Content-Length': String(payload.length),
+      Origin: 'https://56xyy.com',
+      'Sec-Fetch-Site': 'same-origin',
       ...headers,
     },
     body: payload,
@@ -28,10 +35,19 @@ function requestWithoutContentLength(
   body: Record<string, unknown>,
   headers: Record<string, string> = {}
 ) {
+  const withToken =
+    'formToken' in body
+      ? body
+      : { formToken: createContactFormToken({ now: Date.now() - 5_000 }), ...body }
   return new Request('https://56xyy.com/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify(body),
+    headers: {
+      'Content-Type': 'application/json',
+      Origin: 'https://56xyy.com',
+      'Sec-Fetch-Site': 'same-origin',
+      ...headers,
+    },
+    body: JSON.stringify(withToken),
   })
 }
 describe('contact API', () => {

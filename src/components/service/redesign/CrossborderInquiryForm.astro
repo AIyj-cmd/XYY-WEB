@@ -4,7 +4,10 @@ import {
   CROSSBORDER_DESTINATIONS,
   CROSSBORDER_PLATFORMS,
 } from '@/lib/crossborder-inquiry'
+import { createContactFormToken } from '@/lib/contact/form-token'
 import '@/styles/crossborder-inquiry.css'
+
+const formToken = createContactFormToken()
 ---
 
 <div id="crossborder-inquiry" class="cb-inquiry brand-card">
@@ -32,6 +35,7 @@ import '@/styles/crossborder-inquiry.css'
       aria-hidden="true"
       class="cb-inquiry__hp"
     />
+    <input type="hidden" name="formToken" value={formToken} />
 
     <div class="cb-inquiry__grid">
       <div class="cb-inquiry__field">
