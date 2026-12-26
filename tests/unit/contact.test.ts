@@ -24,10 +24,11 @@ function request(
   includeContentLength = true
 ) {
   const payload = JSON.stringify(withToken(body))
-  const lengthHeader = includeContentLength ? { 'Content-Length': String(payload.length) } : {}
+  const reqHeaders = new Headers({ 'Content-Type': 'application/json', ...sameOrigin, ...headers })
+  if (includeContentLength) reqHeaders.set('Content-Length', String(payload.length))
   return new Request('https://56xyy.com/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...lengthHeader, ...sameOrigin, ...headers },
+    headers: reqHeaders,
     body: payload,
   })
 }
